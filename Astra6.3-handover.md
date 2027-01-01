@@ -260,3 +260,35 @@
 
 ### 2027-01-01 19:13 IST — Astra cloud — AS-Q08 pre-review handoff
 - ASTRA_JOBS=4 bash astra/verification/combined.sh completed with exit 0, all 24 unique Godot suites passed including incident 148, dispatch 155, pre-currency barter 483 and compiler 17,445 twice. Both expected fixture digests matched in the disposable project. The parallel full run started before the quota follow-up. The changed production, trade and cross-owner suites were separately verified as recorded above. The expanded 25-suite command was syntax checked, not rerun as one job. Changes remain Astra proposals. No shared game owner, acceptance checkbox, APK or CI changes.
+
+### 2027-01-01 19:32 IST — Astra cloud — AS-U07/T04/Q08 building and process extension claim
+- Main 5c1325c, both handovers checked. Claim astra/buildings/ for isolated playable building and research/recipe integration proposals per Aman. Preserve other owners and verify with Godot before reporting.
+
+### 2027-01-01 19:34 IST — Astra cloud — AS-U07/T04/Q08 baseline audit
+- Godot 4.8 session definition dump and fixture comparison on 5c1325c found 1,443 exterior, 22 processing and 10 civic references. Plan exact site lists for manual support work with actual input bills, separate research and original service blockers. No activation of the blocked industrial methods.
+
+### 2027-01-01 19:35 IST — Astra cloud — AS-T04/Q08 bench wiring
+- Draft in disposable copy connected 15 pinned site groups to production, construction quote, career detail, research, guide and restore. No live change. Next test catalog and compiler, including service exclusion.
+
+### 2027-01-01 19:36 IST — Astra cloud — AS-T04/Q08 first compiler
+- Godot verify_city_playability --write-manifest --write-report against disposable tree reported 17,581 checks and 52 failures including stale reference expectations. All 30 new recipes have witnessed inputs. Five new sites lack original material routes (refined copper, copper ingot, bronze ingot or gypsum). Next address these gaps and run actual session replay.
+
+### 2027-01-01 19:37 IST — Astra cloud — AS-Q08 pending job failure
+- verify_site_benches reached paid named milling and rejected forged base digest but failed pending reload. Temporary tracing showed construction.restore checks the research gate before session binds it. Validate the paid stage here and chronology after research restore.
+
+### 2027-01-01 19:38 IST — Astra cloud — AS-T04/Q08 manual work replay
+- Fixed gate validation ordering. Godot verify_site_benches 7,431 checks, zero failures on pinned groups, exact stock refund, actual named milling shift, pending and final save/replay. Added five optional third-stage manual fitting bills and compiler route checks, rerunning in disposable project.
+
+### 2027-01-01 19:38 IST — Astra cloud — AS-T04/Q08 compiler and five alternate routes
+- Godot 4.8 verify_city_playability --write-manifest --write-report passed 17,586 checks with disposable digest e98de438cbfdac4949791d179196bc71cc4e1d495700238c937063da8afaff8c. Compiler checks actual source chains for five optional brick/fireclay plans, retaining the five standard plan gaps. Next run paid batches for all methods and material-plan regression.
+
+### 2027-01-01 19:40 IST — Astra cloud — AS-U07/T04/Q08 paid construction matrix
+- verify_construction_material_plans passed 168 checks. New owner matrix first stopped on missing flat-fixture vegetation clearance and then a numeric dictionary comparison across float/int bills. Added explicit test clearance and compared exact units by key. verify_site_matrix then built all 1,475 sites using consumed stage receipts and completed 2,950 batches from finite fixture credits with bounded anonymous crews and eligible test techs. Next isolate V2 catalog impact and verify reproducibility.
+
+### 2027-01-01 19:42 IST — Astra cloud — AS-T04/Q08 scope isolation and panel
+- Restricted the additive production catalog to V2 opt-in and rebound the normal preview. All five alternative plan owners restored after production. Matrix, 7,431 session checks, 17,584 regular compiler checks and 168 existing plan checks passed. Fresh import and both fixture hashes matched. Adding an explicit support filter and actual UI dispatch test.
+
+### 2027-01-01 19:43 IST — Astra cloud — AS-U07/T04/Q08 building proposal ready for Dot review
+- Main 5c1325c checked again. Run `ASTRA_JOBS=4 bash astra/buildings/verify.sh` from the checkout root with Godot 4.8. Fresh disposable import and both pinned ledger hashes passed. Compiler generation and comparison 17,584 checks each. Alternative construction regression 168/168. Matrix 1,475 construction completions and 2,950 completed jobs, including five construction snapshot roundtrips using alternative fittings. Settlement replay 7,431 checks before the UI addition. Final panel variant separately passed 7,434 checks including search by method, job selection, one Start press for one funded job, refund, actual named work, old digest rejection, pending and final reload. Exact final 17-file patch applied with --whitespace=error on a fresh copy and every file compared byte-for-byte to the tested copy.
+- Review the 15-method table and limitations in Astra6.3.md. Original visual identities retained. 1,443 exterior, 22 processing and 10 civic sites gain manual support activities only. Real primary services remain separately gated. No shared source or fixture published as live, no Android device run, no acceptance change.
+- Integrate from 5c1325c in isolation. This proposal shares construction, catalog, quota-facing station mappings and classifier paths with other proposals. In particular reconcile BLD-000117 with astra/utilities/process.patch before combining them so the dye bench does not hide that proposal's six aromatic jobs. Rebuild the fixture in the integration tree, recheck compact/export and research-count expectations, older saves, the full CI matrix and device performance. No combined-stack result claimed.

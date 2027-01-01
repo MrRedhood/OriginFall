@@ -1,0 +1,1166 @@
+--- /dev/null
++++ b/world_generation/game/scripts/city_site_benches.gd
+@@ -0,0 +1,452 @@
++extends RefCounted
++## Explicit V2 support benches. Site category selects tasks at authoring time
++## only. No substring matches, automatic production or main service grants.
++const Shell=preload("res://game/scripts/city_exterior_plans.gd")
++const SITES:={
++	"ceramics":[
++		"BLD-000168","BLD-000198","BLD-000252","BLD-000253","BLD-000254","BLD-000255","BLD-000256","BLD-000257","BLD-000258","BLD-000259",
++		"BLD-000260","BLD-000263","BLD-000273","BLD-000283","BLD-000292","BLD-000293","BLD-001009","BLD-001019","BLD-001029","BLD-001049",
++		"BLD-001056","BLD-001066","BLD-001076","BLD-001096","BLD-001707","BLD-001716","BLD-001717","BLD-001726","BLD-001727","BLD-001746",
++		"BLD-001747","BLD-003446","HUT-000037","LGT-000013","LGT-000015","PBL-000192",
++	],
++	"craft":[
++		"BLD-000094","BLD-000117","BLD-000221","BLD-000223","BLD-000225","BLD-000234","BLD-000235","BLD-000241","PBL-000155","BLD-000091",
++		"BLD-000092","BLD-000093","BLD-000096","BLD-000097","BLD-000098","BLD-000111","BLD-000113","BLD-000122","BLD-000124","BLD-000126",
++		"BLD-000127","BLD-000152","BLD-000154","BLD-000156","BLD-000163","BLD-000165","BLD-000166","BLD-000167","BLD-000170","BLD-000171",
++		"BLD-000172","BLD-000173","BLD-000174","BLD-000175","BLD-000176","BLD-000177","BLD-000178","BLD-000179","BLD-000180","BLD-000181",
++		"BLD-000182","BLD-000183","BLD-000184","BLD-000185","BLD-000186","BLD-000187","BLD-000188","BLD-000189","BLD-000190","BLD-000192",
++		"BLD-000193","BLD-000201","BLD-000202","BLD-000203","BLD-000204","BLD-000205","BLD-000206","BLD-000207","BLD-000208","BLD-000209",
++		"BLD-000210","BLD-000211","BLD-000212","BLD-000213","BLD-000214","BLD-000215","BLD-000216","BLD-000217","BLD-000218","BLD-000219",
++		"BLD-000220","BLD-000222","BLD-000224","BLD-000226","BLD-000227","BLD-000228","BLD-000229","BLD-000230","BLD-000231","BLD-000232",
++		"BLD-000233","BLD-000236","BLD-000237","BLD-000238","BLD-000239","BLD-000240","BLD-000242","BLD-000243","BLD-000244","BLD-000245",
++		"BLD-000246","BLD-000247","BLD-000248","BLD-000249","BLD-000250","BLD-000261","BLD-000264","BLD-000265","BLD-000266","BLD-000268",
++		"BLD-000281","BLD-000284","BLD-000285","BLD-000286","BLD-000287","BLD-000288","BLD-000402","BLD-000404","BLD-000408","BLD-000409",
++		"BLD-000410","BLD-000412","BLD-000416","BLD-000417","BLD-000418","BLD-000419","BLD-000420","BLD-000432","BLD-000434","BLD-000436",
++		"BLD-000437","BLD-000438","BLD-000439","BLD-000440","BLD-000457","BLD-000459","BLD-000467","BLD-000469","BLD-000481","BLD-000482",
++		"BLD-000483","BLD-000484","BLD-000485","BLD-000486","BLD-000487","BLD-000488","BLD-000489","BLD-000491","BLD-000492","BLD-000493",
++		"BLD-000494","BLD-000495","BLD-000496","BLD-000497","BLD-000498","BLD-000499","BLD-001004","BLD-001006","BLD-001008","BLD-001014",
++		"BLD-001016","BLD-001018","BLD-001026","BLD-001051","BLD-001052","BLD-001053","BLD-001054","BLD-001055","BLD-001057","BLD-001058",
++		"BLD-001059","BLD-001060","BLD-001061","BLD-001062","BLD-001063","BLD-001064","BLD-001065","BLD-001067","BLD-001068","BLD-001069",
++		"BLD-001070","BLD-001082","BLD-001084","BLD-001085","BLD-001087","BLD-001090","BLD-001151","BLD-001152","BLD-001153","BLD-001154",
++		"BLD-001155","BLD-001156","BLD-001157","BLD-001158","BLD-001159","BLD-001160","BLD-001161","BLD-001162","BLD-001163","BLD-001164",
++		"BLD-001165","BLD-001166","BLD-001167","BLD-001168","BLD-001169","BLD-001170","BLD-001191","BLD-001192","BLD-001193","BLD-001194",
++		"BLD-001195","BLD-001196","BLD-001197","BLD-001198","BLD-001199","BLD-001200","BLD-001664","BLD-001667","BLD-001668","BLD-001669",
++		"BLD-001670","BLD-001681","BLD-001682","BLD-001683","BLD-001684","BLD-001685","BLD-001686","BLD-001687","BLD-001688","BLD-001689",
++		"BLD-001690","BLD-001701","BLD-001702","BLD-001705","BLD-001709","BLD-001710","BLD-001713","BLD-001715","BLD-001718","BLD-001719",
++		"BLD-001721","BLD-001722","BLD-001723","BLD-001724","BLD-001725","BLD-001728","BLD-001729","BLD-001730","BLD-001741","BLD-001742",
++		"BLD-001743","BLD-001744","BLD-001745","BLD-001748","BLD-001749","BLD-001750","BLD-001751","BLD-001754","BLD-001755","BLD-001758",
++		"BLD-001759","BLD-001761","BLD-001762","BLD-001763","BLD-001764","BLD-001765","BLD-001767","BLD-001768","BLD-001769","BLD-001771",
++		"BLD-001772","BLD-001773","BLD-001774","BLD-001775","BLD-001776","BLD-001777","BLD-001778","BLD-001779","BLD-001780","BLD-001781",
++		"BLD-001784","BLD-001785","BLD-001788","BLD-001789","BLD-001809","BLD-001810","BLD-001811","BLD-001812","BLD-001813","BLD-001814",
++		"BLD-001815","BLD-001816","BLD-001817","BLD-001819","BLD-001820","BLD-003536","BLD-003581","BLD-005616","BLD-005621","BLD-005641",
++		"BLD-005651","BLD-005656","BLD-005661","BLD-005671","BLD-005676","BLD-005736","BLD-005741","BLD-005751","BLD-005791","BLD-005981",
++		"BLD-005991","BLD-006471","BLD-006496","BLD-006506","BLD-006511","BLD-006971","BLD-007031","BLD-007086","BLD-007106","BLD-007176",
++		"BLD-007181","PBL-000016","PBL-000036","PBL-000037","PBL-000080","PBL-000082","PBL-000091","PBL-000137","PBL-000138","PBL-000139",
++		"PBL-000152","PBL-000153","PBL-000154","PBL-000158","PBL-000163","PBL-000172","PBL-000173","PBL-000188","PBL-000189","PBL-000206",
++	],
++	"food":[
++		"BLD-000103","BLD-000104","BLD-000106","BLD-000631","BLD-000041","BLD-000044","BLD-000047","BLD-000048","BLD-000049","BLD-000050",
++		"BLD-000051","BLD-000052","BLD-000053","BLD-000054","BLD-000055","BLD-000056","BLD-000057","BLD-000059","BLD-000060","BLD-000061",
++		"BLD-000062","BLD-000065","BLD-000066","BLD-000067","BLD-000068","BLD-000069","BLD-000070","BLD-000081","BLD-000082","BLD-000083",
++		"BLD-000084","BLD-000086","BLD-000088","BLD-000089","BLD-000090","BLD-000101","BLD-000102","BLD-000105","BLD-000109","BLD-000128",
++		"BLD-000129","BLD-000324","BLD-000326","BLD-000328","BLD-000342","BLD-000343","BLD-000344","BLD-000345","BLD-000346","BLD-000348",
++		"BLD-000350","BLD-000351","BLD-000352","BLD-000353","BLD-000354","BLD-000355","BLD-000356","BLD-000357","BLD-000358","BLD-000359",
++		"BLD-000360","BLD-000361","BLD-000368","BLD-000370","BLD-000371","BLD-000372","BLD-000373","BLD-000374","BLD-000375","BLD-000376",
++		"BLD-000377","BLD-000378","BLD-000379","BLD-000380","BLD-000381","BLD-000382","BLD-000383","BLD-000384","BLD-000385","BLD-000386",
++		"BLD-000387","BLD-000388","BLD-000389","BLD-000390","BLD-000396","BLD-000397","BLD-000398","BLD-000502","BLD-000503","BLD-000504",
++		"BLD-000506","BLD-000512","BLD-000513","BLD-000514","BLD-000516","BLD-000517","BLD-000520","BLD-000522","BLD-000523","BLD-000524",
++		"BLD-000526","BLD-000527","BLD-000530","BLD-000532","BLD-000533","BLD-000534","BLD-000536","BLD-000540","BLD-000551","BLD-000552",
++		"BLD-000553","BLD-000554","BLD-000555","BLD-000556","BLD-000557","BLD-000558","BLD-000559","BLD-000560","BLD-000561","BLD-000562",
++		"BLD-000563","BLD-000564","BLD-000565","BLD-000566","BLD-000567","BLD-000568","BLD-000569","BLD-000570","BLD-000571","BLD-000572",
++		"BLD-000573","BLD-000574","BLD-000575","BLD-000576","BLD-000577","BLD-000578","BLD-000579","BLD-000580","BLD-000591","BLD-000592",
++		"BLD-000593","BLD-000594","BLD-000595","BLD-000596","BLD-000597","BLD-000598","BLD-000599","BLD-000600","BLD-000601","BLD-000602",
++		"BLD-000603","BLD-000604","BLD-000605","BLD-000606","BLD-000607","BLD-000608","BLD-000609","BLD-000610","BLD-000611","BLD-000612",
++		"BLD-000613","BLD-000614","BLD-000615","BLD-000616","BLD-000617","BLD-000618","BLD-000619","BLD-000620","BLD-000621","BLD-000622",
++		"BLD-000623","BLD-000624","BLD-000625","BLD-000626","BLD-000627","BLD-000628","BLD-000629","BLD-000630","BLD-000633","BLD-000634",
++		"BLD-000635","BLD-000636","BLD-000637","BLD-000638","BLD-000640","BLD-001001","BLD-001002","BLD-001003","BLD-001005","BLD-001007",
++		"BLD-001010","BLD-001011","BLD-001012","BLD-001013","BLD-001015","BLD-001017","BLD-001020","BLD-001022","BLD-001023","BLD-001030",
++		"BLD-001651","BLD-001652","BLD-001653","BLD-001654","BLD-001655","BLD-001656","BLD-001657","BLD-001658","BLD-001659","BLD-001660",
++		"BLD-001662","BLD-001665","BLD-001672","BLD-001673","BLD-001674","BLD-001675","BLD-001677","BLD-001678","BLD-001679","BLD-001680",
++		"BLD-001752","BLD-001753","BLD-001756","BLD-001757","BLD-001760","BLD-001766","BLD-001770","BLD-001782","BLD-001783","BLD-001787",
++		"BLD-001790","BLD-001801","BLD-001802","BLD-001803","BLD-001804","BLD-001805","BLD-001806","BLD-001807","BLD-005871","BLD-005966",
++		"BLD-006016","BLD-006021","BLD-007126","PBL-000007","PBL-000008","PBL-000009","PBL-000010","PBL-000011","PBL-000012","PBL-000013",
++		"PBL-000017","PBL-000019","PBL-000021","PBL-000022","PBL-000025","PBL-000026","PBL-000027","PBL-000028","PBL-000035","PBL-000063",
++		"PBL-000064","PBL-000067","PBL-000069","PBL-000070","PBL-000071","PBL-000072","PBL-000074","PBL-000092","PBL-000094","PBL-000095",
++		"PBL-000096","PBL-000097","PBL-000100","PBL-000101","PBL-000102","PBL-000103","PBL-000105","PBL-000107","PBL-000108","PBL-000109",
++		"PBL-000110","PBL-000116","PBL-000118","PBL-000120","PBL-000121","PBL-000122","PBL-000123","PBL-000124","PBL-000125","PBL-000126",
++		"PBL-000127","PBL-000128","PBL-000129","PBL-000130","PBL-000131","PBL-000132","PBL-000162","PBL-000202","PBL-000203","PBL-000205",
++		"PBL-000207","PBL-000210","PBL-000211","PBL-000212","PBL-000213",
++	],
++	"fuel":[
++		"BLD-000145","BLD-000702","BLD-000703","BLD-000704","BLD-000705","BLD-000706","BLD-000707","BLD-000708","BLD-000709","BLD-000710",
++		"BLD-000712","BLD-000722","BLD-000742","HUT-000055","HUT-000119","PBL-000177","PBL-000184",
++	],
++	"lighting":[
++		"LGT-000002","LGT-000004","LGT-000008","LGT-000009","LGT-000014","LGT-000023","LGT-000024","LGT-000026","LGT-000027","LGT-000028",
++		"LGT-000034","LGT-000036","LGT-000037","LGT-000040","LGT-000042","LGT-000043","LGT-000046","LGT-000047","LGT-000049","LGT-000051",
++		"LGT-000052","LGT-000058","LGT-000065","LGT-000069","LGT-000085","LGT-000094","LGT-000098","LGT-000100","LGT-000111","LGT-000113",
++	],
++	"masonry":[
++		"BLD-000298","BLD-000299","PBL-000135","BLD-000269","BLD-000270","BLD-000274","BLD-000275","BLD-000276","BLD-000277","BLD-000278",
++		"BLD-000279","BLD-000280","BLD-000289","BLD-000290","BLD-000291","BLD-000294","BLD-000295","BLD-000296","BLD-000297","BLD-000300",
++		"BLD-000895","BLD-005786","BLD-005796","INF-000012","INF-000015","PBL-000136","PBL-000156","PBL-000176","WTR-000049","WTR-000067",
++	],
++	"medical":[
++		"PBL-000040","BLD-000806","BLD-000812","BLD-000813","BLD-000814","BLD-000815","BLD-000816","BLD-000817","BLD-000818","BLD-000819",
++		"BLD-000820","BLD-000826","BLD-000836","BLD-000842","BLD-000843","BLD-000844","BLD-000845","BLD-000846","BLD-000847","BLD-000848",
++		"BLD-000849","BLD-000850","BLD-001129","BLD-001139","BLD-001149","BLD-003176","BLD-006756","PBL-000106",
++	],
++	"milling":[
++		"BLD-000331","BLD-000341","BLD-000136","BLD-000137","BLD-000138","BLD-000194","BLD-000302","BLD-000306","BLD-000307","BLD-000309",
++		"BLD-000310","BLD-000327","BLD-000329","BLD-000347","BLD-000349","BLD-000471","BLD-000472","BLD-000473","BLD-000474","BLD-000475",
++		"BLD-000476","BLD-000477","BLD-000478","BLD-000479","BLD-000480","BLD-000501","BLD-000505","BLD-000511","BLD-000515","BLD-000521",
++		"BLD-000525","BLD-000535","BLD-005771","BLD-005806","BLD-005886","BLD-005891","BLD-005896","BLD-005901","BLD-006061","BLD-006066",
++		"BLD-006501","PBL-000117",
++	],
++	"research":[
++		"BLD-000199","BLD-000831","BLD-000832","BLD-000833","BLD-000834","BLD-000835","BLD-000837","BLD-000838","BLD-000839","BLD-000840",
++		"BLD-000856","BLD-000857","BLD-000860","BLD-000861","BLD-000862","BLD-000863","BLD-000866","BLD-000867","BLD-000868","BLD-000870",
++		"BLD-000876","BLD-000877","BLD-000880","BLD-000886","BLD-000887","BLD-000890","BLD-000891","BLD-000892","BLD-000893","BLD-000894",
++		"BLD-000896","BLD-000897","BLD-000898","BLD-000899","BLD-000900","BLD-000901","BLD-000902","BLD-000903","BLD-000904","BLD-000905",
++		"BLD-000906","BLD-000907","BLD-000908","BLD-000909","BLD-000910","BLD-000911","BLD-000912","BLD-000913","BLD-000914","BLD-000915",
++		"BLD-000916","BLD-000917","BLD-000918","BLD-000919","BLD-000920","BLD-000930","BLD-000931","BLD-000932","BLD-000933","BLD-000934",
++		"BLD-000935","BLD-000936","BLD-000937","BLD-000938","BLD-000939","BLD-000940","BLD-000941","BLD-000942","BLD-000943","BLD-000944",
++		"BLD-000945","BLD-000946","BLD-000947","BLD-000948","BLD-000949","BLD-000950","BLD-001171","BLD-001172","BLD-001173","BLD-001174",
++		"BLD-001175","BLD-001176","BLD-001177","BLD-001178","BLD-001179","BLD-001180","BLD-003031","BLD-003096","BLD-003796","BLD-003896",
++		"BLD-003971","BLD-006116","BLD-006296","BLD-006356","BLD-006396","BLD-006831","BLD-007166","PBL-000032","PBL-000052","PBL-000054",
++		"PBL-000056","PBL-000060","PBL-000062",
++	],
++	"roads":[
++		"BLD-000752","BLD-000753","BLD-000754","BLD-000755","BLD-000756","BLD-000757","BLD-000758","BLD-000759","BLD-000760","BLD-000762",
++		"BLD-000763","BLD-000764","BLD-000765","BLD-000766","BLD-000767","BLD-000768","BLD-000769","BLD-000770","BLD-000771","BLD-000772",
++		"BLD-000773","BLD-000774","BLD-000775","BLD-000776","BLD-000777","BLD-000778","BLD-000779","BLD-000780","BLD-001071","BLD-001072",
++		"BLD-001073","BLD-001074","BLD-001075","BLD-001077","BLD-001078","BLD-001079","BLD-001080","BLD-002591","BLD-002681","BLD-003286",
++		"BLD-003946","BLD-006136","BLD-006211","BLD-006216","BLD-006631","BLD-006676","INF-000003","INF-000004","INF-000006","INF-000007",
++		"INF-000008","INF-000009","INF-000010","INF-000013","INF-000014","INF-000016","INF-000018","INF-000019","INF-000021","INF-000023",
++		"INF-000024","INF-000026","INF-000027","INF-000028","INF-000030","INF-000031","INF-000032","INF-000033","INF-000036","INF-000037",
++		"INF-000038","INF-000039","INF-000044","INF-000045","INF-000046","INF-000049","INF-000052","INF-000055","INF-000059","INF-000060",
++		"INF-000061","INF-000062","INF-000063","INF-000064","INF-000076","INF-000077","INF-000078","INF-000079","INF-000082","INF-000089",
++		"INF-000094","INF-000097","INF-000104","INF-000109","INF-000118","INF-000119","INF-000121","INF-000123","PBL-000059","PBL-000144",
++		"PBL-000186",
++	],
++	"services":[
++		"BLD-910002","BLD-910004","BLD-910005","BLD-910006","BLD-910007","BLD-910008","BLD-910012","BLD-910014","BLD-000035","BLD-000125",
++		"BLD-000581","BLD-000582","BLD-000583","BLD-000584","BLD-000585","BLD-000586","BLD-000587","BLD-000588","BLD-000589","BLD-000590",
++		"BLD-000713","BLD-000714","BLD-000715","BLD-000716","BLD-000717","BLD-000719","BLD-000720","BLD-000723","BLD-000724","BLD-000725",
++		"BLD-000726","BLD-000727","BLD-000728","BLD-000729","BLD-000730","BLD-000734","BLD-000735","BLD-000736","BLD-000737","BLD-000738",
++		"BLD-000739","BLD-000740","BLD-000743","BLD-000744","BLD-000745","BLD-000746","BLD-000747","BLD-000748","BLD-000749","BLD-000750",
++		"BLD-000791","BLD-000792","BLD-000793","BLD-000794","BLD-000795","BLD-000796","BLD-000797","BLD-000798","BLD-000799","BLD-000800",
++		"BLD-000802","BLD-000803","BLD-000804","BLD-000805","BLD-000807","BLD-000808","BLD-000809","BLD-000810","BLD-000822","BLD-000823",
++		"BLD-000824","BLD-000825","BLD-000827","BLD-000828","BLD-000829","BLD-000830","BLD-001041","BLD-001042","BLD-001043","BLD-001044",
++		"BLD-001045","BLD-001046","BLD-001047","BLD-001048","BLD-001050","BLD-001091","BLD-001092","BLD-001093","BLD-001094","BLD-001095",
++		"BLD-001097","BLD-001098","BLD-001099","BLD-001100","BLD-001121","BLD-001122","BLD-001123","BLD-001124","BLD-001125","BLD-001126",
++		"BLD-001127","BLD-001128","BLD-001130","BLD-001131","BLD-001132","BLD-001133","BLD-001134","BLD-001135","BLD-001136","BLD-001137",
++		"BLD-001138","BLD-001140","BLD-001141","BLD-001142","BLD-001143","BLD-001144","BLD-001145","BLD-001146","BLD-001147","BLD-001148",
++		"BLD-001150","BLD-001181","BLD-001182","BLD-001183","BLD-001184","BLD-001185","BLD-001186","BLD-001187","BLD-001188","BLD-001189",
++		"BLD-001190","BLD-002486","BLD-003026","BLD-003831","BLD-006851","BLD-006861","BLD-006871","BLD-006876","BLD-006901","BLD-006916",
++		"BLD-006966","BLD-006976","BLD-006981","BLD-006991","BLD-006996","BLD-007036","BLD-007056","BLD-007066","BLD-007071","BLD-007076",
++		"HUT-000006","HUT-000017","HUT-000018","HUT-000020","HUT-000023","HUT-000024","HUT-000029","HUT-000032","HUT-000035","HUT-000039",
++		"HUT-000046","HUT-000053","HUT-000058","HUT-000060","HUT-000072","HUT-000075","HUT-000076","HUT-000078","HUT-000083","HUT-000086",
++		"HUT-000089","HUT-000095","HUT-000101","HUT-000106","HUT-000108","HUT-000120","HUT-000130","HUT-000135","HUT-000137","HUT-000140",
++		"HUT-000141","HUT-000142","LGT-000007","LGT-000021","LGT-000038","LGT-000044","LGT-000048","LGT-000050","LGT-000054","LGT-000055",
++		"LGT-000057","LGT-000062","LGT-000066","LGT-000067","LGT-000068","LGT-000070","LGT-000072","LGT-000073","LGT-000079","LGT-000097",
++		"LGT-000099","LGT-000102","LGT-000108","LGT-000118","LGT-000120","PBL-000041","PBL-000042","PBL-000043","PBL-000048","PBL-000051",
++		"PBL-000053","PBL-000055","PBL-000057","PBL-000077","PBL-000134","PBL-000140","PBL-000141","PBL-000142","PBL-000143","PBL-000145",
++		"PBL-000147","PBL-000160","PBL-000164","PBL-000168","PBL-000169","PBL-000182","PBL-000183","PBL-000185","PBL-000190","PBL-000195",
++		"PBL-000197","PBL-000198",
++	],
++	"stores":[
++		"BLD-000029","BLD-000641","BLD-000642","BLD-000643","BLD-000644","BLD-000645","BLD-000646","BLD-000647","BLD-000648","BLD-000649",
++		"BLD-000650","BLD-000782","BLD-000783","BLD-000784","BLD-000785","BLD-000786","BLD-000787","BLD-000788","BLD-000789","BLD-000790",
++		"BLD-001441","BLD-001442","BLD-001443","BLD-001444","BLD-001445","BLD-001446","BLD-001447","BLD-001448","BLD-001449","BLD-001450",
++		"BLD-001697","BLD-001735","BLD-001821","BLD-001822","BLD-001823","BLD-001824","BLD-001825","BLD-001826","BLD-001827","BLD-001830",
++		"BLD-006516","BLD-006586","BLD-006591","BLD-006921","BLD-006941","BLD-007051","PBL-000034","PBL-000058","PBL-000061","PBL-000075",
++		"PBL-000078","PBL-000079","PBL-000081","PBL-000083","PBL-000085","PBL-000087","PBL-000170","PBL-000191",
++	],
++	"textiles":[
++		"BLD-000405","BLD-000415","BLD-000422","BLD-000425","BLD-000426","BLD-000427","BLD-000428","BLD-000429","BLD-000430","BLD-000431",
++		"BLD-000433","BLD-000435","BLD-000441","BLD-000442","BLD-000443","BLD-000444","BLD-000445","BLD-000446","BLD-000447","BLD-000448",
++		"BLD-000449","BLD-000450","BLD-000508","BLD-000509","BLD-000518","BLD-000519","BLD-000528","BLD-000529","BLD-000538","BLD-000539",
++		"BLD-005821","BLD-005826","HUT-000030","HUT-000033","HUT-000034","PBL-000038","PBL-000084","PBL-000089","PBL-000171",
++	],
++	"timber":[
++		"BLD-000159","BLD-910013","BLD-000039","BLD-000140","BLD-000147","BLD-000148","BLD-000149","BLD-000150","BLD-000151","BLD-000153",
++		"BLD-000155","BLD-000157","BLD-000160","BLD-000460","BLD-000470","BLD-000490","BLD-000500","BLD-000711","BLD-000721","BLD-000741",
++		"BLD-001808","BLD-001818","BLD-001828","HUT-000019","HUT-000056","INF-000011","INF-000025","PBL-000112","WTR-000069",
++	],
++	"water":[
++		"BLD-000661","BLD-000662","BLD-000033","BLD-000071","BLD-000072","BLD-000074","BLD-000651","BLD-000652","BLD-000653","BLD-000654",
++		"BLD-000655","BLD-000656","BLD-000657","BLD-000658","BLD-000659","BLD-000660","BLD-000663","BLD-000664","BLD-000665","BLD-000666",
++		"BLD-000667","BLD-000668","BLD-000669","BLD-000670","BLD-000671","BLD-000672","BLD-000673","BLD-000675","BLD-000676","BLD-000677",
++		"BLD-000678","BLD-000679","BLD-000680","BLD-000681","BLD-000682","BLD-000683","BLD-000684","BLD-000685","BLD-000686","BLD-000687",
++		"BLD-000688","BLD-000689","BLD-000690","BLD-000691","BLD-000692","BLD-000693","BLD-000695","BLD-000696","BLD-000697","BLD-000698",
++		"BLD-000699","BLD-000700","BLD-006196","BLD-006411","BLD-006451","BLD-006476","BLD-007136","PBL-000159","PBL-000174","PBL-000178",
++		"WTR-000006","WTR-000007","WTR-000008","WTR-000010","WTR-000012","WTR-000013","WTR-000024","WTR-000025","WTR-000027","WTR-000036",
++		"WTR-000037","WTR-000039","WTR-000047","WTR-000048","WTR-000050","WTR-000063","WTR-000070","WTR-000071","WTR-000072","WTR-000084",
++		"WTR-000085","WTR-000091","WTR-000092","WTR-000093","WTR-000102","WTR-000108","WTR-000112","WTR-000118","WTR-000125","WTR-000126",
++		"WTR-000128","WTR-000129","WTR-000131","WTR-000132","WTR-000136",
++	],
++}
++const CORE:={
++	"BLD-000094": [
++		"Vegetable Tannery",
++		"processing",
++		"Medieval"
++	],
++	"BLD-000103": [
++		"Butter-Churning Hut",
++		"processing",
++		"Neolithic"
++	],
++	"BLD-000104": [
++		"Cheesemaking Hut",
++		"processing",
++		"Neolithic"
++	],
++	"BLD-000106": [
++		"Dairy Processing House",
++		"processing",
++		"Industrial"
++	],
++	"BLD-000117": [
++		"Dye Extraction Workshop",
++		"processing",
++		"Bronze Age"
++	],
++	"BLD-000159": [
++		"Plywood and Veneer Factory",
++		"processing",
++		"Industrial"
++	],
++	"BLD-000221": [
++		"Copper Casting Foundry",
++		"processing",
++		"Copper Age"
++	],
++	"BLD-000223": [
++		"Bronze Casting Foundry",
++		"processing",
++		"Bronze Age"
++	],
++	"BLD-000225": [
++		"Steel Casting Foundry",
++		"processing",
++		"Iron Age"
++	],
++	"BLD-000234": [
++		"Iron Forging Workshop",
++		"processing",
++		"Iron Age"
++	],
++	"BLD-000235": [
++		"Steel Forging Workshop",
++		"processing",
++		"Industrial"
++	],
++	"BLD-000241": [
++		"Copper Metal Finishing Works",
++		"processing",
++		"Industrial"
++	],
++	"BLD-000298": [
++		"Gypsum Masonry Works",
++		"processing",
++		"Classical"
++	],
++	"BLD-000299": [
++		"Concrete Masonry Works",
++		"processing",
++		"Industrial"
++	],
++	"BLD-000331": [
++		"Wheat Baking House",
++		"processing",
++		"Industrial"
++	],
++	"BLD-000341": [
++		"Wheat Food Packaging Works",
++		"processing",
++		"Industrial"
++	],
++	"BLD-000405": [
++		"Silk Fiber Preparation House",
++		"processing",
++		"Classical"
++	],
++	"BLD-000631": [
++		"River Fish Catch Processing House",
++		"processing",
++		"Industrial"
++	],
++	"PBL-000135": [
++		"Cement clinker works",
++		"processing",
++		"Industrial"
++	],
++	"PBL-000155": [
++		"Flat glass sheet factory",
++		"processing",
++		"Industrial"
++	],
++	"BLD-000661": [
++		"River Treatment Works",
++		"processing",
++		"Industrial"
++	],
++	"BLD-000662": [
++		"Lake Treatment Works",
++		"processing",
++		"Industrial"
++	],
++	"BLD-910002": [
++		"Ley Observatory",
++		"civic",
++		"Stone Age"
++	],
++	"BLD-910004": [
++		"Verdant Conservatory",
++		"civic",
++		"Stone Age"
++	],
++	"BLD-910005": [
++		"Tidal Sanctum",
++		"civic",
++		"Stone Age"
++	],
++	"BLD-910006": [
++		"Runic Forge",
++		"civic",
++		"Stone Age"
++	],
++	"BLD-910007": [
++		"Ward Bastion",
++		"civic",
++		"Stone Age"
++	],
++	"BLD-910008": [
++		"Spirit Sanctuary",
++		"civic",
++		"Stone Age"
++	],
++	"BLD-910012": [
++		"Rift Watchtower",
++		"civic",
++		"Stone Age"
++	],
++	"BLD-910013": [
++		"Wildwood Lodge",
++		"civic",
++		"Stone Age"
++	],
++	"BLD-910014": [
++		"Solar Temple",
++		"civic",
++		"Stone Age"
++	],
++	"PBL-000040": [
++		"Ambulance Depot",
++		"civic",
++		"Modern"
++	]
++}
++# Display name and minimum method era. Building eras remain independent.
++const METHODS:={
++	"craft":["Hand tool bindings","Neolithic"],
++	"food":["Basket packing","Neolithic"],
++	"timber":["Woodlot recovery","Neolithic"],
++	"masonry":["Small mortar mixes","Classical"],
++	"milling":["Hand querns","Neolithic"],
++	"textiles":["Drop spindle work","Neolithic"],
++	"water":["Portable water vessels","Neolithic"],
++	"services":["Shelter maintenance","Neolithic"],
++	"medical":["Linen preparation","Neolithic"],
++	"stores":["Packing materials","Neolithic"],
++	"fuel":["Fuel seasoning","Neolithic"],
++	"ceramics":["Hand coiling","Neolithic"],
++	"research":["Sample preparation","Neolithic"],
++	"roads":["Roadbed sorting","Neolithic"],
++	"lighting":["Torch supplies","Neolithic"]
++}
++# Site, action, input bill, recovered stock, elapsed hours, worker hours.
++const BATCHES:={
++	"bind":["craft","Strip binding fibre",{"common_reed_culm":6},{"common_reed_fiber":3},4,5],
++	"haft":["craft","Split branch offcuts",{"oak_branch":6},{"green_firewood":3},3,5],
++	"basket":["food","Weave a produce basket",{"common_reed_fiber":7,"willow_twig":4},{"civilian_stock_woven_food_basket":1},6,9],
++	"griddle":["food","Fire a clay griddle",{"alluvial_clay":8,"dry_firewood":3},{"civilian_stock_clay_griddle":1},12,8],
++	"oak":["timber","Strip oak bark and split wood",{"oak_log":6},{"green_firewood":3,"oak_bark":1},5,7],
++	"birch":["timber","Strip birch bark and split wood",{"birch_log":6},{"green_firewood":3,"birch_bark":1},5,7],
++	"mortar":["masonry","Mix a patch of mortar",{"slaked_lime":2,"river_sand":4,"river_freshwater":1},{"lime_mortar":5},4,6],
++	"screen":["masonry","Screen a footing mix",{"river_pebble":8},{"river_gravel":5},4,6],
++	"emmer":["milling","Hand grind emmer",{"emmer_wheat":6},{"wheat_flour":4},5,7],
++	"einkorn":["milling","Hand grind einkorn",{"einkorn_wheat":6},{"wheat_flour":4},5,7],
++	"spin":["textiles","Spin a small hank",{"flax_fiber":6},{"flax_yarn":4},5,8],
++	"flax":["textiles","Comb flax stalks",{"flax_stalk":6},{"flax_fiber":3},5,7],
++	"jar":["water","Fire a water jar",{"alluvial_clay":10,"dry_firewood":4},{"civilian_stock_clay_water_jar":1},14,9],
++	"boil":["water","Weave a boiling basket",{"common_reed_fiber":7,"willow_twig":4,"river_pebble":4},{"civilian_stock_hot_stone_boiling_basket":1},7,10],
++	"roof":["services","Bind roof patches",{"common_reed_culm":6,"common_reed_fiber":2},{"common_reed_thatch":5},5,7],
++	"cord":["services","Prepare thatch ties",{"common_reed":7},{"common_reed_fiber":3},4,6],
++	"linen":["medical","Weave plain linen for supplies",{"flax_yarn":6},{"linen_cloth":4},8,10],
++	"yarn":["medical","Spin linen yarn",{"flax_fiber":7},{"flax_yarn":5},6,9],
++	"crate":["stores","Weave a stock basket",{"willow_twig":5,"common_reed_fiber":6},{"civilian_stock_woven_food_basket":1},7,8],
++	"packing":["stores","Sort packing reeds",{"common_reed":7},{"common_reed_culm":4,"common_reed_leaves":1},3,5],
++	"season":["fuel","Season a small stack",{"green_firewood":6},{"dry_firewood":3},48,4],
++	"kindling":["fuel","Split willow for drying",{"willow_twig":7},{"green_firewood":4},4,5],
++	"coil":["ceramics","Coil and fire pots",{"alluvial_clay":5,"dry_firewood":2},{"clay_pot":3},12,7],
++	"crock":["ceramics","Fire a lidded crock",{"alluvial_clay":11,"dry_firewood":4,"common_reed_fiber":3},{"civilian_stock_fermentation_vessel":1},18,10],
++	"sample":["research","Make clay sample pots",{"alluvial_clay":4,"dry_firewood":2},{"clay_pot":2},10,6],
++	"grade":["research","Sort aggregate samples",{"river_pebble":5},{"river_gravel":3},3,4],
++	"road":["roads","Grade road gravel",{"river_pebble":15},{"river_gravel":10},7,10],
++	"mat":["roads","Bind temporary ground mats",{"common_reed_culm":8,"common_reed_fiber":2},{"common_reed_thatch":6},6,8],
++	"wick":["lighting","Strip wick fibre",{"common_reed":5},{"common_reed_fiber":2},4,5],
++	"torch":["lighting","Dry torch wood",{"green_firewood":4},{"dry_firewood":2},36,3]
++}
++static var _groups:Dictionary={}
++static var _by_group:Dictionary={}
++static func _index()->void:
++	if not _groups.is_empty():return
++	for key in SITES:
++		_by_group[key]=[]
++		for id in SITES[key]:_groups[id]=key
++	for key in BATCHES:_by_group[BATCHES[key][0]].append("bench_"+key)
++
++static func has(id:String)->bool:
++	_index()
++	return _groups.has(id)
++
++static func station(id:String)->String:return "bench_"+str(_groups[id]) if has(id) else ""
++static func title(id:String)->String:return str(METHODS[_groups[id]][0]) if has(id) else ""
++static func ids(id:String)->Array:return _by_group[_groups[id]].duplicate() if has(id) else []
++static func description(id:String)->String:
++	return title(id)+" at a manual support bench. Requires separate research, owned supplies and workers. The site's primary service stays unavailable."
++
++static func matches(d:Dictionary,owner)->bool:
++	var id:=str(d.get("id",""))
++	if not has(id) or owner==null or not owner.has_method("tile_placement_enabled") or not owner.tile_placement_enabled():return false
++	if CORE.has(id):return [d.get("name"),d.get("role"),d.get("era")]==CORE[id] and owner.definition(id)==d
++	return Shell.matches(d)
++
++static func is_batch(id:String)->bool:return id.begins_with("bench_") and BATCHES.has(id.trim_prefix("bench_"))
++
++static func recipe(key:String)->Dictionary:
++	var b:Array=BATCHES[key]
++	var loss:=0
++	for units in b[2].values():loss+=int(units)
++	for units in b[3].values():loss-=int(units)
++	return {"id":"bench_"+key,"name":b[1],"inputs":b[2],"outputs":b[3],"loss_units":loss,"era":METHODS[b[0]][1],"tech":"bench_method_"+str(b[0]),"workstation":"bench_"+str(b[0]),"min_hours":b[4],"labor_hours":b[5],"max_workers":2}
++
++static func accepts(id:String,r:Dictionary)->bool:
++	var rid:=str(r.get("id",""))
++	return rid in ids(id) and r==recipe(rid.trim_prefix("bench_"))
++
++static func available(r:Dictionary,owner)->bool:
++	var group:=str(r.get("workstation","")).trim_prefix("bench_")
++	if owner==null or not owner.has_method("definition"):return false
++	for id in SITES.get(group,[]):
++		if accepts(id,r) and matches(owner.definition(id),owner):return true
++	return false
++
++static func extend(data:Dictionary)->void:
++	for group in METHODS:
++		data.workstations["bench_"+group]=str(METHODS[group][0])+" · site bench"
++		data.technologies["bench_method_"+group]=METHODS[group][0]
++	for key in BATCHES:data.recipes.append(recipe(key))
+--- a/world_generation/production_catalog.gd
++++ b/world_generation/production_catalog.gd
+@@ -1,6 +1,8 @@
+ class_name OriginFallProductionCatalog
+ extends RefCounted
+ ## Immutable view/index, independent of current stock authority.
++const Bench=preload("res://game/scripts/city_site_benches.gd")
++var site_work_enabled:=false
+ const PATH:="res://data/production_catalog.json"
+ const COMPAT_PATH:="res://data/production_compatibility.json"
+ const COMPAT_SHA256:="4310e94524ed9ee52a8942560d44492e32f96b19325ab000922662b02d2c8ef2"
+@@ -17,7 +19,7 @@
+ var valid:bool=false
+ var digest:String=""
+ var errors:Array[String]=[]
+-func _init(path:String=PATH)->void:
++func _init(path:String=PATH,site_work:bool=false)->void:
+ 	var candidate=JSON.parse_string(FileAccess.get_file_as_string(path))
+ 	if not candidate is Dictionary:
+ 		errors.append("Catalog is unreadable");return
+@@ -27,6 +29,10 @@
+ 	for key in ["resources","workstations","technologies"]:
+ 		if not candidate.get(key) is Dictionary:errors.append("Missing catalog map "+key);return
+ 	if not candidate.get("eras") is Array or not candidate.get("recipes") is Array:return
++	var base_digest:=FileAccess.get_sha256(path)
++	var extended:=site_work and path==PATH
++	site_work_enabled=extended
++	if extended:Bench.extend(candidate)
+ 	for r in candidate.recipes:
+ 		if not r is Dictionary or not r.get("id") is String or _recipes.has(r.id):
+ 			errors.append("Duplicate or malformed recipe");return
+@@ -60,8 +66,16 @@
+ 	for out in _outputs:
+ 		if _has_cycle(out,visiting,done):
+ 			errors.append("Recipe dependency cycle at "+out);return
+-	digest=FileAccess.get_sha256(path);valid=true
++	digest=base_digest
++	if extended:digest=(base_digest+JSON.stringify(Bench.BATCHES,"",true,true)+JSON.stringify(Bench.METHODS,"",true,true)).sha256_text()
++	valid=true
+ 	_load_compatibility()
++	if extended and compatibility_errors.is_empty():
++		_compatible[base_digest]=Compatibility.MAX_ANCESTORS
++		for id in _recipes:
++			if not Bench.is_batch(id) and not _compatible_recipe_ranks.has(id):_compatible_recipe_ranks[id]=Compatibility.MAX_ANCESTORS
++		for id in _data.resources:
++			if not _compatible_resource_ranks.has(id):_compatible_resource_ranks[id]=Compatibility.MAX_ANCESTORS
+ 
+ func _whole(value:Variant,lo:int,hi:int)->bool:
+ 	return typeof(value) in [TYPE_INT,TYPE_FLOAT] and is_finite(float(value)) and float(value)==floorf(float(value)) and float(value)>=lo and float(value)<=hi
+--- a/world_generation/game/scripts/city_industry_catalog.gd
++++ b/world_generation/game/scripts/city_industry_catalog.gd
+@@ -1,4 +1,5 @@
+ extends RefCounted
++const Bench=preload("res://game/scripts/city_site_benches.gd")
+ ## Append-only production extension. These existing art identities use small,
+ ## deterministic V2 exteriors so cold authored GLBs do not enter Android RAM.
+ ## Canonical recipe identities, escrow, work durations and station locks remain
+@@ -101,9 +102,10 @@
+ const WoodTub=preload("res://game/scripts/city_wood_tub_workshop.gd")
+ const Cobbler=preload("res://game/scripts/city_cobbler_workshop.gd")
+ static func has(id:String)->bool:return ROWS.has(id)
+-static func is_specialized(id:String)->bool:return ManualWorkshops.has(id) or Tailor.has(id) or Cobbler.has(id) or WoodTub.has(id) or WoodTool.has(id) or Glass.has(id) or has(id) or RecipeVariants.has(id) or Masonry.has(id)
+-static func station(id:String)->String:return ManualWorkshops.station(id) if ManualWorkshops.has(id) else Tailor.STATION if Tailor.has(id) else Cobbler.STATION if Cobbler.has(id) else WoodTub.STATION if WoodTub.has(id) else WoodTool.STATION if WoodTool.has(id) else Glass.STATION if Glass.has(id) else Winnowing.STATION if id==Winnowing.ID else Masonry.station(id) if Masonry.has(id) else RecipeVariants.station(id) if RecipeVariants.has(id) else (str(ROWS[id][7] if ROWS[id].size()>7 else ROWS[id][1]) if has(id) else id)
++static func is_specialized(id:String)->bool:return Bench.has(id) or ManualWorkshops.has(id) or Tailor.has(id) or Cobbler.has(id) or WoodTub.has(id) or WoodTool.has(id) or Glass.has(id) or has(id) or RecipeVariants.has(id) or Masonry.has(id)
++static func station(id:String)->String:return Bench.station(id) if Bench.has(id) else ManualWorkshops.station(id) if ManualWorkshops.has(id) else Tailor.STATION if Tailor.has(id) else Cobbler.STATION if Cobbler.has(id) else WoodTub.STATION if WoodTub.has(id) else WoodTool.STATION if WoodTool.has(id) else Glass.STATION if Glass.has(id) else Winnowing.STATION if id==Winnowing.ID else Masonry.station(id) if Masonry.has(id) else RecipeVariants.station(id) if RecipeVariants.has(id) else (str(ROWS[id][7] if ROWS[id].size()>7 else ROWS[id][1]) if has(id) else id)
+ static func recipe_ids(id:String)->Array:
++	if Bench.has(id):return Bench.ids(id)
+ 	if ManualWorkshops.has(id):return ManualWorkshops.recipe_ids(id)
+ 	if Tailor.has(id):return Tailor.RECIPES.duplicate()
+ 	if Cobbler.has(id):return [Cobbler.RECIPE] if Cobbler.enabled() else []
+@@ -116,8 +118,8 @@
+ 	# definitions or their persisted catalog fingerprint.
+ 	if id=="BLD-000042":ids.append_array(["shell_almond_nut","shell_pistachio_nut"])
+ 	return ids
+-static func supports_recipe(id:String,recipe_id:String)->bool:return recipe_id in ManualWorkshops.recipe_ids(id) if ManualWorkshops.has(id) else recipe_id in Tailor.RECIPES if Tailor.has(id) else Cobbler.enabled() and recipe_id==Cobbler.RECIPE if Cobbler.has(id) else WoodTub.enabled() and recipe_id==WoodTub.RECIPE if WoodTub.has(id) else WoodTool.enabled() and recipe_id==WoodTool.RECIPE if WoodTool.has(id) else Glass.enabled() and recipe_id==Glass.RECIPE if Glass.has(id) else recipe_id in Winnowing.RECIPES if id==Winnowing.ID else Masonry.supports_recipe(id,recipe_id) if Masonry.has(id) else RecipeVariants.supports_recipe(id,recipe_id) if RecipeVariants.has(id) else (not has(id) or recipe_id in recipe_ids(id))
+-static func profession(id:String)->String:return ManualWorkshops.profession(id) if ManualWorkshops.has(id) else "Tailor craftsman" if Tailor.has(id) else "Cobbler craftsman" if Cobbler.has(id) and Cobbler.enabled() else "Wooden container craftsman" if WoodTub.has(id) and WoodTub.enabled() else "Wooden tool craftsman" if WoodTool.has(id) and WoodTool.enabled() else "Glass workshop craftsman" if Glass.has(id) and Glass.enabled() else Masonry.profession(id) if Masonry.has(id) else RecipeVariants.profession(id) if RecipeVariants.has(id) else (str(PROFESSION[ROWS[id][5]]) if has(id) else "")
++static func supports_recipe(id:String,recipe_id:String)->bool:return recipe_id in Bench.ids(id) if Bench.has(id) else recipe_id in ManualWorkshops.recipe_ids(id) if ManualWorkshops.has(id) else recipe_id in Tailor.RECIPES if Tailor.has(id) else Cobbler.enabled() and recipe_id==Cobbler.RECIPE if Cobbler.has(id) else WoodTub.enabled() and recipe_id==WoodTub.RECIPE if WoodTub.has(id) else WoodTool.enabled() and recipe_id==WoodTool.RECIPE if WoodTool.has(id) else Glass.enabled() and recipe_id==Glass.RECIPE if Glass.has(id) else recipe_id in Winnowing.RECIPES if id==Winnowing.ID else Masonry.supports_recipe(id,recipe_id) if Masonry.has(id) else RecipeVariants.supports_recipe(id,recipe_id) if RecipeVariants.has(id) else (not has(id) or recipe_id in recipe_ids(id))
++static func profession(id:String)->String:return Bench.title(id) if Bench.has(id) else ManualWorkshops.profession(id) if ManualWorkshops.has(id) else "Tailor craftsman" if Tailor.has(id) else "Cobbler craftsman" if Cobbler.has(id) and Cobbler.enabled() else "Wooden container craftsman" if WoodTub.has(id) and WoodTub.enabled() else "Wooden tool craftsman" if WoodTool.has(id) and WoodTool.enabled() else "Glass workshop craftsman" if Glass.has(id) and Glass.enabled() else Masonry.profession(id) if Masonry.has(id) else RecipeVariants.profession(id) if RecipeVariants.has(id) else (str(PROFESSION[ROWS[id][5]]) if has(id) else "")
+ static func recipes(id:String,catalog,era:String="")->Array[Dictionary]:
+ 	var result:Array[Dictionary]=[]
+ 	for recipe in catalog.list_recipes(era,station(id)):
+--- a/world_generation/game/scripts/city_playability.gd
++++ b/world_generation/game/scripts/city_playability.gd
+@@ -1,4 +1,5 @@
+ extends RefCounted
++const Bench=preload("res://game/scripts/city_site_benches.gd")
+ ## Read-only capability classification for the current independent city.
+ ## A visual, construction recipe, or role label alone does not prove a
+ ## working service. Use exact owner-backed IDs, real recipe bindings and
+@@ -64,6 +65,11 @@
+ static func executable_recipes(d:Dictionary,catalog,owner)->Array[String]:
+ 	var out:Array[String]=[]
+ 	if catalog==null or not catalog.valid:return out
++	if Bench.has(str(d.id)):
++		if Bench.matches(d,owner):
++			for recipe in Industry.recipes(str(d.id),catalog):
++				if Bench.accepts(str(d.id),recipe):out.append(str(recipe.id))
++		return out
+ 	if d.get("role")=="exterior" and not (owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled() and (Winnowing.matches(d) or Tailor.matches(d) or ManualWorkshops.matches(d))):return out
+ 	var id:=str(d.get("id",""))
+ 	if ManualWorkshops.has(id) and (not ManualWorkshops.matches(d) or owner==null or not owner.has_method("tile_placement_enabled") or not owner.tile_placement_enabled()):return out
+@@ -154,10 +160,11 @@
+ 	if SeedBank.matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("owned_storage")
+ 	if Storage.cellar_matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("owned_storage")
+ 	var recipes:=executable_recipes(d,catalog,owner)
+-	if not recipes.is_empty():effects.append("manual_recipe")
++	if not recipes.is_empty():effects.append("site_support_work" if Bench.has(id) else "manual_recipe")
+ 	var status:=PLAYABLE if not effects.is_empty() else REFERENCE
+ 	var reason:="Implemented capability: "+", ".join(effects).replace("_"," ")+". Site, research, materials, staff and operating prerequisites still apply."
+ 	if status==PLAYABLE and PracticalSchool.alias_matches(d,owner):reason=PracticalSchool.alias_description(id)
++	if "site_support_work" in effects:reason=Bench.description(id)
+ 	if status==REFERENCE:
+ 		reason="Design reference only; no verified operational effect for this definition."
+ 		if not d.get("operation_blockers",[]).is_empty():reason+=" Unimplemented services: "+", ".join(d.operation_blockers)+"."
+--- a/world_generation/game/scripts/settlement_research.gd
++++ b/world_generation/game/scripts/settlement_research.gd
+@@ -1,4 +1,5 @@
+ extends RefCounted
++const Bench=preload("res://game/scripts/city_site_benches.gd")
+ ## One research ledger, one payment per technology family. Grants actual
+ ## construction and recipe prerequisites; age, stock, labor and site checks
+ ## remain in the workshop. No automatic technology grants from age alone.
+@@ -248,6 +249,13 @@
+ 			if MetalWorks.has(str(recipe.workstation)) and (not gates.has(str(recipe.workstation)) or str(recipe.era)!=str(ages[rank])):continue
+ 			var tech:String=str(recipe.tech)
+ 			if tech in starter:continue
++			if Bench.is_batch(str(recipe.id)):
++				if not owner.tile_placement_enabled() or recipe.era!=ages[rank]:continue
++				var method:=_node(tech,str(catalog.technology(tech).name),rank,4,"family_1_industry" if rank>1 else "")
++				_grant(method,tech,catalog)
++				_tag(method,"Industry")
++				method.recipes.append({"id":recipe.id,"name":recipe.name})
++				continue
+ 			var gate:String=str(gates.get(recipe.workstation,""))
+ 			# Research the whole family, never one building at a time. A
+ 			# later-era recipe still needs its genuine later-era branch.
+--- a/world_generation/game/scripts/building_construction.gd
++++ b/world_generation/game/scripts/building_construction.gd
+@@ -1,5 +1,6 @@
+ class_name OriginFallConstruction
+ extends RefCounted
++const Bench=preload("res://game/scripts/city_site_benches.gd")
+ ## Replaceable local construction authority. No Node, rendering, network or NPC simulation.
+ ## Quantities are canonical abstract stock units; labor by explicitly allocated player crew.
+ const SCHEMA := 1 # catalog and command schema
+@@ -1980,13 +1981,19 @@
+ 			work+=1
+ 	return _result(true,"",{"day":_day,"work":work,"pending":not _pending.is_empty() or _day<target_day})
+ 
++func _bench_site(r:Dictionary)->bool:
++	var id:=str(r.definition_id)
++	if not Bench.has(id) or not Bench.matches(_defs[id],self):return false
++	var family:=research_family(id)
++	return (family.is_empty() and _defs[id].era=="Stone Age") or (not family.is_empty() and "research."+family in r.accepted_techs)
++
+ func workstations()->Array:
+ 	var out:Array=[]
+ 	for k in _records:
+ 		var r:Dictionary=_records[k]
+ 		var d:Dictionary=_defs[r.definition_id]
+ 		# Role/name never depend on a rotated footprint or material plan.
+-		if (d.role!="processing" and not _approved_tailoring(r) and not _approved_manual_workshop(r)) or not is_operational(k):continue
++		if (d.role!="processing" and not _approved_tailoring(r) and not _approved_manual_workshop(r) and not _bench_site(r)) or not is_operational(k):continue
+ 		var entry:Dictionary={"id":k,"definition_id":Industry.station(str(r.definition_id)),"name":d.name}
+ 		if Industry.is_specialized(str(r.definition_id)):
+ 			entry["visual_definition_id"]=r.definition_id;entry["recipe_ids"]=Industry.recipe_ids(str(r.definition_id))
+@@ -2502,6 +2509,10 @@
+ 					var final_stage:Dictionary=_stock.reservation(_stage_receipt(inst,Cobbler.definition(Cobbler.ID).stages.size()-1))
+ 					if final_stage.get("status")!="consumed" or int(final_stage.get("hour",-1))<0 or int(job.get("started_at",-1))<int(final_stage.hour):return false
+ 				var physical:=str(records[inst].definition_id)
++				if Bench.has(physical):
++					if not Bench.matches(_defs[physical],self) or not Bench.accepts(physical,_stock.catalog.recipe(str(job.recipe_id))):return false
++					var receipt:Dictionary=_stock.reservation(_stage_receipt(inst,_defs[physical].stages.size()-1))
++					if receipt.get("status")!="consumed" or int(receipt.get("hour",-1))<0 or int(job.started_at)<int(receipt.hour):return false
+ 				if ManualWorkshops.has(physical):
+ 					if not tile_placement_enabled() or not ManualWorkshops.matches(_defs[physical]) or not ManualWorkshops.accepts(physical,_stock.catalog.recipe(str(job.get("recipe_id","")))) or "research."+ManualWorkshops.gate(physical) not in records[inst].accepted_techs:return false
+ 					var final_stage:Dictionary=_stock.reservation(_stage_receipt(inst,_defs[physical].stages.size()-1))
+@@ -2513,7 +2524,7 @@
+ 				if records[inst].definition_id==Winnowing.ID:
+ 					if not tile_placement_enabled() or not Winnowing.matches(_defs[Winnowing.ID]) or not Winnowing.accepts_recipe(_stock.catalog.recipe(str(job.get("recipe_id","")))):return false
+ 				var blockers:Array=_defs[records[inst].definition_id].get("operation_blockers",[])
+-				if not blockers.is_empty() and not PaidKiln.accepts(_defs[records[inst].definition_id],_stock.catalog.recipe(str(job.get("recipe_id",""))),tile_placement_enabled()):
++				if not blockers.is_empty() and not Bench.has(physical) and not PaidKiln.accepts(_defs[records[inst].definition_id],_stock.catalog.recipe(str(job.get("recipe_id",""))),tile_placement_enabled()):
+ 					var utility=_water_provider()
+ 					var power=_power_provider()
+ 					if Power.accepts(_defs[records[inst].definition_id],_stock.catalog.recipe(str(job.get("recipe_id",""))),tile_placement_enabled()):
+@@ -2809,7 +2820,11 @@
+ 	var commissioned:=Power.accepts(_defs[_records[instance_id].definition_id],_stock.catalog.recipe(recipe_id),tile_placement_enabled())
+ 	if commissioned and (power==null or not power.recipe_allowed(instance_id)):
+ 		return {"ready":false,"reasons":["Electricity unavailable: commission the exact paid solar feeder and electric motor first."],"missing":{}}
+-	if not operational_blockers.is_empty() and not commissioned and not PaidKiln.accepts(_defs[_records[instance_id].definition_id],_stock.catalog.recipe(recipe_id),tile_placement_enabled()):
++	if Bench.has(physical):
++		var family:=research_family(physical)
++		if not _bench_site(_records[instance_id]) or not Bench.accepts(physical,_stock.catalog.recipe(recipe_id)) or (not family.is_empty() and "research."+family not in techs):
++			return {"ready":false,"reasons":["Build the researched site and select its manual support recipe."],"missing":{}}
++	if not operational_blockers.is_empty() and not Bench.has(physical) and not commissioned and not PaidKiln.accepts(_defs[_records[instance_id].definition_id],_stock.catalog.recipe(recipe_id),tile_placement_enabled()):
+ 		var utility=_water_provider()
+ 		if utility==null or not utility.exact_felt_type(instance_id,recipe_id,operational_blockers):return {"ready":false,"reasons":operational_blockers.duplicate(),"missing":{}}
+ 		service=utility.quote_felt(instance_id)
+--- a/world_generation/planet_preview.gd
++++ b/world_generation/planet_preview.gd
+@@ -1892,6 +1892,10 @@
+ 	if haul_presenter!=null:haul_presenter.clear()
+ 	if haul_panel!=null:haul_panel.hide()
+ 	workshop=IndependentSession.new(_development_fixture_mode)
++	var site_work:=IndependentSession.Tiles.enabled(world) and not _development_fixture_mode
++	if profile_catalog.production_catalog.site_work_enabled!=site_work:
++		profile_catalog.production_catalog=ProductionCatalog.new(ProductionCatalog.PATH,site_work)
++		if recipe_book!=null:recipe_book.bind(profile_catalog.production_catalog)
+ 	if not workshop.configure(world,profile_catalog.production_catalog):return
+ 	workshop.set_site_read_guard(func():return living!=null and living.focus_job==null and living.ready_for_life and living.world==world and living._at_boundary() and workshop.synchronized(_current_game_day()))
+ 	workshop.set_site_async_generation(true)
+--- a/world_generation/game/scripts/independent_session.gd
++++ b/world_generation/game/scripts/independent_session.gd
+@@ -1,5 +1,6 @@
+ class_name OriginFallIndependentSession
+ extends RefCounted
++const Bench=preload("res://game/scripts/city_site_benches.gd")
+ ## Replaceable standalone authority for the development preview. The production
+ ## and construction owners are not a second OriginAI engine. View consumers see
+ ## copies of stable IDs + versioned commands. A future adapter must replace these
+@@ -267,7 +268,7 @@
+ 	wildlife_observations=WildlifeObservations.new()
+ 	district=null
+ 	_clear_recovery();_verified_path="";_verified_token="";_verified_identity=""
+-	catalog=catalog_override if catalog_override!=null else ProductionCatalog.new()
++	catalog=catalog_override if catalog_override!=null else ProductionCatalog.new(ProductionCatalog.PATH,Tiles.enabled(w) and not _development_fixture)
+ 	var d=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/building_definitions.json"))
+ 	if not d is Dictionary or not catalog.valid:return false
+ 	var routes=preload("res://game/scripts/pedestrian_path_catalog.gd")
+@@ -2565,6 +2566,17 @@
+ 		# Actual jobs at historical manual shell aliases need the original
+ 		# family purchased no later than placement and the exact method no
+ 		# later than dispatch. Empty historical shells gain nothing on load.
++		for jid in next_stock.validation_job_ids():
++			var job:Dictionary=next_stock.validation_job(jid)
++			if not Bench.is_batch(str(job.recipe_id)):continue
++			if next_camp==null or not str(jid).begins_with("BUILDJOB-"):return {}
++			var shell:Dictionary=next_construction.get_instance(str(job.station_instance))
++			if shell.is_empty():return {}
++			var gate:=str(next_research.gates.get(shell.definition_id,""))
++			if not next_construction._bench_site(shell):return {}
++			if not gate.is_empty() and int(next_research.purchased.get(gate,2147483647))>int(shell.created_day):return {}
++			var method:=str(next_stock.catalog.recipe(str(job.recipe_id)).tech)
++			if not next_research.purchased.has(method) or int(next_research.purchased[method])*24>int(job.started_at):return {}
+ 		if next_camp!=null and manual_shell_seen:
+ 			for jid in next_stock.validation_job_ids():
+ 				if not str(jid).begins_with("BUILDJOB-"):continue
+--- a/world_generation/game/scripts/city_citizen_careers.gd
++++ b/world_generation/game/scripts/city_citizen_careers.gd
+@@ -1,4 +1,5 @@
+ extends RefCounted
++const Bench=preload("res://game/scripts/city_site_benches.gd")
+ ## Autonomous career interests and actual worked-role history. Only positions
+ ## reported by the authoritative work owners become professions. Aspirations
+ ## alone never produce jobs, crime accusations, companies or legal powers.
+@@ -637,7 +638,7 @@
+ 	var mapped_cobbler:=Cobbler.has(physical_id) and Cobbler.matches(definition) and Cobbler.accepts(recipe) and str(job.get("station_type",""))==Cobbler.STATION and str(job.get("recipe_id",""))==Cobbler.RECIPE
+ 	var mapped_tailor:=Tailor.has(physical_id) and Tailor.matches(definition) and Tailor.accepts(recipe) and str(job.get("station_type",""))==Tailor.STATION
+ 	var mapped_manual:=ManualWorkshops.has(physical_id) and ManualWorkshops.matches(definition) and ManualWorkshops.accepts(physical_id,recipe) and str(job.get("station_type",""))==ManualWorkshops.station(physical_id)
+-	var specialty:=Industry.profession(physical_id) if str(recipe.get("workstation",""))==physical_id or mapped_glass or mapped_tool or mapped_tub or mapped_cobbler or mapped_tailor or mapped_manual else ""
++	var specialty:=Industry.profession(physical_id) if str(recipe.get("workstation",""))==physical_id or mapped_glass or mapped_tool or mapped_tub or mapped_cobbler or mapped_tailor or mapped_manual or Bench.accepts(physical_id,recipe) else ""
+ 	return {"job_id":str(job.id),"recipe_id":str(job.recipe_id),"recipe_name":str(recipe.get("name",job.recipe_id)),"station_id":str(job.station_instance),"station_name":str(definition.get("name",job.station_instance)),"specialty_title":specialty}
+ # Aggregate read path used by the staffing view; no named shift map copy.
+ func current_role_counts()->Dictionary:
+--- a/world_generation/game/scripts/recipe_reference_status.gd
++++ b/world_generation/game/scripts/recipe_reference_status.gd
+@@ -1,10 +1,13 @@
+ extends RefCounted
++const Bench=preload("res://game/scripts/city_site_benches.gd")
+ const Power=preload("res://game/scripts/city_commissioned_power.gd")
+ const PaidKiln=preload("res://game/scripts/city_paid_kiln.gd")
+ ## Read-only wording shared by tap profiles and the full World guide.
+ ## This does not grant tech, stock, station access or authorize job enqueue.
+ static func describe(recipe:Dictionary,construction_catalog)->String:
+ 	if construction_catalog==null:return ""
++	if Bench.is_batch(str(recipe.get("id",""))):
++		return "Manual support bench at a completed V2 site. Requires its own research, stock and workers." if Bench.available(recipe,construction_catalog) else "Site bench unavailable in this version."
+ 	var d:Dictionary=construction_catalog.definition(str(recipe.get("workstation","")))
+ 	if d.is_empty():return "Station unavailable in the current terrestrial preview; future environmental/site support required."
+ 	var blockers:Array=d.get("operation_blockers",[])
+--- a/world_generation/game/scripts/city_nonbuilding_assets.gd
++++ b/world_generation/game/scripts/city_nonbuilding_assets.gd
+@@ -1,4 +1,5 @@
+ extends RefCounted
++const Bench=preload("res://game/scripts/city_site_benches.gd")
+ ## Independent city reference, crosswalk from verified visual profiles to
+ ## canonical stock identities. An asset is NEVER a spawned item, player
+ ## ownership grant, vehicle instance, wearable equipment slot or job.
+@@ -29,6 +30,7 @@
+ static func _site_support(recipe:Dictionary,construction)->bool:
+ 	if construction==null:return false
+ 	var rid:=str(recipe.get("id",""))
++	if Bench.is_batch(rid):return Bench.available(recipe,construction)
+ 	var station:=str(recipe.get("workstation",""))
+ 	if station.is_empty() or rid.is_empty():return false
+ 	var exact:Dictionary=construction.definition(station)
+--- a/world_generation/game/scripts/construction_panel.gd
++++ b/world_generation/game/scripts/construction_panel.gd
+@@ -70,7 +70,7 @@
+ var _tab_pages:Array[VBoxContainer]=[]
+ var _active_tab:=0
+ var _tab_scroll:ScrollContainer
+-const ROLE_NAMES:={"":"All roles","shelter":"Shelter","storage":"Storage","processing":"Workshops","water":"Water","sanitation":"Sanitation","civic":"Civic","path":"Paths","road":"Roads","livestock":"Pastures & barns","farm":"Crop farms","safety":"Public safety","lighting":"Outdoor lighting"}
++const ROLE_NAMES:={"":"All roles","shelter":"Shelter","storage":"Storage","processing":"Workshops","water":"Water","sanitation":"Sanitation","civic":"Civic","path":"Paths","road":"Roads","livestock":"Pastures & barns","farm":"Crop farms","safety":"Public safety","lighting":"Outdoor lighting","site_work":"Site benches"}
+ var _instances:Array=[]
+ var _jobs:Array=[]
+ var _recipes:Array=[]
+@@ -975,7 +975,9 @@
+ 				if tech not in access.get("techs",[]):entitled=false;break
+ 			if not entitled:continue
+ 		var keywords:=(str(d.name)+" "+str(d.era)+" "+str(d.id)).to_lower()
+-		if (role.is_empty() or str(d.get("role",""))==role or (role=="storage" and StorageCatalog.aux_has(str(d.id))) or (role=="civic" and PracticalSchool.alias_matches(d,_authority)) or (role=="processing" and (Tailor.matches(d) or ManualWorkshops.matches(d)) and _authority.tile_placement_enabled()) or (role=="water" and TimberTank.timber_supported(_authority,d)) or (role=="shelter" and _authority.has_method("tile_placement_enabled") and _authority.tile_placement_enabled() and ExtraHousing.aux_matches(d))) and (query.is_empty() or keywords.contains(query)):_defs.append(d)
++		var bench:bool=Industry.Bench.has(str(d.id)) and _authority.has_method("tile_placement_enabled") and _authority.tile_placement_enabled()
++		if bench and not query.is_empty():keywords+=" "+Industry.Bench.title(str(d.id)).to_lower()
++		if (role.is_empty() or (role=="site_work" and bench) or str(d.get("role",""))==role or (role=="storage" and StorageCatalog.aux_has(str(d.id))) or (role=="civic" and PracticalSchool.alias_matches(d,_authority)) or (role=="processing" and (Tailor.matches(d) or ManualWorkshops.matches(d)) and _authority.tile_placement_enabled()) or (role=="water" and TimberTank.timber_supported(_authority,d)) or (role=="shelter" and _authority.has_method("tile_placement_enabled") and _authority.tile_placement_enabled() and ExtraHousing.aux_matches(d))) and (query.is_empty() or keywords.contains(query)):_defs.append(d)
+ 	_results_label.text="%d of %d blueprints"%[_defs.size(),_all_defs.size()]
+ 	if bool(access.get("research_enabled",false)):
+ 		_results_label.text="%d of %d playable plans"%[_defs.size(),_playable_count]
+@@ -1803,6 +1805,7 @@
+ 	var reasons:PackedStringArray=[]
+ 	for reason in q.get("reasons",[]):reasons.append(str(reason))
+ 	_recipe_label.text="Inputs: "+_resources(r.inputs,true)+"\nOutputs: "+_resources(r.outputs)+"\nMinimum "+str(r.min_hours)+" h • "+str(r.labor_hours)+" crew-hours"
++	if Industry.Bench.is_batch(_current_recipe):_recipe_label.text+="\n"+Industry.Bench.description(str(_authority.get_instance(_current_instance).definition_id))
+ 	if q.has("power_service"):_recipe_label.text+="\n"+str(q.power_service)
+ 	if q.get("water_service",{}).get("ok",false):_recipe_label.text+="\nLocal non-potable service: %d / %d units before operation"%[q.water_service.available_water,q.water_service.required_water]
+ 	if not bool(q.ready):_recipe_label.text+="\nBlocked: "+"; ".join(reasons)+"\nMissing: "+_resources(q.get("missing",{}))
+--- a/world_generation/game/scripts/asset_profiles.gd
++++ b/world_generation/game/scripts/asset_profiles.gd
+@@ -1,5 +1,6 @@
+ class_name OriginFallAssetProfiles
+ extends RefCounted
++const Bench=preload("res://game/scripts/city_site_benches.gd")
+ ## Read-only visual catalog. A definition ID is not an instance or ownership ID.
+ ## Load at most three group_ids; do not eagerly load all art or metadata.
+ const ThermalClothing=preload("res://game/scripts/city_thermal_clothing.gd")
+@@ -220,6 +221,13 @@
+ 		result["find"]="Complete and maintain the original researched paid exterior; select it within 120 m to read."
+ 		result["acquire"]="Unlock the original construction research and era, then complete the existing paid stages."
+ 		result["status"]="Verified civic information interaction on the retained simplified exterior; no additional administrative simulation."
++	if not result.is_empty() and Bench.has(asset_id) and is_instance_valid(construction_catalog) and Bench.matches(construction_catalog.definition(asset_id),construction_catalog):
++		result["profile_construction_scope"]="staged_construction"
++		result["use"]=Bench.description(asset_id)
++		result["find"]="Select the completed site in Construction and choose a bench task."
++		result["acquire"]="Pay the site stages and unlock "+Bench.title(asset_id)+"."
++		result["status"]="Manual support work only"
++		result["description"]="Retained site design with a paid manual bench."
+ 	if not result.is_empty() and ManualWorkshops.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and ManualWorkshops.matches(construction_catalog.definition(asset_id)):
+ 		var actual:Dictionary=construction_catalog.definition(asset_id)
+ 		result["profile_construction_scope"]="staged_construction"
+--- a/world_generation/game/scripts/construction_material_plans.gd
++++ b/world_generation/game/scripts/construction_material_plans.gd
+@@ -6,6 +6,102 @@
+ const POLICY="early_cobble_anchors_v1"
+ const Adobe=preload("res://game/scripts/city_adobe_material_plans.gd")
+ const ADOBE_POLICY=Adobe.POLICY
++const FITTINGS:={
++	"BLD-000221": {
++		"id": "bench_fittings_000221",
++		"name": "Brick-lined manual work area",
++		"detail": "Use brick and fireclay fittings for manual work. Original processing services stay blocked.",
++		"stage_index": 2,
++		"role": "processing",
++		"era": "Copper Age",
++		"stage_name": "Sheltered stock area",
++		"labor_hours": 85,
++		"original": {
++			"oak_log": 25,
++			"refined_copper": 8
++		},
++		"chosen": {
++			"oak_log": 25,
++			"fired_brick": 16,
++			"fireclay": 8
++		}
++	},
++	"BLD-000223": {
++		"id": "bench_fittings_000223",
++		"name": "Brick-lined manual work area",
++		"detail": "Use brick and fireclay fittings for manual work. Original processing services stay blocked.",
++		"stage_index": 2,
++		"role": "processing",
++		"era": "Bronze Age",
++		"stage_name": "Sheltered stock area",
++		"labor_hours": 91,
++		"original": {
++			"copper_ingot": 10,
++			"oak_log": 27
++		},
++		"chosen": {
++			"oak_log": 27,
++			"fired_brick": 20,
++			"fireclay": 10
++		}
++	},
++	"BLD-000225": {
++		"id": "bench_fittings_000225",
++		"name": "Brick-lined manual work area",
++		"detail": "Use brick and fireclay fittings for manual work. Original processing services stay blocked.",
++		"stage_index": 2,
++		"role": "processing",
++		"era": "Iron Age",
++		"stage_name": "Sheltered stock area",
++		"labor_hours": 97,
++		"original": {
++			"bronze_ingot": 24,
++			"oak_log": 63
++		},
++		"chosen": {
++			"oak_log": 63,
++			"fired_brick": 48,
++			"fireclay": 24
++		}
++	},
++	"BLD-000234": {
++		"id": "bench_fittings_000234",
++		"name": "Brick-lined manual work area",
++		"detail": "Use brick and fireclay fittings for manual work. Original processing services stay blocked.",
++		"stage_index": 2,
++		"role": "processing",
++		"era": "Iron Age",
++		"stage_name": "Sheltered stock area",
++		"labor_hours": 121,
++		"original": {
++			"bronze_ingot": 9,
++			"oak_log": 23
++		},
++		"chosen": {
++			"oak_log": 23,
++			"fired_brick": 18,
++			"fireclay": 9
++		}
++	},
++	"BLD-000298": {
++		"id": "bench_fittings_000298",
++		"name": "Brick-lined manual work area",
++		"detail": "Use brick and fireclay fittings for manual work. Original processing services stay blocked.",
++		"stage_index": 2,
++		"role": "processing",
++		"era": "Classical",
++		"stage_name": "Material stock fittings",
++		"labor_hours": 168,
++		"original": {
++			"fireclay": 13,
++			"gypsum_rock": 21
++		},
++		"chosen": {
++			"fireclay": 34,
++			"fired_brick": 42
++		}
++	}
++}
+ const PLANS={
+ 	"BLD-000001":{
+ 		"id":"cobble_lean_to_weights","name":"Lean-to weights • cobble",
+@@ -65,6 +161,12 @@
+ 	return true
+ 
+ static func choice_for(definition:Dictionary)->Dictionary:
++	var fit:Dictionary=FITTINGS.get(definition.get("id",""),{})
++	if not fit.is_empty():
++		if definition.get("era")!=fit.era or definition.get("role")!=fit.role or not definition.get("stages") is Array or definition.stages.size()!=3:return {}
++		var last:Variant=definition.stages[2]
++		if not last is Dictionary or last.get("name")!=fit.stage_name or last.get("labor_hours")!=fit.labor_hours or not _matches_materials(last.get("materials"),fit.original):return {}
++		return fit
+ 	var plan:Dictionary=PLANS.get(definition.get("id",""),{})
+ 	if plan.is_empty():return Adobe.choice_for(definition)
+ 	if definition.get("era")!=plan.era or definition.get("role")!=plan.role or not definition.get("stages") is Array or definition.stages.is_empty():return {}
+--- a/world_generation/game/tests/verify_city_playability.gd
++++ b/world_generation/game/tests/verify_city_playability.gd
+@@ -160,7 +160,7 @@
+ 		if result.executable and not result.input_chain_witness:
+ 			if gap_recipe.is_empty():gap_recipe=q.id
+ 			recipe_gaps+=1
+-	ck(resources.size()==2583 and recipes.size()==855 and resource_gaps==209 and recipe_gaps==240 and available.size()==673,"Exact supplier-input gaps after finite sources, hazel pruning and researched terminal purchases (not ordinary construction gaps)")
++	ck(resources.size()==2583 and recipes.size()==885 and resource_gaps==209 and recipe_gaps==240 and available.size()==673,"Exact supplier-input gaps after finite sources, hazel pruning and researched terminal purchases (not ordinary construction gaps)")
+ 	ck(resources["spring_water"].status=="playable" and resources["spring_water"].source_kinds==["nearby"],"Exact earned local spring water route with no invented producer or import")
+ 	ck(resources["halite"].status=="playable" and resources["halite"].source_kinds==["nearby"],"Exact finite coastal halite route with no invented producer or import")
+ 	for id in ["chert","flint","boar_bone","boar_fat","boar_hide","boar_meat"]:
+@@ -234,6 +234,10 @@
+ 				if MaterialTrade.IMPORTS.has(id):import_bill[id]=int(import_bill.get(id,0))+int(stage.materials[id])
+ 		var ids:=missing.keys();ids.sort()
+ 		buildings[d.id]["unwitnessed_material_routes"]=ids
++		if not ids.is_empty() and "site_support_work" in buildings[d.id].effects:
++			var options:Array=owner.construction_material_options(d.id)
++			ck(options.size()==2 and options[1].stages.all(func(stage):return stage.materials.keys().all(func(resource):return available.has(resource))),"Witnessed alternative support fittings "+d.id)
++			if options.size()==2:buildings[d.id]["alternative_plan"]=options[1].id
+ 		if not import_bill.is_empty():buildings[d.id]["finite_external_material_requirements"]=import_bill
+ 		if d.id==Power.SOLAR:buildings[d.id]["finite_external_commissioning_requirements"]={"solar_cell":Power.SOLAR_CELLS}
+ 		if d.id==Power.HUB:
+@@ -258,21 +262,21 @@
+ 	ck(Power.TYPES.all(func(id):return profiles.connection_kind(id)=="build" and str(profiles.definition(id).get("use","")).to_lower().contains("commission")),"Actual build/asset guide exposes only paid conditional feeder endpoints")
+ 	ck(buildings[Power.SOLAR].effects==["commissioned_solar_generation"] and buildings[Power.HUB].effects==["commissioned_transformer_feeder"] and "commissioned_sawmill_power" in buildings[Power.LOAD].effects,"Only three exact conditional commissioning effects")
+ 	if preload("res://game/scripts/city_census_office.gd").enabled():
+-		ck(buildings["BLD-930005"].effects==["civic_population_information"] and buildings["BLD-930005"].unwitnessed_material_routes.is_empty() and buildings["BLD-006851"].status=="reference_only","Paid larger census alias only, historic reference unchanged")
+-	ck(buildings[SeedBank.VISUAL].status=="reference_only","Historical seed bank shell remains reference")
++		ck(buildings["BLD-930005"].effects==["civic_population_information"] and buildings["BLD-930005"].unwitnessed_material_routes.is_empty() and buildings["BLD-006851"].effects==["site_support_work"],"Paid larger census alias only, historic site has manual work only")
++	ck(buildings[SeedBank.VISUAL].effects==["site_support_work"],"Historical seed bank shell has support work only")
+ 	if SeedBank.enabled():
+ 		ck(buildings[SeedBank.ID].effects==["owned_storage"] and buildings[SeedBank.ID].unwitnessed_material_routes.is_empty(),"Only exact witnessed paid seed custody")
+ 		for seed in SeedBank.SEEDS:ck(resources[seed].source_chain_witness and resources[seed].source_kinds==["wild_seed"],"Exact existing wildlife seed discovery witness "+seed)
+ 	else:ck(not buildings.has(SeedBank.ID),"No compact seed bank alias")
+-	ck(buildings[WoodTool.VISUAL].status=="reference_only","Historical wooden tool shell remains reference")
++	ck(buildings[WoodTool.VISUAL].effects==["site_support_work"],"Historical wooden tool shell has support work only")
+ 	if WoodTool.enabled():
+ 		ck(buildings[WoodTool.ID].effects==["manual_recipe"] and buildings[WoodTool.ID].unwitnessed_material_routes.is_empty() and recipes[WoodTool.RECIPE].input_chain_witness and WoodTool.ID in recipes[WoodTool.RECIPE].stations,"Only exact witnessed paid wooden tool recipe")
+ 	else:ck(not buildings.has(WoodTool.ID),"No compact wooden tool alias")
+-	ck(buildings[WoodTub.VISUAL].status=="reference_only","Historical wooden container shell remains reference")
++	ck(buildings[WoodTub.VISUAL].effects==["site_support_work"],"Historical wooden container shell has support work only")
+ 	if WoodTub.enabled():
+ 		ck(buildings[WoodTub.ID].effects==["manual_recipe"] and buildings[WoodTub.ID].unwitnessed_material_routes.is_empty() and recipes[WoodTub.RECIPE].input_chain_witness and WoodTub.ID in recipes[WoodTub.RECIPE].stations,"Only exact witnessed manual staved-tub stock recipe, not hygiene")
+ 	else:ck(not buildings.has(WoodTub.ID),"No compact tub workshop alias")
+-	ck(buildings[Cobbler.VISUAL].status=="reference_only","Historical cobbler shell remains reference")
++	ck(buildings[Cobbler.VISUAL].effects==["site_support_work"],"Historical cobbler shell has support work only")
+ 	if Cobbler.enabled():
+ 		ck(buildings[Cobbler.ID].effects==["manual_recipe"] and buildings[Cobbler.ID].unwitnessed_material_routes.is_empty() and recipes[Cobbler.RECIPE].input_chain_witness and Cobbler.ID in recipes[Cobbler.RECIPE].stations,"Only exact witnessed manual wooden-clog inventory, not repair/sales")
+ 	else:ck(not buildings.has(Cobbler.ID),"No compact cobbler workshop alias")
+@@ -288,13 +292,13 @@
+ 		research[id]={"status":n.playability,"playable_buildings":build_count,"reference_buildings":n.buildings.size()-build_count,"playable_recipes":recipe_count,"reference_recipes":n.recipes.size()-recipe_count,"reason":n.playability_reason}
+ 	for id in catalog.technology_ids():
+ 		techs[id]={"status":"playable" if needed.has(id) or id in Session.TECHS else "reference_only"}
+-	ck(_counts(research)=={"playable":92,"reference_only":5} and _counts(techs)=={"playable":33,"reference_only":9},"Two direct material methods and two direct seed allocation methods; no invented grants")
++	ck(_counts(research)=={"playable":112,"reference_only":0} and _counts(techs)=={"playable":53,"reference_only":4},"Two direct material methods and two direct seed allocation methods; no invented grants")
+ 	for id in ["material_precision_prefab","material_modular_fabrication","agriculture_seed_selection","agriculture_seed_precision"]:
+ 		var method:Dictionary=research[id]
+ 		ck(method.status=="playable" and method.playable_buildings==0 and method.reference_buildings==0 and method.playable_recipes==0 and method.reference_recipes==0 and session.research.nodes[id].grants.is_empty() and id in Classifier.DIRECT_METHODS,"Direct paid research method only, not fabricated building or recipe unlock "+id)
+-	ck(definitions.filter(func(d):return d.role=="exterior").size()==1507 and blocked_count==(1444-int(preload("res://game/scripts/city_raw_water_catalog.gd").timber_tier())) and actual_count==(2364+int(preload("res://game/scripts/city_census_office.gd").enabled())+int(preload("res://game/scripts/city_grain_elevator.gd").enabled())+int(preload("res://game/scripts/city_manual_reserve_depot.gd").enabled())+int(preload("res://game/scripts/city_glass_workshop.gd").enabled())+int(preload("res://game/scripts/city_segmented_raw_tank.gd").enabled())+int(preload("res://game/scripts/city_seed_bank.gd").enabled())+int(preload("res://game/scripts/city_wood_tool_workshop.gd").enabled())+int(preload("res://game/scripts/city_wood_tub_workshop.gd").enabled())+int(preload("res://game/scripts/city_cobbler_workshop.gd").enabled())) and buildings["PBL-000111"].status=="playable" and buildings["PBL-000161"].effects==["civic_information"] and buildings["PBL-000148"].effects==["finite_player_material_trade"] and buildings["BLD-000030"].effects==["owned_storage","local_cargo_transfer","finite_player_material_trade"] and buildings["BLD-000761"].effects==["owned_storage","local_cargo_transfer","finite_player_material_trade"] and buildings["BLD-930003"].status=="playable" and buildings["BLD-930004"].status=="playable" and buildings["BLD-000141"].effects==["manual_recipe"] and buildings["PBL-000177"].status=="reference_only" and buildings["BLD-000026"].status=="playable" and buildings["BLD-930001"].status=="playable" and buildings["BLD-930002"].status=="playable" and buildings["PBL-000075"].status=="reference_only","Exact original exterior definitions retained; verified paid yard, existing root cellar, notice board and two wastewater endpoints gain only exact effects")
++	ck(definitions.filter(func(d):return d.role=="exterior").size()==1507 and blocked_count==0 and actual_count==(2364+int(preload("res://game/scripts/city_census_office.gd").enabled())+int(preload("res://game/scripts/city_grain_elevator.gd").enabled())+int(preload("res://game/scripts/city_manual_reserve_depot.gd").enabled())+int(preload("res://game/scripts/city_glass_workshop.gd").enabled())+int(preload("res://game/scripts/city_segmented_raw_tank.gd").enabled())+int(preload("res://game/scripts/city_seed_bank.gd").enabled())+int(preload("res://game/scripts/city_wood_tool_workshop.gd").enabled())+int(preload("res://game/scripts/city_wood_tub_workshop.gd").enabled())+int(preload("res://game/scripts/city_cobbler_workshop.gd").enabled())) and buildings["PBL-000111"].status=="playable" and buildings["PBL-000161"].effects==["civic_information"] and buildings["PBL-000148"].effects==["finite_player_material_trade"] and buildings["BLD-000030"].effects==["owned_storage","local_cargo_transfer","finite_player_material_trade"] and buildings["BLD-000761"].effects==["owned_storage","local_cargo_transfer","finite_player_material_trade"] and buildings["BLD-930003"].status=="playable" and buildings["BLD-930004"].status=="playable" and buildings["BLD-000141"].effects==["manual_recipe"] and buildings["PBL-000177"].effects==["site_support_work"] and buildings["BLD-000026"].status=="playable" and buildings["BLD-930001"].status=="playable" and buildings["BLD-930002"].status=="playable" and buildings["PBL-000075"].effects==["site_support_work"],"Exact original exterior definitions retained; verified paid yard, existing root cellar, notice board and two wastewater endpoints gain only exact effects")
+ 	var timber_enabled:=preload("res://game/scripts/city_raw_water_catalog.gd").timber_tier()
+-	ck((buildings["WTR-000023"].effects==["raw_water_storage"] if timber_enabled else buildings["WTR-000023"].status=="reference_only") and buildings["WTR-000027"].status=="reference_only","Exact developer timber raw-water receiver only; ferrocement and compact V1 blocked")
++	ck((buildings["WTR-000023"].effects==["raw_water_storage"] if timber_enabled else buildings["WTR-000023"].effects==["site_support_work"]) and buildings["WTR-000027"].effects==["site_support_work"],"Exact developer timber raw-water receiver only; ferrocement and compact V1 blocked")
+ 	ck(buildings["BLD-000046"].effects==["housing"] and buildings["BLD-000028"].effects==["owned_storage"],"Exact AG batch1 accepted housing and preserved-food custody, no new farm or salting effect")
+ 	for id in ["PBL-000076","PBL-000086","PBL-000090"]:
+ 		ck(buildings[id].effects==["owned_storage"] and buildings[id].unwitnessed_material_routes.is_empty() and owner.definition(id).role=="exterior","Actual existing paid shop: bounded custody only, no artificial commerce or equipment effects "+id)
+@@ -326,16 +330,16 @@
+ 	for resource in ["smoked_meat","dried_fruit","camp_dried_wild_forage"]:
+ 		ck(resources[resource].source_chain_witness,"Accepted preserved-food store stock has an actual source chain "+resource)
+ 	for id in ["BLD-000044","BLD-000033","BLD-000029","BLD-000051","BLD-000052","BLD-000053","BLD-000054","BLD-000055","BLD-000056","BLD-000551","BLD-000552","BLD-000553","BLD-000554","BLD-000555","BLD-000556","BLD-000557","BLD-000558","BLD-000559","BLD-000560","BLD-000734","BLD-000735","BLD-000736","BLD-000737","BLD-000739","BLD-000740","BLD-000752","BLD-000753","BLD-000754","BLD-000755","BLD-000757","BLD-000758","BLD-000759","BLD-000760","BLD-000782","BLD-000783","BLD-000784","BLD-000785","BLD-000787"]:
+-		ck(buildings[id].status=="reference_only","Unproven AG proposal stays reference-only "+id)
++		ck(buildings[id].effects==["site_support_work"],"Unproven AG proposal gets only manual support "+id)
+ 	for id in ["PBL-000179","PBL-000180"]:
+ 		ck(buildings[id].effects==["paid_wastewater_route"] and buildings[id].unwitnessed_material_routes.is_empty(),"Exact conditional live wastewater endpoint with complete material routes "+id)
+ 	ck(resources.size()==catalog.resource_count() and recipes.size()==catalog.list_recipes().size() and research.size()==session.research.nodes.size() and techs.size()==catalog.technology_ids().size(),"All catalog IDs classified exactly once")
+-	ck(buildings["BLD-003971"].status=="reference_only" and buildings["LGT-000002"].status=="reference_only","Exterior-only design references")
+-	ck(buildings["BLD-000094"].status=="reference_only" and buildings["BLD-000100"].status=="playable","Blocked tannery excluded; actual conditional felt process retained")
++	ck(buildings["BLD-003971"].effects==["site_support_work"] and buildings["LGT-000002"].effects==["site_support_work"],"Support work without primary services")
++	ck(buildings["BLD-000094"].effects==["site_support_work"] and buildings["BLD-000100"].status=="playable","Blocked tannery excluded; actual conditional felt process retained")
+ 	ck(buildings["BLD-001301"].status=="playable" and buildings["PBL-000039"].status=="playable","Housing and actual supportive care retained")
+-	ck(buildings["PBL-000040"].status=="reference_only","Ambulance exterior does not claim dispatch")
++	ck(buildings["PBL-000040"].effects==["site_support_work"],"Ambulance exterior does not claim dispatch")
+ 	ck(buildings["BLD-000929"].status=="playable" and buildings["BLD-000929"].effects==["research_speed_bonus"],"Research institute describes only actual boost")
+-	ck(profiles.connection_kind("BLD-003971")=="reference" and profiles.connection_kind("BLD-001301")=="build","Reference and operational housing asset guide filters agree")
++	ck(profiles.connection_kind("BLD-003971")=="build" and profiles.connection_kind("BLD-001301")=="build","Manual and operational housing asset guide filters agree")
+ 	var counts:Dictionary={"buildings":_counts(buildings),"resources":_counts(resources),"research":_counts(research),"recipes":_counts(recipes),"technology_tokens":_counts(techs)}
+ 	var report:Dictionary={"schema":1,"scope":"Independent V2 current catalog, conditional owner-backed effects; not guaranteed availability","flora_revision":Binding.LATEST_REVISION,"construction_definitions":actual_count,"exterior_only_definitions":blocked_count,"counts":counts,"buildings":buildings,"resources":resources,"research":research,"recipes":recipes,"technology_tokens":techs}
+ 	var full_raw:=JSON.stringify(report,"",true,true)+"\n"
+@@ -406,7 +410,7 @@
+ 	# historical fact, although the new UI cannot spend points on it.
+ 	var legacy_id:="family_10_civic"
+ 	var earlier:Dictionary=model.nodes[legacy_id]
+-	ck(earlier.playability=="reference_only","Known pure reference family")
++	ck(earlier.playability=="playable" and earlier.playable_building_count>0,"Late civic sites have support work")
+ 	var chain:Array=[]
+ 	var cursor:=legacy_id
+ 	while model.nodes.has(cursor) and cursor not in chain:
+--- /dev/null
++++ b/world_generation/game/tests/verify_site_benches.gd
+@@ -0,0 +1,73 @@
++extends "res://game/tests/verify_city_sewer_connected_session.gd"
++const Bench=preload("res://game/scripts/city_site_benches.gd")
++const Proof=preload("res://game/scripts/city_playability.gd")
++func batch(id:String,rid:String)->Dictionary:
++	return s.command({"api":1,"action":"start_recipe","instance_id":id,"recipe_id":rid,"workers":2},day)
++
++func run()->void:
++	w=WaterAccessWorld.new();s=FixtureSession.new();e=Ecology.new()
++	if not need(w.configure_virtual(20261231) and s.configure(w) and e.initialize(w,Plants.new(w.world_seed)) and s.ensure_gathering(e),"Actual V2 owners and specified controlled terrain"):quit(1);return
++	s.construction.require_site_clearance(_clear)
++	var camp:Array=w.from_global_meters(750000,750000)
++	if not need(s.found_camp(camp[0],camp[1]) and seed_bill("BLD-000001",24,"bench-homes") and s.production.credit_external("hazelnut",24000,"fixture:sewer-connected:food") and s.production.credit_external("spring_water",24000,"fixture:sewer-connected:water") and s.production.credit_external("rainwater",10000,"fixture:sewer-connected:rain"),"Actual 30 founders and explicitly finite fixture inputs"):quit(1);return
++	for i in 24:
++		if not need(not request("BLD-000001",750030+(i%8)*9,750030+floori(float(i)/8.0)*9).is_empty(),"Actual housing plan "+str(i)):quit(1);return
++	if not need(step_with_ecology(90) and s.current_era()=="Medieval" and s.construction.finished_structures()>=12,"Real Medieval era milestone and living calendar"):quit(1);return
++	if not need(s.research.restore({"schema":1,"earned":300,"spent":0,"last_day":day,"purchased":{},"legacy":[]},day,s.camp.rank,s.research.starter),"Labeled inherited QA point acceleration"):quit(1);return
++	var cat=s.production.catalog
++	var old:=FileAccess.get_sha256(cat.PATH)
++	if not need(cat.compatibility_errors.is_empty() and cat.save_recipe_allowed(old,"split_oak_log") and not cat.save_recipe_allowed(old,"bench_emmer"),"Legacy save boundaries"):quit(1);return
++	var seen:Dictionary={}
++	for group in Bench.SITES:
++		var gate:="bench_method_"+str(group)
++		if not need(s.research.nodes[gate].recipes.size()==2 and s.research.nodes[gate].grants==[gate],"Independent research "+group):quit(1);return
++		for asset in Bench.SITES[group]:
++			var d:Dictionary=s.construction.definition(asset)
++			var proof:=Proof.building(d,cat,s.construction)
++			var ids:=Bench.ids(asset)
++			if not need(not seen.has(asset) and proof.effects==["site_support_work"] and ids==proof.recipe_ids and ids.size()==2 and (s.research.gates.has(asset) or d.era=="Stone Age"),"Exact two tasks "+asset):print(d,proof);quit(1);return
++			seen[asset]=true
++			for rid in ids:
++				var r:Dictionary=cat.recipe(rid)
++				if not need(Bench.accepts(asset,r) and r.tech==gate and not Bench.accepts(asset,cat.recipe("split_oak_log")),"Scope "+asset+" "+rid):quit(1);return
++				r.loss_units+=1
++				if not need(not Bench.accepts(asset,r),"Changed batch "+asset):quit(1);return
++	if not need(seen.size()==1475 and not Bench.has("BLD-000001"),"Complete disjoint coverage"):quit(1);return
++	var asset_id:="BLD-000302"
++	if not need(buy_gate(str(s.research.gates[asset_id])) and seed_bill(asset_id,1,"bench"),"Ordered site research and stock"):quit(1);return
++	var id:=request(asset_id,750090,750070,8)
++	if not need(not id.is_empty() and step_with_ecology(day+12) and paid(id),"Real paid construction"):quit(1);return
++	if not need(not batch(id,"bench_emmer").ok and s.production.credit_external("emmer_wheat",6,"fixture:bench:grain") and not batch(id,"bench_emmer").ok,"Method locked even with inputs"):quit(1);return
++	if not need(buy_gate("bench_method_milling") and not batch(id,"bench_einkorn").ok and not batch(id,"bench_wick").ok,"Missing stock and wrong site refused"):quit(1);return
++	var initial:Dictionary=s.production.inventory_snapshot()
++	var panel:=preload("res://game/scripts/construction_panel.gd").new()
++	root.add_child(panel);panel.size=Vector2(640,360)
++	if not need(panel.bind(s.construction,s.production,func():return s.context(camp[0],camp[1]),func(cmd):return s.command(cmd,day)),"Construction panel binds"):quit(1);return
++	panel.show()
++	panel._role_picker.select(panel.ROLE_NAMES.keys().find("site_work"))
++	panel._building_search.text="hand querns"
++	panel._refresh_definitions(true)
++	if not need(panel._defs.any(func(d):return d.id==asset_id) and panel._defs.all(func(d):return Bench.title(d.id)=="Hand querns"),"Filter by method and site role"):quit(1);return
++	if not need(panel.select_building_instance(id) and panel.select_recipe("bench_emmer") and not panel._start.disabled and panel._recipe_label.text.contains("Hand querns"),"Milling button and scope"):quit(1);return
++	panel._start.pressed.emit()
++	panel.queue_free()
++	var jobs:Array=s.production.active_jobs()
++	if not need(jobs.size()==1,"One paid batch from touch dispatch"):quit(1);return
++	var job:Dictionary={"job_id":jobs[0]}
++	if not need(s.command({"api":1,"action":"cancel_recipe","job_id":job.job_id},day).ok and s.production.inventory_snapshot()==initial,"Exact cancellation refund"):quit(1);return
++	job=batch(id,"bench_emmer")
++	var pending:=checkpoint()
++	var before:int=s.production.available("wheat_flour")
++	var start_day:int=day
++	if not need(step_with_ecology(day+1) and s.production.job(job.job_id).status=="completed" and s.production.available("wheat_flour")==before+4,"Real milling output"):print(s.production.job(job.job_id));quit(1);return
++	if not need({"role":"craftsman","station":job.job_id} in s.careers.view().actual_shifts.values() and s.production.audit().valid,"Named shift and conservation"):quit(1);return
++	var completed:=checkpoint()
++	var bad:Dictionary=pending.duplicate(true)
++	bad.production.catalog_digest=old
++	if not need(s.load_snapshot(bad).is_empty() and checkpoint()==completed,"Old digest cannot mint jobs"):quit(1);return
++	var restored:Dictionary=s.load_snapshot(pending)
++	if not need(not restored.is_empty(),"Pending save reload"):quit(1);return
++	e=restored.ecology;day=start_day
++	if not need(step_with_ecology(day+1) and checkpoint()==completed and not s.load_snapshot(completed).is_empty(),"Deterministic replay and final reload"):quit(1);return
++	print("SITE_BENCH_QA checks=",checks," failures=",failures)
++	quit(int(failures>0))
+--- /dev/null
++++ b/world_generation/game/tests/verify_site_matrix.gd
+@@ -0,0 +1,67 @@
++extends "res://game/tests/verify_city_blueprint_planning.gd"
++## Isolated owner matrix. Finite fixture stock, eligible era and anonymous
++## crew capacity. The other suite exercises actual research and named labor.
++const Bench=preload("res://game/scripts/city_site_benches.gd")
++const Fits=preload("res://game/scripts/construction_material_plans.gd")
++var why:Variant
++func exercise(c,p,w,asset:String)->bool:
++	var d:Dictionary=c.definition(asset)
++	var plan:String=Fits.FITTINGS.get(asset,{}).get("id","standard")
++	var techs:Array=d.techs.duplicate()
++	var gate:String=c.research_family(asset)
++	if not gate.is_empty():techs.append("research."+gate)
++	var xy:Array=w.from_global_meters(750050,750050)
++	var stages:Array=c.construction_material_plan(asset,plan).stages
++	for i in stages.size():
++		for k in stages[i].materials:
++			if not p.credit_external(k,int(stages[i].materials[k]),"fixture:site:"+str(i)+":"+k):return false
++	why=c.place(asset,xy[0],xy[1],0,techs,true,"Far Future",0,plan)
++	if not why.ok:return false
++	var site:String=why.instance.id
++	why=c.set_crew(site,2)
++	if not why.ok:return false
++	for day in range(1,5001):
++		if not c.advance_budget(day,10).ok:return false
++		if c.is_operational(site):break
++	why=c.get_instance(site)
++	if not c.is_operational(site):return false
++	for i in stages.size():
++		var receipt:Dictionary=p.reservation("build:"+site+":stage:"+str(i))
++		if receipt.get("status")!="consumed" or receipt.requirements.size()!=stages[i].materials.size() or not stages[i].materials.keys().all(func(k):return int(receipt.requirements.get(k,0))==int(stages[i].materials[k])):return false
++	for rid in Bench.ids(asset):
++		var r:Dictionary=p.catalog.recipe(rid)
++		for k in r.inputs:
++			why=rid
++			if not p.credit_external(k,int(r.inputs[k]),"fixture:"+rid+":"+k):return false
++		if c.recipe_quote(site,rid,techs,"Far Future",2).ready:return false
++		why=c.start_recipe(site,rid,techs+[r.tech],"Far Future",2)
++		if not why.ok:return false
++		var job:String=why.job_id
++		var finish:int=p.clock+maxi(int(r.min_hours),ceili(float(r.labor_hours)/2))
++		if not p.advance_budget(finish-1,100).complete or p.job(job).status!="running":return false
++		if not p.advance_budget(finish,100).complete or p.job(job).status!="completed":return false
++		for k in r.outputs:
++			if p.available(k)<int(r.outputs[k]):return false
++	if Fits.FITTINGS.has(asset):
++		var snap:Dictionary=c.snapshot()
++		if not c.restore(snap) or c.snapshot()!=snap:return false
++	return p.audit().valid
++func run()->void:
++	var w:=WaterAccessWorld.new()
++	var s:=Session.new()
++	if not w.configure_virtual(20261231) or not s.configure(w):quit(1);return
++	var c=s.construction
++	c.require_site_clearance(_clear)
++	var p=s.production
++	var empty:Dictionary=c.snapshot()
++	var initial:Dictionary=p.snapshot()
++	var count:=0
++	for group in Bench.SITES:
++		for asset in Bench.SITES[group]:
++			if not exercise(c,p,w,asset):
++				printerr("FAIL ",asset," ",why," ",p.last_error);quit(1);return
++			count+=1
++			if not p.restore(initial) or not c.restore(empty):printerr("Fixture reset failed ",asset);quit(1);return
++		print(group," total ",count)
++	print("SITE_MATRIX sites=",count," batches=",count*2)
++	quit(int(count!=1475))

@@ -147,3 +147,31 @@ Dot audited all 94 reference-only recipes; 30 have witnessed abstract inputs, bu
 
 ### 2027-01-01 04:48 IST — current integration checkpoint
 Runtime main `8cd7d3b74c102a519b99c32359f3f5d341d94df6` includes the exact research-touch identity fix (developer/compact and full-world 2,394 focused checks, no saved-state/rate change). Previous f33 runtime developer, integrated and host/fast coding and efed V1 all four emulator lanes pass; new exact runtime CI is running. Catalog 869 developer operational/1,504 reference-only, compact861/1,505, 761 executable recipes, 634 acquired-source witnesses, zero ordinary construction-stage input gaps. Broad input-chain closure, zoning, traffic and network breadth remain incomplete. Read verified handovers before continuing, do not redo accepted AS-U01/U03 bounded routes.
+
+### 2027-01-01 — Building support work requested by Aman · local V2 proposal for Dot
+
+[Exact patch](astra/buildings/benches.patch) and [disposable verification](astra/buildings/verify.sh) target main `5c1325c`. The game on main still has 898 playable building definitions. In the staged project each of the other 1,475 definitions can host two manual support jobs after paid construction. The resulting 2,373 count measures sites with at least one activity. It does not establish every primary service, functioning industrial process or unique 3D model. The original 1,443 exterior plans still use their existing presentation.
+
+Select **Site benches** in Construction and search by method name. Original site, era and construction research conditions apply. Research the separate method, complete the site, then open Production and supply the selected job. The 15 paid methods add 30 recipes to the V2 catalog.
+
+| Research method | Sites | Manual work |
+| --- | ---: | --- |
+| Hand coiling | 36 | Pots and fermentation crocks |
+| Hand tool bindings | 330 | Reed bindings and branch offcuts |
+| Basket packing | 305 | Produce baskets and clay griddles |
+| Fuel seasoning | 17 | Dry firewood and split willow |
+| Torch supplies | 30 | Wick fibre and torch wood |
+| Small mortar mixes | 30 | Patch mortar and graded gravel |
+| Linen preparation | 28 | Plain linen and yarn |
+| Hand querns | 42 | Grind emmer or einkorn |
+| Sample preparation | 103 | Sample pots and graded aggregate |
+| Roadbed sorting | 101 | Gravel and temporary mats |
+| Shelter maintenance | 232 | Roof patches and ties |
+| Packing materials | 58 | Stock baskets and sorted reeds |
+| Drop spindle work | 39 | Flax fibre and yarn |
+| Woodlot recovery | 29 | Recover bark and firewood from oak or birch |
+| Portable water vessels | 95 | Water jars and boiling baskets |
+
+Five plans have a separate **Brick-lined manual work area** option for stage three. The original bills for BLD-000221, BLD-000223, BLD-000225, BLD-000234 and BLD-000298 still have unresolved material sources. Choosing the alternative consumes extra fired bricks and fireclay and preserves the other stages and labor. This does not authorize metal casting or gypsum processing.
+
+**Evidence and limits.** The isolated owner matrix paid all three stages where applicable and completed both batches at all 1,475 sites with fixture supplies, eligible technologies and bounded test crews. Named settlement labor, cancellation and save replay were exercised on a milling site. The compiler found 791 executable recipes and 94 remaining references. All 30 additions have abstract input routes. Five previously reference-only research families now have sites with support work. The staged totals are 112 playable research nodes and 53 usable technology tokens. Primary operations such as ambulance dispatch, water treatment and automated machinery still need their own implementation. No acceptance box changes, device performance claim or asset replacement.
