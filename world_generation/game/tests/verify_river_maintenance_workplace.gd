@@ -176,7 +176,11 @@ func run()->void:
 		if shown.meshes.has(river):break
 	ck(shown.meshes.has(river) and str(shown.meshes[river].mesh).begins_with(River.ID+"_"),"Actual individual station exterior rendered")
 	var profiles=Profiles.new(s.catalog);profiles.construction_catalog=s.construction
-	ck(profiles.inspect(River.ID).recipes.size()==1 and profiles.inspect(River.ID).find.contains("96m") and profiles.inspect("BLD-000121").recipes.size()==7 and profiles.inspect("BLD-000132").recipes.size()==5,"Actual tap profiles show exact new station routes")
+	# Preserve all original exact routes and independently require the three
+	# newly integrated species-specific manure drying recipes. Comparing
+	# actual formatted lines, not just a mutable total, catches unrelated
+	# aliases or loss of an original station product.
+	ck(profiles.inspect(River.ID).find.contains("96m") and exact_tap_station(s,profiles,River.ID,["river_station_grade_pebbles"]) and exact_tap_station(s,profiles,"BLD-000121",["wood_camp_bundle_oak_branch","wood_camp_bundle_willow_branch","wood_camp_bundle_willow_twig","wood_camp_split_chestnut_log","wood_camp_split_stone_pine_log","wood_camp_split_jackfruit_tree_log","wood_camp_sort_willow_maintenance"]) and exact_tap_station(s,profiles,"BLD-000132",["dry_firewood","dry_cattle_manure","dry_sheep_manure","dry_goat_manure","shelter_dry_firewood_small","foodlane4_dry_chicken_manure","foodlane4_dry_duck_manure","foodlane4_dry_turkey_manure"]),"Actual tap profiles show every original and exact new species-qualified station route")
 	var final:Dictionary=JSON.parse_string(JSON.stringify(s.snapshot(e),"",true,true))
 	var peer=Session.new();ck(peer.configure(w) and not peer.load_snapshot(final).is_empty() and peer.production.snapshot()==s.production.snapshot() and s.production.audit().valid,"Exact complete world and maintenance receipts restored")
 	var forged:Dictionary=final.duplicate(true)
@@ -188,3 +192,21 @@ func run()->void:
 	for id in external:ck(str(id).begins_with("gather:") or str(id).begins_with("loose:"),"Every external source from actual geography")
 	print("RIVER_MAINTENANCE_QA checks=",checks," failures=",failures," day=",s.construction.current_day()," buildings=",s.construction.list_instances(true).size()," source=",proof.id," stock=",s.production.inventory_snapshot()," external_receipts=",external.size())
 	peer.close_site_clearance();s.close_site_clearance();guide.queue_free();presenter.queue_free();await process_frame;quit(1 if failures else 0)
+
+func exact_tap_station(s,profiles,station:String,ids:Array)->bool:
+	var expected:Array[String]=[]
+	for id in ids:
+		var recipe:Dictionary=s.catalog.recipe(id)
+		if recipe.is_empty() or recipe.workstation!=station:return false
+		var inputs:PackedStringArray=[];var outputs:PackedStringArray=[]
+		for resource in recipe.inputs:inputs.append(s.catalog.resource_name(resource)+" × "+str(int(recipe.inputs[resource])))
+		for resource in recipe.outputs:outputs.append(s.catalog.resource_name(resource)+" × "+str(int(recipe.outputs[resource])))
+		expected.append(str(recipe.name)+" • "+", ".join(inputs)+" → "+", ".join(outputs)+" | "+str(int(recipe.min_hours))+" game hours minimum; "+str(recipe.era)+"; "+str(recipe.tech))
+	var display:Array=profiles.inspect(station).recipes.duplicate()
+	var bound:Array=[]
+	for recipe in s.catalog.list_recipes("",station):bound.append(recipe.id)
+	expected.sort();display.sort();bound.sort();ids=ids.duplicate();ids.sort()
+	if display!=expected or bound!=ids:
+		printerr("RIVER_TAP_ROUTE station=",station," expected=",ids," bound=",bound," expected_lines=",expected," actual_lines=",display)
+		return false
+	return true
