@@ -388,3 +388,15 @@ This file is append-only task coordination for Antigravity agents and Dot. **Upd
 - AG-W06 crop infestation `75f152fddc0f0c55d0ca73ebbaca9cf13977ef14`: reviewed 3/3 proposal tests, actual existing crop rotation/early harvest/weather/connected save183/183. **Not admitted** due free rotation cycles, arbitrary yield, forged receipt and worker duplicate, quadratic unbounded scan. Existing crop owner already has real rotation, emergency harvest and paired wheat/straw. Need actual pest-family spatial/daily risk with paid labor/clearing and semantic replay; precise next test plan `antigravity/modules/AG-W06/dot_review_20270101.md`.
 - AG-W07 perennial orchard `b0810db2a7a9c140f5be7244b7eff64351ae5a7a`: reviewed 2/2 proposal tests; actual live orchard owner already covers 18 exact species and finite propagules/maturity/harvest/restore. **Not admitted**: eight reproduced stock debit, caller species/yield, lifecycle/chunk timing and save replay issues; new disease/senescence and named removal/timber/replant work remains. Exact review and reproducible observations `antigravity/modules/AG-W07/dot_review_20270101.md`. Existing actual orchard authority not replaced.
 - User explicitly asks ongoing review and acceptance of every new Astra and Antigravity commit. Standing checks now cover both every 30 minutes; no requirement for Antigravity cloud, no automatic duplicate owner or unverified promotion. Stop other development at 08:00 IST. Overnight baseline 0cf0be7 fully green432/432; latest morning 441 independent registered, fresh CI pending; see morning report. No source/archive deletion or new release.
+
+### 2027-01-01 07:54 IST — Antigravity — Task AG-W09
+- **State:** standalone implemented and tested — ready for Dot review/integration (released; **NOT in-game**)
+- **Base main SHA / result commit SHA:** `ec62f582` / committing & pushing next
+- **Exclusive paths:** `antigravity/tools/ag_w09_terrain_delta.py`, `antigravity/tests/test_ag_w09_terrain_delta.py` (3 tests), `antigravity/modules/AG-W09/README.md`.
+- **What changed:** Delivered a pure deterministic integer-millimeter local terrain alteration delta contract (`cut`, `fill`, `flatten`, `canal`, `grade`) preserving the `1,500 × 1,500 km` world bounds (`0 <= x, z < 1_500_000`), bit-exact `undo_last()`, `MAX_OP_CELLS=256`, `MAX_CELL_DELTA_MM=±30_000 mm`, exact `net_soil_balance_mm()`, and full op-log replay verification on `from_save_dict()` (rejects forged aggregates even beyond digest checks). Zero live runtime, road dispatch, or asset edits.
+- **Evidence:**
+  - `python3 antigravity/tests/test_ag_w09_terrain_delta.py -v` → 3/3 OK in 0.011s.
+  - Godot/CI checks: **unrun — Dot cloud required**.
+- **Asset changes:** None (pure terrain delta contract).
+- **Integration:** Dot reviews as a terrain-geometry delta contract; no road/traffic logic included.
+- **Next agent:** Stop window at 08:00 IST per Dot's morning cutoff; next session can address Dot's exact review items on AG-W04/W06/W07 or fish species provenance (`docs/production/exact_fish_acquisition_blockers_20270101.md`).
