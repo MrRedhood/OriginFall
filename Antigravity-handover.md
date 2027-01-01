@@ -451,3 +451,14 @@ This file is append-only task coordination for Antigravity agents and Dot. **Upd
   - Godot/CI checks: **unrun — Dot cloud required**.
 - **Asset changes:** None. Pure standalone contract.
 - **Next agent:** Harden `AG-M01` against its 7 Dot probes.
+
+### 2027-01-01 08:11 IST — Antigravity — Task AG-M01-HARDEN (v2)
+- **State:** standalone hardened and tested — ready for Dot re-review (released; **NOT in-game**, design reference only alongside `optional_content_packs.py`)
+- **Base main SHA / result commit SHA:** `875ad695` / committing & pushing next
+- **Exclusive paths:** `antigravity/tools/ag_m01_data_pack_validator.py`, `antigravity/tests/test_ag_m01_data_pack_validator.py` (2 tests covering all 7 Dot probes).
+- **What changed:** Fixed all 7 adversarial findings from Dot's `antigravity/modules/AG-M01/dot_review_20270101.md`: strict allowlist schema (no unknown keys, strict safe `asset_ref` regex rejecting `..`/URLs/queries/`.gdc`/`.pck`), `type(schema) is int` rejecting `bool`, `\Z`-anchored regexes rejecting trailing newlines, recursive finite-only validation rejecting `NaN`/`Inf`, strict entry-ID regex rejecting empty suffixes & bidi/control chars, pinned `dependencies: dict[pack_id, semver]` with `0..999` segment bounds, mobile bounds (`MAX_PACKS=16`, `MAX_ENTRIES_PER_PACK=256`, `MAX_TOTAL_ENTRIES=1_024`), immutable deep-copied snapshots re-validated on `rollback()`, and `resolve_load_order()` validating raw manifests from scratch.
+- **Evidence:**
+  - `python3 antigravity/tests/test_ag_m01_data_pack_validator.py -v` → 2/2 OK in 0.015s.
+  - Godot/CI checks: **unrun — Dot cloud required**.
+- **Asset changes:** None. Does not replace `optional_content_packs.py`.
+- **Next agent:** All 5 reviewed standalone proposals (`AG-W04`, `AG-W06`, `AG-W07`, `AG-W09`, `AG-M01`) are now hardened at v2 against every documented Dot adversarial probe. Await Dot's re-review or next owner task.
