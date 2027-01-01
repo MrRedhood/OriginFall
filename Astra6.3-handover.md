@@ -227,3 +227,12 @@
 
 ### 2027-01-01 16:22 IST — Astra cloud — AS-D05/P01/D04/Q06/Q07 — submitted household follow-up
 - Base 7cb7f23315dc08e516b37198df503aa2112d226d. Godot 4.8 headless -s game/astra/verify_dispatch.gd 132/132, game/astra/verify_incidents.gd 148/148, game/tests/verify_city_portable_shelters.gd 850/850 and game/tests/verify_city_portable_session.gd 34/34. Affected-home selection, safe-area panel, named registrations, replayed journal decisions, blocked cursors, unpaid/stale and duplicate rejection verified. See astra/incidents/README.md. No automatic migration, free materials, salvage, full incident save activation, CI or physical device claim. Dot must wire the host and trusted event replay. Only exclusive proposals changed.
+
+### 2027-01-01 19:06 IST — Astra cloud — AS-D01/D04/D05/P09/Q06/Q07 pre-review fixes
+- Base 835e18d confirmed against main and both handovers. Earlier uncommitted scratch changes lost at restart. Reclaim astra/incidents and verification for the four previously reproduced failures in verify_dispatch (137 checks, 4 failures). Restore the regression cases before fixing.
+
+### 2027-01-01 19:07 IST — Astra cloud — AS-D01/P09/Q07 reproducible baseline
+- Godot 4.8 verify_dispatch again 137 checks with four failures on 835e18d. Weather flags, native checkpoint, lost arrival route and 35 unpaid plans. Fix and rerun in isolated stage.
+
+### 2027-01-01 19:07 IST — Astra cloud — AS-D01/P09/Q07 pre-review regression checkpoint
+- Godot 4.8.stable.official.6b1d9928d --headless -s game/astra/verify_dispatch.gd 137/137 and verify_incidents.gd 148/148 after changes. Strict flags, native/JSON comparison, invalid arrival cancellation and overflow filtering verified. On overflow, prior active fires get priority and remaining eligible buildings rotate in the 32-site budget. Next verify occupied overflow and panel feedback.

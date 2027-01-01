@@ -35,14 +35,17 @@ static func hazards(sample:Dictionary)->Array:
 	for k in ["temperature_c","humidity","precipitation_mm_day"]:
 		if typeof(c.get(k)) not in [TYPE_INT,TYPE_FLOAT] or not is_finite(float(c[k])):return []
 	if c.humidity<0 or c.humidity>1 or c.precipitation_mm_day<0:return []
-	if c.precipitation_mm_day>=20 and (sample.get("soil_moisture",0)>=0.8 or "flood exposure" in sample.get("hazards",[])):flags.append("flood")
-	if c.get("drought",false):flags.append("drought")
-	if c.get("freeze",false) and c.get("season_slot",-1)==2:flags.append("early_frost")
-	if c.get("storm",false):flags.append("storm")
+	var listed:Variant=sample.get("hazards",[])
+	if not (listed is Array or listed is PackedStringArray):listed=[]
+	var moisture:Variant=sample.get("soil_moisture",0)
+	var wet:bool=typeof(moisture) in [TYPE_INT,TYPE_FLOAT] and is_finite(float(moisture)) and float(moisture)>=0.8 and float(moisture)<=1.0
+	if c.precipitation_mm_day>=20 and (wet or "flood exposure" in listed):flags.append("flood")
+	if c.get("drought") is bool and c.drought:flags.append("drought")
+	if c.get("freeze") is bool and c.freeze and c.get("season_slot",-1)==2:flags.append("early_frost")
+	if c.get("storm") is bool and c.storm:flags.append("storm")
 	if c.temperature_c>=38:flags.append("heat")
-	# Explicit authoritative hail / wildfire only. Do not infer hail from rain.
 	for name in ["hail","wildfire"]:
-		if c.get(name)==true or name in sample.get("hazards",[]):flags.append(name)
+		if (c.get(name) is bool and c[name]) or name in listed:flags.append(name)
 	return flags
 
 func _near(target:Dictionary,prior:Dictionary)->bool:
@@ -53,29 +56,52 @@ func _near(target:Dictionary,prior:Dictionary)->bool:
 		if _world.distance_m(source.lat,source.lon,target.lat,target.lon)<=SPREAD_M:return true
 	return false
 
+# Keep the spatial query for small towns. On overflow, scan the owner's
+# bounded scalar rows. Keep active fires first and rotate other eligible
+# sites. Pending plans never consume a weather sample.
+func _district(center:Array,day:int)->Dictionary:
+	var local:Array=_owner.building_view_nearest(center[0],center[1],RADIUS,MAX_SITES+1)
+	if local.size()<=MAX_SITES:return {"rows":local,"deferred":0}
+	var active:Array=[]
+	var candidates:Array=[]
+	for row in _owner.building_view_rows():
+		if row.status!="complete" or not _owner.can_take_incident_damage(row.id,day):continue
+		if _world.distance_m(center[0],center[1],row.lat,row.lon)>RADIUS:continue
+		if int(_burning.get(row.id,0))>0:active.append(row)
+		else:candidates.append(row)
+	active.sort_custom(func(a,b):return a.id<b.id)
+	candidates.sort_custom(func(a,b):return a.id<b.id)
+	var slots:=mini(MAX_SITES-active.size(),candidates.size())
+	for offset in slots:active.append(candidates[posmod(day*slots+offset,candidates.size())])
+	return {"rows":active,"deferred":candidates.size()-slots}
+
 func survey(day:int)->Dictionary:
+	if _owner==null or _people==null or not _owner.matches_view_world(_world) or not _owner.matches_view_production(_stock):return {}
+	if _people._construction!=_owner or _people._stock!=_stock or _people._world!=_world:return {}
 	if _mode==0 or day!=_last+1 or _history.size()>=MAX_DAYS or _owner.pending_work() or _owner.current_day()!=day or _stock.clock!=day*24 or _stock.is_tick_pending() or not _people.synchronized(day):return {}
 	var center:Array=_owner.camp_center
 	if center.size()!=2:return {}
 	var sites:Dictionary={}
 	var fire:Dictionary={}
-	var local:Array=_owner.building_view_nearest(center[0],center[1],RADIUS,MAX_SITES+1)
-	if local.size()>MAX_SITES:return {"blocked":"Reduce the survey radius or subdivide the response district."}
-	for row in local:
-		var b:Dictionary=_owner.get_instance(row.id)
+	var district:=_district(center,day)
+	for row in district.rows:
 		if not _owner.can_take_incident_damage(str(row.id),day):continue
+		var b:Dictionary=row
 		var tile:Dictionary=_world.sample(b.lat,b.lon,day+180)
 		var flags:=hazards(tile)
-		var c:Dictionary=tile.get("climate",{})
+		var climate:Variant=tile.get("climate")
+		if not climate is Dictionary:continue
+		var rain:Variant=climate.get("precipitation_mm_day")
+		if typeof(rain) not in [TYPE_INT,TYPE_FLOAT] or not is_finite(float(rain)) or rain<0:continue
 		var fuel:=int(_burning.get(row.id,0))
-		if not "wildfire" in flags and not (_burning.has(row.id) and fuel==0) and c.get("precipitation_mm_day",100)<1.0:
+		if not "wildfire" in flags and not (_burning.has(row.id) and fuel==0) and rain<1.0:
 			if fuel>0 or ("drought" in flags and _near(b,_burning)):flags.append("wildfire")
 		if flags.is_empty():continue
 		if "wildfire" in flags:fire[row.id]=maxi(0,fuel-1) if _burning.has(row.id) else 2
 		var damage:=0
 		for flag in flags:damage+=int(IMPACT[flag])*_mode
 		sites[row.id]={"flags":flags,"opening":int(b.condition),"damage":mini(int(b.condition),damage)}
-	return {"day":day,"sites":sites,"fire":fire}
+	return {"day":day,"sites":sites,"fire":fire,"deferred":district.deferred}
 
 # A single duty slot is shared by all surveyed fires. The session supplies
 # elapsed simulation seconds. No wall clock and no separate worker inventory.
@@ -168,12 +194,30 @@ func _checkpoint(trip:Dictionary,elapsed:int)->Dictionary:
 	row.step.erase("fraction")
 	return {"version":1,"day":trip.day,"severity":_mode,"journey":row}
 
+# JSON numbers may be floats. Reject fractional clocks, coercions and
+# missing or extra fields before publishing any restored state.
+static func _equal_evidence(value:Variant,expected:Variant)->bool:
+	if expected is int:
+		return (value is int or value is float) and is_finite(float(value)) and value==expected
+	if typeof(value)!=typeof(expected):return false
+	if expected is Dictionary:
+		if value.size()!=expected.size():return false
+		for key in expected:
+			if not value.has(key) or not _equal_evidence(value[key],expected[key]):return false
+		return true
+	if expected is Array:
+		if value.size()!=expected.size():return false
+		for i in expected.size():
+			if not _equal_evidence(value[i],expected[i]):return false
+		return true
+	return value==expected
+
 func resume_response(raw:Variant,day:int,target:String,elapsed:int,safety,careers)->bool:
 	if not _trip.is_empty() or not raw is Dictionary or elapsed<0 or not _fire(day,target):return false
 	var fresh:=_route(day,target,safety,careers)
 	if fresh.is_empty() or elapsed>fresh.eta:return false
 	var expected:=_checkpoint(fresh,elapsed)
-	if JSON.stringify(raw,"",true,true)!=JSON.stringify(JSON.parse_string(JSON.stringify(expected,"",true,true)),"",true,true):return false
+	if not _equal_evidence(raw,expected):return false
 	_trip=fresh
 	_elapsed=elapsed
 	return true
@@ -205,11 +249,17 @@ func settle(day:int,choice:String,target:String="",safety=null,careers=null)->Di
 	var responder:=""
 	var receipt:=""
 	if choice=="bucket_watch":
-		if "wildfire" not in report.sites.get(target,{}).get("flags",[]):return {}
+		var burning:bool="wildfire" in report.sites.get(target,{}).get("flags",[])
 		if _owner.tile_placement_enabled():
-			if _trip.is_empty() or _trip.target!=target or _elapsed!=_trip.eta or _route(day,target,safety,careers)!=_trip:return {}
+			if _trip.is_empty() or _trip.target!=target or _elapsed!=_trip.eta:return {}
+			if not burning or _route(day,target,safety,careers)!=_trip:
+				_trip={}
+				_elapsed=0
+				return {}
 			responder=_trip.worker
-		else:responder=_response(day,target,safety,careers)
+		else:
+			if not burning:return {}
+			responder=_response(day,target,safety,careers)
 		if responder.is_empty() or _stock.available(WATER)<COST+_people.living_count():return {}
 		receipt="incident-watch:%s:%d"%[str(_world.world_seed),day]
 		if not _stock.reserve_inputs({WATER:COST},receipt):return {}
@@ -246,6 +296,7 @@ func settle(day:int,choice:String,target:String="",safety=null,careers=null)->Di
 		record.dispatch["outcome"]="served" if choice=="bucket_watch" else "stood_down"
 		_trip={}
 		_elapsed=0
+	if report.deferred>0:record["deferred"]=report.deferred
 	_burning=report.fire
 	_last=day
 	_history.append(record)
@@ -268,4 +319,4 @@ func snapshot()->Array:return _history.duplicate(true)
 ## No mutation of the running town or trust in stored damage/bed assignments.
 func matches_replay(candidate:Variant)->bool:
 	if not candidate is Array or candidate.size()!=_history.size():return false
-	return JSON.stringify(candidate,"",true)==JSON.stringify(JSON.parse_string(JSON.stringify(_history)),"",true)
+	return _equal_evidence(candidate,_history)

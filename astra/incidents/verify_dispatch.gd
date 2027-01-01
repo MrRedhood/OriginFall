@@ -20,6 +20,8 @@ class FireGround extends FlatWorld:
 		return tile
 
 func run()->void:
+	var corrupt:={"temperature_c":20,"humidity":0.5,"precipitation_mm_day":0,"storm":"false","drought":1}
+	check(Response.hazards({"climate":corrupt}).is_empty(),"Malformed truthy flags cannot create disasters")
 	var w:=FireGround.new()
 	check(w.configure_virtual(20261231),"Controlled dry flat land")
 	var s:=PlotSession.new()
@@ -91,6 +93,8 @@ func run()->void:
 	w.flooded=false
 	check(net.dispatch(day,target,s.safety,s.careers).get("eta")==eta,"Reopen and reassign")
 	panel.advance(19)
+	var direct:=Response.new(w,c,s.production,s.survival,journal,day-1,2)
+	check(direct.resume_response(net.pending_snapshot(),day,target,19,s.safety,s.careers),"Direct checkpoint before JSON conversion")
 	var mid:=Response.new(w,c,s.production,s.survival,journal,day-1,2)
 	var raw:Dictionary=JSON.parse_string(JSON.stringify(net.pending_snapshot()))
 	check(mid.resume_response(raw,day,target,19,s.safety,s.careers) and mid.travel()==net.travel(),"Exact mid-road location rebuilt from integer checkpoint")
@@ -115,6 +119,13 @@ func run()->void:
 	var arrived:=net.travel()
 	check(arrived.get("step",{}).get("phase")=="arrived" and _state(s)==before,"Reached target before charging")
 	check(net.fire_queue(day)[0].status=="arrived","Queue shows arrival")
+	w.flooded=true
+	check(net.settle(day,"bucket_watch",target,s.safety,s.careers).is_empty() and net.travel().is_empty() and _state(s)==before,"Road lost after arrival releases slot without payment")
+	w.flooded=false
+	if net.travel().is_empty():
+		panel.bind(net,day,s.safety,s.careers)
+		panel._send.pressed.emit()
+		panel.advance(eta)
 	var water:int=s.production.available("rainwater")
 	check(s.production.reserve_inputs({"rainwater":water-s.survival.living_count()},"fixture:water-floor"),"Hold all but drinking water")
 	check(net.settle(day,"bucket_watch",target,s.safety,s.careers).is_empty() and net.snapshot().is_empty(),"Drinking reserve respected")
@@ -292,6 +303,15 @@ func recovery_trial(s,w,net,day:int,target:String)->void:
 	check(restored.restore(JSON.parse_string(JSON.stringify(log)),day) and restored.snapshot().entries.size()==log.entries.size(),"Household decisions survive journal restore")
 	var entries:Array=restored.entries.filter(func(row):return row.kind=="decision")
 	check(entries.size()==2 and entries[0].text.contains(tent_id) and entries[1].text.contains(target),"Only successful requests enter the decision record")
+	var plans:=0
+	for i in 35:
+		var plan:=place(s,"BLD-000001",749895+(i%7)*11,749900+floori(i/7.0)*11)
+		if plan.ok:plans+=1
+	check(plans>=30,"Dense district fixture")
+	var dense:=Response.new(w,c,s.production,s.survival,null,day-1,2)
+	w.burning=true
+	check(dense.survey(day).get("sites",{}).has(target),"Unfinished plans do not hide completed homes or freeze survey")
+	w.burning=false
 	ui.queue_free()
 	await process_frame
 	check(covered.counts.unassigned==0 and covered.counts.planned==0 and covered.counts.interim>0 and s.survival.living_count()==30,"Named displaced residents now have actual registrations")
