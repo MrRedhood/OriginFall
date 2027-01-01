@@ -6,6 +6,38 @@ const HUD=preload("res://game/scripts/world_hud_layout.gd")
 const Calendar=preload("res://game/scripts/settlement_calendar.gd")
 const LongDays:=Research.FALLBACK_YEARS*Research.DAYS_PER_YEAR
 
+func _mixed_receipts()->void:
+	var stock:=Production.new(catalog)
+	var idx:=Index.new()
+	check(stock.credit_external("hazelnut",10,"fixture:mixed"),"Finite mixed ledger")
+	for i in 4:
+		var key:="mixed:"+str(i)
+		check(stock.reserve_inputs({"hazelnut":i+1},key),"Mixed reservation "+key)
+		if i<2:
+			check(stock.consume_reservation(key) and idx.append(key,stock.reservation(key)),"Actual consumption "+key)
+		elif i==2:
+			check(stock.release_reservation(key),"Refund before checkpoint")
+		else:
+			check(not idx.append(key,stock.reservation(key)),"Unspent hold excluded")
+	var good:Dictionary=idx.snapshot()
+	var out:=Index.new()
+	for field in ["missing","released","held","bill","duplicate","unknown"]:
+		var bad:=good.duplicate(true)
+		match field:
+			"missing":
+				bad.entries.pop_back()
+				bad.bills.pop_back()
+			"released":bad.entries[1][0]="mixed:2"
+			"held":bad.entries[1][0]="mixed:3"
+			"bill":bad.bills[0].hazelnut+=1
+			"duplicate":bad.entries[1]=bad.entries[0].duplicate()
+			"unknown":bad.entries[1][0]="mixed:4"
+		check(not out.restore(bad,stock) and out.snapshot().entries.is_empty(),"Atomic refusal "+field)
+	check(out.restore(good,stock) and out.snapshot()==good and stock.audit().valid,"Retry after failure preserves stock and index")
+	var detached:Dictionary=out.lookup("mixed:0")
+	detached.requirements.hazelnut=8
+	check(out.lookup("mixed:0")==stock.reservation("mixed:0"),"Returned bill cannot mutate index")
+
 func _horizon()->void:
 	var w:=Ground.new()
 	var stock:=Production.new(catalog)
@@ -87,6 +119,7 @@ func run()->void:
 		var seconds:=0.0
 		for d in 365:seconds+=Calendar.day_seconds(d)/speed
 		check(is_equal_approx(seconds*speed,2160.0),"Twelve calendar months at "+str(speed))
+	_mixed_receipts()
 	_horizon()
 	print("ASTRA_SCALE_QA checks=",tested," failures=",failed)
 	quit(1 if failed else 0)

@@ -49,7 +49,7 @@
 +	return req
 --- /dev/null
 +++ b/world_generation/game/tests/verify_city_aromatic_process.gd
-@@ -0,0 +1,57 @@
+@@ -0,0 +1,67 @@
 +extends "res://game/tests/verify_city_sewer_connected_session.gd"
 +const Proc=preload("res://game/scripts/city_aromatic_process.gd")
 +
@@ -95,7 +95,17 @@
 +		last_receipt="production:"+job.job_id
 +		var held:Dictionary=s.production.reservation(last_receipt)
 +		if not need(held.status=="reserved" and held.requirements=={feed:10,"rainwater":2,"dry_firewood":2,"clay_pot":1},"Exact four-input hold"):print(held);quit(1);return
++		var pending:Dictionary=checkpoint() if i==0 else {}
++		var start_day:int=day
 +		if not need(step_with_ecology(day+1) and s.production.job(job.job_id).status=="completed" and s.production.available(oil)==before+2,"Completed paid batch"):print(s.production.job(job.job_id));quit(1);return
++		if i==0:
++			var completed:=checkpoint()
++			var resumed:Dictionary=s.load_snapshot(pending)
++			if not need(not resumed.is_empty(),"Pre-shift session restores"):quit(1);return
++			e=resumed.ecology
++			day=start_day
++			if not need(checkpoint()==pending and s.production.aromatic_space(id).held==1 and s.production.available(oil)==before,"Exact pending hold and no early oil"):quit(1);return
++			if not need(step_with_ecology(day+1) and checkpoint()==completed,"Uninterrupted and resumed days match including assignments and inventory"):quit(1);return
 +		var actual:Dictionary=s.careers.view().actual_shifts
 +		if not need({"role":"craftsman","station":job.job_id} in actual.values() and s.production.reservation(last_receipt).status=="consumed","Named paid shift and spent bill"):quit(1);return
 +	if not need(not batch(id,"basil_leaf").ok and s.production.aromatic_space(id).effluent==24 and s.production.audit().valid,"Storage bound and conservation"):quit(1);return

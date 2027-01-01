@@ -1,0 +1,79 @@
+--- a/world_generation/game/scripts/city_district_growth.gd
++++ b/world_generation/game/scripts/city_district_growth.gd
+@@ -20,6 +20,20 @@
+ 
+ static func _fail(reason:String)->Dictionary:return {"ok":false,"reason":reason}
+ 
++# Current conditions only. A bed plan is not evidence that a person was sheltered.
++static func progress(pop:Dictionary,staff:Dictionary)->Dictionary:
++	var n:=int(pop.population)
++	var sheltered:=int(pop.housing.sheltered)
++	var crafts:=int(staff.roles.craftsman.recorded)
++	var care:=int(staff.roles.care_worker.recorded)
++	var achieved:Array[String]=[]
++	if n>=30 and sheltered==n:achieved.append("Everyone sheltered")
++	if n>=30 and crafts>0:achieved.append("Working industry")
++	if n>=30 and care>0:achieved.append("Staffed care")
++	var label:="Day %d · %d/%d sheltered · %d craft shifts · %d care shifts"%[pop.day,sheltered,n,crafts,care]
++	if n<30:label+=" · %d more residents to reach 30"%(30-n)
++	return {"achieved":achieved,"summary":label,"sheltered":sheltered,"crafts":crafts,"care":care}
++
+ static func demand(s,day:int)->Dictionary:
+ 	if s==null or s.camp==null or s.research==null or s.survival==null or not s.synchronized(day) or s.extinct():return {}
+ 	var pop:Dictionary=s.survival.population_planning_report(day)
+@@ -32,13 +46,10 @@
+ 	var needed:=int(pop.population)*3
+ 	var food_gap:=maxi(0,needed-int(stock.food))
+ 	var water_gap:=maxi(0,needed-int(stock.water))
+-	var milestones:Array[String]=[]
+-	if pop.population>=30 and int(pop.housing.shortage)==0:milestones.append("Shelter for thirty")
+-	if pop.population>=30 and staff.roles.craftsman.recorded>0:milestones.append("Working industry")
+-	if pop.population>=30 and staff.roles.care_worker.recorded>0:milestones.append("Staffed care")
++	var current:=progress(pop,staff)
+ 	return {"population":pop.population,"family_gap":family_gap,"bed_gap":bed_gap,
+ 		"unfilled":vacant,"workers":mini(int(staff.unallocated_requests),maxi(0,int(staff.roles.builder.willing)-int(staff.roles.builder.requested))),
+-		"food_gap":food_gap,"water_gap":water_gap,"milestones":milestones,
++		"food_gap":food_gap,"water_gap":water_gap,"milestones":current.achieved,"progress":current,
+ 		"needs":{"residential":maxi(bed_gap,family_gap),"commercial":maxi(food_gap,water_gap),
+ 			"industrial":food_gap,"office":vacant,"municipal":water_gap}}
+ 
+--- a/world_generation/game/scripts/city_blueprint_panel.gd
++++ b/world_generation/game/scripts/city_blueprint_panel.gd
+@@ -474,6 +474,7 @@
+ 	var state:=Growth.demand(_bound_session,day)
+ 	if state.is_empty():_zone_status.text="Wait for a completed settlement day.";return
+ 	_zone_status.text="Shortages · %d beds · %d family slots · %d unfilled requests\nThree-day gaps · %d food · %d water"%[state.bed_gap,state.family_gap,state.unfilled,state.food_gap,state.water_gap]
++	_zone_status.text+="\n"+state.progress.summary
+ 	if not state.milestones.is_empty():_zone_status.text+="\n"+", ".join(state.milestones)
+ 	var plan:=Growth.review(_bound_session,_zone_owner(),_zone_selected,day)
+ 	if not plan.ok:_zone_status.text+="\n"+plan.reason;return
+--- a/world_generation/game/tests/verify_city_district_growth.gd
++++ b/world_generation/game/tests/verify_city_district_growth.gd
+@@ -54,6 +54,16 @@
+ 		check(not restored.restore(w,bad,day) and restored.district(2)==group,"Atomically reject malformed "+key)
+ 	check(restored.erase(2) and restored.district(1).ids==[1] and restored.district(3).ids==[3,4],"Deletion splits only affected district")
+ 	var state:=Growth.demand(s,day)
++	var people:={"day":day,"population":30,"housing":{"sheltered":29,"capacity":32}}
++	var shifts:={"roles":{"care_worker":{"recorded":0,"requested":4},"craftsman":{"recorded":0,"requested":3}}}
++	check(Growth.progress(people,shifts).achieved.is_empty(),"Vacant beds and requested shifts earn nothing")
++	people.housing.sheltered=30
++	shifts.roles.care_worker.recorded=1
++	shifts.roles.craftsman.recorded=2
++	check(Growth.progress(people,shifts).achieved==["Everyone sheltered","Working industry","Staffed care"],"Three current milestones")
++	people.population=29;people.housing.sheltered=29
++	check(Growth.progress(people,shifts).achieved.is_empty(),"Below thirty gives no stale claim")
++	check(state.progress.sheltered==s.survival.population_planning_report(day).housing.sheltered and Growth.demand(s,day+1).is_empty(),"Owner shelter evidence and stale-day refusal")
+ 	print("DISTRICT_NEEDS ",state)
+ 	check(state.population==30 and state.bed_gap==30 and state.workers>0 and state.food_gap==0 and state.water_gap==0,"Actual shortage and willing capacity")
+ 	check(s.production.reserve_inputs({"oak_branch":s.production.available("oak_branch")},"district-fixture:escrow"),"Initial branches held by existing inventory")
+@@ -85,7 +95,10 @@
+ 	panel.find_child("PlanningTabs",true,false).current_tab=2
+ 	await process_frame
+ 	panel.find_child("ZoneSelect",true,false).pressed.emit()
++	var points:Dictionary=s.research.snapshot()
++	var stock:Dictionary=s.production.snapshot()
+ 	panel.find_child("DistrictDemand",true,false).pressed.emit()
++	check(panel._zone_status.text.contains(state.progress.summary) and s.research.snapshot()==points and s.production.snapshot()==stock,"Visible day evidence grants no stock or research")
+ 	check(panel._growth==plan and not panel._grow.disabled and panel._grow.custom_minimum_size.y>=48,"Actual review controls present exact approved plan")
+ 	var initial:Dictionary=s.production.inventory_snapshot()
+ 	panel._grow.pressed.emit()

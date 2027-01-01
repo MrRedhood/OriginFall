@@ -2,11 +2,11 @@ Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
 
 PASS Actual catalog
 PASS Actual household solver repeatability 30
-AS_Q12_HOUSEHOLDS ids=30 sites=8 samples=31 p50_us=172 p95_us=334 max_us=462 static_bytes=145026368
+AS_Q12_HOUSEHOLDS ids=30 sites=8 samples=31 p50_us=147 p95_us=443 max_us=460 static_bytes=145283125
 PASS Actual household solver repeatability 130
-AS_Q12_HOUSEHOLDS ids=130 sites=33 samples=31 p50_us=1528 p95_us=9140 max_us=13734 static_bytes=145286940
+AS_Q12_HOUSEHOLDS ids=130 sites=33 samples=31 p50_us=710 p95_us=845 max_us=1316 static_bytes=145543697
 PASS Actual household solver repeatability 256
-AS_Q12_HOUSEHOLDS ids=256 sites=64 samples=31 p50_us=6785 p95_us=20970 max_us=64492 static_bytes=145650968
+AS_Q12_HOUSEHOLDS ids=256 sites=64 samples=31 p50_us=1610 p95_us=1957 max_us=2479 static_bytes=145907725
 PASS Twelve calendar months at 1.0
 PASS Twelve calendar months at 2.0
 PASS Twelve calendar months at 3.0
@@ -15,12 +15,29 @@ PASS Twelve calendar months at 5.0
 PASS Twelve calendar months at 8.0
 PASS Twelve calendar months at 30.0
 PASS Twelve calendar months at 120.0
+PASS Finite mixed ledger
+PASS Mixed reservation mixed:0
+PASS Actual consumption mixed:0
+PASS Mixed reservation mixed:1
+PASS Actual consumption mixed:1
+PASS Mixed reservation mixed:2
+PASS Refund before checkpoint
+PASS Mixed reservation mixed:3
+PASS Unspent hold excluded
+PASS Atomic refusal missing
+PASS Atomic refusal released
+PASS Atomic refusal held
+PASS Atomic refusal bill
+PASS Atomic refusal duplicate
+PASS Atomic refusal unknown
+PASS Retry after failure preserves stock and index
+PASS Returned bill cannot mutate index
 PASS valid construction catalog config
 PASS 35-year research checkpoint
 PASS No early technology at 249 years
 PASS Exact 250-year no-school clock and resumed replay
 PASS Unearned research rejected
-AS_Q04_RESEARCH 91250 days us=1502825 points=1
+AS_Q04_RESEARCH 91250 days us=553288 points=1
 PASS Explicit finite benchmark lot
 PASS Full ledger rejects without losing retained unit
 PASS Index prevents duplicate admission
@@ -28,9 +45,9 @@ PASS Unmodified production restore and exact stock at limit
 PASS Lossless compact index replay
 PASS Forged consumption hour fails
 PASS Truncated index fails
-AS_Q04_LEDGER count=99999 original_bytes=8042517 index_bytes=2542621 append_us=8284982 peak_static=777431548
+AS_Q04_LEDGER count=99999 original_bytes=8042517 index_bytes=2542621 append_us=4763886 peak_static=695924220
 AS_Q04_BOUND receipts_per_day=1 last_whole_day=99999
 AS_Q04_BOUND receipts_per_day=2 last_whole_day=49999
 AS_Q04_BOUND receipts_per_day=4 last_whole_day=24999
 AS_Q04_BOUND receipts_per_day=8 last_whole_day=12499
-ASTRA_SCALE_QA checks=24 failures=0
+ASTRA_SCALE_QA checks=41 failures=0

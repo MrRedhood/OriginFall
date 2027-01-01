@@ -12,7 +12,7 @@ git show HEAD:assets/runtime/buildings/priority/Priority_Utilities_007.glb > "$s
 mkdir -p "$stage/world_generation/game/astra"
 cp astra/{incidents,verification}/*.gd "$stage/world_generation/game/astra/"
 cd "$stage"
-for item in districts/district districts/traffic districts/suitability people/citizens people/services trade/orders incidents/owners utilities/diagnostics utilities/process; do
+for item in districts/district districts/traffic districts/suitability districts/milestones people/citizens people/services trade/orders incidents/owners utilities/diagnostics utilities/process; do
   echo "Checking $item"
   git apply --whitespace=error "$root/astra/$item.patch"
 done

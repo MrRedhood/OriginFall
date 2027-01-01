@@ -36,15 +36,17 @@ static func _same(v:Variant,n:int)->bool:
 func restore(raw:Variant,stock)->bool:
 	if not _rows.is_empty() or not raw is Dictionary or raw.size()!=3 or raw.get("version")!=1:return false
 	if not raw.get("entries") is Array or raw.entries.size()>LIMIT or not raw.get("bills") is Array or raw.bills.size()>raw.entries.size():return false
-	var all:Dictionary=stock.reservations_snapshot()
-	var expected:=0
-	for id in all:
-		if all[id].status=="consumed":expected+=1
-	if expected!=raw.entries.size():return false
+	# Inspect one detached receipt at a time. Keep the submitted order for
+	# round-tripping. Only the stock owner can prove consumption.
+	if stock==null or not stock.has_method("validation_reservation_ids") or not stock.has_method("reservation"):return false
 	var candidate=get_script().new()
 	for row in raw.entries:
 		if not row is Array or row.size()!=3 or not row[0] is String:return false
-		if not candidate.append(row[0],all.get(row[0],{})) or not _same(row[1],candidate._rows.back()[1]) or not _same(row[2],candidate._rows.back()[2]):return false
+		if not candidate.append(row[0],stock.reservation(row[0])) or not _same(row[1],candidate._rows.back()[1]) or not _same(row[2],candidate._rows.back()[2]):return false
+	# Candidate rows were unique and consumed. Missing IDs may only be
+	# unspent holds or releases. Do not duplicate the history to count them.
+	for id in stock.validation_reservation_ids():
+		if not candidate._by_id.has(id) and stock.reservation(id).status=="consumed":return false
 	if raw.bills.size()!=candidate._bills.size():return false
 	for i in raw.bills.size():
 		var bill:Dictionary=candidate._bills[i]

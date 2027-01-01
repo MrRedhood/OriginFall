@@ -158,3 +158,24 @@
 
 ### 2027-01-01 14:10 IST — Astra cloud — AS-Q05/Q08 host results and clean runner repeat
 - Python unittest 5/5 including changed pid, speed mismatch, rolling samples and PSS delta. No Android measurements. 18/18 original combined engine logs show failures=0. Shell reported unexpected EOF after suite output because the script changed mid-run while adding the compiler. Rerunning expanded 21-suite harness from an immutable copy after bash -n.
+
+### 2027-01-01 14:11 IST — Astra cloud — AS-Q04/Q07/Q12 — receipt restore allocation
+- Main 6d1a8f8 confirmed with zero tree difference. In astra/verification/receipt_index.gd and verify_scale.gd replace full reservations_snapshot copy with per-row lookup and final authoritative ID coverage pass. Measure isolated same-host peak, verify mixture of pending/released/consumed receipts, atomic retry and exact replay. No live limit or save changes.
+
+### 2027-01-01 14:11 IST — Astra cloud — AS-Q07 interrupted sealed batch
+- Extend only the staged process test. Take a full normalized checkpoint with a real unresolved hold, settle a day, restore the pre-shift checkpoint, and compare complete replay. Both compiler hashes passed in the expanded run.
+
+### 2027-01-01 14:12 IST — Astra cloud — AS-Q04/Q07/Q12 receipt replay results
+- verify_scale passed 41/41 on 99,999 consumed receipts plus one external credit. Peak Godot static 695,924,220 bytes compared with prior 777,431,548, old 8,042,517 JSON bytes and 2,542,621 compact unchanged. Run same expanded harness with prior index in sibling scratch for an identical workload comparison. This remains a rebuildable host-only index.
+
+### 2027-01-01 14:12 IST — Astra cloud — AS-C10 district progress display and AS-Q04 comparison
+- Same 41 checks using previous index, 777,687,372 static peak versus 695,924,220 new, 81,763,152 fewer host bytes. Interrupted process fixture passed 98/98 including full post-replay equality. AS-C10 in astra/districts/milestones.patch after traffic and suitability. Distinguish actual sheltered residents from bed capacity and show day-specific recorded service and craft shifts, with no rewards or second saved progress owner.
+
+### 2027-01-01 14:13 IST — Astra cloud — AS-C10 display test and patch sequence
+- verify_city_district_growth passed 68/68 with progress rendered in the 640×320 panel, empty jobs and unoccupied beds excluded, unchanged stock and research after review. Add milestones.patch after suitability, verify fresh stack matches tested sources and repeat zoning and blueprint controls. Preparing per-ID acceptance map in astra/README.md.
+
+### 2027-01-01 14:14 IST — Astra cloud — AS-Q06 district UI manual staging correction
+- Fresh application of all ten patches produced byte-identical sources to tested scratch. 58 task IDs matched checklist exactly. Extra zoning panel launch in manual staging lacked .import sidecars for preview_icon.svg and terrain_detail.png. Restore matching Godot import sidecars from same base and rerun isolated. Combined runner performs actual import and zoning passed there.
+
+### 2027-01-01 14:14 IST — Astra cloud — AS-C10/Q04/Q06/Q07/Q08 — final checkpoint
+- Pinned Godot 4.8 clean immutable combined.sh at 6d1a8f8, ASTRA_JOBS=4, exit 0, 21 distinct suites, compiler 17,445 twice including regeneration. Subsequent isolated changes verified individually on matching patch stack. District growth 68/68, scale 41/41, process 98/98, zoning panel 16/16 after import correction, blueprint planning 1,199/1,199, commute 46/46 with 43 late out of 256 stress walkers. 5/5 Python diagnostics tests. No physical or CI claims. All 58 IDs mapped in astra/README.md. Next review the six-minute walking limit, service bills and vessel balance, plus official manifest regeneration with Dot. Only U01 and U03 currently checked in the source list.

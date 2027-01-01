@@ -13,6 +13,7 @@ git apply "$root/astra/districts/district.patch"
 git apply --check "$root/astra/districts/traffic.patch"
 git apply "$root/astra/districts/traffic.patch"
 git apply "$root/astra/districts/suitability.patch"
+git apply "$root/astra/districts/milestones.patch"
 cd world_generation
 fresh_profile(){
   export HOME="$work/$1" XDG_CONFIG_HOME="$work/$1/config" XDG_CACHE_HOME="$work/$1/cache" XDG_DATA_HOME="$work/$1/data"
