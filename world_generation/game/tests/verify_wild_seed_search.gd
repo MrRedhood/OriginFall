@@ -142,7 +142,7 @@ func run()->void:
 						var state:Dictionary=presenter.get_entity_visual_state(shot.id)
 						if detail=="far":
 							var target:=extra+("_R2" if number in [24,25,27,50] else "_R2_mobile_v1")
-								ck(state.get("mesh_name")==target and state.get("batched",false) and state.get("far_tier")=="R2","Exact managed R2 static far role "+extra)
+							ck(state.get("mesh_name")==target and state.get("batched",false) and state.get("far_tier")=="R2","Exact managed R2 static far role "+extra)
 						else:
 							ck(state.get("mesh_name")==extra+"_R1" and state.get("near",false) and state.get("low_poly",false),"Preserved managed R1 animated role "+extra)
 					presenter.remove_entity(shot.id)

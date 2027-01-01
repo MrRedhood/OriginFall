@@ -5,6 +5,7 @@ extends RefCounted
 ## this backend, never mutates a second simultaneous inventory.
 const Catalog=preload("res://production_catalog.gd")
 const SeedEfficiency=preload("res://game/scripts/city_seed_efficiency.gd")
+const Aromatic=preload("res://game/scripts/city_aromatic_process.gd")
 const SCHEMA:=1
 const API_VERSION:=1
 const MAX_STOCK:=1000000000
@@ -478,6 +479,9 @@ func quote(recipe_id:String,workstation:String,techs:Array,era:String,workers:in
 	if not missing.is_empty():reasons.append("Insufficient resources")
 	return {"ready":reasons.is_empty(),"reasons":reasons,"missing":missing,"recipe":r}
 
+func aromatic_space(site:String)->Dictionary:
+	return Aromatic.occupancy(_jobs,site)
+
 func start(recipe_id:String,job_id:String,workstation:String,techs:Array,workers:int=1,era:String="Stone Age",station_instance:String="")->bool:
 	if not _ready():return _fail("Invalid catalog or unfinished simulation hour")
 	if not _id_ok(job_id) or job_id.length()>140 or _jobs.has(job_id) or _jobs.size()>=MAX_JOBS or _active.size()>=MAX_ACTIVE:return _fail("Duplicate or invalid job ID or job cap")
@@ -487,7 +491,8 @@ func start(recipe_id:String,job_id:String,workstation:String,techs:Array,workers
 	if not _id_ok(instance):return _fail("Invalid workstation instance")
 	var r:Dictionary=q.recipe
 	var receipt_id:="production:"+job_id
-	if not _reserve(r.inputs,receipt_id):return false
+	if Aromatic.applies(r,job_id,instance) and aromatic_space(instance).free<=0:return _fail("Sealed process storage full")
+	if not _reserve(Aromatic.bill(r,job_id,instance),receipt_id):return false
 	_jobs[job_id]={"id":job_id,"recipe_id":recipe_id,"station_type":workstation,"station_instance":instance,"workers":workers,"status":"running","elapsed_hours":0,"labor_done":0,"reservation_id":receipt_id,"started_at":clock,"completed_at":-1,"era":era,"technology":r.tech}
 	_index_workshop_job(job_id)
 	_active.insert(_active.bsearch(job_id),job_id);_station_locks[instance]=job_id
@@ -503,6 +508,7 @@ func set_workers(job_id:String,workers:int)->bool:
 func cancel(job_id:String)->bool:
 	if not _ready() or not _jobs.has(job_id) or _jobs[job_id].status not in ["running","blocked_output"]:return _fail("Job unavailable")
 	var j:Dictionary=_jobs[job_id]
+	if Aromatic.applies(recipe(j.recipe_id),job_id,j.station_instance) and int(j.elapsed_hours)>0:return _fail("This heated batch must finish before its vessel is sealed")
 	if not _release(j.reservation_id):return false
 	j.status="cancelled";j.completed_at=clock
 	_active.erase(job_id);_station_locks.erase(j.station_instance)
@@ -535,6 +541,7 @@ func set_electric_workday(day:int,id:String)->bool:
 func _work(id:String,at:int)->void:
 	var j:Dictionary=_jobs[id];var r:=recipe(j.recipe_id)
 	var workers:=int(j.workers)
+	if j.station_type==Aromatic.STATION and id.begins_with("BUILDJOB-") and ceili(float(at)/24.0)!=_named_workday:workers=0
 	if ceili(float(at)/24.0)==_named_workday:workers=mini(workers,int(_named_worker_caps.get(id,0)))
 	if _electricity_gate and j.station_type=="BLD-000139" and id.begins_with("BUILDJOB-") and (ceili(float(at)/24.0)!=_electric_workday or id!=_electric_job):
 		# A previously fully processed blocked-output job may release its own
@@ -628,6 +635,7 @@ func restore(s:Dictionary)->bool:
 	for resource_id in s.inventory:
 		if not catalog.save_resource_allowed(s.catalog_digest,resource_id):return _fail("Stock absent from saved catalog")
 	var expected:Dictionary={};var held:Dictionary={};var active:Array[String]=[];var locks:Dictionary={};var used_job_receipts:Dictionary={}
+	var vessels:Dictionary={}
 	for id in s.external:
 		var e=s.external[id]
 		if not id is String or not _id_ok(id) or id.begins_with("production:") or s.reservations.has(id) or not e is Dictionary:return _fail("Invalid external receipt")
@@ -658,7 +666,12 @@ func restore(s:Dictionary)->bool:
 		if j.get("reservation_id")!=receipt_id or not s.reservations.has(receipt_id) or used_job_receipts.has(receipt_id):return _fail("Missing job reservation")
 		used_job_receipts[receipt_id]=true
 		var receipt:Dictionary=s.reservations[receipt_id]
-		if _normalized(receipt.requirements)!=_normalized(r.inputs) or int(receipt.hour)!=int(j.started_at):return _fail("Mismatched recipe escrow")
+		if Aromatic.applies(r,id,j.station_instance):
+			if j.status=="cancelled" and int(j.elapsed_hours)>0:return _fail("Heated batch cancellation")
+			if j.status!="cancelled":
+				vessels[j.station_instance]=int(vessels.get(j.station_instance,0))+1
+				if vessels[j.station_instance]>Aromatic.MAX_VESSELS:return _fail("Sealed vessel capacity")
+		if _normalized(receipt.requirements)!=_normalized(Aromatic.bill(r,id,j.station_instance)) or int(receipt.hour)!=int(j.started_at):return _fail("Mismatched recipe escrow")
 		if j.status in ["running","blocked_output"]:
 			if receipt.status!="reserved" or j.completed_at!=-1 or locks.has(j.station_instance):return _fail("Invalid active job escrow or lock")
 			if j.status=="blocked_output" and (j.elapsed_hours!=r.min_hours or j.labor_done!=r.labor_hours):return _fail("Invalid blocked production")

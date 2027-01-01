@@ -398,6 +398,9 @@ func related_blueprint_id(asset_id:String,authority)->String:
 	if asset_id not in [Census.VISUAL,Grain.VISUAL,Reserve.VISUAL,Glass.VISUAL,Segmented.VISUAL,SeedBank.VISUAL,WoodTool.VISUAL,WoodTub.VISUAL,Cobbler.VISUAL,StarterMarket.VISUAL,MetalWorks.PIT_VISUAL,MetalWorks.BLOOM_VISUAL] or not is_instance_valid(authority) or authority!=construction_catalog:return ""
 	if not authority.has_method("tile_placement_enabled") or not authority.tile_placement_enabled() or not authority.has_method("definition") or not authority.has_method("research_family"):return ""
 	var old:Dictionary=authority.definition(asset_id)
+	# Activated historical manual-workshop plans own their current blueprint.
+	# Never resurrect the old reference-only shortcut for these exact plans.
+	if ManualWorkshops.matches(old):return ""
 	# These three owners are admitted in either active content tier. Require
 	# exact original reference, exact canonical paid plan, and current gate.
 	if asset_id in [StarterMarket.VISUAL,MetalWorks.PIT_VISUAL,MetalWorks.BLOOM_VISUAL]:

@@ -3,6 +3,7 @@ extends RefCounted
 ## a real source mechanism from a reachable source, an owned resource, or a
 ## currently permitted production job. This module never discovers, credits,
 ## reserves, grows, spawns, or transports anything.
+const Aromatic=preload("res://game/scripts/city_aromatic_process.gd")
 const MaterialTrade=preload("res://game/scripts/city_player_material_trade.gd")
 const Managed=preload("res://game/scripts/managed_livestock.gd")
 const Playability=preload("res://game/scripts/city_playability.gd")
@@ -199,7 +200,7 @@ func _ensure_witness(construction,context:Dictionary)->bool:
 			if not _witness_available.has(id) and inputs[id].any(func(input):return _witness_available.has(input)):
 				_witness_available[id]=true;changed=true
 		for q in recipes:
-			if not _witness_executable.has(q.id) or not q.inputs.keys().all(func(input):return _witness_available.has(input)):continue
+			if not _witness_executable.has(q.id) or not Aromatic.ingredients(q).keys().all(func(input):return _witness_available.has(input)):continue
 			for output in q.outputs:
 				if not _witness_available.has(output):_witness_available[output]=true;changed=true
 	_witness_key=key;_witness_rebuilds+=1
@@ -215,7 +216,7 @@ func recipe_source_chain(recipe_id:String,construction=null,context:Dictionary={
 	if not _ensure_witness(construction,context):
 		return {"input_chain_witness":null,"executable":null,"unresolved_input_ids":[],"source_chain_scope":WITNESS_SCOPE}
 	var missing:Array=[]
-	for id in recipe.inputs:
+	for id in Aromatic.ingredients(recipe):
 		if not _witness_available.has(id):missing.append(id)
 	missing.sort()
 	return {"input_chain_witness":missing.is_empty(),"executable":_witness_executable.has(recipe_id),"unresolved_input_ids":missing,"source_chain_scope":WITNESS_SCOPE}

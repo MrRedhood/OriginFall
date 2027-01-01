@@ -51,6 +51,7 @@ const V1PaidAliases=preload("res://game/scripts/city_v1_paid_alias_catalog.gd")
 const StarterMarket=preload("res://game/scripts/city_starter_market.gd")
 const SnackCatalog=preload("res://game/scripts/city_snack_market_catalog.gd")
 const Power=preload("res://game/scripts/city_commissioned_power.gd")
+const Aromatic=preload("res://game/scripts/city_aromatic_process.gd")
 const PaidKiln=preload("res://game/scripts/city_paid_kiln.gd")
 const Winnowing=preload("res://game/scripts/city_winnowing_yard.gd")
 const Tailor=preload("res://game/scripts/city_tailor_workshop.gd")
@@ -2516,7 +2517,10 @@ func restore(data:Dictionary)->bool:
 				if not blockers.is_empty() and not PaidKiln.accepts(_defs[records[inst].definition_id],_stock.catalog.recipe(str(job.get("recipe_id",""))),tile_placement_enabled()):
 					var utility=_water_provider()
 					var power=_power_provider()
-					if Power.accepts(_defs[records[inst].definition_id],_stock.catalog.recipe(str(job.get("recipe_id",""))),tile_placement_enabled()):
+					if Aromatic.accepts(_defs[records[inst].definition_id],_stock.catalog.recipe(str(job.recipe_id)),tile_placement_enabled()):
+						var built:Dictionary=_stock.reservation(_stage_receipt(inst,_defs[Aromatic.STATION].stages.size()-1))
+						if built.get("status")!="consumed" or int(built.hour)>int(job.started_at):return false
+					elif Power.accepts(_defs[records[inst].definition_id],_stock.catalog.recipe(str(job.get("recipe_id",""))),tile_placement_enabled()):
 						if power==null or not power.can_restore_job(job):return false
 					elif utility==null or records[inst].definition_id!="BLD-000100" or blockers!=["Process water and cloth washing are not yet simulated"] or not utility.can_restore_felt(job):return false
 			if str(job.get("status","")) in ["running","blocked_output"]:used_crew+=int(job.get("workers",0))
@@ -2809,7 +2813,10 @@ func recipe_quote(instance_id:String,recipe_id:String,techs:Array,era:String,wor
 	var commissioned:=Power.accepts(_defs[_records[instance_id].definition_id],_stock.catalog.recipe(recipe_id),tile_placement_enabled())
 	if commissioned and (power==null or not power.recipe_allowed(instance_id)):
 		return {"ready":false,"reasons":["Electricity unavailable: commission the exact paid solar feeder and electric motor first."],"missing":{}}
-	if not operational_blockers.is_empty() and not commissioned and not PaidKiln.accepts(_defs[_records[instance_id].definition_id],_stock.catalog.recipe(recipe_id),tile_placement_enabled()):
+	var aromatic:=Aromatic.accepts(_defs[_records[instance_id].definition_id],_stock.catalog.recipe(recipe_id),tile_placement_enabled())
+	if aromatic and (not research_active() or "research."+research_family(Aromatic.STATION) not in techs):
+		return {"ready":false,"reasons":["Research the extraction workshop first"],"missing":{}}
+	if not operational_blockers.is_empty() and not commissioned and not aromatic and not PaidKiln.accepts(_defs[_records[instance_id].definition_id],_stock.catalog.recipe(recipe_id),tile_placement_enabled()):
 		var utility=_water_provider()
 		if utility==null or not utility.exact_felt_type(instance_id,recipe_id,operational_blockers):return {"ready":false,"reasons":operational_blockers.duplicate(),"missing":{}}
 		service=utility.quote_felt(instance_id)
@@ -2817,6 +2824,16 @@ func recipe_quote(instance_id:String,recipe_id:String,techs:Array,era:String,wor
 	if workers<1 or workers+_sum_crew()>_crew_total:return {"ready":false,"reasons":["Insufficient assigned manual workforce"],"missing":{}}
 	if not _stock.has_method("quote"):return {"ready":false,"reasons":["Production engine unavailable"],"missing":{}}
 	var result:Dictionary=_stock.quote(recipe_id,Industry.station(str(_records[instance_id].definition_id)),techs,era,workers,instance_id)
+	if aromatic:
+		var space:Dictionary=_stock.aromatic_space(instance_id)
+		result["process_storage"]=space
+		result["process_supplies"]=Aromatic.SUPPLIES.duplicate()
+		if int(space.free)<=0:result.reasons.append("Sealed process storage full")
+		for key in Aromatic.SUPPLIES:
+			var need:=int(Aromatic.SUPPLIES[key])-int(_stock.available(key))
+			if need>0:result.missing[key]=need
+		if not result.missing.is_empty():result.reasons.append("Requires feedstock, two rainwater, two dry firewood and a clay pot")
+		result.ready=result.reasons.is_empty()
 	if not service.is_empty():result["water_service"]=service
 	if commissioned:result["power_service"]="Commissioned full duty only; weather or absent willing workers may pause this job. No guaranteed next-day output."
 	return result

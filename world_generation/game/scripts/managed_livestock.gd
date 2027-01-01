@@ -588,11 +588,20 @@ func view(record:Dictionary,life)->Dictionary:
 	var id:String=record.id
 	var p:Dictionary=pens.get(id,{})
 	var species:Dictionary={}
+	# Display an observed adult-sex census for planning capture requests.
+	# This is not a conception promise: existing eligibility checks still
+	# require wellbeing, local partners, capacity, gestation and cooldown.
+	var adult_sex_mix:Dictionary={}
 	var adults:=0;var juveniles:=0;var pregnancies:=0;var hungry:=0;var thirsty:=0;var weak:=0
 	for animal in members.get(id,{}):
 		var a:Dictionary=life.entities.get(animal,{})
 		if a.is_empty() or not a.alive:continue
 		species[a.species_key]=int(species.get(a.species_key,0))+1
+		if str(a.lifecycle.get("mode","")) in ["live_birth","egg_incubation","male_brood"]:
+			if not adult_sex_mix.has(a.species_key):
+				adult_sex_mix[a.species_key]={"male":0,"female":0}
+			if a.life_stage=="adult" and str(a.get("sex","")) in ["male","female"]:
+				adult_sex_mix[a.species_key][a.sex]+=1
 		if a.life_stage=="juvenile":juveniles+=1
 		else:adults+=1
 		if not a.lifecycle.gestation.is_empty() or not a.lifecycle.pending_birth.is_empty():pregnancies+=1
@@ -613,7 +622,7 @@ func view(record:Dictionary,life)->Dictionary:
 	for resource in p.get("collection_limits",{}):
 		if not collection_resources.has(resource):collection_resources.append(resource)
 	collection_resources.sort()
-	return {"animals":count(id),"capacity":physical_capacity,"species":species,"forage":int(p.get("forage",0)),"forage_capacity":int(record.plot_width)*int(record.plot_depth)/2,"food":food,"food_need":food_need,"water":water,"water_need":water_need,"food_left":food_left,"water_left":water_left,"keepers":p.get("keepers",[]).size(),"outputs":p.get("outputs",{}).duplicate(),"day":last_day,"history_limit":history.size()>=MAX_HISTORY,"blocked":last_error,"adults":adults,"juveniles":juveniles,"pregnancies":pregnancies,"hungry":hungry,"thirsty":thirsty,"weak":weak,"breeding_target":target,"breeding_target_reached":count(id)>=target,"supply_priority":supply_priority(id),"welfare_triage":welfare_triage(id),"protect_staples":protect_staples(id),"preferred_keeper":preferred_keeper(id),"care_target":care_target(id),"collection_resources":collection_resources,"collection_limits":p.get("collection_limits",{}).duplicate(),"keeper_ids":p.get("keepers",[]).duplicate(),"last_supply":history.get(_key(id,last_day),{}).get("inputs",{}).duplicate(),"policy_editable":initialized and record.get("status")=="complete" and _whole(record.get("condition"),Plots.OPERATIONAL_MIN_CONDITION,10000)}
+	return {"animals":count(id),"capacity":physical_capacity,"species":species,"adult_sex_mix":adult_sex_mix,"forage":int(p.get("forage",0)),"forage_capacity":int(record.plot_width)*int(record.plot_depth)/2,"food":food,"food_need":food_need,"water":water,"water_need":water_need,"food_left":food_left,"water_left":water_left,"keepers":p.get("keepers",[]).size(),"outputs":p.get("outputs",{}).duplicate(),"day":last_day,"history_limit":history.size()>=MAX_HISTORY,"blocked":last_error,"adults":adults,"juveniles":juveniles,"pregnancies":pregnancies,"hungry":hungry,"thirsty":thirsty,"weak":weak,"breeding_target":target,"breeding_target_reached":count(id)>=target,"supply_priority":supply_priority(id),"welfare_triage":welfare_triage(id),"protect_staples":protect_staples(id),"preferred_keeper":preferred_keeper(id),"care_target":care_target(id),"collection_resources":collection_resources,"collection_limits":p.get("collection_limits",{}).duplicate(),"keeper_ids":p.get("keepers",[]).duplicate(),"last_supply":history.get(_key(id,last_day),{}).get("inputs",{}).duplicate(),"policy_editable":initialized and record.get("status")=="complete" and _whole(record.get("condition"),Plots.OPERATIONAL_MIN_CONDITION,10000)}
 
 func snapshot()->Dictionary:
 	if pens.is_empty():return {}

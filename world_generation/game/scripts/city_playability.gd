@@ -8,6 +8,7 @@ const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.
 const SeedEfficiency=preload("res://game/scripts/city_seed_efficiency.gd")
 const REFERENCE:="reference_only"
 const Power=preload("res://game/scripts/city_commissioned_power.gd")
+const Aromatic=preload("res://game/scripts/city_aromatic_process.gd")
 const PaidKiln=preload("res://game/scripts/city_paid_kiln.gd")
 const MaterialTrade=preload("res://game/scripts/city_player_material_trade.gd")
 const NoticeBoard=preload("res://game/scripts/city_public_notice_board.gd")
@@ -74,7 +75,7 @@ static func executable_recipes(d:Dictionary,catalog,owner)->Array[String]:
 	if Cobbler.has(id) and (not Cobbler.matches(d) or owner==null or not owner.has_method("tile_placement_enabled") or not owner.tile_placement_enabled()):return out
 	var blockers:Array=d.get("operation_blockers",[])
 	for recipe in Industry.recipes(id,catalog):
-		if blockers.is_empty() or Power.accepts(d,recipe,owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled()) or PaidKiln.accepts(d,recipe,owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled()) or (id==Water.FELT_TYPE and str(recipe.id)==Water.FELT_RECIPE and blockers==[Water.FELT_BLOCKER] and owner!=null and owner.has_method("local_water_view")):
+		if blockers.is_empty() or Aromatic.accepts(d,recipe,owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled()) or Power.accepts(d,recipe,owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled()) or PaidKiln.accepts(d,recipe,owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled()) or (id==Water.FELT_TYPE and str(recipe.id)==Water.FELT_RECIPE and blockers==[Water.FELT_BLOCKER] and owner!=null and owner.has_method("local_water_view")):
 			out.append(str(recipe.id))
 	return out
 

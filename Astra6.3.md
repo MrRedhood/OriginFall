@@ -13,6 +13,10 @@
 
 No duplicate work. Astra owns the implementation of its listed tasks, not Antigravity's asset or natural-world tasks. Dot will claim needed shared files and integrate accepted work from both; do not duplicate Dot's current shared UI or reserved canonical material-acceptance work. If Antigravity already provides an asset/biome/model, use its exact ID and validated provenance rather than regenerating it. If a dependency needs the other agent, log the precise interface/required file and continue independent work. Do not wait indefinitely or take over its task without Dot assigning a new owner.
 
+## 2027-01-01 evening — reviewed handovers and scope correction
+
+✅ Independent review of eight commits is documented in [the evening ledger](docs/production/agent_review_evening_20270101.md). Staged incident/dispatch 303/303; process-only fixture 98/98; paired Android parser 5/5. This does not complete the parent incident/traffic/utility/Android tasks. Before integration, fix normal session save ownership and trusted calendar/replay for incident-watch reservations, natural event generation, and long-game retention. Connect supply/carrier order modules to real player/worker authority before claiming live. The 1,475 support benches do not qualify as full building roles; do not resubmit blanket promotions. Match each proposed site to an actual primary owner, sources, paid inputs, research and save. Coordinate BLD-000117 overlap. Keep exact task statuses and handover current.
+
 ## 2. Required workflow on Astra's cloud computer
 
 1. Read this file, [Astra6.3-handover.md](Astra6.3-handover.md), [Antigravity.md](Antigravity.md), [Antigravity-handover.md](Antigravity-handover.md), current main, `docs/production/continuity_and_acceptance.md`, `docs/production/material_zoning_utility_sprint_20261231.md` and latest actual tests first. Verify current tree, source identity, existing feature status, no active file overlap.

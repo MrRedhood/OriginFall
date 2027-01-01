@@ -1,6 +1,6 @@
 extends "res://game/tests/verify_tailor_workshop_session.gd"
 ## Real independent city: exact historic eligible shells, paid research,
-## complete named-worker construction, all 23 exact recipe station jobs and
+## complete named-worker construction, all exact recipe station jobs and
 ## full producer ledger replay. No fake stock/output or automatic machinery.
 const Variants=preload("res://game/scripts/city_manual_workshop_variants.gd")
 func ensure_method(tech:String)->bool:
@@ -84,7 +84,7 @@ func run()->void:
   if not need(not inst.is_empty(),"Actual paid site placement "+id):quit(1);return
   physicals[id]=inst;i+=1
   check(not s.construction.recipe_quote(inst,Variants.recipe_ids(id)[0],s.current_techs(),s.current_era(),1).ready,"Unfinished shell has no operation "+id)
- if not need(step_with_ecology(175) and physicals.values().all(func(id):return s.construction.is_operational(id) and paid(id)),"Eleven actual paid named-worker completed sites"):quit(1);return
+ if not need(step_with_ecology(175) and physicals.values().all(func(id):return s.construction.is_operational(id) and paid(id)),"All actual paid named-worker completed sites"):quit(1);return
  for id in ids:
   var inst:String=physicals[id]
   check(s.construction.workstations().any(func(row):return row.id==inst and row.definition_id==Variants.station(id) and row.visual_definition_id==id and row.recipe_ids==Variants.recipe_ids(id)),"Exact physical paid station in actual owner projection "+id)

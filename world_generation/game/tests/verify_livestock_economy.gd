@@ -187,6 +187,7 @@ func _full_save_fixture(w,position:Dictionary,source:Dictionary)->void:
 	check(panel.bind(owner,p,func():return session.context(b.lat,b.lon),func(cmd):return session.command(cmd,target)) and panel.select_building_instance(b.id),"Actual workshop bound to livestock session")
 	panel._switch_tab(1);panel.set_mobile_touch_style(120,32)
 	for n in range(5):await process_frame
+	check(panel._work_label.text.contains("Adult males/females:") and panel._work_label.text.contains("(missing adult)"),"Actual single captured animal shows missing opposite-sex adult without promising conception")
 	check(panel._livestock_breeding_box.is_visible_in_tree() and panel._livestock_target.max_value==physical_capacity and panel._livestock_target.value==physical_capacity,"Actual breeding controls visible with real capacity")
 	panel._livestock_target.value=0
 	panel.refresh()

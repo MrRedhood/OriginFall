@@ -117,6 +117,8 @@ run crop-rotation 360 'CROP_ROTATION_QA' --script res://game/tests/verify_crop_r
 run crop-auto-sow-session 360 'CROP_AUTO_SOW_SESSION_QA' --script res://game/tests/verify_crop_auto_sow_session.gd
 run crop-auto-harvest-session 180 'CROP_AUTO_HARVEST_SESSION_QA' --script res://game/tests/verify_crop_auto_harvest_session.gd
 run livestock-economy 360 'LIVESTOCK_ECONOMY_QA' --script res://game/tests/verify_livestock_economy.gd
+run livestock-adult-sex-mix 90 'W08_ADULT_SEX_MIX' --script res://game/tests/verify_w08_adult_sex_mix.gd
+run city-aromatic-process 600 'ASTRA_PROCESS_QA' --script res://game/tests/verify_city_aromatic_process.gd
 run city-blueprint-session 240 'CITY_BLUEPRINT_SESSION_QA' --script res://game/tests/verify_city_blueprint_session.gd
 run city-density-redevelopment 360 'CITY_DENSITY_REDEVELOPMENT_QA' --script res://game/tests/verify_city_density_redevelopment.gd
 run city-tax-decision 360 'CITY_TAX_DECISION_QA' --script res://game/tests/verify_city_tax_decision.gd

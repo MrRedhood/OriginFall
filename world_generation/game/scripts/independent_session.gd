@@ -86,6 +86,7 @@ const ERA:="Stone Age"
 const TECHS=["stone_tools","wood.basic","wood.drying","stone.cut","stone.aggregate","fiber.prepare","fiber.rope","food.hearth"]
 const Tiles=preload("res://game/scripts/construction_tiles.gd")
 const Plots=preload("res://game/scripts/livestock_plot_catalog.gd")
+const Aromatic=preload("res://game/scripts/city_aromatic_process.gd")
 const Research=preload("res://game/scripts/settlement_research.gd")
 var research
 const Camp=preload("res://game/scripts/settler_camp.gd")
@@ -2591,6 +2592,12 @@ func _restore_validated(data:Dictionary)->Dictionary:
 					var shell:Dictionary=next_construction.get_instance(str(job.station_instance))
 					if not Tailor.has(str(shell.get("definition_id",""))):continue
 					if next_construction.research_family(Tailor.ID)!=Tailor.GATE or not next_research.purchased.has(Tailor.GATE) or int(next_research.purchased[Tailor.GATE])>int(shell.created_day) or "research."+Tailor.GATE not in shell.accepted_techs or Tailor.TECH not in next_research.techs() or int(next_research.purchased[Tailor.GATE])*24>int(job.started_at):return {}
+		if next_camp!=null:
+			for feed in Aromatic.FEEDS:
+				for jid in next_stock.validation_job_ids_matching("BUILDJOB-",Aromatic.STATION,"aroma_"+feed):
+					var batch:Dictionary=next_stock.validation_job(jid)
+					var gate_id:String=next_construction.research_family(Aromatic.STATION)
+					if not next_research.purchased.has(gate_id) or int(next_research.purchased[gate_id])*24>int(batch.started_at) or not Aromatic.gate_at(next_research,int(batch.started_at)):return {}
 		# Existing pre-activation yard shells may have no jobs at all.
 		# Only an actual new yard job must have its original family bought
 		# no later than dispatch, even if other workshops share the recipe.

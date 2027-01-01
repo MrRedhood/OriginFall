@@ -1,4 +1,5 @@
 extends VBoxContainer
+const Aromatic=preload("res://game/scripts/city_aromatic_process.gd")
 ## Presentation-only edit of a manually selected station/recipe/stock target.
 const UITheme=preload("res://game/ui/workbench_theme.gd")
 var output:OptionButton
@@ -52,7 +53,7 @@ func update_selection(context:Dictionary,station:String,recipe:Dictionary,stock,
 			output.add_item(str(stock.resource(id).get("name",id)));output.set_item_metadata(output.item_count-1,id)
 			if _rule.get("output")==id:output.select(output.item_count-1)
 		retain_input.clear();retain_input.add_item("No input reserve");retain_input.set_item_metadata(0,"");retain_input.select(0)
-		var inputs:Array=recipe.get("inputs",{}).keys();inputs.sort()
+		var inputs:Array=Aromatic.ingredients(recipe).keys() if recipe.has("inputs") else [];inputs.sort()
 		for id in inputs:
 			retain_input.add_item("Keep "+str(stock.resource(id).get("name",id)))
 			retain_input.set_item_metadata(retain_input.item_count-1,id)

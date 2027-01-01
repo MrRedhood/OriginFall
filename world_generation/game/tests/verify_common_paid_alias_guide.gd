@@ -11,7 +11,8 @@ const Classifier=preload("res://game/scripts/city_playability.gd")
 const Market=preload("res://game/scripts/city_starter_market.gd")
 const Metals=preload("res://game/scripts/city_commissioned_metal_stock.gd")
 const Geo=preload("res://game/scripts/physical_screen_geometry.gd")
-const LINKS:=[[Market.VISUAL,Market.ID,""],[Metals.PIT_VISUAL,Metals.PIT,"family_1_energy"],[Metals.BLOOM_VISUAL,Metals.BLOOM,"family_4_industry"]]
+const Variants=preload("res://game/scripts/city_manual_workshop_variants.gd")
+const LINKS:=[[Market.VISUAL,Market.ID,""],[Metals.BLOOM_VISUAL,Metals.BLOOM,"family_4_industry"]]
 var checks:=0
 var failures:=0
 func ck(ok:bool,label:String)->bool:
@@ -74,7 +75,25 @@ func _tier(tier:String)->void:
 		if not gate.is_empty():ck(desk._place.disabled,"Normal research/era still locks site "+target)
 		else:ck(not s.context(pos[0],pos[1]).research_gates.has(target),"No invented market gate")
 		desk.hide()
-	ck(requests==[Market.ID,Metals.PIT,Metals.BLOOM],"Only exact three paid plan requests "+tier)
+	# The historical charcoal pit exterior is now an exact paid Industrial
+	# manual workshop. Keep the Neolithic commissioned alternative separate.
+	var charcoal:=profiles.inspect(Metals.PIT_VISUAL)
+	var charcoal_def:Dictionary=s.construction.definition(Metals.PIT_VISUAL)
+	ck(Variants.matches(charcoal_def) and charcoal_def.era=="Industrial" and s.construction.research_family(Metals.PIT_VISUAL)=="family_7_industry" and Variants.recipe_ids(Metals.PIT_VISUAL)==["primitive_pit_charcoal_stock"],"Exact activated charcoal workshop and ordinary gate "+tier)
+	ck(Classifier.building(charcoal_def,s.catalog,s.construction).status==Classifier.PLAYABLE and not charcoal.get("construction_reference_only",false) and not charcoal.has("related_blueprint_id"),"Activated original no longer reference-only "+tier)
+	ck(s.construction.definition(Metals.PIT).era=="Neolithic" and s.construction.research_family(Metals.PIT)=="family_1_energy" and Classifier.building(s.construction.definition(Metals.PIT),s.catalog,s.construction).status==Classifier.PLAYABLE,"Distinct earlier paid charcoal pit still available "+tier)
+	var alias:=profiles.related_blueprint_id(Metals.PIT_VISUAL,s.construction)
+	var opened:=guide.open_asset_reference(Metals.PIT_VISUAL)
+	ck(alias.is_empty() and opened and guide._asset_build_button.visible and guide._asset_build_button.text=="Review blueprint","Actual active workshop review not an alias "+tier)
+	await process_frame
+	guide.browser_scroll.ensure_control_visible(guide._asset_build_button);await process_frame
+	ck((Geo.point(guide._asset_build_button,guide._asset_build_button.size)-Geo.point(guide._asset_build_button,Vector2.ZERO)).y>=48 and guide.wants_fullscreen_guide(320),"48px active charcoal review target "+tier)
+	await _click(guide._asset_build_button)
+	ck(requests==[Market.ID,Metals.BLOOM,Metals.PIT_VISUAL] and desk.visible and desk._current_def==Metals.PIT_VISUAL and desk._place.disabled,"Only exact three paid requests; Industrial gate remains locked "+tier)
+	desk.hide()
+	# End on a real alias so the stale owner test below still exercises it.
+	ck(guide.open_asset_reference(Metals.BLOOM_VISUAL),"Restore genuine alias for stale owner test")
+	await process_frame
 	var owner_alt:=Session.new();ck(owner_alt.configure(w),"Fresh independent alternate owner")
 	profiles.construction_catalog=owner_alt.construction;profiles.bind_gameplay_scope(w,null,owner_alt.production)
 	# The old visible button is deliberately stale, before the guide rebind.
@@ -104,6 +123,11 @@ func _tier(tier:String)->void:
 		for d in menu.matches:
 			if d.id==link[0]:ck(d.get("playability")==Classifier.REFERENCE,"Original search card stays reference only")
 			if d.id==link[1] and not str(link[2]).is_empty():ck(menu.locked.has(d.id),"Search result retains normal locked gate "+d.id)
+	menu.search.text=Metals.PIT_VISUAL;menu._populate()
+	var charcoal_hits:Array=menu.matches.map(func(d):return d.id)
+	ck(Metals.PIT_VISUAL in charcoal_hits and Metals.PIT in charcoal_hits,"Both paid charcoal plans retain search identity")
+	for d in menu.matches:
+		if d.id in [Metals.PIT_VISUAL,Metals.PIT]:ck(d.get("playability")==Classifier.PLAYABLE and menu.locked.has(d.id),"Distinct paid charcoal plan remains correctly locked "+str(d.id))
 	ck(_state(s)==before,"No placement, research, stock or owner mutation across related clicks and search "+tier)
 	parent.queue_free();guide.queue_free();desk.queue_free();await process_frame
 func run()->void:
@@ -113,5 +137,5 @@ func run()->void:
 	var tiers:Array=["v1"] if prior=="v1" else ["legacy","v1"]
 	for tier in tiers:await _tier(tier)
 	ProjectSettings.set_setting("application/config/v1_content_tier",prior)
-	print("COMMON_PAID_ALIAS_GUIDE_QA checks=",checks," failures=",failures," aliases=3 tiers=",tiers.size())
+	print("COMMON_PAID_ALIAS_GUIDE_QA checks=",checks," failures=",failures," aliases=2 activated_workshops=1 tiers=",tiers.size())
 	quit(1 if failures else 0)

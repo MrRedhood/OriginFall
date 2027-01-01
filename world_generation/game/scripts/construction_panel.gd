@@ -1630,6 +1630,15 @@ func _refresh_instance()->void:
 		else:
 			_work_label.text+="\nAnimals: "+_resources(pen.species)+"\nLast collected goods: "+_resources(pen.outputs)
 			_work_label.text+="\nAdults/elders %d • young %d • pregnant/incubating %d\nWelfare: hungry %d • thirsty %d • low health %d"%[int(pen.get("adults",0)),int(pen.get("juveniles",0)),int(pen.get("pregnancies",0)),int(pen.get("hungry",0)),int(pen.get("thirsty",0)),int(pen.get("weak",0))]
+			var mix:Dictionary=pen.get("adult_sex_mix",{})
+			if not mix.is_empty():
+				var census:=PackedStringArray()
+				var kinds:Array=mix.keys()
+				kinds.sort()
+				for kind in kinds:
+					var pair:Dictionary=mix[kind]
+					census.append("%s %d/%d%s"%[str(kind).capitalize(),pair.male,pair.female," (missing adult)" if pair.male==0 or pair.female==0 else ""])
+				_work_label.text+="\nAdult males/females: "+" • ".join(census)
 			_work_label.text+="\nLast prepared day %d • remaining food %d • remaining water %d"%[int(pen.day),int(pen.get("food_left",0)),int(pen.get("water_left",0))]
 		if bool(pen.get("policy_editable",false)):
 			var target:=int(pen.breeding_target)
@@ -1803,6 +1812,9 @@ func _refresh_recipe()->void:
 	var reasons:PackedStringArray=[]
 	for reason in q.get("reasons",[]):reasons.append(str(reason))
 	_recipe_label.text="Inputs: "+_resources(r.inputs,true)+"\nOutputs: "+_resources(r.outputs)+"\nMinimum "+str(r.min_hours)+" h • "+str(r.labor_hours)+" crew-hours"
+	if q.has("process_storage"):
+		_recipe_label.text+="\nProcess inputs • "+_resources(q.process_supplies,true)
+		_recipe_label.text+="\nSealed waste • %d vessels used, %d reserved, %d free"%[q.process_storage.sealed,q.process_storage.held,q.process_storage.free]
 	if q.has("power_service"):_recipe_label.text+="\n"+str(q.power_service)
 	if q.get("water_service",{}).get("ok",false):_recipe_label.text+="\nLocal non-potable service: %d / %d units before operation"%[q.water_service.available_water,q.water_service.required_water]
 	if not bool(q.ready):_recipe_label.text+="\nBlocked: "+"; ".join(reasons)+"\nMissing: "+_resources(q.get("missing",{}))

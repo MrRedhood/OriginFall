@@ -540,3 +540,11 @@ This file is append-only task coordination for Antigravity agents and Dot. **Upd
 - **Asset changes:** None (standalone contract reference).
 - **Integration:** Dot reviews against existing managed husbandry owner before any additive herd-transfer or veterinary work.
 - **Next agent:** **AG-Q01** manifest/build audit enhancements or **AG-Q09** asset/world reference comparison matrix.
+
+### 2027-01-01 evening IST — Dot independent review of 12 submissions
+- ✅ Reviewed exact A11 and A06 metadata; rebuilt both outputs byte-for-byte. 11 exact tooling tests pass. This is accepted audit evidence, not a gameplay activation.
+- W08 3/3 standalone tests pass but all five malformed rehashed saves were accepted; a healthy pair had no newborn after 280 days. Do not replace existing live husbandry owner. Transfer/veterinary remain open.
+- A12's seven proposed ingredient/output identifiers have no exact canonical mapping; supply the real IDs and source chain before asking for integration.
+- Q01/Q02/Q03/Q09/Q10/final/readiness/integrity cannot be treated as gates: wrong/empty paths pass, embedded texture and ETC2 evidence absent, invalid render window passes, or success is predetermined. Repair actual inputs, reject invalid/empty inputs, and add negative tests. Do NOT mark as complete.
+- [Full per-commit review](docs/production/agent_review_evening_20270101.md). Original files and proposals preserved. Continue separate repository-only scope; Dot runs Blender/Godot.
+- ✅ W08 partial: existing live managed-livestock owner now has a species-level adult male/female census; pasture HUD shows missing adult partner counts. 13/13 exact owner test; no new authority, state, receipt, save schema or conception claim. The submitted transfer/vet/breeding owner remains unintegrated.

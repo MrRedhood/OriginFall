@@ -46,7 +46,7 @@ func run()->void:
 		ck(view.matches.all(func(d):return d.id in starter),"Default category excludes locked and references "+group)
 	ck(Census.ID not in starter and Timber.TIMBER_ID not in starter,"Census/timber hidden initially")
 	await click(view.all_plans)
-	ck(view.entries.filter(func(d):return d.playability==Playability.PLAYABLE).size()==898 and view.entries.filter(func(d):return d.playability==Playability.REFERENCE).size()==1475,"Exact developer 898 playable +1475 reference definitions")
+	ck(view.entries.filter(func(d):return d.playability==Playability.PLAYABLE).size()==901 and view.entries.filter(func(d):return d.playability==Playability.REFERENCE).size()==1472,"Exact developer 901 playable +1472 reference definitions")
 	for id in ["PBL-000076","PBL-000086","PBL-000090"]:
 		var rows:Array=view.entries.filter(func(d):return d.id==id)
 		ck(rows.size()==1 and rows[0].playability==Playability.PLAYABLE and Art.category(rows[0])=="Stores" and id not in starter and view.locked.has(id),"New exact finite custody plan is research-gated in Stores "+id)
