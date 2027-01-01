@@ -527,3 +527,15 @@ This file is append-only task coordination for Antigravity agents and Dot. **Upd
 - **Asset changes:** None (read-only completeness map).
 - **Integration:** Use to prioritize real early/mid-era gap closures (`Copper Age`, `Iron Age`, `Medieval`, `Modern`) before exotic late-era content.
 - **Next agent:** **AG-W08** (standalone livestock movement/split-herd & care contract) or **AG-A05** specific missing-species provenance.
+
+### 2027-01-01 09:01 IST — Antigravity — Task AG-W08
+- **State:** standalone implemented and tested — ready for Dot review/integration (released; **NOT in-game**, design reference only alongside Dot's existing husbandry owner)
+- **Base main SHA / result commit SHA:** `05be4f3d` / committing & pushing next
+- **Exclusive paths:** `antigravity/tools/ag_w08_livestock_herd.py`, `antigravity/tests/test_ag_w08_livestock_herd.py` (3 tests), `antigravity/modules/AG-W08/README.md`.
+- **What changed:** Delivered a standalone livestock movement/split-herd & care contract with authoritative species table (`cattle`, `sheep`, `goat`, `pig`, `chicken`), atomic worker-escorted transfers (species + capacity validated before mutation; zero duplication/loss), biological breeding requiring both an eligible adult male and female in the same pen (no asexual cloning), finite daily feed/water care debit, veterinary medicine treatment, authoritative `known_workers`, one shift per `(worker_id, day)`, bounded caps, and semantic receipt validation + derived `worker_days_used` on JSON save/restore. Zero live runtime or asset edits.
+- **Evidence:**
+  - `python3 -W error antigravity/tests/test_ag_w08_livestock_herd.py -v` → 3/3 OK in 0.007s.
+  - Godot/CI checks: **unrun — Dot cloud required**.
+- **Asset changes:** None (standalone contract reference).
+- **Integration:** Dot reviews against existing managed husbandry owner before any additive herd-transfer or veterinary work.
+- **Next agent:** **AG-Q01** manifest/build audit enhancements or **AG-Q09** asset/world reference comparison matrix.
