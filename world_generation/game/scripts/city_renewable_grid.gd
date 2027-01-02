@@ -8,8 +8,9 @@ const SOLAR:="BLD-000718"
 const SOLAR_SUB:="BLD-000748"
 const TRANSFORMER:="PBL-000181"
 const SAWMILL:="BLD-000139"
+const PANEL_PRESS:="BLD-000159"
 const LAB:="BLD-000928"
-const IDS:=[SOLAR,SOLAR_SUB,TRANSFORMER,SAWMILL,LAB]
+const IDS:=[SOLAR,SOLAR_SUB,TRANSFORMER,SAWMILL,LAB,PANEL_PRESS]
 const MAX_NODES:=32
 const QUERY_M:=1000.0
 const SOURCE_LINK_M:=250.0
@@ -22,10 +23,10 @@ const RELAY_LINK_CAP:=12
 static func role(id:String)->String:
 	if id==SOLAR:return "generator"
 	if id in [SOLAR_SUB,TRANSFORMER]:return "relay"
-	if id in [SAWMILL,LAB]:return "load"
+	if id in [SAWMILL,LAB,PANEL_PRESS]:return "load"
 	return ""
 
-static func demand(id:String)->int:return 8 if id==SAWMILL else 5 if id==LAB else 0
+static func demand(id:String)->int:return 8 if id==SAWMILL else 10 if id==PANEL_PRESS else 5 if id==LAB else 0
 
 # Existing wind-house exterior's generated era/materials are not established
 # as a modern turbine. Do not infer a working wind power plant from its title.
@@ -34,7 +35,7 @@ static func supported(d:Dictionary)->bool:
 	if role(id).is_empty():return false
 	if id in [SOLAR,SOLAR_SUB,TRANSFORMER]:
 		return d.get("era")=="Modern" and d.get("role")=="exterior" and Exteriors.matches(d)
-	return d.get("role")=="processing" and d.get("era") in ["Industrial","Modern"] and id in [SAWMILL,LAB]
+	return d.get("role")=="processing" and d.get("era") in ["Industrial","Modern"] and id in [SAWMILL,LAB,PANEL_PRESS]
 
 static func _number(raw:Variant,lo:float,hi:float)->bool:
 	return typeof(raw) in [TYPE_INT,TYPE_FLOAT] and is_finite(float(raw)) and float(raw)>=lo and float(raw)<=hi

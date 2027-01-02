@@ -3,6 +3,7 @@ const Session=preload("res://game/scripts/independent_session.gd")
 const CatalogView=preload("res://game/ui/build_catalog.gd")
 const Footprint=preload("res://game/scripts/site_footprint_preview.gd")
 const Art=preload("res://game/ui/colony_art.gd")
+const RuntimeProbe=preload("res://game/scripts/preview_runtime_probe.gd")
 class Ground extends FixtureWorld:
 	func geodesic(lat:float,lon:float,east:float,north:float)->Array:
 		return [lat+north/radius,lon+east/radius]
@@ -381,21 +382,125 @@ func check_camp_placement()->void:
 		check(strip.scroll_horizontal>300 and menu.selection.id==first_id and not menu._active_tiles.has(0),"Touch swipe across buttons scrolls without selecting")
 		await _touch_strip(finish,start)
 		check(strip.scroll_horizontal<2 and menu._active_tiles.has(0),"Reverse touch swipe recycles the first column")
-		# The independent city strip deliberately hides its legacy tabs.
-		# Navigate the visible dock using the same page buttons as a player.
+		# The actual Android smoke observes the bottom dock, not legacy
+		# tabs. Compact 640 verified above. Narrow the real host window
+		# further to exercise genuine category pagination as well, using
+		# only its live page arrows (never ensure_control_visible).
 		var hud=scene.hud_layout
+		var initial_nav:=RuntimeProbe.catalog_navigation(menu,hud)
+		check(not initial_nav.is_empty() and initial_nav.get("mode")=="dock","Actual 640px category probe does not point into hidden legacy tabs")
+		root.size=Vector2i(480,320);await frames()
 		var dock:ScrollContainer=hud._city_dock_scroll
 		var roads:Button=dock.find_child("BuildCategoryRoads",true,false)
-		for page in 4:
-			if roads!=null and dock.get_global_rect().has_point(roads.get_global_rect().get_center()):break
-			if not hud._dock_next.is_visible_in_tree() or hud._dock_next.disabled:break
-			await _click_at(Geometry.point(hud._dock_next,hud._dock_next.size*.5))
-		var reachable:=roads!=null and roads.is_visible_in_tree() and dock.get_global_rect().has_point(roads.get_global_rect().get_center())
-		if reachable:await _click_at(Geometry.point(roads,roads.size*.5))
+		check(not menu.tabs[menu.GROUPS.find("Roads")].is_visible_in_tree(),"Old Android-smoke coordinate belongs to a physically hidden legacy tab")
+		var probe:=RuntimeProbe.new()
+		probe._observe_camp(scene)
+		check(probe._camp_reported,"Actual resident presence enables this developer observer")
+		probe._observe_catalog(scene);await frames();probe._observe_catalog(scene)
+		check(probe._catalog_sequence==1 and probe._catalog_state=="All","Actual compact catalog emits first complete All receipt")
+		var narrow_start:=Geometry.point(strip,strip.size*Vector2(.83,.4))
+		var narrow_finish:=Geometry.point(strip,strip.size*Vector2(.2,.4))
+		await _touch_strip(narrow_start,narrow_finish)
+		check(strip.scroll_horizontal>30,"Actual independent build-card swipe before category navigation")
+		probe._observe_catalog(scene);await frames();probe._observe_catalog(scene)
+		check(probe._catalog_sequence==2 and probe._catalog_state=="scrolled","Actual physical swipe emits fresh scrolled receipt")
+		probe._observe_catalog(scene);await frames();probe._observe_catalog(scene)
+		check(probe._catalog_sequence==2,"Unchanged same-state navigation does not emit duplicate receipt")
+		var original_cards:Array=menu.matches.map(func(d):return str(d.id))
+		var reachable:=false
+		var pages:=0
+		for page in 12:
+			var nav:=RuntimeProbe.catalog_navigation(menu,hud)
+			check(not nav.is_empty() and nav.get("mode")=="dock" and nav.get("scroll")==dock.scroll_horizontal,"Actual actionable developer navigation ticket")
+			if nav.is_empty():break
+			var point:=Vector2(nav.point[0],nav.point[1])
+			if nav.action=="roads":
+				reachable=roads!=null and roads.is_visible_in_tree() and dock.get_global_rect().has_point(roads.get_global_rect().get_center()) and nav.point==Geometry.center(roads)
+				if reachable:await _click_at(point)
+				break
+			pages+=1
+			var before_scroll:=dock.scroll_horizontal
+			var arrow:Button=hud._dock_next if nav.action=="next" else hud._dock_prev
+			check(arrow.is_visible_in_tree() and not arrow.disabled and nav.point==Geometry.center(arrow),"Probe identifies only a real visible enabled category page arrow")
+			await _click_at(point)
+			check((dock.scroll_horizontal>before_scroll if nav.action=="next" else dock.scroll_horizontal<before_scroll) and menu.group=="All" and menu.matches.map(func(d):return str(d.id))==original_cards,"Physical dock page advances in observed direction without filtering build cards")
+			var previous_sequence:=probe._catalog_sequence
+			probe._observe_catalog(scene);await frames();probe._observe_catalog(scene)
+			check(probe._catalog_sequence==previous_sequence+1 and probe._catalog_state=="scrolled","Actual dock page emits a new same-state receipt instead of stale hidden coordinates")
+		check(pages>0,"Narrow actual dock required a real page arrow before Roads")
+		var previous_sequence:=probe._catalog_sequence
+		probe._observe_catalog(scene);await frames();probe._observe_catalog(scene)
+		check(probe._catalog_sequence==previous_sequence+1 and probe._catalog_state=="Roads","Actual category tap emits fresh digest-backed Roads receipt")
 		var road_ids:Array=menu.matches.map(func(d):return str(d.id));road_ids.sort()
 		check(reachable and menu.group=="Roads" and road_ids==["BLD-000751","BLD-920001"] and menu._active_tiles.has(0),"Only unlocked Stone Age pedestrian path and real loading depot are visible")
 		check(not session.research.locked_building("BLD-000038").is_empty() and menu.locked.has("BLD-000038") and preload("res://game/ui/colony_art.gd").v1_picture("BLD-000038") is AtlasTexture and not scene.site_footprint.marker.visible,"Neolithic road remains researched-locked and authored card is retained off the starter menu")
+		# Restore the supported 640px compact screen for the original
+		# close regression. The narrower 480px lane above only stresses
+		# category pagination; it is not a supported full build layout.
+		root.size=Vector2i(640,320);await frames()
+		check(menu.visible and menu.group=="Roads","Actual Roads category survives return to supported compact layout")
 		await _click_at(Geometry.point(menu.close_button,menu.close_button.size*.5))
 		check(not menu.visible and menu.grid.get_child_count()==0 and menu.hero.texture==null and not scene.construction_panel.visible,"Close releases images and restores gameplay")
+		previous_sequence=probe._catalog_sequence
+		probe._observe_catalog(scene)
+		check(probe._catalog_sequence==previous_sequence+1 and probe._catalog_state=="closed","Actual physical close commits empty catalog receipt")
+		# The category dock legitimately remains paged after Roads. The
+		# subsequent Direct Build smoke must reveal the real Build button.
+		if scene.living.game_speed>0:await _click_at(Geometry.point(hud._pause_button,hud._pause_button.size*.5))
+		check(scene.living.game_speed==0.0 and await _wait_for(func():return scene._economy_settled()),"Actual paused settled owner before returning to Build")
+		var before_sites:int=session.construction.instance_count(true)
+		var before_stock:String=JSON.stringify(session.production.inventory_snapshot(),"",true).sha256_text()
+		probe._observe_planning(scene)
+		var return_pages:=0
+		var reopened:=false
+		for page in 12:
+			var nav:=RuntimeProbe.catalog_navigation(menu,hud,"build")
+			check(not nav.is_empty() and nav.get("mode")=="dock","Actual closed catalog Build navigation ticket")
+			if nav.is_empty():break
+			var point:=Vector2(nav.point[0],nav.point[1])
+			if nav.action=="build":
+				check(dock.get_global_rect().has_point(scene.workshop_button.get_global_rect().get_center()) and nav.point==Geometry.center(scene.workshop_button),"Returned Build is physically visible at supported 640px")
+				await _click_at(point)
+				reopened=menu.visible and scene.construction_panel.visible
+				break
+			var prior:=dock.scroll_horizontal
+			var prior_seq:=probe._planning_sequence
+			return_pages+=1
+			await _click_at(point)
+			probe._observe_planning(scene)
+			check((dock.scroll_horizontal<prior if nav.action=="previous" else dock.scroll_horizontal>prior) and probe._planning_sequence==prior_seq+1 and not menu.visible,"Physical back-page emits fresh actual planning-ready observation")
+		check(return_pages>0 and reopened,"Actual Roads close → back page → physical Build reopen")
+		check(before_sites==session.construction.instance_count(true) and before_stock==JSON.stringify(session.production.inventory_snapshot(),"",true).sha256_text(),"Physical back-page and Build browse conserve exact paused authority")
+		# The real browser preserves its Roads filter. A route-strip card
+		# is not a fixed-building preview; use the genuine visible unlocked
+		# fixed depot selected by the observational developer probe.
+		probe._observe_planning(scene)
+		var fixed:Dictionary=JSON.parse_string(probe._planning_sig)
+		check(fixed.get("state")=="browsing" and fixed.get("definition")=="BLD-000751" and not preload("res://game/scripts/pedestrian_path_catalog.gd").is_route(str(fixed.get("definition",""))),"Actual Roads filter yields real fixed loading-depot card rather than route preview")
+		if fixed.get("state")=="browsing" and fixed.has("card"):
+			await _click_at(Vector2(fixed.card[0],fixed.card[1]))
+			check(await _wait_for(func():return scene.construction_panel._review_mode and scene.construction_panel._current_def=="BLD-000751" and scene.site_footprint.marker.visible and scene.site_footprint.current.get("definition_id","")=="BLD-000751",20000),"Actual physical fixed card enters loading-depot review")
+			probe._observe_planning(scene)
+			var opened:Dictionary=JSON.parse_string(probe._planning_sig)
+			check(opened.get("state")=="opened" and opened.get("build_label")=="Build" and opened.get("preview_visible") and opened.get("definition")=="BLD-000751","Actual fixed review marker identifies real Build and preview")
+			if opened.get("state")=="opened" and opened.has("rotate"):
+				var orientation:int=int(opened.orientation)
+				await _click_at(Vector2(opened.rotate[0],opened.rotate[1]))
+				check(await _wait_for(func():return scene.site_footprint.current.get("orientation_deg",-1)==(orientation+90)%360,20000),"Actual physical rotate changes fixed depot orientation")
+				probe._observe_planning(scene)
+				var rotated:Dictionary=JSON.parse_string(probe._planning_sig)
+				check(rotated.get("state")=="rotated" and rotated.get("move",[]).size()==2,"Actual rotated fixed depot exposes unobstructed real world move target")
+				if rotated.get("state")=="rotated" and rotated.get("move",[]).size()==2:
+					await _click_at(Vector2(rotated.move[0],rotated.move[1]))
+					check(await _wait_for(func():return scene.site_footprint.current.get("lat")!=rotated.site[0] or scene.site_footprint.current.get("lon")!=rotated.site[1],20000),"Actual physical map tap moves fixed depot review")
+					probe._observe_planning(scene)
+					var moved:Dictionary=JSON.parse_string(probe._planning_sig)
+					check(moved.get("state")=="moved" and moved.get("definition")=="BLD-000751" and int(moved.get("orientation",-1))==(orientation+90)%360,"Actual moved fixed depot preserves exact plan and orientation")
+					if moved.get("state")=="moved" and moved.has("close"):
+						await _click_at(Vector2(moved.close[0],moved.close[1]))
+						probe._observe_planning(scene)
+						var closed:Dictionary=JSON.parse_string(probe._planning_sig)
+						check(closed.get("state")=="closed" and closed.get("preview_hidden") and before_sites==session.construction.instance_count(true) and before_stock==JSON.stringify(session.production.inventory_snapshot(),"",true).sha256_text(),"Actual fixed depot preview/rotate/move/cancel conserve paused authority")
+		probe.free()
 	controller.queue_free()
 	await frames()

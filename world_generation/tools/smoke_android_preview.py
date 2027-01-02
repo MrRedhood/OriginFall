@@ -275,10 +275,26 @@ def valid_starter_roads(roads):
             and sorted(ids)==["BLD-000751","BLD-920001"]
             and roads.get("forbidden_visible")==0 and roads.get("gallery_cards")==0)
 
+def valid_catalog_navigation(ticket):
+    if not isinstance(ticket,dict) or set(ticket)!={"mode","action","point","scroll","window","origin"}:
+        return False
+    mode,action=ticket["mode"],ticket["action"]
+    if mode not in ("dock","tabs") or action not in ("roads","build","next","previous") or (mode=="tabs" and action not in ("roads","build")):
+        return False
+    if type(ticket["scroll"]) is not int or ticket["scroll"]<0:
+        return False
+    for name in ("point","window","origin"):
+        v=ticket[name]
+        if not isinstance(v,list) or len(v)!=2 or any(type(n) is not int for n in v):
+            return False
+    point,window,origin=ticket["point"],ticket["window"],ticket["origin"]
+    return (window[0]>window[1]>0 and all(0<=p<=10000 for p in point)
+            and all(origin[i]<=point[i]<origin[i]+window[i] for i in range(2)))
+
 def verify_build_catalog(process,out,camp):
-    def observe(state):
+    def observe(state,after=0):
         return find_marker(process, CATALOG_MARKER, time.monotonic()+35,
-                           lambda event: event.get("state")==state)
+                           lambda event: event.get("state")==state and event.get("sequence",0)>after)
     tap(camp["build_button"])
     opened=observe("All")
     if (opened.get("v1") is not True or opened.get("cards")!=opened.get("expected_unlocked") or opened.get("live")!=opened.get("expected_unlocked")
@@ -288,17 +304,38 @@ def verify_build_catalog(process,out,camp):
         raise RuntimeError(f"Invalid or unbounded catalog: {opened}")
     screenshot(out/"build_catalog.png")
     shell("input","swipe",*opened["swipe"],550)
-    moved=observe("scrolled")
-    if moved.get("v1") is not True or moved.get("cards")!=moved.get("expected_unlocked") or moved.get("live")!=moved.get("expected_unlocked") or moved.get("forbidden_visible")!=0 or not 0<moved["tiles"]<48:
+    moved=observe("scrolled",opened["sequence"])
+    if moved.get("v1") is not True or moved.get("cards")!=moved.get("expected_unlocked") or moved.get("live")!=moved.get("expected_unlocked") or moved.get("forbidden_visible")!=0 or not 0<moved["tiles"]<48 or moved.get("matched_ids")!=opened.get("matched_ids"):
         raise RuntimeError(f"Unbounded catalog after swipe: {moved}")
-    tap(moved["roads"])
-    roads=observe("Roads")
+    # The build cards and the bottom category dock scroll independently.
+    # Use only a fresh actionable ticket from the real visible dock.
+    current=moved
+    navigation_receipts=[]
+    for _ in range(12):
+        nav=current.get("navigation")
+        if not valid_catalog_navigation(nav) or nav["mode"]!="dock" or nav["action"]=="build":
+            raise RuntimeError(f"Missing or unsafe actual catalog navigation ticket: {current}")
+        navigation_receipts.append({"sequence":current["sequence"],"navigation":nav})
+        tap(nav["point"])
+        if nav["action"]=="roads":
+            break
+        next_state=observe("scrolled",current["sequence"])
+        next_nav=next_state.get("navigation")
+        if (not valid_catalog_navigation(next_nav) or next_nav["mode"]!="dock"
+                or next_state.get("matched_ids")!=moved.get("matched_ids") or next_state.get("cards")!=moved.get("cards")
+                or (nav["action"]=="next" and next_nav["scroll"]<=nav["scroll"])
+                or (nav["action"]=="previous" and next_nav["scroll"]>=nav["scroll"])):
+            raise RuntimeError(f"Actual category dock did not page toward Roads: {next_state}")
+        current=next_state
+    else:
+        raise RuntimeError("Roads remains outside the real category dock after 12 bounded actions")
+    roads=observe("Roads",current["sequence"])
     if not valid_starter_roads(roads):
         raise RuntimeError(f"Missing dirt road artwork or category filter: {roads}")
     screenshot(out/"build_roads.png")
     tap(roads["close"])
-    observe("closed")
-    return {"opened":opened,"scrolled":moved,"roads":roads}
+    observe("closed",roads["sequence"])
+    return {"opened":opened,"scrolled":moved,"navigation_receipts":navigation_receipts,"roads":roads}
 
 def verify_city_planning(process,out):
     # Historical function/marker retained for the CI contract; actual UX is
@@ -313,6 +350,27 @@ def verify_city_planning(process,out):
         ready=observe("ready",ready["sequence"],lambda r:r.get("paused") is True and r.get("settled") is True)
     elif not ready.get("settled"):
         ready=observe("ready",ready["sequence"],lambda r:r.get("paused") is True and r.get("settled") is True)
+    # Roads can leave Build physically clipped in the independent bottom
+    # dock. Return by real observed page arrows, never a stale button center.
+    for _ in range(12):
+        nav=ready.get("build_navigation")
+        if not valid_catalog_navigation(nav) or nav["mode"]!="dock" or nav["action"]=="roads":
+            raise RuntimeError(f"Missing or unsafe actual Build navigation ticket: {ready}")
+        if nav["action"]=="build":
+            if ready.get("button")!=nav["point"]:
+                raise RuntimeError(f"Build ticket does not name its actual visible button: {ready}")
+            break
+        tap(nav["point"])
+        next_ready=observe("ready",ready["sequence"],lambda r:r.get("catalog_closed") is True and r.get("paused") is True and r.get("settled") is True)
+        next_nav=next_ready.get("build_navigation")
+        if (not valid_catalog_navigation(next_nav) or next_nav["mode"]!="dock"
+                or (nav["action"]=="next" and next_nav["scroll"]<=nav["scroll"])
+                or (nav["action"]=="previous" and next_nav["scroll"]>=nav["scroll"])
+                or next_ready.get("site_count")!=ready.get("site_count") or next_ready.get("stock_sha256")!=ready.get("stock_sha256")):
+            raise RuntimeError(f"Actual dock did not page toward Build without mutation: {next_ready}")
+        ready=next_ready
+    else:
+        raise RuntimeError("Build remains outside the real category dock after 12 bounded actions")
     tap(ready["button"])
     browsing=observe("browsing",ready["sequence"])
     tap(browsing["card"])

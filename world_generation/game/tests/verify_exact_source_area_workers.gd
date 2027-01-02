@@ -10,6 +10,7 @@ const Plants=preload("res://plant_ecology.gd")
 const Regions=preload("res://game/scripts/virtual_region_state.gd")
 const Coordinates=preload("res://game/scripts/virtual_world_coordinates.gd")
 const Binding=preload("res://game/scripts/gather_binding_catalog.gd")
+const Geometry=preload("res://game/scripts/physical_screen_geometry.gd")
 const CultivationUI=preload("res://game/scripts/cultivation_panel.gd")
 var checks:=0
 var failures:=0
@@ -19,6 +20,20 @@ func ck(ok:bool,label:String)->bool:
 	if not ok:failures+=1;printerr("FAIL: ",label)
 	return ok
 func _initialize()->void:call_deferred("run")
+
+func frames()->void:
+	for i in 6:await process_frame
+func tap_control(control:Control)->void:
+	var at:=Geometry.point(control,control.size*.5)
+	for down in [true,false]:
+		if root.size.x<=640:
+			var touch:=InputEventScreenTouch.new();touch.index=0;touch.pressed=down;touch.position=at
+			root.push_input(touch,false)
+		else:
+			var mouse:=InputEventMouseButton.new();mouse.button_index=MOUSE_BUTTON_LEFT;mouse.pressed=down;mouse.position=at;mouse.global_position=at
+			root.push_input(mouse,false)
+		await process_frame
+	await frames()
 
 func _advance(e,s,day:int)->bool:
 	var guard:=0
@@ -67,14 +82,37 @@ func _test_real_source(resource:String,source_row:int,source_col:int)->void:
 	if resource=="halite":ck(w.sample(center[0],center[1],181).water=="ocean" and w.sample(site.lat,site.lon,181).water=="none","Actual coastal cell center submerged but exact sampled source dry")
 	var remote:Array=w.geodesic(camp[0],camp[1],500,0)
 	ck(not s.queue_area(resource,remote[0],remote[1],1,1,0).ok,"No far-camera instant collection")
-	var panel:=CultivationUI.new();root.add_child(panel);panel.bind(func():return s.cultivation_view(camp[0],camp[1],0),func(_cmd):return {})
+	var panel:=CultivationUI.new();root.add_child(panel)
+	var calls:Array=[]
 	panel.area_control=func(action:String,task:String):
+		calls.append([action,task])
 		return s.queue_area(task,center[0],center[1],1,1,0) if action=="send" else {"ok":true,"reason":"Choose the exact test terrain cell"}
-	ck(panel.area_task.item_count==25 and panel.area_task.get_item_text(6)=="Collect spring water" and panel.area_task.get_item_text(7)=="Collect salt crust","Real cultivation UI offers both exact named source jobs")
-	panel.area_task.select(6 if resource=="spring_water" else 7)
-	panel.area_selection(1,1);panel.area_send.pressed.emit()
-	ck(s.pending_area_count()==1 and s.area_order.task==resource and s.production.available(resource)==0 and s.loose.receipts.is_empty(),"Actual UI queues one source task, grants no stock")
-	panel.free()
+	panel.bind(func():return s.cultivation_view(camp[0],camp[1],0),func(_cmd):return {})
+	panel.size=Vector2(320,root.size.y)
+	panel.show();await frames()
+	# The old fixture's magic item count 25 predates the ten V3 rock
+	# choices. Assert exact menu/action alignment and both real named
+	# choices on the displayed V2 panel, not the historical roster length.
+	var spring:int=CultivationUI.AREA_ACTIONS.find("spring_water")
+	var salt:int=CultivationUI.AREA_ACTIONS.find("halite")
+	ck(panel.area_box.is_visible_in_tree() and panel.area_task.is_visible_in_tree() and not panel.area_task.disabled and panel.area_task.item_count==CultivationUI.AREA_ACTIONS.size() and spring>=0 and salt>=0 and panel.area_task.get_item_text(spring)=="Collect spring water" and panel.area_task.get_item_text(salt)=="Collect salt crust" and not panel.area_task.is_item_disabled(spring) and not panel.area_task.is_item_disabled(salt),"Real cultivation UI offers both exact named source jobs")
+	var native:int=0
+	for rock in CultivationUI.NativeRock.RESOURCES:
+		var index:int=CultivationUI.AREA_ACTIONS.find(rock)
+		if index>=0 and panel.area_task.get_item_text(index)=="Collect "+str(rock).replace("_"," ") and panel.area_task.is_item_disabled(index):native+=1
+	ck(native==CultivationUI.NativeRock.RESOURCES.size(),"Newer-world-only rock jobs are still correctly disabled on historical V2 map")
+	panel.area_task.select(CultivationUI.AREA_ACTIONS.find(resource))
+	var scroll:=panel.get_child(0) as ScrollContainer
+	scroll.ensure_control_visible(panel.area_pick);await frames()
+	await tap_control(panel.area_pick)
+	ck(panel.area_pick.button_pressed and calls==[["choose",""]],"Actual physical map-selection control opens one terrain area order")
+	# The selected cell is supplied by the same area-selection interface
+	# used after live terrain hit testing; no stock is granted by preview.
+	panel.area_selection(1,1)
+	scroll.ensure_control_visible(panel.area_send);await frames()
+	await tap_control(panel.area_send)
+	ck(calls==[["choose",""],["send",resource]] and s.pending_area_count()==1 and s.area_order.task==resource and s.production.available(resource)==0 and s.loose.receipts.is_empty(),"Actual UI queues one source task, grants no stock")
+	panel.queue_free();await frames()
 	var queued:=_checkpoint(w,s,e)
 	var workers:Array=s._idle_searchers(1,[])
 	s._area_shift(1,workers,workers.duplicate())
@@ -146,7 +184,8 @@ func _test_real_source(resource:String,source_row:int,source_col:int)->void:
 	s.close_site_clearance()
 
 func run()->void:
-	_test_real_source("spring_water",43806182,87563906)
-	_test_real_source("halite",43785556,87574333)
+	root.size=Vector2i(640,320) if ProjectSettings.get_setting("application/config/v1_content_tier","legacy")=="v1" else Vector2i(1280,720)
+	await _test_real_source("spring_water",43806182,87563906)
+	await _test_real_source("halite",43785556,87574333)
 	print("EXACT_SOURCE_AREA_QA checks=",checks," failures=",failures," tier=",ProjectSettings.get_setting("application/config/v1_content_tier","legacy"))
 	quit(1 if failures else 0)

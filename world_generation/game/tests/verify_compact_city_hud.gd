@@ -3,6 +3,8 @@ const HUD=preload("res://game/scripts/world_hud_layout.gd")
 const Catalog=preload("res://production_catalog.gd")
 const Benchmark=preload("res://game/scripts/virtual_benchmark_overlay.gd")
 const Geometry=preload("res://game/scripts/physical_screen_geometry.gd")
+const RuntimeProbe=preload("res://game/scripts/preview_runtime_probe.gd")
+const Browser=preload("res://game/ui/build_catalog.gd")
 var checks=0
 var fails=0
 var clicks:Array=[]
@@ -45,6 +47,7 @@ func run()->void:
 	var needs_state:Dictionary={"ok":false}
 	hud.configure_needs(func():return needs_state,Callable())
 	hud.configure_stocks(func():return {"oak_branch":54,"maple_log":18,"rainwater":14})
+	var browser:=Browser.new();browser.hide();browser.build_toggle=actions[0];ui.add_child(browser)
 	var catalog=Catalog.new();ck(catalog.valid,"real catalog valid")
 	hud.enable_city_layout(func(group):clicks.append(group),func():return {"population":30,"temperature":23,"research_points":0},func():return {"oak_branch":54,"maple_log":18,"rainwater":14},catalog)
 	var journal_state:Dictionary={"day":15,"entries":[{"day":15,"text":"Thirty citizens settled"}]}
@@ -139,7 +142,13 @@ func run()->void:
 		if hud._dock_next.visible:
 			var prior:int=hud._city_dock_scroll.scroll_horizontal
 			await press(hud._dock_next);ck(hud._city_dock_scroll.scroll_horizontal>prior,"actual next arrow")
+			var nav:=RuntimeProbe.catalog_navigation(browser,hud,"build")
+			ck(not nav.is_empty() and nav.action=="previous" and nav.point==Geometry.center(hud._dock_prev),"Closed build browser probe identifies real previous arrow, not clipped Build")
 			await press(hud._dock_prev);ck(hud._city_dock_scroll.scroll_horizontal==prior,"actual previous arrow")
+			nav=RuntimeProbe.catalog_navigation(browser,hud,"build")
+			ck(not nav.is_empty() and nav.action=="build" and nav.point==Geometry.center(actions[0]),"Fresh closed browser probe identifies real visible Build target")
+			var n:int=clicks.size()
+			await press(actions[0]);ck(clicks.size()==n+1,"Physical returned Build target still invokes its real action")
 		hud._city_dock_scroll.ensure_control_visible(hud._city_categories[0]);await frames()
 		var home:Button=hud._city_categories[0]
 		var circular:=home.get_theme_stylebox("normal") as StyleBoxFlat

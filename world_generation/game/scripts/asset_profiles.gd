@@ -229,7 +229,7 @@ func definition(asset_id:String)->Dictionary:
 		result["find"]="Complete the original reserved drained site. A cellar holds only approved stocks; grains, meat, seeds and water require other specific stores."
 		result["acquire"]="Unlock the original Neolithic Industry family, pay the existing three construction stages, then deposit genuine harvested root crops."
 		result["status"]="Verified original authored cellar exterior within unchanged 10 × 8 m paid reservation; finite owned crop storage implemented."
-	if not result.is_empty() and asset_id in CommissionedPower.TYPES and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and CommissionedPower.supported(construction_catalog.definition(asset_id)):
+	if not result.is_empty() and asset_id in CommissionedPower.SUPPORTED_TYPES and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and CommissionedPower.supported(construction_catalog.definition(asset_id)):
 		result["profile_construction_scope"]="staged_construction"
 		result["use"]=CommissionedPower.equipment_description(asset_id)
 		result["acquire"]="Research actual Modern electrical family and the original site gate, fund and complete all three original paid structures, buy limited external components with earned OriginCoin, then confirm exact commissioning in the transformer project panel."

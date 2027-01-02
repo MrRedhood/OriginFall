@@ -2,12 +2,18 @@ extends RefCounted
 ## One lifetime, explicitly paid civilian feeder in independent V2.
 ## Fixed topology, direct high/low links, daily weather and finite integral
 ## buffer. No generic shell generates electricity; exact owned electrical
-## hardware is consumed once. Only named-work electric sawmill batches.
+## hardware is consumed once. Only exact named-work sawmill or panel press batches.
 const Grid=preload("res://game/scripts/city_renewable_grid.gd")
 const SOLAR:=Grid.SOLAR
 const HUB:=Grid.TRANSFORMER
 const LOAD:=Grid.SAWMILL
-const TYPES:=[SOLAR,HUB,LOAD]
+const TYPES:=[SOLAR,HUB,LOAD] # historical sawmill fixture order
+const PANEL_PRESS:=Grid.PANEL_PRESS
+const LOAD_TYPES:=[LOAD,PANEL_PRESS]
+const SUPPORTED_TYPES:=[SOLAR,HUB,LOAD,PANEL_PRESS]
+const PRESS_BLOCKER:=["Powered industrial process equipment is not yet simulated"]
+const PRESS_RECIPE:="plywood_panel"
+const PRESS_MOTOR_UNITS:=1
 const SAWMILL_BLOCKER:=["Electricity network and powered sawmill equipment are not yet simulated"]
 # Only these three exact log inputs have verified acquisition witnesses.
 # Other seven original botanical plank recipes remain reference-only.
@@ -22,7 +28,7 @@ const RESERVE_CAP:=8
 const CHARGE_LIMIT:=4
 const HISTORY_MAX:=2048
 const GATE:="research.family_8_industry"
-const SCOPE:="One paid solar feeder and electric sawmill; bounded abstract game units, no engineering power, grid-wide supply, lab instrumentation, free stock or productivity."
+const SCOPE:="One paid solar feeder with electric sawmill or plywood press; bounded abstract game units, no engineering power, grid-wide supply, lab instrumentation, free stock or productivity."
 var world
 var owner
 var stock
@@ -43,16 +49,35 @@ func _init(w,c,p)->void:
 	if p!=null:p.enable_electricity_gate()
 
 static func supported(d:Dictionary)->bool:
-	return d.get("id") in TYPES and Grid.supported(d) and (d.get("id")!=LOAD or d.get("operation_blockers",[])==SAWMILL_BLOCKER)
+	var id:String=str(d.get("id",""))
+	return id in SUPPORTED_TYPES and Grid.supported(d) and (id!=LOAD or d.get("operation_blockers",[])==SAWMILL_BLOCKER) and (id!=PANEL_PRESS or d.get("operation_blockers",[])==PRESS_BLOCKER)
+
+static func recipe_id_allowed(type:String,id:String)->bool:
+	return (type==LOAD and id in RECIPE_IDS) or (type==PANEL_PRESS and id==PRESS_RECIPE)
 
 static func accepts(d:Dictionary,recipe:Dictionary,tile:bool)->bool:
-	return tile and d.get("id")==LOAD and supported(d) and recipe.get("id") in RECIPE_IDS and recipe.get("workstation")==LOAD and recipe.get("tech")=="wood.sawmill"
+	var type:String=str(d.get("id",""))
+	if not tile or not supported(d) or recipe.get("workstation")!=type or not recipe_id_allowed(type,str(recipe.get("id",""))):return false
+	if type==LOAD:return recipe.get("tech")=="wood.sawmill"
+	# Accept only the exact unchanged authored batch. No generic processing
+	# blocker bypass or another factory/recipe with similar name.
+	var inputs:Variant=recipe.get("inputs")
+	var outputs:Variant=recipe.get("outputs")
+	return recipe.get("tech")=="wood.panels" and recipe.get("era")=="Industrial" and inputs is Dictionary and inputs.size()==2 and _whole(inputs.get("oak_plank"),6,6) and _whole(inputs.get("pine_plank"),6,6) and outputs is Dictionary and outputs.size()==1 and _whole(outputs.get("plywood"),10,10) and _whole(recipe.get("loss_units"),2,2) and _whole(recipe.get("min_hours"),5,5) and _whole(recipe.get("labor_hours"),8,8) and _whole(recipe.get("max_workers"),2,2)
+
+static func motors_for(type:String)->int:return PRESS_MOTOR_UNITS if type==PANEL_PRESS else MOTOR_UNITS if type==LOAD else 0
+
+# The earlier schema1/2 route has no load_type and always means sawmill.
+# New plywood routes carry the exact additional type in their paid digest.
+static func _candidate_load_type(r:Dictionary)->String:
+	return PANEL_PRESS if r.get("load_type","")==PANEL_PRESS else LOAD if not r.has("load_type") else ""
 
 static func equipment_description(id:String)->String:
 	match id:
 		SOLAR:return "Requires one paid feeder commissioning: 8 imported solar cells plus shared cable. A completed shell alone generates nothing."
-		HUB:return "Commissioning requires two imported transformer-core units, actual connected solar and sawmill, length-priced insulated cable. One lifetime feeder, 2048 recorded days; paid endpoint maintenance pauses its service, but keeps the feeder. Permanent retirement before demolition, no hardware refund."
+		HUB:return "Commissioning requires two imported transformer-core units, actual connected solar and one selected sawmill or plywood press, length-priced insulated cable. One lifetime feeder, 2048 recorded days; paid endpoint maintenance pauses its service, but keeps the feeder. Permanent retirement before demolition, no hardware refund."
 		LOAD:return "Requires one imported electric motor and commissioned feeder. Three exact witnessed oak, pine and stone-pine plank recipes wait for a full powered named shift."
+		PANEL_PRESS:return "Requires one imported motor and commissioned feeder. The exact 6 oak and 6 pine planks yield 10 plywood with a full 10-unit powered named shift. Manual plank production is available before this feeder."
 	return ""
 
 static func _whole(v:Variant,lo:int,hi:int)->bool:return (v is int or v is float) and is_finite(float(v)) and float(v)==floorf(float(v)) and int(v)>=lo and int(v)<=hi
@@ -65,7 +90,8 @@ func _sites(source:String,hub:String,load:String)->Array:
 	var rows:Array=[]
 	for i in 3:
 		var row:Dictionary=owner.get_instance(ids[i])
-		if row.get("definition_id")!=TYPES[i] or not supported(owner.definition(TYPES[i])):return []
+		var type:String=str(row.get("definition_id",""))
+		if (i<2 and type!=TYPES[i]) or (i==2 and type not in LOAD_TYPES) or not supported(owner.definition(type)):return []
 		rows.append(row)
 	return rows
 
@@ -77,18 +103,20 @@ func _bill(rows:Array)->Dictionary:
 	if not is_finite(high) or not is_finite(low) or high<=0.0 or low<=0.0 or high>Grid.SOURCE_LINK_M or low>Grid.LOAD_LINK_M:return {}
 	var cable:=ceili(high/CABLE_METRES)+ceili(low/CABLE_METRES)
 	if cable<2 or cable>CABLE_MAX:return {}
-	return {"solar_cell":SOLAR_CELLS,"transformer_core":CORE_UNITS,"electric_motor":MOTOR_UNITS,"insulated_cable":cable}
+	return {"solar_cell":SOLAR_CELLS,"transformer_core":CORE_UNITS,"electric_motor":motors_for(str(rows[2].definition_id)),"insulated_cable":cable}
 
-func _research_ok(techs:Array,era:String)->bool:
+func _research_ok(techs:Array,era:String,type:String=LOAD)->bool:
 	if not owner.research_active() or GATE not in techs or not stock.catalog.era_allows(era,"Modern"):return false
-	for id in TYPES:
+	if type not in LOAD_TYPES:return false
+	for id in [SOLAR,HUB,type]:
 		if not Grid._researched(owner,owner.definition(id),techs):return false
 	return true
 
 func quote(source:String,hub:String,load:String,day:int,techs:Array,era:String)->Dictionary:
 	if not _boundary(day) or not route.is_empty():return {"ok":false,"reason":"One lifetime feeder, commissioned only on a completed local day."}
-	if not _research_ok(techs,era):return {"ok":false,"reason":"Requires Modern, exact researched solar, transformer and electric sawmill."}
 	var rows:=_sites(source,hub,load)
+	if rows.is_empty():return {"ok":false,"reason":"Select an exact solar house, transformer and supported powered facility."}
+	if not _research_ok(techs,era,str(rows[2].definition_id)):return {"ok":false,"reason":"Requires Modern and the exact researched solar, transformer and selected powered load."}
 	var bill:=_bill(rows)
 	if bill.is_empty():return {"ok":false,"reason":"Select exact direct feeder endpoints within 250 m high / 120 m low."}
 	if not rows.all(func(r):return owner.is_operational(str(r.id))):return {"ok":false,"reason":"Complete and maintain all three exact endpoints."}
@@ -96,18 +124,18 @@ func quote(source:String,hub:String,load:String,day:int,techs:Array,era:String)-
 	for id in bill:
 		var need:=int(bill[id])-int(stock.available(id))
 		if need>0:missing[id]=need
-	var out:Dictionary={"ok":missing.is_empty(),"reason":"Confirm one lifetime paid feeder. Paid endpoint maintenance interrupts service without retiring. Retire before demolition; finish repairs and cancel pending sawmill jobs first." if missing.is_empty() else "Insufficient owned electrical commissioning materials.","source":source,"hub":hub,"load":load,"day":day,"requirements":bill,"missing":missing}
+	var out:Dictionary={"ok":missing.is_empty(),"reason":"Confirm one lifetime paid feeder. Paid endpoint maintenance interrupts service without retiring. Retire before demolition; finish repairs and cancel pending powered jobs first." if missing.is_empty() else "Insufficient owned electrical commissioning materials.","source":source,"hub":hub,"load":load,"load_type":str(rows[2].definition_id),"day":day,"requirements":bill,"missing":missing}
 	out["token"]=JSON.stringify([source,hub,load,day,bill,stock.economy_revision()],"",true,true).sha256_text()
 	return out
 
-func quote_for_hub(hub:String,day:int,techs:Array,era:String)->Dictionary:
+func quote_for_hub(hub:String,day:int,techs:Array,era:String,type:String=LOAD)->Dictionary:
 	if not route.is_empty():
 		return view(hub)
 	if not _boundary(day):return {"ok":false,"reason":"Wait for completed city day."}
 	var target:Dictionary=owner.get_instance(hub)
-	if target.get("definition_id")!=HUB:return {}
+	if target.get("definition_id")!=HUB or type not in LOAD_TYPES:return {}
 	var sources:Array=owner.building_view_nearest(target.lat,target.lon,Grid.SOURCE_LINK_M,Grid.MAX_NODES+1,[SOLAR])
-	var loads:Array=owner.building_view_nearest(target.lat,target.lon,Grid.LOAD_LINK_M,Grid.MAX_NODES+1,[LOAD])
+	var loads:Array=owner.building_view_nearest(target.lat,target.lon,Grid.LOAD_LINK_M,Grid.MAX_NODES+1,[type])
 	if sources.size()>Grid.MAX_NODES or loads.size()>Grid.MAX_NODES:return {"ok":false,"reason":"Too many local endpoints; use a smaller independent site."}
 	var source:=""
 	var load_id:=""
@@ -115,7 +143,7 @@ func quote_for_hub(hub:String,day:int,techs:Array,era:String)->Dictionary:
 		if owner.is_operational(str(row.id)):source=str(row.id);break
 	for row in loads:
 		if owner.is_operational(str(row.id)):load_id=str(row.id);break
-	if source.is_empty() or load_id.is_empty():return {"ok":false,"reason":"Complete a solar generation house within 250 m and an electric sawmill within 120 m."}
+	if source.is_empty() or load_id.is_empty():return {"ok":false,"reason":"Complete a solar generation house within 250 m and the selected powered facility within 120 m."}
 	return quote(source,hub,load_id,day,techs,era)
 
 # Bind the exact route, commissioning baseline and material quantities into
@@ -132,7 +160,11 @@ static func receipt(r:Dictionary)->String:
 	for key in ["solar_cell","transformer_core","electric_motor","insulated_cable"]:
 		if not _whole(r.requirements.get(key),1,CABLE_MAX):return ""
 		bill.append(int(r.requirements[key]))
-	return "power-commission:"+str(ids[1])+":"+JSON.stringify([ids,int(r.installed_day),conditions,bill],"",true,true).sha256_text()
+	var identity:Array=[ids,int(r.installed_day),conditions,bill]
+	if r.has("load_type"):
+		if r.load_type!=PANEL_PRESS:return ""
+		identity.append(PANEL_PRESS)
+	return "power-commission:"+str(ids[1])+":"+JSON.stringify(identity,"",true,true).sha256_text()
 
 func install(raw:Dictionary,day:int,techs:Array,era:String)->Dictionary:
 	if raw.size()!=7 or raw.get("api")!=1 or raw.get("action")!="commission_power" or not raw.get("source") is String or not raw.get("hub") is String or not raw.get("load") is String or not raw.get("token") is String or not _whole(raw.get("day"),day,day):return {"ok":false,"reason":"Invalid exact feeder confirmation."}
@@ -143,6 +175,7 @@ func install(raw:Dictionary,day:int,techs:Array,era:String)->Dictionary:
 	var conditions:Dictionary={}
 	for r in rows:conditions[r.id]=int(r.condition)
 	var commissioned:Dictionary={"source":q.source,"hub":q.hub,"load":q.load,"installed_day":day,"requirements":q.requirements.duplicate(),"conditions":conditions}
+	if q.load_type==PANEL_PRESS:commissioned["load_type"]=PANEL_PRESS
 	var id:=receipt(commissioned)
 	if id.is_empty() or not stock.commit_power_hardware(q.requirements,id):return {"ok":false,"reason":"Owned hardware or receipt capacity changed; no debit."}
 	route=commissioned
@@ -171,13 +204,13 @@ func _load_jobs()->Array:
 	var out:Array=[]
 	if route.is_empty():return out
 	var j:Dictionary=stock.active_job_at_station(str(route.load))
-	if j.get("station_instance")==route.load and j.get("station_type")==LOAD and j.get("recipe_id") in RECIPE_IDS:out.append(j)
+	if j.get("station_instance")==route.load and recipe_id_allowed(str(j.get("station_type","")),str(j.get("recipe_id",""))) and str(j.get("station_type",""))==_candidate_load_type(route):out.append(j)
 	return out
 
 func recipe_allowed(instance:String)->bool:return active() and not exhausted() and instance==route.load
 
 func retire(hub:String,day:int)->Dictionary:
-	if not _boundary(day) or not active() or hub!=route.hub or not _load_jobs().is_empty() or _repair_pending():return {"ok":false,"reason":"Select the live settled feeder, finish any paid endpoint repairs and cancel any pending sawmill job first."}
+	if not _boundary(day) or not active() or hub!=route.hub or not _load_jobs().is_empty() or _repair_pending():return {"ok":false,"reason":"Select the live settled feeder, finish any paid endpoint repairs and cancel any pending powered job first."}
 	retired_day=day;retired_charge=reserve;reserve=0
 	return {"ok":true,"reason":"Feeder permanently retired. Stored charge dissipated; hardware and history retained with no refund. Endpoints may be repaired."}
 
@@ -264,7 +297,8 @@ func _step(rows:Array,installed:Dictionary,day:int,opening:int,request:bool,sche
 	var feeder_loss:=mini(1,generation) if hub and source else 0
 	var incoming:=mini(Grid.RELAY_CAP,generation-feeder_loss) if hub and source else 0
 	var available:=mini(Grid.RELAY_CAP,incoming+mini(CHARGE_LIMIT,opening)) if hub else 0
-	var delivered:=Grid.demand(LOAD) if request and load_ready and hub and available>=Grid.demand(LOAD)+1 else 0
+	var demand:=Grid.demand(str(rows[2].definition_id))
+	var delivered:=demand if request and load_ready and hub and available>=demand+1 else 0
 	var wire_loss:=1 if delivered>0 else 0
 	var balance:=incoming-delivered-wire_loss
 	var delta:=mini(balance,mini(CHARGE_LIMIT,RESERVE_CAP-opening)) if hub else 0
@@ -277,7 +311,7 @@ func prepare_day(day:int,techs:Array,era:String)->bool:
 	if not active() or exhausted():return stock.set_electric_workday(day,"")
 	if not _prepared.is_empty():
 		return int(_prepared.day)==day and stock.set_electric_workday(day,str(_prepared.job) if int(_prepared.delivered)>0 else "")
-	if owner.current_day()!=day-1 or not _boundary(day-1) or day!=int(route.installed_day)+history.size()+1 or not _research_ok(techs,era):return false
+	if owner.current_day()!=day-1 or not _boundary(day-1) or day!=int(route.installed_day)+history.size()+1 or not _research_ok(techs,era,_candidate_load_type(route)):return false
 	var rows:=_sites(route.source,route.hub,route.load)
 	if rows.is_empty():return false
 	var key:Array=[]
@@ -320,7 +354,7 @@ func finish_day(day:int)->bool:
 
 static func _expected_progress(row:Dictionary,spec:Dictionary)->Array:
 	if int(row.delivered)<=0:return [int(row.before[0]),int(row.before[1])]
-	# Exact existing recipes require only 2 elapsed and 5 crew-hours;
+	# The exact supported recipes require <=5 elapsed and <=8 crew-hours;
 	# one named worker suffices for a whole 24-hour authorized game day.
 	return [int(spec.min_hours),int(spec.labor_hours)]
 
@@ -331,22 +365,22 @@ func view(hub:String)->Dictionary:
 
 func snapshot()->Dictionary:
 	if route.is_empty():return {}
-	return {"schema":2 if _maintenance_enabled else 1,"route":route.duplicate(true),"history":history.duplicate(true),"reserve":reserve,"retired_day":retired_day,"retired_charge":retired_charge}
+	return {"schema":(4 if _maintenance_enabled else 3) if _candidate_load_type(route)==PANEL_PRESS else (2 if _maintenance_enabled else 1),"route":route.duplicate(true),"history":history.duplicate(true),"reserve":reserve,"retired_day":retired_day,"retired_charge":retired_charge}
 
 # Used only before candidate construction.restore: that owner must still
 # reject arbitrary powered jobs unless an exact candidate route is present.
 func prepare_restore(raw:Variant)->bool:
 	if not raw is Dictionary:return false
 	if raw.is_empty():return true
-	if raw.size()!=6 or not _whole(raw.get("schema"),1,2) or not raw.get("route") is Dictionary or not raw.get("history") is Array or raw.history.size()>HISTORY_MAX:return false
+	if raw.size()!=6 or not _whole(raw.get("schema"),1,4) or not raw.get("route") is Dictionary or not raw.get("history") is Array or raw.history.size()>HISTORY_MAX:return false
 	var r:Dictionary=raw.route
-	if r.size()!=6 or not r.get("source") is String or not r.get("hub") is String or not r.get("load") is String or not r.get("conditions") is Dictionary or not r.get("requirements") is Dictionary or not _whole(r.get("installed_day"),0,40000000):return false
+	if r.size()!=(7 if int(raw.schema)>=3 else 6) or (int(raw.schema)>=3 and r.get("load_type")!=PANEL_PRESS) or (int(raw.schema)<=2 and r.has("load_type")) or not r.get("source") is String or not r.get("hub") is String or not r.get("load") is String or not r.get("conditions") is Dictionary or not r.get("requirements") is Dictionary or not _whole(r.get("installed_day"),0,40000000):return false
 	_restore_candidate=raw.duplicate(true)
 	return true
 
 func can_restore_job(job:Dictionary)->bool:
 	var candidate:Dictionary=_restore_candidate.get("route",{})
-	return not candidate.is_empty() and job.get("station_instance")==candidate.load and job.get("station_type")==LOAD and job.get("recipe_id") in RECIPE_IDS
+	return not candidate.is_empty() and job.get("station_instance")==candidate.load and job.get("station_type")==_candidate_load_type(candidate) and recipe_id_allowed(str(job.get("station_type","")),str(job.get("recipe_id","")))
 
 func _normalized(v:Variant)->Variant:return JSON.parse_string(JSON.stringify(v,"",true,true))
 
@@ -356,24 +390,25 @@ func restore_validated(research,final_day:int,production:Dictionary,era:String)-
 	var raw:=_restore_candidate
 	var r:Dictionary=raw.route
 	var installed:=int(r.installed_day)
-	if installed<210 or installed>final_day or not _whole(raw.get("retired_day"),-1,final_day) or not _whole(raw.get("reserve"),0,RESERVE_CAP) or not _whole(raw.get("retired_charge"),0,RESERVE_CAP) or not _research_ok(research.techs(),era):return false
+	if installed<210 or installed>final_day or not _whole(raw.get("retired_day"),-1,final_day) or not _whole(raw.get("reserve"),0,RESERVE_CAP) or not _whole(raw.get("retired_charge"),0,RESERVE_CAP) or not _research_ok(research.techs(),era,_candidate_load_type(r)):return false
 	var retire:=int(raw.retired_day)
 	if retire>=0 and retire<installed:return false
 	var last:=retire if retire>=0 else final_day
 	if raw.history.size()!=mini(HISTORY_MAX,last-installed):return false
 	var rows:=_sites(str(r.source),str(r.hub),str(r.load))
 	var bill:=_bill(rows)
-	if bill.is_empty() or _normalized(r.requirements)!=_normalized(bill) or r.conditions.size()!=3:return false
+	if bill.is_empty() or str(rows[2].definition_id)!=_candidate_load_type(r) or _normalized(r.requirements)!=_normalized(bill) or r.conditions.size()!=3:return false
 	var payment:Dictionary=production.reservations.get(receipt(r),{})
 	if payment.get("status")!="consumed" or int(payment.get("hour",-1))!=installed*24 or _normalized(payment.get("requirements",{}))!=_normalized(bill):return false
 	var maintenance:Variant=_maintenance_schedule(rows,r,last,retire,func(id):return production.reservations.get(id,{}))
-	if maintenance==null or (int(raw.schema)==2)!=(not maintenance.receipt_ids.is_empty()):return false
+	if maintenance==null or (int(raw.schema) in [2,4])!=(not maintenance.receipt_ids.is_empty()):return false
 	for id in production.reservations:
 		if production.reservations[id].has("power_repair") and not maintenance.receipt_ids.has(id):return false
 	for i in 3:
 		var site:Dictionary=rows[i]
-		var d:Dictionary=owner.definition(TYPES[i])
-		var gate:String=owner.research_family(TYPES[i])
+		var type:String=str(site.definition_id)
+		var d:Dictionary=owner.definition(type)
+		var gate:String=owner.research_family(type)
 		if gate.is_empty() or not research.purchased.has(gate) or int(research.purchased[gate])>installed:return false
 		var paid:Dictionary=production.reservations.get("build:"+str(site.id)+":stage:"+str(d.stages.size()-1),{})
 		if paid.get("status")!="consumed" or int(paid.get("hour",-1))<0 or int(paid.hour)>installed*24:return false
@@ -420,7 +455,7 @@ func restore_validated(research,final_day:int,production:Dictionary,era:String)-
 		opening=int(result.closing);records.append(result)
 	for id in production.jobs:
 		var j:Dictionary=production.jobs[id]
-		if j.get("station_type")!=LOAD:continue
+		if j.get("station_type") not in LOAD_TYPES:continue
 		if not can_restore_job(j) or int(j.started_at)<installed*24 or (retire>=0 and int(j.started_at)>retire*24):return false
 		var done:Array=progress.get(id,[0,0])
 		if done!=[int(j.elapsed_hours),int(j.labor_done)]:return false
@@ -429,5 +464,5 @@ func restore_validated(research,final_day:int,production:Dictionary,era:String)-
 	route=r.duplicate(true);route.installed_day=installed
 	for id in route.conditions:route.conditions[id]=int(route.conditions[id])
 	for id in route.requirements:route.requirements[id]=int(route.requirements[id])
-	history=records;reserve=int(raw.reserve);retired_day=retire;retired_charge=int(raw.retired_charge);_maintenance_enabled=int(raw.schema)==2;_restore_candidate={}
+	history=records;reserve=int(raw.reserve);retired_day=retire;retired_charge=int(raw.retired_charge);_maintenance_enabled=int(raw.schema) in [2,4];_restore_candidate={}
 	return true

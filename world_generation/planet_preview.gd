@@ -155,6 +155,7 @@ func _virtual_ready()->bool:
 		hud_layout.configure_city_journal(_city_journal_view,_city_journal_choice,_city_life_history_view)
 		if workshop.research!=null:
 			hud_layout.configure_city_research(_city_research_view,_city_research_buy)
+			hud_layout.configure_city_residential(func():return workshop!=null and workshop.ResidentialAllocation.eligible(workshop),func():return workshop.residential_view(_current_game_day()),func(id,orientation):return workshop.residential_review(id,_planning_point(),orientation,_current_game_day()),_workshop_command,func(id):return str(workshop.catalog.resource(id).get("name","Unknown material")))
 			hud_layout.configure_city_finance(_city_finance_view,_city_retail_reserve)
 			hud_layout.configure_city_workforce(_city_workforce_view,_city_staffing_view,_answer_immigration)
 			if not is_instance_valid(planning_panel):
@@ -3012,6 +3013,8 @@ func _process_workshop()->void:
 	if workshop.construction.current_day()!=old or (not was_boundary and workshop.synchronized(d)):
 		workshop_dirty=true;_virtual_marker_dirty=true
 	_sync_city_population()
+	if workshop.synchronized(d) and workshop.evaluate_residential(d):
+		workshop_dirty=true;_virtual_marker_dirty=true
 	if _virtual_marker_dirty:_refresh_virtual_markers(true)
 	_refresh_cultivation_local(d)
 	_refresh_local_haul(d)

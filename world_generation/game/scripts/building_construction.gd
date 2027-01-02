@@ -455,6 +455,25 @@ func starter_delivery_assignments(day:int)->Dictionary:
 ## Selected local read-only projection of exact held custody. Do not use
 ## incoming reservations, global free stock, queued shipments or output
 ## projections. Closed stores intentionally expose no world piles.
+## A bounded projection of currently owned storage lots, not a second
+## stock authority. Active cache rows are created only after subtracting
+## communal inventory; retrieval/construction/cargo removes them in the
+## same synchronous transaction. Other production/work escrow is excluded.
+func storage_owned_stock_snapshot()->Dictionary:
+	var totals:Dictionary={}
+	var seen:Dictionary={}
+	if _stock==null:return totals
+	for site in _basket_storage.active:
+		for lot_id in _basket_storage.active[site]:
+			if seen.has(lot_id):continue
+			seen[lot_id]=true
+			var lot:Dictionary=_basket_storage.active[site][lot_id]
+			var resource:=str(lot.resource);var units:=int(lot.units)
+			var receipt:Dictionary=_stock.reservation(str(lot_id))
+			if units<=0 or receipt.get("status")!="reserved" or receipt.get("requirements")!={resource:units}:continue
+			totals[resource]=int(totals.get(resource,0))+units
+	return totals
+
 func open_storage_groups(id:String)->Array:
 	var groups:Array=[]
 	if id.is_empty() or not _records.has(id):return groups
@@ -2838,6 +2857,8 @@ func _valid_record(r:Dictionary,day:int,serial:int)->bool:
 		for key in canonical.tiles:
 			if int(r.tiles[key])!=int(canonical.tiles[key]):return false
 	var d:Dictionary=_record_definition(r)
+	if r.has("residential_parcel"):
+		if not _whole(r.residential_parcel) or int(r.residential_parcel)<1 or int(r.residential_parcel)>1000000000 or not r.has("tiles") or r.get("site_conditional",true) or "research.residential_allocation" not in r.get("accepted_techs",[]) or ERA_ORDER.find(str(r.construction_era))<ERA_ORDER.find("Industrial"):return false
 	if r.has("material_plan"):
 		if not r.material_plan is String or r.material_plan==MaterialPlans.STANDARD or construction_material_plan(str(r.definition_id),str(r.material_plan)).is_empty():return false
 	for k in ["lat","lon","height_m"]:
@@ -3036,6 +3057,7 @@ func restore(data:Dictionary)->bool:
 		if copy.has("tiles"):
 			var center:Array=_world.from_global_meters(float(copy.tiles.x)+float(copy.tiles.width)/2,float(copy.tiles.z)+float(copy.tiles.depth)/2)
 			copy.lat=center[0];copy.lon=center[1]
+		if copy.has("residential_parcel"):copy.residential_parcel=int(copy.residential_parcel)
 		for event in copy.repair_log:event.serial=int(event.serial);event.day=int(event.day)
 		Portable.normalize_record(copy,_world)
 		records[r.id]=copy
@@ -3247,9 +3269,9 @@ func _power_provider():return _power_service.get_ref() if _power_service!=null e
 func power_status(hub:String)->Dictionary:
 	var power=_power_provider()
 	return power.view(hub) if power!=null else {}
-func power_quote(hub:String,day:int,techs:Array,era:String)->Dictionary:
+func power_quote(hub:String,day:int,techs:Array,era:String,type:String=Power.LOAD)->Dictionary:
 	var power=_power_provider()
-	return power.quote_for_hub(hub,day,techs,era) if power!=null else {}
+	return power.quote_for_hub(hub,day,techs,era,type) if power!=null else {}
 
 func set_utility_service(provider)->void:
 	## Trusted independent-session adapter only, never a player command.
@@ -3441,7 +3463,7 @@ func recipe_quote(instance_id:String,recipe_id:String,techs:Array,era:String,wor
 	var power=_power_provider()
 	var commissioned:=Power.accepts(_defs[_records[instance_id].definition_id],_stock.catalog.recipe(recipe_id),tile_placement_enabled())
 	if commissioned and (power==null or not power.recipe_allowed(instance_id)):
-		return {"ready":false,"reasons":["Electricity unavailable: commission the exact paid solar feeder and electric motor first."],"missing":{}}
+		return {"ready":false,"reasons":["Electricity unavailable: commission the exact paid solar feeder and equipment first."],"missing":{}}
 	var aromatic:=Aromatic.accepts(_defs[_records[instance_id].definition_id],_stock.catalog.recipe(recipe_id),tile_placement_enabled())
 	if aromatic and (not research_active() or "research."+research_family(Aromatic.STATION) not in techs):
 		return {"ready":false,"reasons":["Research the extraction workshop first"],"missing":{}}

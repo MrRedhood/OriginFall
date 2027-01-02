@@ -39,6 +39,7 @@ const MAX_PATH_PREVIEW:=8
 const PATH_MEMO_STRIDE:=32
 const BRANCH_PURPOSE:={
 	"housing":"Housing, shelter and settlement capacity.",
+	"residential":"Road-front residential parcels allocate actual paid homes to unmet household needs.",
 	"food":"Food production, preservation and agricultural processing.",
 	"water":"Water supply, treatment and management.",
 	"transport":"Movement, roads, paths and transport infrastructure.",
@@ -313,6 +314,10 @@ func bind(owner,catalog,base:Array)->void:
 			var domain:=_branch(str(id))
 			nodes[id].prior=HISTORIC_GENERIC_PRIORS.get(id,preceding.get(domain,""))
 			preceding[domain]=id
+	if owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled() and nodes.has("construction_mechanization") and not owner.definition("BLD-000016").is_empty() and not owner.definition("BLD-000019").is_empty():
+		var allocation:=_node("residential_allocation","Residential Allocation",ages.find("Industrial"),0,"construction_mechanization")
+		allocation.methods=["Enable explicitly reviewed road-front housing parcels. Real shelter shortages and available supplies may authorize one ordinary paid home construction at a time. No free homes or automatic residents."]
+		_tag(allocation,"Housing");_tag(allocation,"Buildings");allocation.categories.sort()
 	if nodes.has(InventoryReserves.PRIOR) and InventoryReserves.supported(owner,catalog):
 		var reserves:=_node(InventoryReserves.GATE,"Inventory Reserve Planning",ages.find(InventoryReserves.ERA),0,InventoryReserves.PRIOR)
 		reserves.methods=["Protect two different recipe ingredients in each workshop repeat rule. Automated batches wait whenever either retained stock floor would be crossed. Manual crafting remains an explicit choice; no free goods or faster production."]

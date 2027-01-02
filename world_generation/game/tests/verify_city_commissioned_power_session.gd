@@ -26,6 +26,107 @@ func _power_cmd(q:Dictionary)->Dictionary:
 
 func _dispatch(raw:Dictionary)->Dictionary:return s.command(raw,day)
 
+# Fork the paid trade checkpoint: both alternatives consume the single
+# imported motor only in their own mutually exclusive histories.
+func _verified_panel_press(trade_save:Dictionary,camp:Array)->bool:
+	var original=s;var original_ecology=e;var original_day:=day
+	var peer:=FixtureSession.new()
+	if not need(peer.configure(w),"Alternate exact press settlement candidate"):return false
+	var loaded:Dictionary=peer.load_snapshot(trade_save)
+	if not need(not loaded.is_empty(),"Actual paid equipment checkpoint branch"):return false
+	s=peer;e=loaded.ecology
+	s.construction.require_site_clearance(_clear)
+	var types:Array=[Power.SOLAR,Power.HUB,Power.PANEL_PRESS,Power.LOAD,"BLD-000134"]
+	var coords:Array=[[750200.,750140.],[750270.,750140.],[750335.,750140.],[750330.,750205.],[750195.,750205.]]
+	var endpoints:Array=[]
+	for i in types.size():
+		var type:String=types[i]
+		if not need(buy_gate(str(s.research.gates[type])) and seed_bill(type,1,"panel-power-shell:"+type),"Actual research and finite non-equipment stage bill "+type):return false
+		var id:=request(type,coords[i][0],coords[i][1],5)
+		if not need(not id.is_empty(),"Real alternative facility plan "+type):return false
+		endpoints.append(id)
+	if not need(step_with_ecology(270) and endpoints.all(func(id):return s.construction.is_operational(id) and paid(id)),"Actual paid construction of selected and unselected facilities"):return false
+	var hub:String=endpoints[1];var press:String=endpoints[2];var saw:String=endpoints[3];var manual:String=endpoints[4]
+	if not need(not s.construction.recipe_quote(press,Power.PRESS_RECIPE,s.current_techs(),s.current_era(),1).ready and not s.command({"api":1,"action":"start_recipe","instance_id":press,"recipe_id":Power.PRESS_RECIPE,"workers":1},day).ok,"Press cannot work before commissioning"):return false
+	if not need(s.production.available("electric_motor")==1 and s.production.available("oak_plank")==0 and s.production.available("pine_plank")==0 and s.production.available("plywood")==0,"One real paid motor, no preloaded planks/plywood"):return false
+	if s.production.available("oak_log")<10:
+		if not need(s.production.credit_external("oak_log",10,"fixture:power-panel:oak-log"),"Finite labeled raw oak input"):return false
+	if not need(s.production.credit_external("pine_log",10,"fixture:power-panel:pine-log"),"Finite labeled raw pine input"):return false
+	for recipe_id in ["city_134_manual_oak_log","city_134_manual_pine_log"]:
+		var job:Dictionary=s.command({"api":1,"action":"start_recipe","instance_id":manual,"recipe_id":recipe_id,"workers":2},day)
+		if not need(job.ok,"Actual existing manual plank recipe "+recipe_id):return false
+		for i in 8:
+			if s.production.job(job.job_id).status=="completed":break
+			if not step_with_ecology(day+1):return false
+		if not need(s.production.job(job.job_id).status=="completed" and int(s.production.job(job.job_id).labor_done)>0 and s.production.reservation("production:"+str(job.job_id)).status=="consumed","Actual named input conversion, paid raw bill"):return false
+	if not need(s.production.available("oak_plank")==6 and s.production.available("pine_plank")==6,"Exactly six of each manually produced plank, no feeder yet"):return false
+	var q:Dictionary=s.construction.power_quote(hub,day,s.current_techs(),s.current_era(),Power.PANEL_PRESS)
+	var saw_quote:Dictionary=s.construction.power_quote(hub,day,s.current_techs(),s.current_era(),Power.LOAD)
+	if not need(q.ok and saw_quote.ok and q.load==press and saw_quote.load==saw and int(q.requirements.electric_motor)==1,"Explicit exact alternative review; one finite motor"):return false
+	var before:=checkpoint()
+	var forged:=_power_cmd(q);forged.load=saw
+	check(not s.command(forged,day).ok and checkpoint()==before,"Changing load cannot reuse actual press token")
+	forged=_power_cmd(q);forged.token="0".repeat(64)
+	check(not s.command(forged,day).ok and checkpoint()==before,"Forged press token rejected atomically")
+	var panel:=BuildPanel.new();root.add_child(panel);panel.size=Vector2(640,320)
+	if not need(panel.bind(s.construction,s.production,func():return s.context(camp[0],camp[1]),_dispatch),"Actual mobile transformer inspector"):panel.queue_free();return false
+	panel._switch_tab(1);panel.show()
+	if not need(panel.select_building_instance(hub) and panel._power_review_press.visible and panel._power_review_press.custom_minimum_size.y>=48,"Separate plywood review touch target"):panel.queue_free();return false
+	panel._power_review_press.pressed.emit()
+	if not need(panel._power_ticket.load==press and not panel._power_confirm.disabled and panel._power_info.text.contains("Plywood") and not panel._power_info.text.contains("BUILD-") and checkpoint()==before,"Readable actual selected load, no internal IDs or debit"):panel.queue_free();return false
+	panel._power_confirm.pressed.emit();panel.queue_free()
+	if not need(s.commissioned_power.active() and s.commissioned_power.snapshot().schema==3 and s.commissioned_power.route.load_type==Power.PANEL_PRESS and s.commissioned_power.route.load==press and s.production.available("electric_motor")==0,"Actual press consumes one imported motor, typed route"):return false
+	var receipt_id:=Power.receipt(s.commissioned_power.route)
+	var receipt:Dictionary=s.production.reservation(receipt_id)
+	if not need(receipt.status=="consumed" and normalized(receipt.requirements)==normalized(q.requirements) and s.money.public_balance==60,"Exact paid hardware receipt, no extra money charge"):return false
+	check(not s.command(_power_cmd(saw_quote),day).ok and not s.construction.recipe_quote(saw,"plank_oak_log",s.current_techs(),s.current_era(),1).ready,"Second load cannot commission or receive power")
+	while posmod(day+1,5) not in [1,2]:
+		if not step_with_ecology(day+1):return false
+	var job:Dictionary=s.command({"api":1,"action":"start_recipe","instance_id":press,"recipe_id":Power.PRESS_RECIPE,"workers":2},day)
+	if not need(job.ok and s.production.available("oak_plank")==0 and s.production.available("pine_plank")==0 and s.production.reservation("production:"+str(job.job_id)).requirements=={"oak_plank":6,"pine_plank":6},"Exact press bill escrowed once"):return false
+	if not need(step_with_ecology(day+1),"Actual deterministic storm workday"):return false
+	var row:Dictionary=s.commissioned_power.history.back()
+	if not need(row.job==job.job_id and row.workers>0 and row.delivered==0 and s.production.job(job.job_id).labor_done==0 and s.production.available("plywood")==0,"Named workers cannot produce during actual power shortage"):return false
+	for i in 6:
+		if s.production.job(job.job_id).status=="completed":break
+		if not step_with_ecology(day+1):return false
+	row=s.commissioned_power.history.back()
+	if not need(s.production.job(job.job_id).status=="completed" and s.production.job(job.job_id).labor_done==8 and row.delivered==10 and row.workers>0 and s.production.available("plywood")==10 and s.production.reservation("production:"+str(job.job_id)).status=="consumed","Ten energy units and eight named crew-hours commit ten actual plywood once"):return false
+	for r in s.commissioned_power.history:
+		check(int(r.opening)+int(r.generation)==int(r.closing)+int(r.delivered)+int(r.wire_loss)+int(r.feeder_loss)+int(r.curtailed),"Actual alternate day energy conservation")
+	var press_save:=checkpoint();loaded=s.load_snapshot(press_save)
+	if not need(not loaded.is_empty(),"Schema3 normal full replay exact"):return false
+	e=loaded.ecology
+	if not need(checkpoint()==press_save,"Fresh actual ecology owner and exact normalized roundtrip"):return false
+	var bad:=press_save.duplicate(true);bad.commissioned_power.route.erase("load_type");bad.commissioned_power.schema=1
+	check(s.load_snapshot(bad).is_empty() and checkpoint()==press_save,"Old sawmill shape cannot represent paid press route")
+	bad=press_save.duplicate(true);bad.commissioned_power.route.load_type=Power.LOAD
+	check(s.load_snapshot(bad).is_empty() and checkpoint()==press_save,"Forged exact load type rejected")
+	bad=press_save.duplicate(true);bad.commissioned_power.history.back().delivered=8
+	check(s.load_snapshot(bad).is_empty() and checkpoint()==press_save,"Sawmill energy duty cannot satisfy press replay")
+	bad=press_save.duplicate(true);bad.production.jobs[job.job_id].station_instance=saw
+	check(s.load_snapshot(bad).is_empty() and checkpoint()==press_save,"Forged job moved to uncommissioned station rejected")
+	if not need(s.command({"api":1,"action":"repair","instance_id":hub},day).ok and s.command({"api":1,"action":"set_crew","instance_id":hub,"workers":2},day).ok,"Actual paid alternate route maintenance"):return false
+	for i in 12:
+		if s.construction.is_operational(hub):break
+		if not step_with_ecology(day+1):return false
+	if not need(s.construction.is_operational(hub) and s.commissioned_power.snapshot().schema==4 and s.production.reservation(receipt_id)==receipt,"Actual maintained schema4 press retains hardware"):return false
+	var maintained:=checkpoint();loaded=s.load_snapshot(maintained)
+	if not need(not loaded.is_empty(),"Exact new schema4 replay, paid repair"):return false
+	e=loaded.ecology
+	if not need(checkpoint()==maintained,"Fresh actual ecology owner and exact normalized roundtrip"):return false
+	bad=maintained.duplicate(true);bad.commissioned_power.schema=3
+	check(s.load_snapshot(bad).is_empty() and checkpoint()==maintained,"Schema3 cannot conceal actual maintenance")
+	if not need(s.command({"api":1,"action":"retire_power","hub":hub,"day":day},day).ok and not s.construction.recipe_quote(press,Power.PRESS_RECIPE,s.current_techs(),s.current_era(),1).ready and s.production.available("plywood")==10 and s.production.available("electric_motor")==0,"Permanent retirement blocks work, no equipment refund"):return false
+	var retired:=checkpoint();loaded=s.load_snapshot(retired)
+	if not need(not loaded.is_empty(),"Retired press full replay"):return false
+	e=loaded.ecology
+	if not need(checkpoint()==retired and s.production.audit().valid,"Retired actual valid resource ledger and exact roundtrip"):return false
+	print("PANEL_PRESS_POWER_EVIDENCE day=",day," material_bill=6+6 plywood=10 energy=10 crew_hours=8 hardware=1 schema=4")
+	s.close_site_clearance()
+	s=original;e=original_ecology;day=original_day
+	return true
+
 func run()->void:
 	w=PowerWorld.new();s=FixtureSession.new();e=Ecology.new()
 	if not need(w.configure_virtual(20261231) and s.configure(w) and e.initialize(w,Plants.new(w.world_seed)) and s.ensure_gathering(e),"Actual normal V2 session, deterministic controlled weather and site"):quit(1);return
@@ -73,6 +174,7 @@ func run()->void:
 	if not need(checkpoint()==trade_save,"Exact schema5 ordinary full fixture checkpoint; legacy and equipment owner balances preserved"):quit(1);return
 	var bad:=trade_save.duplicate(true);bad.player_material_trade.schema=4
 	check(s.load_snapshot(bad).is_empty() and checkpoint()==trade_save,"Schema4 cannot claim equipment purchases")
+	if not _verified_panel_press(trade_save,camp):quit(1);return
 	# Separate real peer branch proves schema9 hardware purchases without
 	# mutating historical schema5 commissioning balances/receipts.
 	var hardware_peer:=FixtureSession.new()

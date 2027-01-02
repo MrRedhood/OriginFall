@@ -237,6 +237,7 @@ var _trade_desk
 var _power_box:VBoxContainer
 var _power_info:Label
 var _power_review:Button
+var _power_review_press:Button
 var _power_confirm:Button
 var _power_retire:Button
 var _power_ticket:Dictionary={}
@@ -541,7 +542,8 @@ func _build_ui()->void:
 	_power_box=VBoxContainer.new();col.add_child(_power_box);_power_box.hide()
 	_heading(_power_box,"Commissioned electricity")
 	_power_info=Label.new();_power_info.name="PowerCommissioningInfo";_power_info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;_power_box.add_child(_power_info)
-	_power_review=_button(_power_box,"Review local feeder",_review_power);_power_review.name="ReviewPowerFeeder";_power_review.custom_minimum_size.y=48
+	_power_review=_button(_power_box,"Review sawmill feeder",_review_power);_power_review.name="ReviewPowerFeeder";_power_review.custom_minimum_size.y=48
+	_power_review_press=_button(_power_box,"Review plywood feeder",_review_power_press);_power_review_press.name="ReviewPlywoodFeeder";_power_review_press.custom_minimum_size.y=48
 	_power_confirm=_button(_power_box,"Confirm paid feeder",_confirm_power);_power_confirm.name="ConfirmPowerFeeder";_power_confirm.custom_minimum_size.y=48;_power_confirm.hide()
 	_power_retire=_button(_power_box,"Retire permanently (no refund)",_retire_power);_power_retire.name="RetirePowerFeeder";_power_retire.custom_minimum_size.y=48;_power_retire.hide()
 	_sewer_box=VBoxContainer.new();col.add_child(_sewer_box);_sewer_box.hide()
@@ -714,7 +716,7 @@ func set_mobile_touch_style(height:float,font:int)->void:
 			control.custom_minimum_size.y=maxf(48.0,height)
 			control.add_theme_font_size_override("font_size",font)
 	if is_instance_valid(_recipe_workers):_recipe_workers.get_line_edit().add_theme_font_size_override("font_size",font)
-	for button in [_power_review,_power_confirm,_power_retire]:
+	for button in [_power_review,_power_review_press,_power_confirm,_power_retire]:
 		if is_instance_valid(button):
 			button.custom_minimum_size.y=maxf(48.0,height);button.add_theme_font_size_override("font_size",font)
 	if is_instance_valid(_power_info):_power_info.add_theme_font_size_override("font_size",font)
@@ -775,6 +777,9 @@ func set_mobile_touch_style(height:float,font:int)->void:
 	if _light_toggle!=null:_light_toggle.custom_minimum_size.y=height;_light_toggle.add_theme_font_size_override("font_size",font)
 	if _light_retire!=null:_light_retire.custom_minimum_size.y=height;_light_retire.add_theme_font_size_override("font_size",font)
 	if _haul_button!=null:_haul_button.custom_minimum_size.y=height;_haul_button.add_theme_font_size_override("font_size",font)
+	if _power_review!=null:
+		for control in [_power_review,_power_review_press,_power_confirm,_power_retire]:
+			control.custom_minimum_size.y=maxf(height,48.0);control.add_theme_font_size_override("font_size",font)
 	if _sewer_review!=null:
 		for control in [_sewer_review,_sewer_confirm,_sewer_close_review,_sewer_close_confirm]:
 			control.custom_minimum_size.y=maxf(height,48.0);control.add_theme_font_size_override("font_size",font)
@@ -800,6 +805,7 @@ func _refresh_power(row:Dictionary)->void:
 	_power_box.show()
 	_power_review.visible=not bool(status.get("installed",false))
 	_power_review.disabled=_authority.pending_work() or not _authority.is_operational(id)
+	_power_review_press.visible=_power_review.visible;_power_review_press.disabled=_power_review.disabled
 	_power_confirm.visible=not _power_ticket.is_empty() and _power_review.visible
 	_power_confirm.disabled=not bool(_power_ticket.get("ok",false)) or int(_power_ticket.get("day",-1))!=_authority.current_day()
 	_power_retire.visible=bool(status.get("active",false))
@@ -809,26 +815,33 @@ func _refresh_power(row:Dictionary)->void:
 		var last:Dictionary=status.get("record",{})
 		_power_info.text="%s · Reserve %d/%d · %d dispatch records remaining.
 %s"%["Retired" if status.retired else "Commissioned; history full" if status.exhausted else "Commissioned; maintenance in progress" if bool(status.get("repair_pending",false)) else "Commissioned",status.reserve,CommissionedPower.RESERVE_CAP,status.remaining_history_days,status.scope]
+		var target:Dictionary=_authority.get_instance(str(status.route.load))
+		_power_info.text+="\nConnected load: "+str(_authority.definition(str(target.get("definition_id",""))).get("name","Powered facility"))
 		if not last.is_empty():_power_info.text+="
 Day %d · generated %d · delivered %d · loss %d · curtailed %d"%[last.day,last.generation,last.delivered,int(last.feeder_loss)+int(last.wire_loss),last.curtailed]
 		if status.active:_power_info.text+="
-Endpoint repairs keep the feeder and interrupt its actual service. Permanent retirement discards charge and retains paid history. Finish paid repairs and cancel any running sawmill job first."
+Endpoint repairs keep the feeder and interrupt its actual service. Permanent retirement discards charge and retains paid history. Finish paid repairs and cancel any running powered job first."
 	elif not _power_ticket.is_empty():
 		_power_info.text=_power_quote_text(_power_ticket)
 	else:
-		_power_info.text="Complete the exact researched solar house and electric sawmill nearby. Review the required owned equipment before permanent paid commissioning."
+		_power_info.text="Complete the researched solar house and choose a nearby electric sawmill or plywood press. Only one lifetime feeder can be installed. Review its owned equipment bill first."
 func _power_quote_text(q:Dictionary)->String:
 	var message:=str(q.get("reason","Feeder unavailable."))
 	if q.has("requirements"):
+		var target:Dictionary=_authority.get_instance(str(q.load))
+		var name:String=str(_authority.definition(str(target.get("definition_id",""))).get("name","Powered facility"))
 		message+="
-Solar "+str(q.source)+" → Transformer "+str(q.hub)+" → Sawmill "+str(q.load)+"
+Solar generation house → Transformer → "+name+"
 Required: "+_resources(q.requirements,true)+"
 Missing: "+_resources(q.missing)
 	return message
-func _review_power()->void:
-	if not _guard_binding() or _power_review.disabled or _power_site!=_current_instance:return
+func _review_power()->void:_review_power_type(CommissionedPower.LOAD)
+func _review_power_press()->void:_review_power_type(CommissionedPower.PANEL_PRESS)
+func _review_power_type(type:String)->void:
+	var button:=_power_review_press if type==CommissionedPower.PANEL_PRESS else _power_review
+	if not _guard_binding() or not button.visible or button.disabled or _power_site!=_current_instance:return
 	var c:=_ctx()
-	_power_ticket=_authority.power_quote(_power_site,_authority.current_day(),c.get("techs",[]),str(c.get("era","Stone Age")))
+	_power_ticket=_authority.power_quote(_power_site,_authority.current_day(),c.get("techs",[]),str(c.get("era","Stone Age")),type)
 	_power_info.text=_power_quote_text(_power_ticket)
 	_power_confirm.visible=_power_ticket.has("requirements")
 	_power_confirm.disabled=not bool(_power_ticket.get("ok",false))

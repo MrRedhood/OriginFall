@@ -110,6 +110,8 @@ var careers
 var money
 var player_trade
 var commissioned_power
+const ResidentialAllocation=preload("res://game/scripts/city_residential_allocation.gd")
+var residential_allocation=ResidentialAllocation.new()
 var workday:=-1
 var workday_preused:=0
 var workday_hunt_used:=0
@@ -252,6 +254,7 @@ func _init(development_fixture:bool=false)->void:
 	_development_fixture=development_fixture
 
 func configure(w,catalog_override=null)->bool:
+	residential_allocation=ResidentialAllocation.new()
 	world=w
 	camp=null
 	research=null
@@ -809,22 +812,44 @@ func _research_day(day:int)->void:
 	if haul!=null and money!=null and living_population()>0:haul.schedule_regional_replenishment(day,money)
 	research.advance_day(day,construction,living_population(),education.practical_staffed_ids() if education!=null else [])
 
+func residential_view(day:int)->Dictionary:
+	if not ResidentialAllocation.eligible(self) or not synchronized(day):return {}
+	var homes:Array=[]
+	for id in ResidentialAllocation.HOMES:
+		if research.locked_building(id).is_empty():homes.append({"id":id,"name":construction.definition(id).name,"capacity":construction.housing_capacity_for_definition(id)})
+	var parcels:Array=[]
+	for row in residential_allocation.rows:
+		var status:="Disabled" if not row.enabled else "Awaiting demand and supplies"
+		if not str(row.site).is_empty():status=str(construction.get_instance(row.site).get("status","Unavailable")).capitalize()
+		parcels.append({"id":row.id,"name":construction.definition(row.definition_id).name,"status":status,"enabled":row.enabled,"site":row.site})
+	return {"homes":homes,"parcels":parcels,"parcel_limit":ResidentialAllocation.MAX_PARCELS,"demand":residential_allocation.demand(self,day)}
+
+func residential_review(id:String,point:Variant,orientation:int,day:int)->Dictionary:return residential_allocation.review(self,id,point,orientation,day)
+
+func evaluate_residential(day:int)->bool:
+	return not residential_allocation.evaluate(self,day).is_empty()
+
 func quota_view()->Array[Dictionary]:
 	return quotas.view() if quotas!=null and district==null and synchronized(construction.current_day()) else []
 
 func advance(day:int,budget:int=48)->Dictionary:
 	if not ready or budget<=0:return {"ok":false,"reason":"Workshop not initialized or invalid budget"}
 	if day<construction.current_day():return {"ok":false,"reason":"Invalid calendar target"}
-	if synchronized(day):return {"ok":true,"day":day,"pending":false}
+	if synchronized(day):
+		evaluate_residential(day)
+		return {"ok":true,"day":day,"pending":false}
 	var current:int=construction.current_day()
 	if commissioned_power!=null and commissioned_power.pending() and not construction.pending_work() and production.clock==current*24 and not production.is_tick_pending() and not commissioned_power.finish_day(current):return {"ok":false,"reason":"Commissioned power work reconciliation failed","pending":true}
 	_research_day(current)
-	if synchronized(day):return {"ok":true,"day":day,"pending":false}
+	if synchronized(current):evaluate_residential(current)
+	if synchronized(day):
+		return {"ok":true,"day":day,"pending":false}
 	if _base_synchronized(current) and (not _livestock_synchronized(current) or (safety!=null and not safety.synchronized(current)) or (education!=null and not education.synchronized(current)) or (civic!=null and not civic.synchronized(current)) or (hygiene!=null and not hygiene.synchronized(current)) or (sewer!=null and not sewer.settled(current)) or (surface_worksites!=null and not surface_worksites.synchronized(current)) or (snack_market!=null and not snack_market.synchronized(current)) or (leisure!=null and not leisure.synchronized(current)) or (haul!=null and haul.last_day!=current) or (lighting!=null and lighting.last_day!=current) or (careers!=null and not careers.synchronized(current)) or (money!=null and not money.synchronized(current)) or (survival!=null and (not survival.synchronized(current) or construction.crew_capacity()!=survival.workforce_capacity()))):return {"ok":false,"reason":last_error,"day":current,"pending":true}
 	# Finish an interrupted repeat pass before the next production day; it
 	# consumes the same caller-owned budget and cannot re-run earlier rows.
 	if _base_synchronized(current) and quotas!=null and not quotas.settled(current):
 		var daily:Dictionary=quotas.advance(current,budget)
+		if daily.ok and synchronized(current):evaluate_residential(current)
 		return {"ok":daily.ok,"reason":daily.get("reason",""),"day":current,"work":daily.work,"pending":not synchronized(day)}
 	# Never advance buildings beyond a local source/service day's obligation.
 	# This keeps climate, wear and haul reconciliation on the same real day.
@@ -877,6 +902,7 @@ func advance(day:int,budget:int=48)->Dictionary:
 		if not daily.ok:return daily
 		r["work"]=used+int(daily.work)
 	r["pending"]=not synchronized(day)
+	if synchronized(step_day):evaluate_residential(step_day)
 	return r
 
 func collect_rainwater(instance_id:String,actor_lat:float,actor_lon:float,day:int,units:int=10)->Dictionary:
@@ -1635,6 +1661,10 @@ func command(raw:Dictionary,expected_day:int)->Dictionary:
 	if not synchronized(expected_day):return {"ok":false,"reason":"Wait for the game calendar to settle"}
 	if extinct():return {"ok":false,"reason":"Settlement ended: no living citizens remain"}
 	if raw.get("api")!=1:return {"ok":false,"reason":"Unsupported command version"}
+	if raw.get("action")=="create_residential_parcel":return residential_allocation.create(self,raw,expected_day)
+	if raw.get("action")=="disable_residential_parcel":
+		if raw.size()!=3 or not _whole(raw.get("parcel"),1,ResidentialAllocation.MAX_SERIAL):return {"ok":false,"reason":"Select an existing enabled parcel."}
+		return residential_allocation.disable(self,int(raw.parcel),expected_day)
 	if raw.get("action") in ["commission_power","retire_power"]:
 		if commissioned_power==null or (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):return {"ok":false,"reason":"Wait for the completed independent V2 city."}
 		if raw.action=="commission_power":return commissioned_power.install(raw,expected_day,current_techs(),current_era())
@@ -1797,6 +1827,7 @@ func command(raw:Dictionary,expected_day:int)->Dictionary:
 			if not occupied.is_empty():return {"ok":false,"reason":"Active cultivation plot "+occupied+" overlaps this construction"}
 	var result:Dictionary=construction.execute_command(cmd)
 	if cmd.get("action")=="place" and result.get("ok",false):result["origincoin_paid"]=0
+	if cmd.get("action") in ["cancel","demolish"] and result.get("ok",false):residential_allocation.mark_cancelled(str(cmd.get("instance_id","")))
 	return result
 
 func snapshot(ecology)->Dictionary:
@@ -1848,6 +1879,8 @@ func snapshot(ecology)->Dictionary:
 			var power_state:Dictionary=commissioned_power.snapshot()
 			if not power_state.is_empty():data["commissioned_power"]=power_state
 		if Tiles.enabled(world):data["daily_workforce"]={"day":workday,"preused":workday_preused,"hunt_used":workday_hunt_used}
+	var residential:Dictionary=residential_allocation.snapshot(world)
+	if not residential.is_empty():data["residential_allocation"]=residential
 	if district!=null:
 		data["district"]=district.checkpoint()
 		if data.district.is_empty():return {}
@@ -2875,7 +2908,10 @@ func _restore_validated(data:Dictionary)->Dictionary:
 	if next_sewer!=null and not next_sewer.route.is_empty() and not next_sewer.eligible(next_research,int(next_sewer.route.installed_day)):return {}
 	if next_trade!=null and not next_trade.validate_research(next_research):return {}
 	if next_power!=null and not next_power.restore_validated(next_research,next_construction.current_day(),data.production,next_camp.era):return {}
-	return {"sewer":next_sewer,"commissioned_power":next_power,"player_trade":next_trade,"clearance_order":saved_clearance.duplicate(true),"clearance_shift":clearance_shift.duplicate(true),"area_order":areas.head,"area_queue":areas.tail,"area_progress":areas.progress,"area_shift":area_shift,"pasture_trip":data.get("pasture_trip",{}).duplicate(true),"camp":next_camp,"research":next_research,"survival":next_survival,"safety":next_safety,"education":next_education,"civic":next_civic,"hygiene":next_hygiene,"surface_worksites":next_surface,"snack_market":next_market,"starter_distribution":next_starter_distribution,"leisure":next_leisure,"haul":next_haul,"lighting":next_lighting,"careers":next_careers,"money":next_money,"workday":next_workday,"workday_preused":next_preused,"workday_hunt_used":next_hunt_used,"wildlife_observations":observations,"district":next_district,"production":next_stock,"construction":next_construction,"plants":next_plants,"ecology":next_ecology,"gathering":next_gather,"gather_serial":int(serial),"loose":next_loose,"loose_serial":int(lserial),"water_service":next_water,"raw_tanks":next_raw_tanks,"cultivation":next_cultivation,"farms":next_farms,"quotas":next_quota,"view":view.duplicate(true)}
+	var next_residential=ResidentialAllocation.new()
+	if not next_residential.restore(world,next_construction,next_research,data.get("residential_allocation",{}),next_construction.current_day()):return {}
+	if not next_residential.rows.is_empty() and (next_camp==null or not next_construction.automatic_construction):return {}
+	return {"residential_allocation":next_residential,"sewer":next_sewer,"commissioned_power":next_power,"player_trade":next_trade,"clearance_order":saved_clearance.duplicate(true),"clearance_shift":clearance_shift.duplicate(true),"area_order":areas.head,"area_queue":areas.tail,"area_progress":areas.progress,"area_shift":area_shift,"pasture_trip":data.get("pasture_trip",{}).duplicate(true),"camp":next_camp,"research":next_research,"survival":next_survival,"safety":next_safety,"education":next_education,"civic":next_civic,"hygiene":next_hygiene,"surface_worksites":next_surface,"snack_market":next_market,"starter_distribution":next_starter_distribution,"leisure":next_leisure,"haul":next_haul,"lighting":next_lighting,"careers":next_careers,"money":next_money,"workday":next_workday,"workday_preused":next_preused,"workday_hunt_used":next_hunt_used,"wildlife_observations":observations,"district":next_district,"production":next_stock,"construction":next_construction,"plants":next_plants,"ecology":next_ecology,"gathering":next_gather,"gather_serial":int(serial),"loose":next_loose,"loose_serial":int(lserial),"water_service":next_water,"raw_tanks":next_raw_tanks,"cultivation":next_cultivation,"farms":next_farms,"quotas":next_quota,"view":view.duplicate(true)}
 
 func load_snapshot(data:Dictionary)->Dictionary:
 	var validated:=_restore_validated(data)
@@ -2884,6 +2920,7 @@ func load_snapshot(data:Dictionary)->Dictionary:
 	return _apply_restored(validated,"snapshot")
 
 func _apply_restored(validated:Dictionary,generation:String)->Dictionary:
+	residential_allocation=validated.residential_allocation
 	production=validated.production;construction=validated.construction;gathering=validated.gathering;gather_serial=validated.gather_serial;loose=validated.loose;loose_serial=validated.loose_serial;water_service=validated.water_service;raw_tanks=validated.get("raw_tanks");cultivation=validated.cultivation;farms=validated.get("farms");quotas=validated.quotas
 	district=validated.get("district")
 	camp=validated.get("camp");research=validated.get("research");survival=validated.get("survival");safety=validated.get("safety");education=validated.get("education");civic=validated.get("civic");hygiene=validated.get("hygiene");sewer=validated.get("sewer");surface_worksites=validated.get("surface_worksites");snack_market=validated.get("snack_market");starter_distribution=validated.get("starter_distribution");leisure=validated.get("leisure");haul=validated.get("haul");lighting=validated.get("lighting");careers=validated.get("careers");money=validated.get("money");player_trade=validated.get("player_trade");commissioned_power=validated.get("commissioned_power");workday=int(validated.get("workday",-1));workday_preused=int(validated.get("workday_preused",0));workday_hunt_used=int(validated.get("workday_hunt_used",0))

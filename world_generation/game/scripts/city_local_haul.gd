@@ -374,20 +374,29 @@ func _schedule_replenishment(day:int,money=null)->void:
 			var fee:int=0
 			if fee>int(rule.fee_cap) or not money.can_freight_fee(fee,day):continue
 		elif not _dry_route(a,b,day):continue
-		var lots:Array=storage.haul_available_lots(rule.source,rule.resource)
-		var attempted:=false
+		# A local standing rule authorizes its *stock target*, not only
+		# one shipment per day. Distinct already-paid idle carriers may
+		# queue in parallel. Each request locks real lots/capacity through
+		# the ordinary owner, so recompute the remainder before the next.
+		# Regional rules retain their prior one-attempt-per-day behavior.
 		for carrier in carriers:
 			var v:Dictionary=vehicles[carrier]
 			if v.status!="ready" or v.location!=rule.source or not str(v.active_job).is_empty():continue
+			if job_serial>=MAX_JOBS or _active_count()>=MAX_ACTIVE or stock.receipt_capacity_remaining()<2:break
+			deficit=int(rule.target)-storage.haul_unlocked_units(rule.destination,rule.resource)-_incoming_resource(rule.destination,rule.resource)
+			surplus=storage.haul_unlocked_units(rule.source,rule.resource)-int(rule.retain)
+			if deficit<=0 or surplus<=0:break
 			var spec:=Assets.vehicle(str(v.type))
 			var max_units:=mini(int(spec.load),mini(deficit,surplus))
-			for lot in lots:
+			var attempted:=false
+			for lot in storage.haul_available_lots(rule.source,rule.resource):
 				if int(lot.units)>max_units or not storage.haul_destination_available(stock,rule.destination,str(b.definition_id),rule.resource,int(lot.units),b):continue
 				# Same ordinary validated whole-lot request, exact capacity,
 				# escrow, terrain and paid/assembled existing carrier.
-				request(rule.source,rule.destination,lot.id,carrier,a.lat,a.lon,day,job_serial+1,money,rule.retain)
-				attempted=true;break
-			if attempted:break
+				var result:=request(rule.source,rule.destination,lot.id,carrier,a.lat,a.lon,day,job_serial+1,money,rule.retain)
+				attempted=true
+				if regional or result.ok:break
+			if regional and attempted:break
 
 func cancel(id:String,lat:float,lon:float,day:int)->Dictionary:
 	if not _boundary(day) or not jobs.has(id):return _fail("Unknown haul or busy calendar")

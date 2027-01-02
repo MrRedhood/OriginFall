@@ -66,7 +66,7 @@ const INSTITUTES:={"BLD-000921":3,"BLD-000922":3,"BLD-000923":3,"BLD-000924":3,"
 # Only direct effects actually read by existing city owners belong here.
 const DIRECT_METHODS:=[
 	"currency_cloth","currency_metal","currency_paper","currency_digital",
-	"construction_organization","construction_methods","construction_mechanization",
+	"construction_organization","construction_methods","construction_mechanization","residential_allocation",
 	"material_efficiency","material_efficiency_advanced","material_precision_prefab","material_modular_fabrication","demolition_salvage",
 	"demolition_recovery","demolition_recycling","animal_processing","safety_watch",
 	"safety_police","agriculture_basic","agriculture_irrigated","agriculture_specialized",
@@ -189,6 +189,7 @@ static func building(d:Dictionary,catalog,owner=null)->Dictionary:
 		if id==Power.SOLAR:effects.append("commissioned_solar_generation")
 		elif id==Power.HUB:effects.append("commissioned_transformer_feeder")
 		elif id==Power.LOAD:effects.append("commissioned_sawmill_power")
+		elif id==Power.PANEL_PRESS:effects.append("commissioned_plywood_power")
 	if MaterialTrade.matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("finite_player_material_trade")
 	if DistrictThermal.district_matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("finite_district_thermal_refuge")
 	if WeatherRefuge.matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("temporary_weather_refuge")

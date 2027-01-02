@@ -54,6 +54,7 @@ var _direct_preview_orientation:=-1
 var _direct_preview_site:Array=[]
 var _direct_rotated_site:Array=[]
 var _catalog_state:=""
+var _catalog_navigation_sig:=""
 var _pending_catalog:=""
 var _catalog_frame:=0
 var _catalog_sequence:=0
@@ -220,24 +221,63 @@ func _emit_catalog_receipt(report:Dictionary,ids:Array)->void:
 		return
 	for line in lines:print(line)
 
+# Observational input ticket. The city strip hides its legacy category
+# tabs; is_visible_in_tree alone also fails to detect ScrollContainer
+# clipping. Only name a real actionable visible control and its current
+# physical center. Outside the dock, the old visible tab is supported.
+static func catalog_navigation(catalog,hud,target:String="roads")->Dictionary:
+	if not is_instance_valid(catalog) or target not in ["roads","build"] or (target=="roads" and not catalog.is_visible_in_tree()):return {}
+	var active:Button
+	var action:=target
+	var mode:="tabs"
+	var scroll:=0
+	if is_instance_valid(hud) and is_instance_valid(hud._city_dock_scroll) and hud._city_dock_scroll.is_visible_in_tree():
+		var dock:ScrollContainer=hud._city_dock_scroll
+		var button:=dock.find_child("BuildCategoryRoads",true,false) as Button if target=="roads" else catalog.build_toggle as Button
+		if not is_instance_valid(button) or not dock.is_ancestor_of(button) or not button.is_visible_in_tree() or button.disabled:return {}
+		mode="dock";scroll=dock.scroll_horizontal
+		var clip:=dock.get_global_rect()
+		var center:=button.get_global_rect().get_center()
+		if clip.has_point(center):active=button
+		elif center.x>=clip.end.x:action="next";active=hud._dock_next
+		elif center.x<clip.position.x:action="previous";active=hud._dock_prev
+	else:
+		active=catalog.tabs[catalog.GROUPS.find("Roads")] if target=="roads" else catalog.build_toggle
+	if not is_instance_valid(active) or not active.is_visible_in_tree() or active.disabled or active.size.x<=1 or active.size.y<=1:return {}
+	var window:=active.get_window()
+	var origin:=window.position if OS.get_name()=="Android" else Vector2i.ZERO
+	var point:=ScreenGeometry.center(active)
+	if not Rect2(Vector2(origin),Vector2(window.size)).has_point(Vector2(point[0],point[1])):return {}
+	return {"mode":mode,"action":action,"point":point,"scroll":scroll,"window":[window.size.x,window.size.y],"origin":[origin.x,origin.y]}
+
 func _observe_catalog(scene:Node)->void:
 	if not _camp_reported:return
 	var catalog=scene.build_catalog
 	if not catalog.is_visible_in_tree():
 		if not _catalog_state.is_empty() and _catalog_state!="closed":
-			_catalog_state="closed"
+			_catalog_state="closed";_catalog_navigation_sig="";_pending_catalog=""
 			_emit_catalog_receipt({"state":"closed"},[])
 		return
 	var strip:ScrollContainer=catalog.scroll
 	if strip.size.x<100 or catalog.close_button.size.x<10 or catalog.grid.get_child_count()==0:return
 	var state:String=catalog.group
 	if state=="All" and strip.scroll_horizontal>30:state="scrolled"
-	if _catalog_state==state:return
-	if state!=_pending_catalog:
-		_pending_catalog=state
-		_catalog_frame=_render_frames
+	var navigation:=catalog_navigation(catalog,_p(scene,"hud_layout"))
+	if navigation.is_empty():return # Wait for the actual actionable layout, not a clipped/stale position.
+	# The catalog entries do not change when the separate HUD dock pages.
+	# Republish the same state only when its real navigation ticket changes.
+	var navigation_sig:=JSON.stringify(navigation)
+	var pending:=state+":"+navigation_sig
+	if _catalog_state==state and _catalog_navigation_sig==navigation_sig:return
+	# Android continues to require two actual rendered frames. A host
+	# headless fixture can exercise the same observational protocol after
+	# two actual process frames, without pretending it rendered on Android.
+	var observed_frame:=_render_frames if OS.get_name()=="Android" else Engine.get_process_frames()
+	if pending!=_pending_catalog:
+		_pending_catalog=pending
+		_catalog_frame=observed_frame
 		return
-	if _render_frames<_catalog_frame+2:return
+	if observed_frame<_catalog_frame+2:return
 	var road_ready:=false
 	var road_locked:=false
 	var v1:bool=catalog._v1_mode
@@ -265,13 +305,13 @@ func _observe_catalog(scene:Node)->void:
 	var footpath:bool=catalog.entries.any(func(d):return d.id=="BLD-920001")
 	var start:=ScreenGeometry.point(strip,strip.size*Vector2(.83,.4))
 	var end:=ScreenGeometry.point(strip,strip.size*Vector2(.2,.4))
-	_catalog_state=state
+	_catalog_state=state;_catalog_navigation_sig=navigation_sig
 	_emit_catalog_receipt({
 		"state":state,"cards":catalog.matches.size(),"live":catalog.entries.size(),
 		"tiles":catalog.grid.get_child_count(),"road_ready":road_ready,"road_locked":road_locked,
 		"v1":v1,"houses":houses,"gallery_cards":catalog.exteriors.size(),"expected_unlocked":eligible.size(),"expected_houses":expected_homes,"catalog_total":owner.definitions().size(),"forbidden_visible":forbidden_visible,"hidden_road":hidden_road,"footpath":footpath,"road_art_available":art.v1_picture("BLD-000038") is AtlasTexture,"road_research_locked":not scene.workshop.research.locked_building("BLD-000038").is_empty(),
 		"swipe":[roundi(start.x),roundi(start.y),roundi(end.x),roundi(end.y)],
-		"roads":_center(catalog.tabs[catalog.GROUPS.find("Roads")]),"close":_center(catalog.close_button)},catalog.matches.map(func(d):return str(d.id)))
+		"navigation":navigation,"close":_center(catalog.close_button)},catalog.matches.map(func(d):return str(d.id)))
 
 # Keep the historical QA marker, but observe the new actual direct-build
 # sequence. No Plan button, hidden test control, placement or stock injection.
@@ -296,7 +336,7 @@ func _observe_planning(scene:Node)->void:
 		for i in indices:
 			var tile=catalog._active_tiles[i]
 			var id:String=str(tile.data.id)
-			if tile.data.has("cell") or tile.data.get("playability")!="playable" or tile.data.get("survey_only",false) or catalog.locked.has(id) or preload("res://game/scripts/livestock_plot_catalog.gd").is_plot(id):continue
+			if tile.data.has("cell") or tile.data.get("playability")!="playable" or tile.data.get("survey_only",false) or catalog.locked.has(id) or preload("res://game/scripts/livestock_plot_catalog.gd").is_plot(id) or preload("res://game/scripts/pedestrian_path_catalog.gd").is_route(id):continue
 			if not catalog.scroll.get_global_rect().has_point(tile.get_global_rect().get_center()):continue
 			card=tile;break
 		if not is_instance_valid(card):return
@@ -332,9 +372,13 @@ func _observe_planning(scene:Node)->void:
 		state["move"]=_preview_move_point(scene)
 	else:
 		if desk.is_visible_in_tree():return
-		var button:Button=catalog.build_toggle
-		if not is_instance_valid(button) or not button.is_visible_in_tree() or button.size.y<=0:return
-		state["button"]=_center(button);state["pause"]=_center(pause)
+		# The prior Roads smoke can legitimately leave the bottom dock
+		# paged away from Build; publish only a real current input ticket.
+		var navigation:=catalog_navigation(catalog,hud,"build")
+		if navigation.is_empty():return
+		state["build_navigation"]=navigation
+		if navigation.action=="build":state["button"]=navigation.point
+		state["pause"]=_center(pause)
 		state["preview_hidden"]=not scene.site_footprint.marker.is_visible_in_tree()
 	var sig:=JSON.stringify(state)
 	if sig==_planning_sig:return

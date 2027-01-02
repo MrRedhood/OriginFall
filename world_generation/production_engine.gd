@@ -602,14 +602,14 @@ func set_electric_workday(day:int,id:String)->bool:
 	if not _electricity_gate or day<1 or day>40000000:return false
 	if not id.is_empty():
 		var row:Dictionary=_jobs.get(id,{})
-		if row.get("station_type")!="BLD-000139" or not id.begins_with("BUILDJOB-"):return false
+		if row.get("station_type") not in ["BLD-000139","BLD-000159"] or not id.begins_with("BUILDJOB-"):return false
 	_electric_workday=day;_electric_job=id;return true
 func _work(id:String,at:int)->void:
 	var j:Dictionary=_jobs[id];var r:=recipe(j.recipe_id)
 	var workers:=int(j.workers)
 	if j.station_type==Aromatic.STATION and id.begins_with("BUILDJOB-") and ceili(float(at)/24.0)!=_named_workday:workers=0
 	if ceili(float(at)/24.0)==_named_workday:workers=mini(workers,int(_named_worker_caps.get(id,0)))
-	if _electricity_gate and j.station_type=="BLD-000139" and id.begins_with("BUILDJOB-") and (ceili(float(at)/24.0)!=_electric_workday or id!=_electric_job):
+	if _electricity_gate and j.station_type in ["BLD-000139","BLD-000159"] and id.begins_with("BUILDJOB-") and (ceili(float(at)/24.0)!=_electric_workday or id!=_electric_job):
 		# A previously fully processed blocked-output job may release its own
 		# held output once space is available, but gets no new labor or time.
 		workers=0

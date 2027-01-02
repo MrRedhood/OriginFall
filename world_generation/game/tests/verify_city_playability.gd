@@ -278,6 +278,7 @@ func run()->void:
 			buildings[d.id]["finite_external_commissioning_requirements"]={"transformer_core":Power.CORE_UNITS,"insulated_cable":ceili(Power.Grid.SOURCE_LINK_M/Power.CABLE_METRES)+ceili(Power.Grid.LOAD_LINK_M/Power.CABLE_METRES)}
 			buildings[d.id]["commissioned_cable_scope"]="Maximum direct distance-priced cable, actual route may cost less."
 		if d.id==Power.LOAD:buildings[d.id]["finite_external_commissioning_requirements"]={"electric_motor":Power.MOTOR_UNITS}
+		if d.id==Power.PANEL_PRESS:buildings[d.id]["finite_external_commissioning_requirements"]={"electric_motor":Power.PRESS_MOTOR_UNITS}
 	# Explicitly keep import-only provenance and the small finite balance in
 	# the source ledger; do not call these domestic production or unlimited.
 	for resource in MaterialTrade.IMPORTS:
@@ -291,10 +292,15 @@ func run()->void:
 	for resource in MaterialTrade.ELECTRICAL_IMPORTS:
 		var offer:Dictionary=MaterialTrade.ELECTRICAL_IMPORTS[resource]
 		var required:=0
-		for type in Power.TYPES:required+=int(buildings[type].get("finite_external_commissioning_requirements",{}).get(resource,0))
+		for type in [Power.SOLAR,Power.HUB]:required+=int(buildings[type].get("finite_external_commissioning_requirements",{}).get(resource,0))
+		# Alternative loads share the single lifetime feeder/hardware lot,
+		# never sum mutually exclusive commissioning requirements.
+		var load_bill:=0
+		for type in Power.LOAD_TYPES:load_bill=maxi(load_bill,int(buildings[type].get("finite_external_commissioning_requirements",{}).get(resource,0)))
+		required+=load_bill
 		ck(resources[resource].source_kinds==["finite_external_trade"] and resources[resource].producers.is_empty() and resources[resource].finite_external_trade[0].finite_initial_units==offer.units and resources[resource].finite_external_trade[0].additional_research_id==offer.additional_gate and required>0 and required<=int(offer.units),"Exact finite commissioned hardware import only "+resource)
-	ck(Power.TYPES.all(func(id):return profiles.connection_kind(id)=="build" and str(profiles.definition(id).get("use","")).to_lower().contains("commission")),"Actual build/asset guide exposes only paid conditional feeder endpoints")
-	ck(buildings[Power.SOLAR].effects==["commissioned_solar_generation"] and buildings[Power.HUB].effects==["commissioned_transformer_feeder"] and "commissioned_sawmill_power" in buildings[Power.LOAD].effects,"Only three exact conditional commissioning effects")
+	ck(Power.SUPPORTED_TYPES.all(func(id):return profiles.connection_kind(id)=="build" and str(profiles.definition(id).get("use","")).to_lower().contains("commission")),"Actual build/asset guide exposes only paid conditional feeder endpoints")
+	ck(buildings[Power.SOLAR].effects==["commissioned_solar_generation"] and buildings[Power.HUB].effects==["commissioned_transformer_feeder"] and "commissioned_sawmill_power" in buildings[Power.LOAD].effects and "commissioned_plywood_power" in buildings[Power.PANEL_PRESS].effects,"Exact supported conditional commissioning effects")
 	if preload("res://game/scripts/city_census_office.gd").enabled():
 		ck(buildings["BLD-930005"].effects==["civic_population_information"] and buildings["BLD-930005"].unwitnessed_material_routes.is_empty() and buildings["BLD-006851"].status=="reference_only","Paid larger census alias only, historic reference unchanged")
 	ck(buildings[SeedBank.VISUAL].status=="reference_only","Historical seed bank shell remains reference")
@@ -315,6 +321,21 @@ func run()->void:
 		ck(buildings[Cobbler.ID].effects==["manual_recipe"] and buildings[Cobbler.ID].unwitnessed_material_routes.is_empty() and recipes[Cobbler.RECIPE].input_chain_witness and Cobbler.ID in recipes[Cobbler.RECIPE].stations,"Only exact witnessed manual wooden-clog inventory, not repair/sales")
 	else:ck(not buildings.has(Cobbler.ID),"No compact cobbler workshop alias")
 	for id in Power.RECIPE_IDS:ck(recipes[id].stations==[Power.LOAD] and recipes[id].input_chain_witness,"Exact existing named-work powered recipe "+id)
+	ck(recipes[Power.PRESS_RECIPE].stations==[Power.PANEL_PRESS] and recipes[Power.PRESS_RECIPE].input_chain_witness,"Exact powered plywood recipe and witnessed manual plank roots")
+	var press_definition:Dictionary=owner.definition(Power.PANEL_PRESS)
+	var press_recipe:Dictionary=catalog.recipe(Power.PRESS_RECIPE)
+	ck(Power.accepts(press_definition,press_recipe,true) and not Power.accepts(press_definition,press_recipe,false),"Only exact independent tile press can execute its canonical recipe")
+	for field in ["workstation","id","tech","era","loss_units","labor_hours","min_hours","max_workers"]:
+		var forged:=press_recipe.duplicate(true)
+		forged[field]="invalid" if forged[field] is String else 99
+		ck(not Power.accepts(press_definition,forged,true),"Changed exact press recipe field rejected "+field)
+	for field in ["inputs","outputs"]:
+		var forged:=press_recipe.duplicate(true)
+		forged[field][str(forged[field].keys()[0])]=99
+		ck(not Power.accepts(press_definition,forged,true),"Changed exact canonical press bill rejected "+field)
+	var blocked_press:=press_definition.duplicate(true);blocked_press.operation_blockers.append("Unverified additional process")
+	ck(not Power.accepts(blocked_press,press_recipe,true),"Additional process blocker never silently bypassed")
+
 	for id in Power.REFERENCE_RECIPE_IDS:ck(recipes[id].status=="reference_only","Unwitnessed botanical log input remains reference-only "+id)
 	for id in ["insulated_cable","transformer_core","civilian_solar_stock","civilian_motor_stock"]:ck(recipes[id].status=="reference_only","No activation of unimplemented lab instruments "+id)
 	for id in session.research.nodes:
@@ -328,8 +349,8 @@ func run()->void:
 		techs[id]={"status":"playable" if needed.has(id) or id in Session.TECHS else "reference_only"}
 	for rid in ManualWorkshops.OreConcentrate.SPECS:
 		ck(techs[ManualWorkshops.OreConcentrate.SPECS[rid].tech].status=="playable","Exact backed concentrate method technology "+rid)
-	ck(_counts(research)=={"playable":97,"reference_only":5} and _counts(techs)=={"playable":92,"reference_only":7},"Direct material, seed, young harvest and inventory reserve methods plus eleven exact owned concentrate method tokens; no invented grants")
-	for id in ["material_precision_prefab","material_modular_fabrication","agriculture_seed_selection","agriculture_seed_precision","agriculture_young_harvest","production_dual_reserves"]:
+	ck(_counts(research)=={"playable":98,"reference_only":5} and _counts(techs)=={"playable":93,"reference_only":6} and techs["wood.panels"].status=="playable","Direct material, seed, young harvest, inventory reserve and residential allocation methods plus exact owned concentrate tokens; no invented grants")
+	for id in ["material_precision_prefab","material_modular_fabrication","agriculture_seed_selection","agriculture_seed_precision","agriculture_young_harvest","production_dual_reserves","residential_allocation"]:
 		var method:Dictionary=research[id]
 		ck(method.status=="playable" and method.playable_buildings==0 and method.reference_buildings==0 and method.playable_recipes==0 and method.reference_recipes==0 and session.research.nodes[id].grants.is_empty() and id in Classifier.DIRECT_METHODS,"Direct paid research method only, not fabricated building or recipe unlock "+id)
 	for id in ["BLD-001827","BLD-001817","BLD-001818","BLD-001819"]:

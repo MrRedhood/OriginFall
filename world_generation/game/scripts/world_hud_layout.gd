@@ -117,6 +117,9 @@ var _city_menu_grid:GridContainer
 var _city_menu_tiles:Dictionary={}
 var _city_menu_exit:Button
 var _settings_opener:Callable
+var _residential_eligible:Callable
+var _residential_dialog:Control
+var _residential_panel
 var _virtual_benchmark_button:Button
 var _virtual_benchmark_opener:Callable
 var _stat_skin_height:=-1.0
@@ -1483,6 +1486,21 @@ func _make_city_date()->void:
 	_city_date_text.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;_city_date_text.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	_city_date_text.add_theme_color_override("font_color",CITY_INK);_city_date.add_child(_city_date_text)
 
+func configure_city_residential(eligible:Callable,provider:Callable,reviewer:Callable,dispatch:Callable,name_provider:Callable)->void:
+	_residential_eligible=eligible
+	var view:=_new_modal("Residential parcels","ResidentialAllocationDialog")
+	_residential_dialog=view.overlay
+	var card:PanelContainer=_modal_cards[_residential_dialog]
+	card.theme=ThemeFactory.create_city();card.add_theme_stylebox_override("panel",ThemeFactory.city_panel(14,12))
+	var title:Label=view.column.get_child(0);title.add_theme_color_override("font_color",CITY_INK)
+	_residential_panel=preload("res://game/scripts/city_residential_allocation_panel.gd").new();view.column.add_child(_residential_panel)
+	_residential_panel.size_flags_vertical=Control.SIZE_EXPAND_FILL;_residential_panel.configure(provider,reviewer,dispatch,name_provider)
+	_close_control(_residential_dialog,view.column)
+
+func _open_residential()->void:
+	if not is_instance_valid(_residential_dialog) or not _residential_eligible.is_valid() or not bool(_residential_eligible.call()):return
+	_residential_panel.refresh();_popup(_residential_dialog,Vector2(620,430))
+
 func configure_city_settings(opener:Callable)->void:
 	_settings_opener=opener
 
@@ -1501,11 +1519,12 @@ func _make_city_menu()->void:
 	heading.add_theme_color_override("font_color",CITY_INK);column.add_child(heading)
 	_city_menu_grid=GridContainer.new();_city_menu_grid.columns=3
 	_city_menu_grid.add_theme_constant_override("h_separation",5);_city_menu_grid.add_theme_constant_override("v_separation",5);column.add_child(_city_menu_grid)
-	for row in [["City details","People",_open_details],["Needs","Services",_open_needs],["Technology","Research",_open_research],["Workers","People",_open_workforce],["Trade","Finance",_open_finance],["Guide","Guide",func():_actions[2].pressed.emit()],["Map","Landscape",func():_map_button.pressed.emit()],["Calendar","Research",_open_calendar],["Save / restore","Stores",_open_world],["Settings","Craft",_open_city_settings],["Main menu","Homes",func():_menu.pressed.emit()]]:
+	for row in [["City details","People",_open_details],["Needs","Services",_open_needs],["Technology","Research",_open_research],["Workers","People",_open_workforce],["Residential parcels","Homes",_open_residential],["Trade","Finance",_open_finance],["Guide","Guide",func():_actions[2].pressed.emit()],["Map","Landscape",func():_map_button.pressed.emit()],["Calendar","Research",_open_calendar],["Save / restore","Stores",_open_world],["Settings","Craft",_open_city_settings],["Main menu","Homes",func():_menu.pressed.emit()]]:
 		var b:=Button.new();b.text=row[0];b.name="SettlementAction"+str(row[0]).replace(" ","").replace("/","")
 		b.tooltip_text=row[0];b.icon=Art.icon(row[1]);b.icon_alignment=HORIZONTAL_ALIGNMENT_LEFT
 		b.clip_text=true;b.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 		b.pressed.connect(_activate_city_menu.bind(row[2]));_city_menu_grid.add_child(b);_city_menu_tiles[row[0]]=b
+		if row[0]=="Residential parcels":b.hide()
 	_city_menu_exit=Button.new();_city_menu_exit.text="Close";_city_menu_exit.pressed.connect(_hide_city_menu);column.add_child(_city_menu_exit)
 	_city_menu_panel.hide()
 	# Direct header map and category taps don't leave an obsolete floating card.
@@ -1527,6 +1546,7 @@ func _toggle_city_menu()->void:
 	for name in _city_menu_tiles:
 		var visible_now:bool=not _choosing_camp or name in ["Map","Main menu","Settings"]
 		if name=="Technology":visible_now=visible_now and is_instance_valid(_research_dialog)
+		elif name=="Residential parcels":visible_now=visible_now and _residential_eligible.is_valid() and bool(_residential_eligible.call())
 		elif name=="Trade":visible_now=visible_now and is_instance_valid(_finance_dialog)
 		elif name=="Workers":visible_now=visible_now and is_instance_valid(_workforce_dialog)
 		elif name=="Needs":visible_now=visible_now and is_instance_valid(_needs_dialog)
@@ -2260,7 +2280,7 @@ func _fit_modal(dialog:Control)->void:
 func _popup(dialog:Control,preferred:Vector2)->void:
 	if not is_instance_valid(_root):return
 	_hide_city_menu()
-	for other in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog,_stock_categories_dialog,_journal_dialog,_research_dialog,_finance_dialog,_workforce_dialog]:
+	for other in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog,_stock_categories_dialog,_journal_dialog,_research_dialog,_finance_dialog,_workforce_dialog,_residential_dialog]:
 		if is_instance_valid(other) and other!=dialog:other.hide()
 	_modal_sizes[dialog]=preferred
 	_root.move_child(dialog,-1);dialog.show();_fit_modal(dialog);_queue_layout()
@@ -2271,7 +2291,7 @@ func _open_world()->void:_popup(_world_dialog,Vector2(570,maxf(250.0,_touch*3+_f
 
 func close_details_if_open()->bool:
 	if is_instance_valid(_city_menu_panel) and _city_menu_panel.visible:_hide_city_menu();return true
-	for dialog in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog,_stock_categories_dialog,_journal_dialog,_research_dialog,_finance_dialog,_workforce_dialog]:
+	for dialog in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog,_stock_categories_dialog,_journal_dialog,_research_dialog,_finance_dialog,_workforce_dialog,_residential_dialog]:
 		if is_instance_valid(dialog) and dialog.visible:dialog.hide();return true
 	return false
 
@@ -2339,6 +2359,7 @@ func _physical_style()->void:
 	for value in _stock_cells.values():value.add_theme_font_size_override("font_size",clampi(roundi(18.0/scale),20,32))
 	if is_instance_valid(_needs_panel):_needs_panel.set_touch_style(_touch,_font)
 	if is_instance_valid(_economy_panel):_economy_panel.set_touch_style(_touch,_font)
+	if is_instance_valid(_residential_panel):_residential_panel.set_touch_style(_touch,_small_font)
 	for label in _popup_labels:label.add_theme_font_size_override("font_size",_font)
 	for title in _dialog_titles:title.add_theme_font_size_override("font_size",_font+4)
 	_detail_text.add_theme_font_size_override("normal_font_size",_font)
@@ -2379,7 +2400,7 @@ func _layout()->void:
 		_layout_city_header(left,right,top,bottom,width,compact)
 		_layout_city_cards(size,safe,left,right,top,bottom,width)
 		_refresh_summary()
-		for modal in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog,_stock_categories_dialog,_journal_dialog,_research_dialog,_finance_dialog,_workforce_dialog]:_fit_modal(modal)
+		for modal in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog,_stock_categories_dialog,_journal_dialog,_research_dialog,_finance_dialog,_workforce_dialog,_residential_dialog]:_fit_modal(modal)
 		return
 	for control in [_map_button,_status_button,_menu,_advance_button,_world_button]:
 		_caption(control,compact)
@@ -2458,7 +2479,7 @@ func _layout()->void:
 	_dock.position=Vector2(left-4,_action_top-4);_dock.size=Vector2(width+8,dock_height+8)
 	_layout_city_cards(size,safe,left,right,top,bottom,width)
 	_refresh_summary()
-	for modal in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog,_stock_categories_dialog,_journal_dialog,_research_dialog,_finance_dialog,_workforce_dialog]:_fit_modal(modal)
+	for modal in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog,_stock_categories_dialog,_journal_dialog,_research_dialog,_finance_dialog,_workforce_dialog,_residential_dialog]:_fit_modal(modal)
 
 
 func _scroll_city_dock(direction:int)->void:

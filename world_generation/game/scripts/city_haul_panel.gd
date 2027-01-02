@@ -132,7 +132,7 @@ func _build()->void:
 	route_details=_detail()
 	request_button=_button("HaulRequest","Reserve & request haul",_request)
 	_label("4. Automatic storage replenishment",true)
-	_label("Use the selected resource, source, destination and source floor. On later days the route sends whole lots up to this target only if an actual idle carrier is at source. No automatic empty return. Yards, markets and warehouses accept local cargo only. Market provisions are protected; automatic shipping out is unavailable. Regional depot rules require actual route and named cargo work; no OriginCoin toll.")
+	_label("Use the selected resource, source, destination and source floor. On later days local routes may queue several whole lots up to this target when paid idle carriers are at source. Each needs real named workers. No automatic empty return. Yards, markets and warehouses accept local cargo only. Market provisions are protected; automatic shipping out is unavailable. Regional depot rules require actual route and named cargo work; no OriginCoin toll.")
 	replenish_target_picker=_picker("HaulReplenishTarget","Destination stock target")
 	for target in [1,5,10,12,20,24,30,40,50,75,100,150,200,250,320]:
 		replenish_target_picker.add_item("%d units"%target);replenish_target_picker.set_item_metadata(replenish_target_picker.item_count-1,target)

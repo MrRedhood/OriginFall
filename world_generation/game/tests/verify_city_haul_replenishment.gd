@@ -64,11 +64,11 @@ func run()->void:
 	check(haul.jobs.is_empty(),"Flooded route pauses auto booking")
 	world.blocked=false
 	step(owner,haul,[]);step(peer[0],peer[2],[])
-	check(haul.jobs.size()==1 and haul.jobs["HAUL-00000001"].status=="queued","First actual reservation only at completed day")
-	check(haul.advance_day(owner.current_day(),[]).replayed and haul.jobs.size()==1,"Same-day repeated calendar cannot book second job")
-	check(owner.local_cache_view(dst,0,0,owner.current_day()).incoming==12 and owner._basket_storage.haul_unlocked_units(src,"river_gravel")==29,"Destination capacity and whole source lot committed")
+	check(haul.jobs.size()==2 and haul.jobs["HAUL-00000001"].status=="queued" and haul.jobs["HAUL-00000002"].status=="queued","Two actual paid idle carriers reserve target on first completed day")
+	check(haul.advance_day(owner.current_day(),[]).replayed and haul.jobs.size()==2,"Same-day repeated calendar cannot book another job")
+	check(owner.local_cache_view(dst,0,0,owner.current_day()).incoming==24 and owner._basket_storage.haul_unlocked_units(src,"river_gravel")==17,"Destination capacity and exact distinct whole source lots committed")
 	step(owner,haul,["porter:1","porter:2"]);step(peer[0],peer[2],["porter:1","porter:2"])
-	check(haul.jobs.size()==2 and haul.jobs["HAUL-00000001"].status=="outbound" and haul.jobs["HAUL-00000002"].status=="queued","Second daily rule books deficit only after first named shift")
+	check(haul.jobs.size()==2 and haul.jobs["HAUL-00000001"].status=="outbound" and haul.jobs["HAUL-00000002"].status=="outbound","Both independently paid carriers begin only with actual named workers")
 	step(owner,haul,["porter:1","porter:2"]);step(peer[0],peer[2],["porter:1","porter:2"])
 	check(haul.jobs.size()==2 and owner._basket_storage.haul_unlocked_units(src,"river_gravel")==17,"Incoming target already covered, no third shipment")
 	for n in 2:
