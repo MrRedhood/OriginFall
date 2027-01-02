@@ -1,0 +1,30 @@
+{
+  "task": "AG-F20",
+  "description": "Exact raw resource acquisition-gap worksheet detailing resource IDs, finite sources, terrain habitats, methods, eras, and dependencies.",
+  "gaps": [
+    {
+      "resource_id": "bauxite_ore",
+      "finite_source": "Lateritic Bauxite Outcrops",
+      "terrain_habitat": "Tropical / Deep Weathered Uplands",
+      "acquisition_method": "Surface Strip Mining / Quarrying",
+      "era": "industrial",
+      "dependencies": ["heavy_mining_equipment", "transport_rail"]
+    },
+    {
+      "resource_id": "native_sulfur",
+      "finite_source": "Volcanic Fumarole Deposits",
+      "terrain_habitat": "Volcanic Margins / Caldera Slopes",
+      "acquisition_method": "Manual Extraction & Condensation",
+      "era": "bronze",
+      "dependencies": ["heat_resistant_vessel"]
+    },
+    {
+      "resource_id": "natural_rubber_latex",
+      "finite_source": "Hevea Forest Stands",
+      "terrain_habitat": "Equatorial / Humid Woodland Biomes",
+      "acquisition_method": "Tapping & Coagulation",
+      "era": "industrial",
+      "dependencies": ["collection_cup", "coagulant_acid"]
+    }
+  ]
+}

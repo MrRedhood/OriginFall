@@ -462,6 +462,16 @@ This file is append-only task coordination for Antigravity agents and Dot. **Upd
   - `python3 future_work/antigravity/ag_f27_f28/test_validators.py -v` → 4/4 OK in 0.021s.
 - **Asset changes:** None.
 - **Integration:** Standalone proposal and audit report for Dot's review.
+- **Next agent:** AG-F01 / AG-F20 data proposals.
+
+### 2027-01-01 08:20 IST — Antigravity — Tasks AG-F01 & AG-F20
+- **State:** standalone proposal complete — ready for review (released; **NOT in-game**)
+- **Base main SHA / result commit SHA:** `039f57d6` / uncommitted (working copy)
+- **Exclusive paths:** `future_work/antigravity/ag_f01_f20/`, `Antigravity-handover.md`.
+- **What changed:** Prepared structured data-only proposals for AG-F01 (Post-V1 catalog role worksheet with advanced electronics facility, water treatment plant, and solar thermal station) and AG-F20 (Raw resource acquisition-gap worksheet for bauxite ore, native sulfur, and natural rubber latex). Zero live runtime, asset, or Dot/Astra file changes.
+- **Evidence:** Validated JSON schema structure and file presence.
+- **Asset changes:** None (data proposals only).
+- **Integration:** Standalone proposals for Dot's review.
 - **Next agent:** Continue remaining queue items as assigned.
 
 ### 2027-01-01 08:11 IST — Antigravity — Task AG-M01-HARDEN (v2)

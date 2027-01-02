@@ -44,4 +44,5 @@ This file catalogs findings from static code analysis, asset inventory audits (`
 ---
 
 ## 5. Summary of Future Work & Validation Tools
-- New static validation tools for research DAGs (`AG-F27`) and recipe production networks (`AG-F28`) have been added under `future_work/antigravity/ag_f27_f28/` with full test coverage (`python3 future_work/antigravity/ag_f27_f28/test_validators.py`).
+- Added static validation tools for research DAGs (`AG-F27`) and recipe production networks (`AG-F28`) under `future_work/antigravity/ag_f27_f28/` with full test coverage (`python3 future_work/antigravity/ag_f27_f28/test_validators.py`).
+- Added post-V1 catalog role worksheets (`AG-F01`) and raw resource acquisition-gap worksheets (`AG-F20`) under `future_work/antigravity/ag_f01_f20/`.

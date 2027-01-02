@@ -1,0 +1,33 @@
+{
+  "task": "AG-F01",
+  "description": "Strict post-V1 catalog role worksheet for remaining visual-only buildings, exact IDs, names, footprints, eras, primary roles, and dependency chains.",
+  "roles": [
+    {
+      "id": "BLD-POSTV1-001",
+      "name": "Advanced Electronics Assembly Facility",
+      "footprint": "12x12",
+      "era": "industrial",
+      "primary_role": "Semiconductor & Circuit Fabrication",
+      "dependencies": ["silica_wafer", "copper_wire", "sulfuric_acid"],
+      "status": "visual_only_proposal"
+    },
+    {
+      "id": "BLD-POSTV1-002",
+      "name": "Municipal Water Treatment & Desalination Plant",
+      "footprint": "16x16",
+      "era": "industrial",
+      "primary_role": "Potable Water Supply & Sewage Processing",
+      "dependencies": ["raw_water", "chlorine", "electric_power"],
+      "status": "visual_only_proposal"
+    },
+    {
+      "id": "BLD-POSTV1-003",
+      "name": "Renewable Solar Thermal Grid Station",
+      "footprint": "20x20",
+      "era": "modern",
+      "primary_role": "Clean Bulk Electric Power Generation",
+      "dependencies": ["structural_steel_beam", "photovoltaic_glass", "copper_cable"],
+      "status": "visual_only_proposal"
+    }
+  ]
+}
