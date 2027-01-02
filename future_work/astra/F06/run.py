@@ -14,6 +14,7 @@ class Traffic:
         self.window = window
         self.seen = set()
         self.lines = {}
+        self.revisions = {}
         self.queues = defaultdict(deque)
         self.off_window = Counter()
         self.boardings = Counter()
@@ -41,6 +42,7 @@ class Traffic:
             path.extend(r.path[:-1])
         path.append(stops[-1])
         self.seen.add(uid)
+        self.revisions[uid] = self.graph.revision
         self.lines[uid] = (deque(path),deque(stops))
         self.queues[path[0]].append(uid)
         return True
@@ -48,13 +50,36 @@ class Traffic:
     def tick(self):
         # Freeze departures first. Never let the same shuttle move twice.
         go = [(node,q.popleft()) for node,q in sorted(self.queues.items()) if q]
+        moved = 0
         for node,uid in go:
             path,stops = self.lines[uid]
-            assert path.popleft() == node
+            if path[0] != node:
+                raise RuntimeError("queue and vehicle positions disagree")
+            if len(path) > 1 and self.revisions[uid] != self.graph.revision:
+                # Rebuild from the current intersection through every pending stop.
+                # Keep passengers and the old itinerary intact during a closure.
+                replacement = [node]
+                for stop in stops:
+                    if stop == replacement[-1]:
+                        continue
+                    route = self.graph.route(replacement[-1], stop, "drive")
+                    if not route:
+                        replacement = None
+                        break
+                    replacement.extend(route.path[1:])
+                else:
+                    path = deque(replacement)
+                    self.lines[uid] = path, stops
+                if replacement is None:
+                    self.queues[node].append(uid)
+                    continue
+                self.revisions[uid] = self.graph.revision
+            path.popleft()
+            moved += 1
             if not path:
                 self.delivered += self.riders.pop(uid,0)
                 self.finished += 1
-                del self.lines[uid]
+                del self.lines[uid], self.revisions[uid]
                 continue
             if node == stops[0]:
                 stops.popleft()
@@ -63,10 +88,21 @@ class Traffic:
                 self.riders[uid] += seats
                 self.boardings[node] += seats
             self.queues[path[0]].append(uid)
-        return len(go)
+        return moved
 
 
 if __name__ == "__main__":
+    test = grid(2)
+    bus = Traffic(test,1,{0})
+    bus.waiting[0] = 4
+    assert bus.enter(1, (0,1,3)) and bus.tick()==1
+    test.edit(1,3,None)
+    test.edit(1,0,None)
+    assert bus.tick()==0 and bus.riders[1]==4 and bus.finished==0
+    test.edit(1,0,"paved")
+    for _ in range(4):
+        bus.tick()
+    assert bus.finished == 1 and bus.delivered == 4 and not bus.revisions
     g = grid(50)
     timings = []
     for i in range(200):

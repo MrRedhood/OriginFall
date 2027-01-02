@@ -29,7 +29,9 @@ def coverage(edges, max_hops):
 
 
 def supply(homes, outside, heat, cool, stock, preference):
-    if (sorted(preference) != ['electricity', 'logs'] or
+    if (not {'electricity','logs'} <= stock.keys() or
+            any(type(stock[k]) is not int for k in ('electricity','logs')) or
+            sorted(preference) != ['electricity', 'logs'] or
             len({h.family for h in homes}) != len(homes) or
             any(h.insulation < 1 for h in homes) or min(stock.values()) < 0):
         raise ValueError('Invalid household account')

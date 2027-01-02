@@ -84,7 +84,7 @@ class Store:
             try:
                 event = unwrap(line)
                 n = event['n']
-                if previous and n != previous + 1:
+                if type(n) is not int or (previous and n != previous + 1):
                     raise ValueError("non-contiguous log")
                 if 1 <= n <= saved:
                     if event != self.events[n-1]:
@@ -104,6 +104,9 @@ class Store:
         self.quarantine.append(path)
 
     def apply(self, e, persist=False):
+        if not isinstance(e,dict) or set(e) != {"from","to","units","receipt","n","prev"}:
+            raise ValueError("invalid event fields")
+        e = e.copy()
         a, b, q, key = e['from'], e['to'], e['units'], e['receipt']
         if (type(e['n']) is not int or e['n'] != len(self.events)+1 or e['prev'] != self.head
                 or not isinstance(key, str) or not key or key in self.seen or a == b
@@ -126,7 +129,7 @@ class Store:
                     'n': len(self.events)+1, 'prev': self.head}, True)
 
     def state(self):
-        return dict(version=2, sequence=len(self.events), events=self.events, balances=self.balances)
+        return dict(version=2, sequence=len(self.events), events=[e.copy() for e in self.events], balances=self.balances.copy())
 
     def compact(self):
         atomic(self.checkpoint, wrap(self.state()))

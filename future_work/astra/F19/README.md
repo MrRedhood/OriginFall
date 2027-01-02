@@ -11,6 +11,6 @@ Run from the repository root using Python 3.12 with assertions enabled.
 python3 future_work/astra/F19/run.py
 ```
 
-**Limits.** Uses 365-day years and six real seconds per game day at 1×. Higher speeds are isolated stress inputs. A clock bound and ordered purchase replay cannot independently verify historical attendance.
+The revised clock starts on July 1. Each month takes 180,000 simulated milliseconds, so one year costs 2,160 seconds at 1×. Integer day boundaries round up within each month. Only pause and 1×, 2×, 3× and 5× are accepted. The fixture processes the whole supplied interval without a frame budget.
 
-**Next step.** Reconcile calendar units and school staffing with the live ledger before mapping any actual save formats.
+Schema 3 accepts prototype v1 whole days and converts v2 sub-day time proportionally, rounding down. Purchases are replayed in order. Bounds exclude impossible earned work but cannot prove historical attendance. Real staffing and production save migration remain separate.

@@ -1,4 +1,4 @@
-"""Replayable integer education credits in game time. One day per six real seconds at 1x."""
+"""Replayable integer education credits in game time. July start, twelve 180-second civil months."""
 import json
 
 YEARS = {'fallback': 250, 'starter': 35, 'elementary': 30, 'high': 25, 'university': 15}
@@ -6,7 +6,17 @@ YEARS = {'fallback': 250, 'starter': 35, 'elementary': 30, 'high': 25, 'universi
 TREE = {'writing': (1, ()), 'counting': (1, ()), 'accounts': (2, ('writing', 'counting')),
         'archive': (2, ('accounts',)), 'geometry': (2, ('counting',))}
 YEAR_DAYS = 365
-MS_DAY = 6000
+MONTH_MS = 180_000
+YEAR_MS = MONTH_MS * 12
+MONTHS = (31,31,30,31,30,31,31,28,31,30,31,30)
+# Round each boundary up once. Never accumulate per-day rounding error.
+START = [m * MONTH_MS + (d * MONTH_MS + n - 1) // n
+         for m,n in enumerate(MONTHS) for d in range(n)] + [YEAR_MS]
+
+
+def duration(day):
+    i = day % YEAR_DAYS
+    return START[i+1] - START[i]
 
 
 class Research:
@@ -21,9 +31,17 @@ class Research:
     def advance(self, wall_ms, speed, schools, institutes=(), population=1):
         active = set(schools)
         if (not active <= set(YEARS) - {'fallback'} or type(wall_ms) is not int
-                or wall_ms < 0 or speed not in (0, 1, 2, 3, 5, 8, 30, 120)):
+                or wall_ms < 0 or type(speed) is not int or speed not in (0, 1, 2, 3, 5)
+                or type(population) is not int or population < 0):
             raise ValueError('Invalid interval')
-        days, self.clock = divmod(self.clock + wall_ms * speed, MS_DAY)
+        institutes = tuple(institutes)
+        if any(type(b) is not int for b in institutes):
+            raise ValueError("Invalid boost")
+        years, self.clock = divmod(self.clock + wall_ms * speed, YEAR_MS)
+        days = years * YEAR_DAYS
+        while self.clock >= duration(self.day + days):
+            self.clock -= duration(self.day + days)
+            days += 1
         self.day += days
         if population < 1:
             return
@@ -44,30 +62,53 @@ class Research:
         return True
 
     def snapshot(self):
-        return json.dumps(dict(vars(self), version=2), sort_keys=True)
+        return json.dumps(dict(vars(self), version=3), sort_keys=True)
 
     @classmethod
     def restore(cls, raw):
         row = json.loads(raw)
+        if not isinstance(row, dict) or type(row.get("version")) is not int:
+            raise ValueError("Invalid snapshot")
         version = row.pop('version')
         if version == 1:
             # Prototype v1 stored whole unboosted days and no sub-day clock.
+            if ("clock" in row or "progress" in row or not isinstance(row.get("days"),dict)
+                    or any(type(n) is not int for n in row["days"].values())):
+                raise ValueError("Invalid historical clock")
             row['progress'] = {k: v * 100 for k, v in row.pop('days').items()}
             row['clock'] = 0
-        elif version != 2:
+        elif version not in (2, 3):
             raise ValueError('Unknown version')
         model = cls()
-        if set(row) != set(vars(model)) or set(row['progress']) != set(YEARS):
+        if (set(row) != set(vars(model)) or not isinstance(row['progress'],dict)
+                or set(row['progress']) != set(YEARS) or not isinstance(row['decisions'],list)
+                or not all(isinstance(k,str) for k in row['decisions'])):
             raise ValueError('Unexpected fields')
         for k in ('day', 'clock', 'earned', 'spent'):
             if type(row[k]) is not int or row[k] < 0:
                 raise ValueError('Invalid units')
-        if row['clock'] >= MS_DAY or any(type(v) is not int or not 0 <= v < YEARS[k] * 36500
+        if version == 2:
+            if row['clock'] >= 6000:
+                raise ValueError('Invalid legacy clock')
+            row['clock'] = row['clock'] * duration(row['day']) // 6000
+        if row['clock'] >= duration(row['day']) or any(type(v) is not int or not 0 <= v < YEARS[k] * 36500
                                           for k, v in row['progress'].items()):
             raise ValueError('Invalid progress')
         # A clock upper bound rejects invented credit beyond full utilization.
-        limit = sum(row['day'] * (100 if k == 'fallback' or version == 1 else 120)
-                    // (YEARS[k] * YEAR_DAYS * 100) for k in YEARS)
+        # Fallback and staffed days are mutually exclusive. The highest
+        # possible total uses the minimum required fallback days.
+        base, remainder = divmod(row["progress"]["fallback"], 100)
+        if remainder or base > row["day"]:
+            raise ValueError("Invalid fallback work")
+        rate = 100 if version == 1 else 120
+        school_days = row["day"] - base
+        tiers = [k for k in YEARS if k != "fallback"]
+        if any(row["progress"][k] > school_days * rate for k in tiers):
+            raise ValueError("Progress exceeds elapsed time")
+        # Each additional 250-year fallback period displaces more than
+        # one university award alone, so cannot increase this bound.
+        limit = sum((school_days * rate - row["progress"][k]) //
+                    (YEARS[k]*YEAR_DAYS*100) for k in tiers)
         if row['earned'] > limit:
             raise ValueError('Impossible credit history')
         model.earned = row['earned']
@@ -81,7 +122,7 @@ class Research:
 
 
 if __name__ == '__main__':
-    year = YEAR_DAYS * MS_DAY
+    year = YEAR_MS
     for tier, years in YEARS.items():
         model = Research()
         active = [] if tier == 'fallback' else [tier] * 10
@@ -90,7 +131,7 @@ if __name__ == '__main__':
         model.advance(1, 1, active)
         assert model.earned == 1
     snapshots = set()
-    for speed in [1, 2, 3, 5, 8, 30, 120]:
+    for speed in [1, 2, 3, 5]:
         m = Research()
         active = ['starter', 'university', 'university']
         ticks = 105 * year // speed
@@ -119,4 +160,4 @@ if __name__ == '__main__':
             pass
         else:
             raise AssertionError('Invalid ancestor accepted')
-    print('AS-F19 PASS speed_profiles=7 years=105 earned=11 spent=6 v1_migrations=1 rejected=3')
+    print('AS-F19 PASS speed_profiles=4 years=105 earned=11 spent=6 v1_migrations=1 rejected=3')

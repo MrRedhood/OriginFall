@@ -15,7 +15,11 @@ class Home:
 
 class Works:
     def __init__(self, homes, stock, beds):
+        homes = list(homes)
         self.homes = {h.uid:h for h in homes}
+        people = [uid for h in homes for uid in h.residents]
+        if len(homes) != len(self.homes) or len(people) != len(set(people)):
+            raise ValueError("duplicate home or resident")
         self.stock = stock
         self.beds = beds
         self.refuge = {}
@@ -41,6 +45,8 @@ class Works:
         h = self.homes[uid]
         if h.phase == "occupied" or (success and h.hours > 0):
             return False
+        if any(self.refuge.get(i) != uid for i in h.residents):
+            return False
         # An occupied shell stays intact. Only new fittings can be salvaged.
         installed = 8-h.escrow
         if success:
@@ -51,7 +57,7 @@ class Works:
             self.stock += h.escrow+salvage
             self.loss += installed-salvage
         for i in h.residents:
-            assert self.refuge.pop(i) == uid
+            del self.refuge[i]
         h.phase, h.hours, h.escrow = "occupied", 0, 0
         return True
 

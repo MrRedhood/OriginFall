@@ -2,21 +2,8 @@
 
 Future prototype — not integrated. Baseline `8a5eff732c53d4022d45c775a63386799b37a420`.
 
-The requested 1,500 km square and the newer 500 km square both use 12 km cells. The smaller map clips its final row and column to 8 km. The foreground holds a single reserved region. Each row has one finite-throughput trade corridor. A foreground partner prevents trade across the boundary while its neighbor continues production or consumption. JSON stores absolute day, counters and sparse deviations from opening stocks. A replay checks every day after a checkpoint.
+The default 500 km map has 50 × 50 persistent regions. The 1,000 and 1,500 km fixtures use the same 10 km ownership grid. Integer metre coordinates use half-open bounds and row-major region IDs. The 12 km square render window slides independently, clamped at the world edge. Each intersected region is reserved in full. Background production, consumption and transfers cannot debit or credit those regions.
 
-Run from the repository root with Python 3.12 and assertions enabled.
+Run `python3 future_work/astra/F20/run.py` from the repository root. Each size runs 365 days and compares 214 daily snapshots after reload. Run `python3 future_work/astra/verify_fixes.py` for sub-region moves, edges and invalid saves.
 
-```sh
-python3 future_work/astra/F20/run.py
-```
-
-Observed run including the additional size used by 7129850.
-
-```text
-AS-F20 PASS km=1500 cells=15625 days=365 replay_days=214 peak_deltas=151 bytes=1680 shipped=196811 failures=0
-AS-F20 PASS km=500 cells=1764 days=365 replay_days=214 peak_deltas=54 bytes=579 shipped=65053 failures=0
-```
-
-**Limits and next step**
-
-Coarse grain only. Untouched hinterland stays in equilibrium. Window moves are grid aligned. Connect boundary stock transfers to the foreground ledger before integration.
+Each row has one grain corridor, with up to two sparse stock changes per row and a maximum of 300 entries. Saves record exact focus coordinates, active region, region size and totals. Old untagged 12 km prototype saves are rejected because their IDs would silently reassign grain. Production saves are untouched. Foreground transfers and real warehouse receipts still need integration.

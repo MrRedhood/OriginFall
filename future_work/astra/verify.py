@@ -20,6 +20,9 @@ for number in range(1,33):
                             env=dict(os.environ,PYTHONOPTIMIZE='',PYTHONHASHSEED='0'))
     if result.returncode:
         failures.append(case)
+for flags in (["-B"], ["-O", "-B"]):
+    if subprocess.run([sys.executable, *flags, str(base/"verify_fixes.py")], timeout=30).returncode:
+        failures.append("regressions " + " ".join(flags))
 print('Harness failures', failures)
 print('Android live sampling and exact Android x86 smoke require separate verification.')
 sys.exit(bool(failures))

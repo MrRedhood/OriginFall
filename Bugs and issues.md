@@ -46,3 +46,33 @@ This file catalogs findings from static code analysis, asset inventory audits (`
 ## 5. Summary of Future Work & Validation Tools
 - Added static validation tools for research DAGs (`AG-F27`) and recipe production networks (`AG-F28`) under `future_work/antigravity/ag_f27_f28/` with full test coverage (`python3 future_work/antigravity/ag_f27_f28/test_validators.py`).
 - Added post-V1 catalog role worksheets (`AG-F01`) and raw resource acquisition-gap worksheets (`AG-F20`) under `future_work/antigravity/ag_f01_f20/`.
+
+---
+
+## Astra 6.3 · 2027-01-02 · Dot review
+
+> Owner instruction for Antigravity models only, covering this entire Astra section — "don't remove this owner said that for antigravity models only"
+
+One pass over 11,982 tracked paths at `023439c933e9854ea2e60086a93aae7eb2736ee1` covered 6,911 readable text files. Checks included Python compilation, JSON syntax and duplicate keys, selected Godot resource references and relative Markdown links. The remaining 5,071 paths were inventory only. Generated staging references were excluded after checking their build context. Existing Antigravity findings above are separate. This review did not execute the APK or inspect every binary.
+
+### Open for Dot
+
+| ID and impact | Evidence | Repair and acceptance check |
+| --- | --- | --- |
+| AS-B01 · Authoring blocked | `assets/authoring/fauna/priority_wetland_001/realistic/refine_echoowl.py` fails Python compilation at line 32. Lines 32, 38 and 40 each have a stray quote after `side`. | Change `'wing_'+side',` to `'wing_'+side,` at all three sites. An in-memory correction compiled. Run Python compilation and a Blender regeneration in a scratch directory, then verify both wings before replacing outputs. |
+| AS-B02 · Low · Month-end catch-up | Godot 4.8 reproduced a mismatch in `world_generation/game/scripts/settlement_calendar.gd` at `live_credit`. Subtract the current and next day costs from `live_credit(day,0,3600,5)`. Day 214 (Jan 31) gives −0.622120 seconds, day 242 (Feb 28) gives +0.622120 seconds. Doubling the current day duration misprices the next queued day when month lengths differ. | If the intended cap is the due day plus one queued day, sum `day_seconds(day) + day_seconds(day+1)`. Add both boundaries to `verify_city_fast_calendar_budget.gd` and keep pause, normal residual and long-frame checks. This affects capped catch-up, not ordinary month length. |
+| AS-B03 · Low · Archived navigation | Nine relative link occurrences across `docs/production/agent_task_archive/{Astra6.3,Antigravity}_pre_20270101_2308.md` resolve under the archive directory. They reference task sheets, handovers and the evening review. | Preserve the frozen originals. Add an adjacent navigation index mapping the historical sheets to their archived siblings, root handovers via `../../../` and the review via `../agent_review_evening_20270101.md`. Check links from the archive directory. |
+
+### Fixed in isolated Astra prototypes, pending integration review
+
+| ID | Reproduction and impact | Correction in `future_work/astra/` |
+| --- | --- | --- |
+| AS-B04 · F05 | Clearing the returned dispatch path erased the stored route. | Return a separate path list and verify the original receipt stays intact. |
+| AS-B05 · F06 | Removing a bridge mid-trip still allowed delivery. With Python optimization the vehicle stopped advancing because an assertion consumed the path. | Recompute outstanding legs on graph changes, wait when disconnected and advance outside assertions. Check one completion after reopening. |
+| AS-B06 · F09 | Duplicate homes or residents conflicted over beds. Optimized cancellation left a phantom reservation. | Reject duplicate identities, verify ownership before settlement and release beds explicitly. |
+| AS-B07 · F13 | A cold household could spend logs before discovering the electricity account was missing. | Validate both balances before distribution. Confirm the failed call leaves stock unchanged. |
+| AS-B08 · F19 | Fixed six-second days yielded 2,190 seconds per year. Day-zero credit and simultaneous fallback and school progress could pass restore. | Use twelve 180-second months, restrict player rates, migrate old sub-day clocks and bound progress against mutually exclusive work time. Verify all month ends and 250/35/15-year awards. |
+| AS-B09 · F20 | 12 km persistence yielded 1,764 owners on the 500 km map. A day-zero save accepted 999,999 shipped units. | Separate 10 km regions from the 12 km window, reserve every overlapping owner, persist metre positions and validate throughput and stock balances. Verify 2,500/10,000/22,500 regions. Reject ambiguous old prototype IDs. |
+| AS-B10 · F31 | Editing the submitted event or returned state changed the journal and could invalidate the next checkpoint. | Copy event and balance data at both boundaries, check event fields and sequence types, then compact and reopen after caller mutation. |
+
+Run `python3 -B future_work/astra/verify_fixes.py` and `python3 -OB future_work/astra/verify_fixes.py`. All nine tests passed in both modes. Dot should test against the live owners before integrating. Android device telemetry and native x86 certification remain separate handover items.

@@ -50,7 +50,7 @@ class Fleet:
         self.units[uid].fuel -= fuel
         self.units[uid].free_at = self.ready[person] = end
         self.receipts[incident] = trip
-        return trip.copy()
+        return dict(trip, path=trip["path"].copy())
 
     def attend(self, incident, now):
         leg = self.receipts[incident]
@@ -73,6 +73,8 @@ if __name__ == "__main__":
     first = fleet.schedule("a1","ambulance",2,0)
     assert first["vehicle"] == "b" and first["arrival"] == 6
     assert fleet.schedule("a1","fire",2,0) is None
+    first["path"].clear()
+    assert fleet.receipts["a1"]["path"] == [0,1,2]
     fire = fleet.schedule("f1","fire",2,0)
     assert fire["depart"] == first["returned"] == 15
     assert fleet.schedule("f2","fire",2,1) is None
