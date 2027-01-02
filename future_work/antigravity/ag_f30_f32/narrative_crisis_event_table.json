@@ -1,0 +1,28 @@
+{
+  "task": "AG-F31",
+  "description": "Original narrative settlement event/decision table and non-combat crisis/recovery events with costs, risks, and bounded choices.",
+  "crisis_events": [
+    {
+      "event_id": "EVT-CRISIS-FLOOD-01",
+      "title": "Spring Snowmelt River Flooding",
+      "crisis_type": "seasonal_flood",
+      "risk_level": "moderate",
+      "choices": [
+        {
+          "choice_id": "CHOICE-BUILD-DIKES",
+          "description": "Deploy emergency timber dikes and drain trenches.",
+          "resource_costs": {"timber": 20, "labor_hours": 50},
+          "success_probability": 0.85,
+          "failure_consequence": "loss_of_stored_grain"
+        },
+        {
+          "choice_id": "CHOICE-EVACUATE-LOWLAND",
+          "description": "Relocate livestock and low-lying storage temporarily.",
+          "resource_costs": {"labor_hours": 30},
+          "success_probability": 1.0,
+          "failure_consequence": "temporary_production_halt"
+        }
+      ]
+    }
+  ]
+}

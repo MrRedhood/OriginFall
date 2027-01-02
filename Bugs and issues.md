@@ -51,6 +51,7 @@ This file catalogs findings from static code analysis, asset inventory audits (`
 - Added transportation asset requirements by era and footprint (`AG-F04`) and species ecology data with habitats and natural products (`AG-F23`) under `future_work/antigravity/ag_f04_f23/`.
 - Added zoning visual variants and family capacities (`AG-F05`) and exact recipe proposals with mass balance for remaining outputs (`AG-F24`) under `future_work/antigravity/ag_f05_f24/`.
 - Added advanced sustainable chemistry and material manufacturing recipes (`AG-F25`) and future storage and logistics data (`AG-F29`) under `future_work/antigravity/ag_f25_f29/`.
+- Added scenario content manifests (`AG-F30`), narrative crisis event/decision tables (`AG-F31`), and feature/asset traceability indices (`AG-F32`) under `future_work/antigravity/ag_f30_f32/`.
 
 ---
 

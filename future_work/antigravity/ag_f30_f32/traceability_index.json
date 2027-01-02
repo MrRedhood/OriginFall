@@ -1,0 +1,20 @@
+{
+  "task": "AG-F32",
+  "description": "Source-based future feature/asset traceability index with exact IDs, required authority, acceptance tests, and blocker reports.",
+  "traceability_entries": [
+    {
+      "feature_id": "FEAT-AQUIFER-SPRING-01",
+      "name": "Spring Water Aquifer Extraction",
+      "required_authority": "LooseSources_Owner",
+      "acceptance_test": "verify_spring_water_collection_session.gd",
+      "blocker_status": "resolved_via_native_owner"
+    },
+    {
+      "feature_id": "FEAT-VEHICLE-LOD-R2",
+      "name": "Vehicle R2 Mobile LOD Pipeline",
+      "required_authority": "Blender_Headless_Pipeline",
+      "acceptance_test": "ag_a09_vehicle_geometry_audit.py",
+      "blocker_status": "cohorts_1_to_4_ready_for_dot"
+    }
+  ]
+}
