@@ -23,7 +23,8 @@ class Market:
         return max(1, 3 + self.demand() // 4 - self.goods // 12)
 
     def contract(self, key, order):
-        if not key or key in self.held or key in self.done or not isinstance(order, Order):
+        if (type(key) is not str or not key.strip() or key in self.held
+                or key in self.done or not isinstance(order, Order)):
             return False
         price = self.quote()
         q = order.units
@@ -37,7 +38,7 @@ class Market:
         return True
 
     def close(self, key, action):
-        if key not in self.held or action not in ('deliver', 'cancel'):
+        if type(key) is not str or key not in self.held or action not in ('deliver', 'cancel'):
             return False
         q, cost = self.held.pop(key)
         self.done[key] = action, q, cost

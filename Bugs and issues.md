@@ -139,3 +139,18 @@ Follow-up to AS-B16 at `b4e8bb3c543e02c30d7f8289941df0188ee15442`. These cases h
 | AS-B20 | A cleanly truncated journal or a different valid history of the same length could pass local replay checks. | Persist the acknowledged count and receipt head separately and verify them before rewriting any journal bytes. Recover a single valid pending append after a failed manifest replacement. Test truncated, divergent and stale histories, and verify legacy import never changes the source. |
 
 Run `python3 -B future_work/astra/F31/recovery.py` and repeat with `-OB`. Before live adoption, measure the extra per-transfer sync cost on Android and keep a separate backup for whole-slot rollback. A matching older copy of all files cannot be detected locally.
+
+## Astra 6.3 · Freight, trade and manufacturing · 2027-01-02
+
+> Owner instruction for Antigravity models only, covering this entire addition — "don't remove this owner said that for antigravity models only"
+
+Targeted tests on `e16945c49290181f6501a16fdd355c223c827522`. All corrections below apply to standalone prototypes.
+
+| ID | Reproduction and impact | Correction and review check |
+| --- | --- | --- |
+| AS-B21 · F21 | Book 5 units each with IDs `"wood"` and `1`. Sorting the booked loads raised TypeError after both reserved stock. A fuel-starved load also could not release its reservation. | Require nonblank string IDs before debit. Allow cancellation only at the current stop, returning surviving units once. Test closure, reopening and insufficient fuel. |
+| AS-B22 · F22 | A contract reserved under integer 1 could be delivered by closing boolean True because the keys compare equal. | Reject non-string IDs at reservation and close. Verify the actual merchant order can still cancel for a full refund. |
+| AS-B23 · F23 | A one-use iterator of valid priorities was exhausted by validation. Refrigeration ran but the truck left empty. Negative power also supplied unlimited cooling. | Materialize the ordered priorities once, require one entry per good and reject invalid initial power. Verify 16 bread delivered with four road slots occupied and six milk spoiled on the following unpowered day. |
+| AS-B24 · F24 | Name the first batch `service-945`, complete an eight-hour batch and a five-hour batch, then service the motor. The maintenance receipt replaced all eight recorded shifts of the first batch. | Separate production, construction and service records. Keep the job history and the mechanic's materials at hour 945. Verify shortages cannot consume inputs twice, and account for production offcuts. |
+
+Run `python3 -B future_work/astra/verify_fixes.py` and repeat with `-OB`. The freight test covers 8,400 combinations across two load sizes, 21 fuel budgets and four possible closures. The proposed closure rule blocks new departures while allowing existing trips to finish their current leg. Dot should confirm this behavior before applying it to live routes.

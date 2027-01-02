@@ -8,6 +8,8 @@ LIMIT = Counter(milk=50, bread=40)
 
 class Distributor:
     def __init__(self, power):
+        if type(power) is not int or power < 0:
+            raise ValueError("invalid refrigeration supply")
         self.store = Counter(milk=60, bread=46, linen=20)
         self.market = Counter()
         self.waste = Counter()
@@ -15,7 +17,12 @@ class Distributor:
         self.load = []
 
     def tick(self, occupied, priority=GOODS):
-        if type(occupied) is not int or not 0 <= occupied <= 20 or set(priority) != set(GOODS):
+        if isinstance(priority, (set, frozenset, dict)):
+            raise ValueError("ordered goods required")
+        priority = tuple(priority)
+        if (type(occupied) is not int or not 0 <= occupied <= 20
+                or len(priority) != len(GOODS) or not all(g in GOODS for g in priority)
+                or len(set(priority)) != len(GOODS)):
             raise ValueError('invalid road or priority')
         if self.power and self.store['milk']:
             self.power -= 1

@@ -19,3 +19,9 @@ AS-F21 PASS modes=4 deliveries=2 units=11 spoilage=8 fuel_spent=20 queued=5 fail
 **Limits and next step**
 
 One fixed route with abstract fuel including caravan provisions. Attach route choice and vehicle occupancy to the navigation model.
+
+## Interruption rules
+
+In this fixture, a closure blocks departures. Vehicles already in transit reach the next stop. While waiting, cargo stays reserved and incurs no repeated per-leg spoilage. Cancelling at a stop releases the remaining units into that stop's stock. Fuel and lost goods stay spent. An in-transit or completed booking cannot be cancelled. Cancelled IDs cannot be reused.
+
+The freight matrix in `future_work/astra/verify_fixes.py` covers 8,400 pairs of loads with fuel budgets from 0 to 20 and a five-day closure of each mode. It checks daily conservation, cancellation and full-fuel arrivals.

@@ -127,5 +127,127 @@ class Defects(unittest.TestCase):
             self.assertEqual(reopened.events[0]["units"], 1)
 
 
+class Supply(unittest.TestCase):
+    def test_invalid_keys_do_not_reserve(self):
+        route = case(21)["Route"]()
+        trade = case(22)
+        market = trade["Market"]()
+        for key in (1, True, [], {}, " ", None):
+            self.assertFalse(route.book(key, 5))
+            self.assertFalse(route.cancel(key))
+            self.assertFalse(market.contract(key, trade["Order"](5, 6)))
+            self.assertFalse(market.close(key, "deliver"))
+        self.assertEqual(route.stocks["farm"], 24)
+        self.assertEqual((market.cash, market.goods, market.held), (100, 30, {}))
+        self.assertTrue(market.contract("1", trade["Order"](5, 6)))
+        self.assertFalse(market.close(True, "deliver"))
+        self.assertTrue(market.close("1", "cancel"))
+        self.assertEqual((market.cash, market.goods), (100, 30))
+
+    def test_route_closure_and_reopening(self):
+        route = case(21)["Route"]()
+        self.assertTrue(route.book("a", 10))
+        with self.assertRaises(ValueError):
+            route.tick(["unknown"])
+        self.assertEqual((route.fuel, route.day), (20, 0))
+        route.tick()
+        self.assertFalse(route.cancel("a"))
+        for _ in range(6):
+            route.tick(["ship"])
+        self.assertEqual((route.cargo["a"].owner, route.cargo["a"].units), ("port", 9))
+        self.assertEqual((route.fuel, route.spoiled), (19, 1))
+        for _ in range(9):
+            route.tick()
+        self.assertEqual(route.receipts, {"a": (15, "market", 6)})
+        self.assertEqual((route.fuel, route.spoiled, route.stocks["market"]), (10, 4, 6))
+        self.assertFalse(route.cancel("a"))
+
+    def test_freight_matrix(self):
+        from itertools import product
+        freight = case(21)
+        sizes = range(1, 11)
+        for a, b, fuel, mode in product(sizes, sizes, range(21), freight["MODES"]):
+            with self.subTest(a=a, b=b, fuel=fuel, mode=mode):
+                r = freight["Route"]()
+                r.fuel = fuel
+                self.assertTrue(r.book("a", a) and r.book("b", b))
+                for day in range(23):
+                    r.tick([mode] if 2 <= day < 7 else [])
+                    units = sum(c.units for c in r.cargo.values())
+                    self.assertEqual(sum(r.stocks.values()) + units + r.spoiled, 24)
+                    self.assertTrue(0 <= r.fuel <= fuel)
+                for key in list(r.cargo):
+                    self.assertTrue(r.cancel(key))
+                self.assertEqual(len(r.receipts) + len(r.cancelled), 2)
+                self.assertEqual(sum(r.stocks.values()) + r.spoiled, 24)
+                if fuel == 20:
+                    self.assertEqual(r.stocks["market"], max(a-4, 0) + max(b-4, 0))
+
+    def test_cancel_stranded_load(self):
+        route = case(21)["Route"]()
+        route.fuel = 1
+        self.assertTrue(route.book("a", 10))
+        for _ in range(5):
+            route.tick()
+        self.assertTrue(route.cancel("a"))
+        self.assertFalse(route.cancel("a"))
+        self.assertFalse(route.book("a", 1))
+        self.assertEqual(route.cancelled, {"a": (5, "port", 9)})
+        self.assertEqual((route.stocks["farm"], route.stocks["port"], route.spoiled), (14, 9, 1))
+        self.assertEqual(route.fuel, 0)
+        self.assertTrue(route.book("b", 5))
+        self.assertTrue(route.cancel("b"))
+        self.assertEqual(route.stocks["farm"], 14)
+
+    def test_warehouse_priority(self):
+        distributor = case(23)["Distributor"]
+        for invalid in (-1, True, 0.5):
+            with self.assertRaises(ValueError):
+                distributor(invalid)
+        d = distributor(1)
+        for bad in (("milk", "milk", "bread", "linen"), {"milk", "bread", "linen"}, ("bread",)):
+            with self.assertRaises(ValueError):
+                d.tick(0, bad)
+        self.assertEqual((d.power, d.load, d.store["milk"]), (1, [], 60))
+        d.tick(4, iter(("bread", "milk", "linen")))
+        self.assertEqual(d.load, [{"bread": 16}])
+        d.tick(20)
+        self.assertEqual((d.power, d.waste["milk"], d.store["milk"]), (0, 6, 54))
+
+    def test_factory_payment_and_shortages(self):
+        f = case(24)["Press"]()
+        args = ("plywood_panel", "Industrial", "wood.panels")
+        f.store["concrete_mix"] -= 1
+        self.assertFalse(f.build("Ravi"))
+        self.assertEqual((f.hours, f.clock, f.store["concrete_mix"]), (0, 0, 81))
+        f.store["concrete_mix"] += 1
+        for _ in range(916):
+            self.assertTrue(f.build("Ravi"))
+        self.assertEqual(len(f.construction), 3)
+        self.assertTrue(f.service("Ada"))
+        for invalid in (True, {}, " "):
+            self.assertFalse(f.start(invalid, *args))
+        self.assertEqual(f.store["oak_plank"], 24)
+        for name, crew, hours in (("service-945", ["Ira"], 8), ("b", ["Ira","Noor"], 5)):
+            self.assertTrue(f.start(name, *args))
+            power = f.store["electricity"]
+            f.store["electricity"] = 1
+            self.assertFalse(f.hour(crew))
+            self.assertEqual((f.job["hours"], f.store["electricity"]), (0, 1))
+            f.store["electricity"] = power
+            for _ in range(hours):
+                self.assertTrue(f.hour(crew))
+            self.assertTrue(f.ship())
+        f.store["fired_brick"] -= 1
+        self.assertFalse(f.service("Ada"))
+        self.assertEqual((f.clock, f.wear, f.store["structural_steel_beam"]), (937, 2, 6))
+        f.store["fired_brick"] += 1
+        self.assertTrue(f.service("Ada"))
+        self.assertEqual(f.paid["service-945"]["hours"], 8)
+        self.assertEqual(f.maintenance[945][0], "Ada")
+        self.assertEqual((f.dispatch, f.offcuts, f.power_used), (20, 4, 26))
+        self.assertFalse(f.start("service-945", *args))
+
+
 if __name__ == "__main__":
     unittest.main()

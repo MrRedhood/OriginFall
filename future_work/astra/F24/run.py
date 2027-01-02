@@ -24,6 +24,9 @@ class Press:
         self.buffer = Counter()
         self.dispatch = 0
         self.paid = {}
+        self.construction = {}
+        self.maintenance = {}
+        self.offcuts = 0
 
     def build(self, worker):
         if self.stage == len(STAGES) or WORKERS.get(worker) != 'builder':
@@ -36,7 +39,7 @@ class Press:
         self.hours += 1
         self.clock += 1
         if self.hours == required:
-            self.paid[f'stage-{self.stage}'] = worker, self.clock, dict(bill)
+            self.construction[self.stage] = worker, self.clock, dict(bill)
             self.stage += 1
             self.hours = 0
         return True
@@ -51,13 +54,13 @@ class Press:
             return False
         self.store -= bill
         self.clock += 8
-        self.paid[f'service-{self.clock}'] = worker, self.clock, dict(bill)
+        self.maintenance[self.clock] = worker, self.clock, dict(bill)
         self.motor, self.wear = True, 0
         return True
 
     def start(self, key, recipe, era, tech):
         if (recipe != 'plywood_panel' or era != 'Industrial' or tech != 'wood.panels'
-                or not key or key in self.paid or self.job or self.wear >= 2
+                or type(key) is not str or not key.strip() or key in self.paid or self.job or self.wear >= 2
                 or not self.motor or self.buffer or not self.store >= BILL):
             return False
         self.store -= BILL
@@ -65,7 +68,8 @@ class Press:
         return True
 
     def hour(self, crew):
-        if (not self.job or not 1 <= len(crew) <= 2 or len(set(crew)) != len(crew)
+        if (not self.job or not isinstance(crew, (list, tuple)) or not 1 <= len(crew) <= 2
+                or not all(type(w) is str for w in crew) or len(set(crew)) != len(crew)
                 or any(WORKERS.get(w) != 'operator' for w in crew)
                 or self.store['electricity'] < 2):
             return False
@@ -78,6 +82,7 @@ class Press:
         j['shifts'].append((self.clock, tuple(crew)))
         if j['hours'] >= 5 and j['labor'] >= 8:
             self.buffer.update(PRODUCT)
+            self.offcuts += sum(BILL.values()) - sum(PRODUCT.values())
             self.paid[j['key']] = j
             self.wear += 1
             self.job = None
@@ -117,7 +122,7 @@ def run():
         assert not f.start(key, *args)
     assert f.dispatch == 30 and f.store['electricity'] + f.power_used == 50
     assert f.store['pine_plank'] == f.store['oak_plank'] == 6
-    assert f.dispatch + 3 * 2 == sum(BILL.values()) * 3
+    assert f.offcuts == 6 and f.dispatch + f.offcuts == sum(BILL.values()) * 3
     print("AS-F24 PASS build_hours=916 batches=3 plywood=30 loss=6 energy=42 buffer_cap=10 failures=0")
 
 

@@ -21,17 +21,31 @@ class Route:
     def __init__(self):
         self.day, self.fuel, self.spoiled = 0, 20, 0
         self.stocks = Counter(farm=24)
-        self.cargo, self.receipts = {}, {}
+        self.cargo, self.receipts, self.cancelled = {}, {}, {}
 
     def book(self, key, units):
-        if (not key or key in self.cargo or key in self.receipts or type(units) is not int
+        if (type(key) is not str or not key.strip() or key in self.cargo
+                or key in self.receipts or key in self.cancelled or type(units) is not int
                 or not 0 < units <= min(self.stocks['farm'], min(m[0] for m in MODES.values()))):
             return False
         self.stocks['farm'] -= units
         self.cargo[key] = Load('farm', units)
         return True
 
-    def tick(self):
+    def cancel(self, key):
+        # Unload only at the current stop. Fuel and previous losses stay spent.
+        if type(key) is not str or key not in self.cargo or self.cargo[key].arrival:
+            return False
+        load = self.cargo.pop(key)
+        self.stocks[load.owner] += load.units
+        self.cancelled[key] = (self.day, load.owner, load.units)
+        return True
+
+    def tick(self, closed=()):
+        # Existing trips finish. Closures prevent departures, including onward legs.
+        closed = frozenset(closed)
+        if not closed <= MODES.keys():
+            raise ValueError("unknown route mode")
         used = Counter()
         for key in sorted(self.cargo):
             load = self.cargo[key]
@@ -52,7 +66,7 @@ class Route:
             origin, _, mode = NETWORK[load.leg]
             capacity, days, fuel, _ = MODES[mode]
             assert origin == load.owner
-            if used[mode] + load.units <= capacity and self.fuel >= fuel:
+            if mode not in closed and used[mode] + load.units <= capacity and self.fuel >= fuel:
                 self.fuel -= fuel
                 used[mode] += load.units
                 load.owner, load.arrival = mode, self.day + days

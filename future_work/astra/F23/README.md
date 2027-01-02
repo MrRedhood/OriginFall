@@ -19,3 +19,5 @@ AS-F23 PASS days=6 road_busy_pct=0,25,50,75,100 delivered=90,90,60,30,0 outage_w
 **Limits and next step**
 
 Single daily delivery step and fixed market capacities. Replace synthetic road occupancy and refrigeration energy with dispatch and grid measurements.
+
+Refrigeration supply must be a nonnegative integer. Hauling priorities accept an ordered iterable with each good exactly once. Materialize one-shot iterators before validation and dispatch. Rejected priorities leave the day's power, stock and manifests unchanged.

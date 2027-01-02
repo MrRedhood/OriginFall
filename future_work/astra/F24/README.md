@@ -19,3 +19,5 @@ AS-F24 PASS build_hours=916 batches=3 plywood=30 loss=6 energy=42 buffer_cap=10 
 **Limits and next step**
 
 The motor, two energy units per active hour, eight-hour service and wear interval are proposed fixture rules. Bind paid equipment, operator credentials and hourly grid authorization to their owners before integration.
+
+Construction stages, maintenance visits and production jobs now have separate receipt dictionaries. A batch named `service-945` cannot collide with a maintenance visit at hour 945. The fixture records two offcut units per completed batch, with no additional sellable output. The supply tests cover shortages before building and service, loss of power and safe resumption.
