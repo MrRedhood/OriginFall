@@ -46,7 +46,7 @@ def scenario(seed, speed, reopen):
     horizon = 24000
     with tempfile.TemporaryDirectory() as tmp:
         initial = dict(ore=30000, reserved=0, processed=0, loss=0)
-        store = j.Store(tmp, initial)
+        store = j.Store.create(tmp, initial)
         clock = serial = end = 0
         frames = 0
         for boundary in (503, 12007, horizon):

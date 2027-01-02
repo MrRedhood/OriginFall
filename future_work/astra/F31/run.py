@@ -85,6 +85,47 @@ class RecoveryRequired(RuntimeError):
 
 
 class Store:
+    @classmethod
+    def create(cls, root, initial):
+        """Explicit creation only. Reopening must never initialize a missing save."""
+        validate_balances(initial)
+        root = Path(root)
+        if any(root.iterdir()):
+            raise FileExistsError("create requires an empty save directory")
+        opening = digest(initial)
+        atomic(root / "manifest.json", wrap(dict(version=1, initial=opening, sequence=0, head=opening)))
+        return cls(root, initial)
+
+    @classmethod
+    def import_legacy(cls, source, destination, initial, sequence, head):
+        """Require an independently retained sequence and receipt head. Never edit the source."""
+        validate_balances(initial)
+        source, destination = Path(source), Path(destination)
+        if (not source.is_dir() or (source / "manifest.json").exists()
+                or not any((source / name).is_file() for name in ("checkpoint.json", "events.log"))
+                or source.resolve() in destination.resolve().parents):
+            raise RecoveryRequired("expected a separate legacy save")
+        if destination.exists():
+            raise FileExistsError("choose an unused save path")
+        with tempfile.TemporaryDirectory(dir=destination.parent) as folder:
+            stage = Path(folder)
+            for name in ("checkpoint.json", "events.log"):
+                if (source / name).exists():
+                    atomic(stage / name, (source / name).read_bytes())
+            atomic(stage / "manifest.json", wrap(dict(version=1, initial=digest(initial),
+                                                       sequence=sequence, head=head)))
+            imported = cls(stage, initial)
+            if imported.quarantine or len(imported.events) != sequence or imported.head != head:
+                raise RecoveryRequired("incomplete or inconsistent legacy save")
+            imported.compact()
+            stage.rename(destination)
+            sync_directory(destination.parent)
+        return cls(destination, initial)
+
+    def _publish(self):
+        atomic(self.manifest, wrap(dict(version=1, initial=self.opening,
+                                        sequence=len(self.events), head=self.head)))
+
     def __init__(self, root, initial):
         validate_balances(initial)
         self.needs_reopen = False
@@ -93,7 +134,17 @@ class Store:
         self.log = self.root / 'events.log'
         self.balances = initial.copy()
         self.events, self.seen = [], set()
-        self.head = digest(initial)
+        self.opening = self.head = digest(initial)
+        self.manifest = self.root / "manifest.json"
+        try:
+            mark = unwrap(self.manifest.read_bytes())
+        except (FileNotFoundError, ValueError, TypeError) as error:
+            raise RecoveryRequired("missing or unreadable manifest") from error
+        if (not isinstance(mark, dict) or set(mark) != {"version", "initial", "sequence", "head"}
+                or type(mark["version"]) is not int or mark["version"] != 1
+                or type(mark["sequence"]) is not int or mark["sequence"] < 0
+                or mark["initial"] != self.opening):
+            raise RecoveryRequired("wrong manifest or opening inventory")
         self.quarantine = []
         if self.checkpoint.exists():
             raw = self.checkpoint.read_bytes()
@@ -130,10 +181,26 @@ class Store:
                 self.isolate(raw[offset:])
                 break
             offset += len(line)
+        # Check the last acknowledged prefix before changing any journal bytes.
+        acknowledged = mark["sequence"]
+        if acknowledged > len(self.events):
+            raise RecoveryRequired("acknowledged transfers missing")
+        if len(self.events) > acknowledged + 1 or saved > acknowledged:
+            raise RecoveryRequired("manifest predates a committed checkpoint or multiple writes")
+        prefix = digest(self.events[acknowledged-1]) if acknowledged else self.opening
+        if prefix != mark["head"]:
+            raise RecoveryRequired("save history diverged")
         # Only keep records newer than the checkpoint. A partial old prefix
         # must never form a sequence gap with the next acknowledged append.
         if covered or offset < len(raw):
             atomic(self.log, raw[covered:offset])
+        if acknowledged < len(self.events):
+            # A crash can follow the append but precede manifest replacement.
+            # Confirm the recovered tail is durable before advancing the marker.
+            with self.log.open("rb") as f:
+                os.fsync(f.fileno())
+            sync_directory(self.root)
+            self._publish()
 
     def isolate(self, data):
         path = self.root / ('quarantine-' + hashlib.sha256(data).hexdigest())
@@ -166,6 +233,8 @@ class Store:
         self.seen.add(key)
         self.events.append(e)
         self.head = digest(e)
+        if persist:
+            self._publish()
         self.needs_reopen = False
 
     def transfer(self, a, b, amount, receipt):
@@ -187,7 +256,7 @@ class Store:
 def test():
     with tempfile.TemporaryDirectory() as folder:
         initial = {'warehouse': 256, 'caravan': 0, 'market': 0}
-        s = Store(folder, initial)
+        s = Store.create(folder, initial)
         for i in range(128):
             s.transfer('warehouse', 'caravan', 2, f'load-{i}')
         old = s.log.read_bytes()

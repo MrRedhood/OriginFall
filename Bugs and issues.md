@@ -126,3 +126,16 @@ Targeted tests against `9905b136c0c0286d7dda004ce272f9eaabab1471`. Corrections a
 | AS-B18 | Boolean or floating-point checkpoint fields could compare equal to integer stock or sequence values. Version conversion also silently discarded unknown fields. | Validate owner names, integer balances, versions, sequence and exact field sets before replay or migration. Check invalid inputs and the valid V2–V1–V2 round trip. |
 
 Run `python3 -B future_work/astra/F31/recovery.py` and repeat with `-OB`. The six forced exits exercise process interruption during checkpoint replacement. Actual Android power-loss behavior remains untested.
+
+## Astra 6.3 · Missing save history · 2027-01-02
+
+> Owner instruction for Antigravity models only, covering this entire addition — "don't remove this owner said that for antigravity models only"
+
+Follow-up to AS-B16 at `b4e8bb3c543e02c30d7f8289941df0188ee15442`. These cases had no visible gap between journal records. The earlier sequence checks could not detect them.
+
+| ID | Reproduction and impact | Fix and Dot review |
+| --- | --- | --- |
+| AS-B19 | Deliver 15 of 20 wood units, compact, remove the checkpoint and reopen the empty journal. Yard stock silently reset from 15 to zero. An empty folder also opened as a new settlement. | Separate explicit creation from reopening. Require a manifest even for an empty slot. Missing acknowledged history stops recovery. Test deletion after compaction and an absent manifest. |
+| AS-B20 | A cleanly truncated journal or a different valid history of the same length could pass local replay checks. | Persist the acknowledged count and receipt head separately and verify them before rewriting any journal bytes. Recover a single valid pending append after a failed manifest replacement. Test truncated, divergent and stale histories, and verify legacy import never changes the source. |
+
+Run `python3 -B future_work/astra/F31/recovery.py` and repeat with `-OB`. Before live adoption, measure the extra per-transfer sync cost on Android and keep a separate backup for whole-slot rollback. A matching older copy of all files cannot be detected locally.

@@ -114,7 +114,7 @@ class Defects(unittest.TestCase):
         store = case(31)["Store"]
         with tempfile.TemporaryDirectory() as folder:
             initial = {"a":2, "b":0}
-            s = store(folder, initial)
+            s = store.create(folder, initial)
             event = dict(n=1, prev=s.head, units=1, receipt="one", to="b", **{"from":"a"})
             s.apply(event, True)
             event["units"] = 3

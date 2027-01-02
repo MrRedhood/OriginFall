@@ -47,6 +47,7 @@ class Recovery(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.folder = tmp.name
+        Store.create(self.folder, INITIAL)
 
     def reopen(self):
         return Store(self.folder, INITIAL)
@@ -120,9 +121,9 @@ class Recovery(unittest.TestCase):
         self.assertEqual(self.reopen().state(), s.state())
 
     def test_sync_error(self):
-        for step in (1, 2):
+        for step in (1, 2, 3, 4):
             with tempfile.TemporaryDirectory() as folder:
-                s = Store(folder, INITIAL)
+                s = Store.create(folder, INITIAL)
                 with patch.object(os, "fsync", side_effect=[None]*(step-1)+[OSError("sync")]):
                     with self.assertRaises(OSError):
                         deliver(s, 1)
@@ -137,6 +138,96 @@ class Recovery(unittest.TestCase):
                     deliver(s, 1)
                 deliver(s, 2)
                 self.assertEqual(Store(folder, INITIAL).balances["market"], 2)
+
+    def test_missing_checkpoint_after_compaction(self):
+        s = self.reopen()
+        deliver(s, 1)
+        s.compact()
+        s.checkpoint.unlink()
+        with self.assertRaises(RecoveryRequired):
+            self.reopen()
+        with self.assertRaises(FileExistsError):
+            Store.create(self.folder, INITIAL)
+
+    def test_missing_manifest(self):
+        s = self.reopen()
+        deliver(s, 1)
+        s.manifest.unlink()
+        with self.assertRaises(RecoveryRequired):
+            self.reopen()
+        with tempfile.TemporaryDirectory() as empty:
+            with self.assertRaises(RecoveryRequired):
+                Store(empty, INITIAL)
+            self.assertEqual(list(Path(empty).iterdir()), [])
+
+    def test_lost_acknowledged_tail(self):
+        s = self.reopen()
+        deliver(s, 1)
+        first = s.log.read_bytes()
+        deliver(s, 2)
+        full = s.log.read_bytes()
+        for damaged in (first, full[:-1], b""):
+            s.log.write_bytes(damaged)
+            with self.assertRaises(RecoveryRequired):
+                self.reopen()
+            self.assertEqual(s.log.read_bytes(), damaged)
+        s.log.write_bytes(full)
+        self.assertEqual(self.reopen().state(), s.state())
+
+    def test_divergent_history(self):
+        s = self.reopen()
+        deliver(s, 1)
+        with tempfile.TemporaryDirectory() as other:
+            alternate = Store.create(other, INITIAL)
+            deliver(alternate, 2)
+            s.log.write_bytes(alternate.log.read_bytes())
+        with self.assertRaises(RecoveryRequired):
+            self.reopen()
+
+    def test_interrupted_manifest(self):
+        s = self.reopen()
+        deliver(s, 1)
+        with patch.object(os, "replace", side_effect=OSError("rename interrupted")):
+            with self.assertRaises(OSError):
+                deliver(s, 2)
+        with self.assertRaises(RecoveryRequired):
+            s.compact()
+        restored = self.reopen()
+        self.assertEqual(restored.balances["market"], 2)
+        self.assertEqual(journal["unwrap"](restored.manifest.read_bytes())["sequence"], 2)
+        with self.assertRaises(ValueError):
+            deliver(restored, 2)
+        self.assertEqual(self.reopen().state(), restored.state())
+
+    def test_stale_manifest(self):
+        s = self.reopen()
+        old = s.manifest.read_bytes()
+        deliver(s, 1)
+        deliver(s, 2)
+        s.manifest.write_bytes(old)
+        with self.assertRaises(RecoveryRequired):
+            self.reopen()
+        self.assertEqual(s.manifest.read_bytes(), old)
+
+    def test_import_legacy(self):
+        s = self.reopen()
+        deliver(s, 1)
+        s.compact()
+        s.checkpoint.write_bytes(journal["wrap"](journal["migrate"](s.state(), 1)))
+        deliver(s, 2)
+        s.manifest.unlink()
+        original = {f.name:f.read_bytes() for f in s.root.iterdir()}
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp) / "imported"
+            with self.assertRaises(RecoveryRequired):
+                Store.import_legacy(s.root, dest, INITIAL, 2, "wrong")
+            self.assertFalse(dest.exists())
+            imported = Store.import_legacy(s.root, dest, INITIAL, 2, s.head)
+            self.assertEqual(imported.state(), s.state())
+            with self.assertRaises(FileExistsError):
+                Store.import_legacy(s.root, dest, INITIAL, 2, s.head)
+            self.assertEqual(Store(dest, INITIAL).state(), s.state())
+            self.assertEqual(original, {f.name:f.read_bytes() for f in s.root.iterdir()})
 
     def test_strict_schema(self):
         s = self.reopen()
