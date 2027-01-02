@@ -242,7 +242,9 @@ def valid_camp_presence(result):
     digest=hashlib.sha256(json.dumps(expected_ids,separators=(",",":")).encode()).hexdigest()
     expected={"men":10,"women":20,"visible_residents":30,"branches":54,"resident_ids_sha256":digest}
     if (any(result.get(k)!=v for k,v in expected.items()) or result.get("fire") is not True
-            or result.get("firelight") is not True or result.get("build") is not True):return False
+            or result.get("firelight") is not False or result.get("build") is not True
+            or type(result.get("flag_meshes")) is not int or result["flag_meshes"]!=1
+            or type(result.get("flag_triangles")) is not int or not 30<=result["flag_triangles"]<=64):return False
     metrics=result.get("citizen_lod")
     if not isinstance(metrics,dict):return False
     keys=("individual_actors","crowd_instances","visible_total","fallback_instances","desired_individuals","desired_crowd","individual_close")

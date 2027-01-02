@@ -112,6 +112,16 @@ func connection_kind(id:String)->String:
 	if not _connections._loaded:_connections.load_index(reference_rows())
 	return _connections.kind(id)
 
+## One bounded classification pass for a guide page/filter. The actual
+## owner remains the only construction, harvest and stock authority.
+func reference_connection_kinds()->Dictionary:
+	_connections.bind(construction_catalog,production_catalog,_connection_world,_connection_ecology,_connection_production)
+	var rows:=reference_rows()
+	if not _connections._loaded:_connections.load_index(rows)
+	var kinds:Dictionary={}
+	for row in rows:kinds[str(row[0])]=_connections.kind(str(row[0]))
+	return kinds
+
 func connection_counts()->Dictionary:
 	_connections.bind(construction_catalog,production_catalog,_connection_world,_connection_ecology,_connection_production)
 	if not _connections._loaded:_connections.load_index(reference_rows())
@@ -596,7 +606,7 @@ func inspect(asset_id:String,instance_id:String="",observed:Dictionary={})->Dict
 			for input in q.inputs:needs.append(production_catalog.resource_name(input)+" × "+str(int(q.inputs[input])))
 			var gives:PackedStringArray=[]
 			for out in q.outputs:gives.append(production_catalog.resource_name(out)+" × "+str(int(q.outputs[out])))
-			recipes.append(str(q.name)+" • "+", ".join(needs)+" → "+", ".join(gives)+" | "+str(int(q.min_hours))+" game hours minimum; "+str(q.era)+"; "+str(q.tech))
+			recipes.append(str(q.name)+" • "+", ".join(needs)+" → "+", ".join(gives)+" | "+str(int(q.min_hours))+" game hours minimum; "+str(q.era)+"; "+_knowledge_name(str(q.tech)))
 	p["recipes"]=recipes
 	p["used_in"]=uses.slice(0,30)
 	p["linked_resources"]=linked
@@ -618,6 +628,7 @@ func inspect(asset_id:String,instance_id:String="",observed:Dictionary={})->Dict
 				hours+=int(stage.get("labor_hours",0))
 				stages.append({"name":stage.get("name",""),"materials":materials,"labor_hours":int(stage.get("labor_hours",0))})
 			p["construction_requirements"]={"materials":totals,"stages":stages,"labor_hours":hours,"width_m":built.get("width_m",0),"depth_m":built.get("depth_m",0),"site_width_m":built.get("site_width_m",built.get("width_m",0)),"site_depth_m":built.get("site_depth_m",built.get("depth_m",0)),"era":built.get("era",""),"techs":built.get("techs",[]),"role":built.get("role",""),"capacity":built.get("capacity",0),"workstation_tags":built.get("workstation_tags",[]),"site_rule":built.get("site_rule",""),"max_slope_deg":built.get("max_slope_deg",0)}
+			p.construction_requirements["technology_names"]=built.get("techs",[]).map(func(id):return _knowledge_name(str(id)))
 	if is_instance_valid(construction_catalog) and construction_catalog.has_method("research_active") and construction_catalog.research_active() and p.has("construction_requirements"):
 		var family:String=construction_catalog.research_family(asset_id)
 		if not family.is_empty():p["research_family"]=family.replace("_"," ").capitalize()
@@ -662,9 +673,9 @@ func inspect(asset_id:String,instance_id:String="",observed:Dictionary={})->Dict
 		if Forage.supported(canonical,construction_catalog):
 			req["role"]="surface_collection"
 			p["use"]=Forage.notes(asset_id)
-			p["status"]="Operational finite local wilderness collection."
+			p["status"]="Operational finite local surface collection." if Forage.is_surface(asset_id) else "Operational finite local wilderness collection."
 			p["find"]="Choose suitable terrain/biome and actual nearby eligible source; local safe dry route required."
-			p["acquire"]="Pay original construction stages"+(" and purchase "+Forage.gate(asset_id) if not Forage.gate(asset_id).is_empty() else " with basic starter knowledge")+"."
+			p["acquire"]="Pay original construction stages"+(" and purchase "+_knowledge_name("research."+Forage.gate(asset_id)) if not Forage.gate(asset_id).is_empty() else " with basic starter knowledge")+"."
 			if p.gameplay_connection.get("kind")=="build":p.gameplay_connection["reason"]=Forage.notes(asset_id)
 		if OrchardModules.supported(canonical,construction_catalog):
 			req["role"]="farm"
@@ -723,6 +734,10 @@ func inspect(asset_id:String,instance_id:String="",observed:Dictionary={})->Dict
 		p["related_blueprint_name"]=str(construction_catalog.definition(related).get("name","Related building"))
 		p["related_blueprint_scope"]="current_city" if related in [StarterMarket.ID,MetalWorks.PIT,MetalWorks.BLOOM,Reserve.ID,Glass.ID] else "developer_v2"
 	return p
+
+func _knowledge_name(id:String)->String:
+	var fallback:=id.replace("_"," ").capitalize()
+	return str(production_catalog.technology(id).get("name",fallback)) if production_catalog!=null and production_catalog.valid else fallback
 
 func reference_rows()->Array:
 	# The compact lookup is loaded only on opening the asset reference.

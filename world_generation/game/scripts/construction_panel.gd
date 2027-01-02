@@ -57,6 +57,11 @@ var _survey_info:Label
 var _survey_angle:=0
 var _survey_timer:=0.0
 var _content:VBoxContainer
+var _catalog_covered:=false
+var _catalog_saved_content:=false
+var _catalog_saved_survey:=false
+var _station_overview
+var _station_workers:Callable
 var _authority
 var _production
 var _production_view
@@ -159,6 +164,8 @@ var _transfer_picker:OptionButton
 var _transfer_action:Button
 var _transfer_ticket:Dictionary={}
 var _transfer_source:=""
+var _automatic_work_button:Button
+var _automatic_work_ticket:Dictionary={}
 var _project_priority_button:Button
 var _project_priority_ticket:Dictionary={}
 var _material_queue_button:Button
@@ -354,7 +361,7 @@ func _reject_binding()->bool:
 	_job_crew_ticket={}
 	_job_crew_row.hide()
 	_transfer_box.hide();_transfer_ticket={};_transfer_source=""
-	_project_priority_button.hide();_recipe_priority_button.hide();_project_priority_ticket={};_recipe_priority_ticket={}
+	_automatic_work_button.hide();_automatic_work_ticket={};_project_priority_button.hide();_recipe_priority_button.hide();_project_priority_ticket={};_recipe_priority_ticket={}
 	_clear_material_queue_review();_material_queue_button.hide()
 	for button in [_place,_preview_action,_set_crew,_cancel,_repair,_start,_cancel_recipe,_job_crew_less,_job_crew_more,_stock_reference,_collect_water,_clearance_button,_worker_clearance_button]:
 		button.disabled=true
@@ -411,6 +418,9 @@ func _switch_tab(index:int)->void:
 	if index==0 and _binding_current():
 		_refresh_site()
 	else:site_preview_changed.emit({})
+	if index==2 and _binding_current():_refresh_recipe()
+	elif is_instance_valid(_station_overview):_station_overview.clear()
+	_refresh_city_header_title()
 
 func _page() -> VBoxContainer:
 	var p:=VBoxContainer.new()
@@ -582,6 +592,7 @@ func _build_ui()->void:
 	var wl:=Label.new();wl.text="Work crew";workers_row.add_child(wl)
 	_crew=SpinBox.new();_crew.min_value=0;_crew.max_value=16;_crew.step=1;_crew.size_flags_horizontal=Control.SIZE_EXPAND_FILL;workers_row.add_child(_crew)
 	_set_crew=_button(workers_row,"Apply",_apply_crew)
+	_automatic_work_button=_button(col,"Pause construction",_toggle_automatic_work);_automatic_work_button.name="ToggleAutomaticConstruction";_automatic_work_button.custom_minimum_size.y=48;_automatic_work_button.hide()
 	_project_priority_button=_button(col,"Work priority: Normal",func():_cycle_work_priority(_project_priority_ticket));_project_priority_button.name="ProjectWorkPriority";_project_priority_button.hide()
 	_material_queue_button=_button(col,"Review material queue",_review_material_queue);_material_queue_button.name="ReviewMaterialQueue";_material_queue_button.custom_minimum_size.y=48;_material_queue_button.hide()
 	_material_queue_info=Label.new();_material_queue_info.name="MaterialQueueForecast";_material_queue_info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;_material_queue_info.size_flags_horizontal=Control.SIZE_EXPAND_FILL;col.add_child(_material_queue_info);_material_queue_info.hide()
@@ -685,7 +696,7 @@ func set_mobile_touch_style(height:float,font:int)->void:
 		if is_instance_valid(button):
 			button.custom_minimum_size.y=maxf(48.0,height);button.add_theme_font_size_override("font_size",font)
 	if is_instance_valid(_power_info):_power_info.add_theme_font_size_override("font_size",font)
-	for button in [_project_priority_button,_recipe_priority_button,_material_queue_button]:
+	for button in [_project_priority_button,_recipe_priority_button,_material_queue_button,_automatic_work_button]:
 		if is_instance_valid(button):
 			if button.custom_minimum_size.y!=height:button.custom_minimum_size.y=height
 			if button.get_theme_font_size("font_size")!=font:button.add_theme_font_size_override("font_size",font)
@@ -703,6 +714,7 @@ func set_mobile_touch_style(height:float,font:int)->void:
 		_survey_info.add_theme_font_size_override("font_size",font)
 		for button in _survey_box.get_child(1).get_children():button.custom_minimum_size.y=height
 	if is_instance_valid(_review_card):_review_card.set_mobile_touch_style(height,font)
+	if is_instance_valid(_station_overview):_station_overview.set_mobile_style(height,font)
 	if is_instance_valid(_review_toggle):
 		for button in [_review_toggle,_review_close]:
 			if button.custom_minimum_size!=Vector2(height,height):button.custom_minimum_size=Vector2(height,height)
@@ -934,7 +946,7 @@ func _resources(req:Dictionary,include_available:bool=false)->String:
 	var keys:Array=req.keys();keys.sort()
 	for k in keys:
 		var meta:Dictionary=_production.resource(str(k))
-		var label:=str(meta.get("name",k))+" "+str(int(req[k]))
+		var label:=PlayerText.clean(str(meta.get("name","Resource")))+" "+str(int(req[k]))
 		if include_available:label+=" / "+str(_production.available(k))+" avail."
 		labels.append(label)
 	return ", ".join(labels) if not labels.is_empty() else "none"
@@ -1129,7 +1141,7 @@ func update_plot_drag(point:Array)->bool:
 		for stage in upgraded.get("stages",[]):
 			for id in stage.materials:total[id]=int(total.get(id,0))+int(stage.materials[id])
 		var bill:=Bill.lines(total,_production,ctx.get("origincoin",{}),priced)
-		_review_card.show_receipt({"bill":"\n".join(bill),"total_materials":total,"name":priced.get("name","Livestock plot"),"definition_id":_current_def,"status":"Waiting","summary":_site_label.text,"compact_summary":_plot_drag_brief(),"full_detail":_site_label.text,"plan":false,"rotate":false,"preview":false})
+		_review_card.show_receipt({"bill":"\n".join(bill),"total_materials":total,"name":priced.get("name","Livestock plot"),"definition_id":_current_def,"status":"Waiting","summary":_site_label.text,"compact_summary":_plot_drag_brief(),"full_detail":PlayerText.clean(_site_label.text),"plan":false,"rotate":false,"preview":false})
 	site_preview_changed.emit({"definition_id":_current_def,"lat":row.lat,"lon":row.lon,"width_m":float(row.width),"depth_m":float(row.depth),"orientation_deg":0,"status":"pending","dragging":true,"tile_grid":true,"plot_width":row.width,"plot_depth":row.depth})
 	return true
 func finish_plot_drag(point:Array,cancelled:bool=false)->void:
@@ -1224,6 +1236,7 @@ func _forget_review()->void:
 
 func _preview_visibility_changed()->void:
 	_stop_survey()
+	if not visible and is_instance_valid(_station_overview):_station_overview.clear()
 	if not _ready_ui:return
 	_forget_review()
 	if not is_visible_in_tree():
@@ -1610,6 +1623,14 @@ func _refresh_livestock_keeper()->void:
 func _refresh_instance()->void:
 	if not _guard_binding():return
 	_project_priority_ticket=_refresh_work_priority_button(_project_priority_button,_current_instance)
+	_automatic_work_button.hide();_automatic_work_ticket={}
+	if _authority.has_method("automatic_work_quote") and not _current_instance.is_empty():
+		var q:Dictionary=_authority.automatic_work_quote(_current_instance)
+		if q.get("ok",false):
+			_automatic_work_ticket=q
+			_automatic_work_button.text="Pause construction" if q.enabled else "Resume construction"
+			_automatic_work_button.tooltip_text="Preserve delivered stock and progress; free requested crew positions." if q.enabled else "Rejoin automatic offers to available willing citizens, even if requested slots are full."
+			_automatic_work_button.disabled=false;_automatic_work_button.show()
 	_refresh_maintenance_backlog_state()
 	_refresh_project_transfer()
 	_refresh_cache()
@@ -1658,7 +1679,8 @@ func _refresh_instance()->void:
 		_project_progress.show()
 		if str(b.status) in ["planned","building"]:
 			_work_label.text+="\nRemaining construction: %d crew-hours"%maxi(0,int(p.labor_total)-int(p.labor_done))
-			if int(b.crew)==0:_work_label.text+=" • assign crew to progress."
+			if bool(p.get("automatic_waiting",false)):_work_label.text+=" • waiting for idle citizens (automatic)."
+			elif int(b.crew)==0:_work_label.text+=" • paused; resume or assign crew."
 	if p.has("livestock") and not p.livestock.is_empty():
 		var pen:Dictionary=p.livestock
 		_work_label.text+="\nLivestock: %d / %d • keepers %d\nFinite grass: %d / %d • food %d/%d • water %d/%d"%[pen.animals,pen.capacity,pen.keepers,pen.forage,pen.forage_capacity,pen.food,pen.food_need,pen.water,pen.water_need]
@@ -1853,7 +1875,7 @@ func _refresh_recipe()->void:
 	_start.disabled=true
 	if _current_recipe.is_empty():
 		_recipe_label.text="Select a building with a matching recipe. Construction must finish first."
-		_quota_panel.hide();return
+		_quota_panel.hide();_refresh_station_overview({});return
 	var r:Dictionary=_production.recipe(_current_recipe)
 	_recipe_workers.max_value=int(r.max_workers)
 	var c:=_ctx()
@@ -1869,6 +1891,7 @@ func _refresh_recipe()->void:
 	if not bool(q.ready):_recipe_label.text+="\nBlocked: "+"; ".join(reasons)+"\nMissing: "+_resources(q.get("missing",{}))
 	_start.disabled=not bool(q.ready)
 	_quota_panel.update_selection(c,_current_instance,r,_production,_authority.is_operational(_current_instance),int(_recipe_workers.value))
+	_refresh_station_overview(r)
 
 func _refresh_jobs()->void:
 	if not _guard_binding():return
@@ -1918,7 +1941,7 @@ func _material_queue_stamp(row:Dictionary={})->Array:
 	# change other requests: the displayed text is explicitly a snapshot.
 	if row.is_empty():row=_authority.get_instance(_current_instance)
 	var rev:int=int(_production.economy_revision()) if _production.has_method("economy_revision") else -1
-	return [_current_instance,_authority.current_day(),_authority.construction_serial(),rev,row.get("status"),row.get("stage_index"),row.get("receipt"),row.get("crew"),_authority.work_priority(_current_instance)]
+	return [_current_instance,_authority.current_day(),_authority.construction_serial(),rev,row.get("status"),row.get("stage_index"),row.get("receipt"),row.get("crew"),row.get("automatic_waiting",false),_authority.work_priority(_current_instance)]
 
 func _refresh_material_queue_review(row:Dictionary)->void:
 	if not is_instance_valid(_material_queue_button):return
@@ -1937,7 +1960,7 @@ func _review_material_queue()->void:
 	if q.status!="held" and not q.held.is_empty():text+="\nAlready delivered to this stage: "+_resources(q.held)+". Not charged again."
 	if q.status=="held":
 		text+="\nAlready reserved for this project: "+_resources(q.held)+". Not taken from current stock again."
-		if int(q.crew_requested)==0:text+=" Crew request paused; reservation stays held."
+		if int(q.crew_requested)==0 and not q.get("automatic_waiting",false):text+=" Crew request paused; reservation stays held."
 	elif q.status=="paused":
 		text+="\nCrew request paused; no new material request until crew is requested. Available now: "+_resources(q.available_now)+"."
 	else:
@@ -1959,6 +1982,11 @@ func _refresh_work_priority_button(button:Button,id:String)->Dictionary:
 	button.tooltip_text="High projects get earlier offers to willing idle workers and first new construction-stage material requests. Equal priority keeps stable order. No existing material reservation is taken away." if button==_project_priority_button else "High production jobs get earlier offers to willing idle workers. Equal priority keeps stable order. Crew requests, already paid inputs and citizen choices are unchanged."
 	button.disabled=false;button.show()
 	return q
+
+func _toggle_automatic_work()->void:
+	if not _guard_binding() or _automatic_work_ticket.is_empty() or _automatic_work_ticket.id!=_current_instance:return
+	var ticket:=_automatic_work_ticket
+	_send({"action":"set_automatic_work","instance_id":_current_instance,"enabled":not bool(ticket.enabled),"day":int(ticket.day),"expected_crew":int(ticket.crew),"expected_waiting":bool(ticket.waiting)})
 
 func _cycle_work_priority(ticket:Dictionary)->void:
 	if not _guard_binding() or ticket.is_empty():return
@@ -2026,7 +2054,7 @@ func _send(action:Dictionary)->void:
 	_last_ok=bool(r.get("ok",false))
 	_last_message="Accepted" if _last_ok else str(r.get("reason",r.get("error","Command rejected")))
 	if _last_ok and str(action.action) in ["set_livestock_breeding_target","set_livestock_supply_priority","set_livestock_welfare_triage","set_livestock_protect_staples","set_livestock_preferred_keeper","set_livestock_collection_limit"]:_last_message=str(r.get("reason","Livestock policy updated."))
-	if _last_ok and str(action.action) in ["set_recipe_workers","transfer_project_worker","set_work_priority"]:_last_message=str(r.get("reason","Requested crew updated."))
+	if _last_ok and str(action.action) in ["set_recipe_workers","transfer_project_worker","set_work_priority","set_automatic_work"]:_last_message=str(r.get("reason","Requested crew updated."))
 	if _last_ok and str(action.action) in ["commission_power","retire_power"]:_last_message=str(r.get("reason","Feeder updated."))
 	if _last_ok and str(action.action) in ["confirm_material_trade","confirm_material_barter"]:_last_message=str(r.get("reason","Actual material trade accepted."))
 	if _last_ok and str(action.action) in ["cache_deposit","cache_retrieve","cache_filter"]:_last_message=str(r.get("reason","Storage transfer accepted."))
@@ -2308,6 +2336,7 @@ func _set_review_mode(enabled:bool)->void:
 	_review_toggle.text="Details" if enabled else "Review"
 	_review_toggle.tooltip_text="Return to the complete site assessment and blueprint browser" if enabled else "Compact placement controls and current site quote"
 	if not enabled:_review_card.show_receipt({})
+	_sync_floating_placement()
 
 func _rotate_review()->void:
 	if not _review_mode or not is_instance_valid(_review_card) or _review_card.rotate_button.disabled:return
@@ -2391,7 +2420,7 @@ func _sync_review_card()->void:
 		var priced:Dictionary=_authority.placement_definition(_current_def,_plot_width if Plots.is_plot(_current_def) else 0,_plot_depth if Plots.is_plot(_current_def) else 0)
 		bill=Bill.lines(_review_total,_production,{},priced)
 		bill.append("%d crew-hours · materials consumed by stage"%_review_hours)
-	_review_card.show_receipt({"survey_brief":site_brief,"survey_compact":PlacementReview.survey_compact(a.get("site_survey",{})) if not site_brief.is_empty() else "","survey_issue":site_issue,"survey_water_note":PlacementReview.survey_water_note(a.get("site_survey",{})) if not site_brief.is_empty() else "","bill":"\n".join(bill),"name":str(selected.get("name","Choose building")),"status":status,"summary":summary,"compact_summary":compact_summary,"full_detail":_site_label.text,"plan":not _place.disabled and not cautious and not _preview_cancelled,"rotate":not _preview_cancelled and not _current_def.is_empty(),"preview":not _preview_action.disabled,"cancelled":_preview_cancelled,"shortage":shortage.duplicate(),"orientation":_orientation_deg,"definition_id":_current_def,"material_plan":str(a.get("material_plan","standard")),"total_materials":_review_total.duplicate()})
+	_review_card.show_receipt({"survey_brief":site_brief,"survey_compact":PlacementReview.survey_compact(a.get("site_survey",{})) if not site_brief.is_empty() else "","survey_issue":site_issue,"survey_water_note":PlacementReview.survey_water_note(a.get("site_survey",{})) if not site_brief.is_empty() else "","bill":"\n".join(bill),"name":str(selected.get("name","Choose building")),"status":status,"summary":summary,"compact_summary":compact_summary,"full_detail":PlayerText.clean(_site_label.text),"plan":not _place.disabled and not cautious and not _preview_cancelled,"rotate":not _preview_cancelled and not _current_def.is_empty(),"preview":not _preview_action.disabled,"cancelled":_preview_cancelled,"shortage":shortage.duplicate(),"orientation":_orientation_deg,"definition_id":_current_def,"material_plan":str(a.get("material_plan","standard")),"total_materials":_review_total.duplicate()})
 
 
 func _refresh_city_header_title()->void:
@@ -2399,11 +2428,71 @@ func _refresh_city_header_title()->void:
 	var caption:String=["Construction","Projects","Production","Storage"][_active_tab]
 	if _binding_current():
 		if _active_tab==0 and not _current_def.is_empty():caption=str(_authority.definition(_current_def).get("name",caption))
-		elif _active_tab==1 and not _current_instance.is_empty():
+		elif _active_tab in [1,2] and not _current_instance.is_empty():
 			var row:Dictionary=_authority.get_instance(_current_instance)
 			caption=str(_authority.definition(str(row.get("definition_id",""))).get("name",caption))
 	_review_title.text=caption;_review_title.tooltip_text=caption
 	_review_title.add_theme_color_override("font_color",Color("#f6f4e5"))
+
+# The browser shares this authority; hide only presentation, not ownership.
+func set_catalog_cover(cover:bool)->void:
+	if cover==_catalog_covered:return
+	_catalog_covered=cover
+	if cover:
+		_catalog_saved_content=_content.visible
+		_catalog_saved_survey=is_instance_valid(_survey_box) and _survey_box.visible
+		_content.hide()
+		if is_instance_valid(_survey_box):_survey_box.hide()
+		self_modulate.a=0.0
+		mouse_filter=Control.MOUSE_FILTER_IGNORE
+	else:
+		_content.visible=_catalog_saved_content
+		if is_instance_valid(_survey_box):_survey_box.visible=_catalog_saved_survey
+		self_modulate.a=1.0
+		mouse_filter=Control.MOUSE_FILTER_STOP
+	_sync_floating_placement()
+
+func configure_floating_placement(parent:Control,bounds:Callable)->void:
+	_review_card.configure_floating_actions(parent,bounds)
+	if is_instance_valid(_station_overview):return
+	_station_overview=preload("res://game/scripts/city_station_inspector.gd").new()
+	_tab_pages[2].add_child(_station_overview);_tab_pages[2].move_child(_station_overview,0)
+	_station_overview.configure(parent,bounds,func(id):select_recipe(id))
+	# Exact product choice is now the separate drawer. Long translated or
+	# canonical labels in legacy OptionButtons must not force a compact
+	# right inspector to grow off-screen.
+	_recipe_picker.hide()
+	for button in [_job_picker,_start,_cancel_recipe,_quota_panel.output,_quota_panel.retain_input,_quota_panel.set_button,_quota_panel.pause_button,_quota_panel.stop_button]:
+		button.clip_text=true
+		button.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
+		if button.tooltip_text.is_empty():button.tooltip_text=button.text
+	_sync_floating_placement()
+
+func bind_station_workers(provider:Callable)->void:
+	_station_workers=provider
+
+func _refresh_station_overview(recipe:Dictionary)->void:
+	if not is_instance_valid(_station_overview):return
+	if _active_tab!=2 or not visible or _catalog_covered or recipe.is_empty():
+		_station_overview.clear()
+		return
+	var building:Dictionary=_authority.get_instance(_current_instance)
+	var definition:Dictionary=_authority.definition(str(building.get("definition_id","")))
+	var job:Dictionary=_production.active_job_at_station(_current_instance) if _production.has_method("active_job_at_station") else {}
+	var recent:Array=[]
+	var page:Variant=_production_view.jobs_snapshot(ProductionViewSource.MAX_JOBS)
+	if ProductionViewSource.valid_jobs(page) and _production.has_method("job"):
+		for row in page.rows:
+			if row.status!="completed":continue
+			var exact:Dictionary=_production.job(str(row.id))
+			if exact.get("station_instance","")==_current_instance:recent.append(str(row.id))
+	var last_job:String=str(job.get("id",recent[0] if not recent.is_empty() else ""))
+	var names:Array=_station_workers.call(last_job) if not last_job.is_empty() and _station_workers.is_valid() else []
+	_station_overview.update_view(_current_instance,definition,recipe,_recipes,_production,job,names,int(_recipe_workers.value),recent)
+
+func _sync_floating_placement()->void:
+	if is_instance_valid(_review_card):
+		_review_card.set_floating_visible(_review_mode and visible and not _catalog_covered)
 
 func enable_city_style()->void:
 	_city_style=true;theme=UITheme.create_city()

@@ -80,7 +80,10 @@ func _init(source_ecology,stock_backend)->void:
 		for id in SilicaNodule.RESOURCES:
 			if not production.catalog.has_resource(id):return
 	if MineralOutcrop.enabled(world):
-		for id in MineralOutcrop.ALL_RESOURCES:
+		for id in MineralOutcrop.RESOURCES+MineralOutcrop.Ore.RESOURCES:
+			if not production.catalog.has_resource(id):return
+	if MineralOutcrop.NativeRock.enabled(world):
+		for id in MineralOutcrop.NativeRock.RESOURCES:
 			if not production.catalog.has_resource(id):return
 	if Botanical.enabled(world):
 		var products:=Botanical.products_for_revision(int(world.flora_revision()))
@@ -229,7 +232,7 @@ static func earlier_ore_witness(world,row:int,col:int,lat:float,lon:float,resour
 		if resource!="river_magnetite_sand" and old.is_empty():return true
 	return false
 
-static func geographic_source(world,row:int,col:int,allow_silica:bool=true,allow_outcrop:bool=true,allow_weathered_ore:bool=true,allow_coastal:bool=true)->Dictionary:
+static func geographic_source(world,row:int,col:int,allow_silica:bool=true,allow_outcrop:bool=true,allow_weathered_ore:bool=true,allow_coastal:bool=true,allow_native_rock:bool=true)->Dictionary:
 	var pt:=source_point(world,row,col)
 	if pt.is_empty():return {}
 	var lat:float=pt[0];var lon:float=pt[1]
@@ -281,7 +284,9 @@ static func geographic_source(world,row:int,col:int,allow_silica:bool=true,allow
 		if not prior_outcrop.is_empty() or not allow_weathered_ore:return prior_outcrop
 		var prior_ore:=MineralOutcrop.Ore.candidate(world,row,col,lat,lon,s,earlier_ore_witness)
 		if not prior_ore.is_empty() or not allow_coastal:return prior_ore
-		return CoastalDebris.candidate(world,row,col,lat,lon,s)
+		var coastal:=CoastalDebris.candidate(world,row,col,lat,lon,s)
+		if not coastal.is_empty() or not allow_native_rock:return coastal
+		return MineralOutcrop.NativeRock.candidate(world,row,col,lat,lon,world.sample_base(lat,lon,180)) if MineralOutcrop.NativeRock.enabled(world) else {}
 	var capacity:=20+floori(n*17) if kind=="water" else 10+floori(n*13)
 	var source_id:="SITE:%s:%s:%s:%s"%[world.world_seed,row,col,resource]
 	var evidence:="Actual freshwater sampled point" if kind=="water" else "Actual eligible terrestrial landform; finite loose surface material only"
@@ -447,6 +452,7 @@ func exact_area_source(resource:String,lat:float,lon:float)->Dictionary:
 			if resource==SpringSeep.RESOURCE:proposed=SpringSeep.candidate(world,row,col,p[0],p[1],base)
 			elif resource==HaliteCoast.RESOURCE:proposed=HaliteCoast.candidate(world,row,col,p[0],p[1],base)
 			elif resource in CoastalDebris.RESOURCES:proposed=CoastalDebris.candidate(world,row,col,p[0],p[1],base)
+			elif resource in MineralOutcrop.NativeRock.RESOURCES:proposed=MineralOutcrop.NativeRock.candidate(world,row,col,p[0],p[1],base)
 			elif resource in MineralOutcrop.Ore.RESOURCES:proposed=MineralOutcrop.Ore.candidate(world,row,col,p[0],p[1],base,earlier_ore_witness)
 			else:proposed=MineralOutcrop.candidate(world,row,col,p[0],p[1],base,has_nearby_limestone,has_nearby_granite)
 			if not proposed.is_empty() and proposed.resource_id!=resource:continue

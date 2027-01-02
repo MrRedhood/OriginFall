@@ -141,6 +141,7 @@ func run()->void:
 		ck(Rect2(Vector2.ZERO,scene.ui_root.size).grow(1).encloses(book.get_global_rect()),"Dependency card fully bounded "+str(viewport))
 		ck(book.get_global_rect().size.x>scene.ui_root.size.x*.8 if viewport.x==640 else book.get_global_rect().size.x<=scene.ui_root.size.x*.6,"Responsive full-screen phone and compact ultrawide drawer")
 		ck(d._view.inputs[0].available==0 and d.ingredient_links.size()==1,"Actual current empty inventory and exact ingredient card")
+		ck(book.search.text.is_empty() and not d.heading.text.contains("split_oak_log") and not d.ingredient_links[0].tooltip_text.contains("oak_log") and d.ingredient_links[0].tooltip_text.contains(d._view.inputs[0].name),"Visible names, hidden exact internal link identities")
 		await scroll_click(d,d.ingredient_links[0])
 		ck(d.current().kind=="resource" and d.current().id=="oak_log" and d._view.available==0,"Actual ingredient tap navigates exact source resource")
 		ck(d.source_links.size()>0 and touch_size(d.sources_tab) and touch_size(d.paths_tab),"Exact source profile and touch-sized resource tabs")

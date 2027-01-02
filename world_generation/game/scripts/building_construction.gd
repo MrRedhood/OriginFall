@@ -127,8 +127,11 @@ func _material_units(req:Dictionary)->int:
 
 # Actual owner-backed stage state and upper bound on useful supplemental
 # worker shifts. A player explicitly pausing a project still wins.
+func automatic_work_requested(r:Dictionary)->bool:
+	return automatic_construction and r.has("delivered_units") and r.get("status") in ["planned","building"] and not Portable.active(r) and (int(r.get("crew",0))>0 or bool(r.get("automatic_waiting",false)))
+
 func automatic_useful_crew(r:Dictionary)->int:
-	if not automatic_construction or int(r.get("crew",0))<=0 or r.get("status") not in ["planned","building"] or Portable.active(r):return 0
+	if not automatic_work_requested(r):return 0
 	var d:=_record_definition(r)
 	var i:=int(r.stage_index)
 	if i>=d.stages.size():return 0
@@ -433,17 +436,26 @@ func release_starter_rations(day:int,survival)->void:
 func starter_delivery_assignments(day:int)->Dictionary:
 	return _starter_stock_routes.duplicate(true) if _starter_stock_route_day==day else {}
 
-func starter_storage_groups()->Array:
+## Selected local read-only projection of exact held custody. Do not use
+## incoming reservations, global free stock, queued shipments or output
+## projections. Closed stores intentionally expose no world piles.
+func open_storage_groups(id:String)->Array:
 	var groups:Array=[]
-	if starter_yard_id.is_empty() or not _records.has(starter_yard_id):return groups
-	var row:Dictionary=_records[starter_yard_id]
-	if row.status not in ["complete","repairing"]:return groups
+	if id.is_empty() or not _records.has(id):return groups
+	var row:Dictionary=_records[id]
+	if row.status not in ["complete","repairing"] or (not Plots.is_storage_yard(str(row.definition_id)) and not SpecialStorage.is_open_stockpile(str(row.definition_id))):return groups
 	var totals:Dictionary={}
-	for lot in _basket_storage.active.get(starter_yard_id,{}).values():
+	for lot in _basket_storage.active.get(id,{}).values():
 		totals[lot.resource]=int(totals.get(lot.resource,0))+int(lot.units)
 	var resources:=totals.keys();resources.sort()
-	for res in resources:
-		groups.append({"site":[float(row.lat),float(row.lon)],"id":starter_yard_id,"resource":str(res),"units":int(totals[res])})
+	for res in resources:groups.append({"id":id,"resource":str(res),"units":int(totals[res])})
+	return groups
+
+func starter_storage_groups()->Array:
+	var groups:=open_storage_groups(starter_yard_id)
+	if not groups.is_empty():
+		var row:Dictionary=_records[starter_yard_id]
+		for group in groups:group["site"]=[float(row.lat),float(row.lon)]
 	return groups
 const MAX_WORKFORCE := 30
 const MAX_CITY_WORKFORCE := 1024
@@ -1370,7 +1382,9 @@ func _planned_record(id:String,definition_id:String,lat:float,lon:float,day:int,
 		row["labor_remainder"]=0
 	if material_plan!=MaterialPlans.STANDARD:row["material_plan"]=material_plan
 	if s.has("tiles"):row["tiles"]=s.tiles.duplicate(true)
-	if automatic_construction:row["delivered_units"]=0;row["delivery_rows"]=[]
+	if automatic_construction:
+		row["delivered_units"]=0;row["delivery_rows"]=[]
+		if int(row.crew)==0:row["automatic_waiting"]=true
 	if Plots.is_plot(definition_id):row["plot_width"]=int(plot_width);row["plot_depth"]=int(plot_depth)
 	return row
 
@@ -1840,6 +1854,7 @@ func set_crew(id:String,count:int)->Dictionary:
 	if Portable.active(r) and count>1:return _result(false,"portable_single_builder_maximum")
 	if _sum_crew(id)+count>_crew_total:return _result(false,"crew_capacity")
 	r.crew=count
+	r.erase("automatic_waiting")
 	return _result(true)
 
 ## A priority change moves a *requested* position, never a named citizen.
@@ -1878,8 +1893,28 @@ func transfer_project_worker(source_id:String,target_id:String,expected_day:int,
 	if from_count<=0 or from_count>source_max or to_count<0 or to_count>=target_max or _sum_crew()>_crew_total:return _result(false,"No valid worker transfer within shared capacity.")
 	# All validation is complete before either field changes; no stock,
 	# receipts, construction progress, budget or identity migration occurs.
-	source.crew=from_count-1;target.crew=to_count+1
+	source.crew=from_count-1;target.crew=to_count+1;target.erase("automatic_waiting")
 	return _result(true,"Moved one requested position; citizens still select willing shifts.",{"source_id":source_id,"target_id":target_id,"source_workers":from_count-1,"target_workers":to_count+1})
+
+# One-tap project pause/resume does not reserve a named person. Resume
+# rejoins automatic offers even when every ordinary requested slot is used.
+func automatic_work_quote(id:String)->Dictionary:
+	if pending_work() or _stock.is_tick_pending() or _named_workday>_day or int(_stock.clock)!=_calendar_offset+_day*24:return _result(false,"Wait for the completed workday.")
+	var r:Dictionary=_records.get(id,{})
+	if not automatic_construction or not r.has("delivered_units") or r.get("status") not in ["planned","building"] or Portable.active(r):return _result(false,"Select an active automatic construction project.")
+	return _result(true,"",{"id":id,"day":_day,"crew":int(r.crew),"waiting":bool(r.get("automatic_waiting",false)),"enabled":automatic_work_requested(r)})
+
+func set_automatic_work(id:String,enabled:bool,expected_day:int,expected_crew:int,expected_waiting:bool)->Dictionary:
+	var q:=automatic_work_quote(id)
+	if not q.ok:return q
+	if expected_day!=_day or expected_crew!=int(q.crew) or expected_waiting!=bool(q.waiting):return _result(false,"Work allocation changed; review again.")
+	var r:Dictionary=_records[id]
+	if enabled!=bool(q.enabled):
+		r.crew=0
+		if enabled:r["automatic_waiting"]=true
+		else:r.erase("automatic_waiting")
+		r.blocker="Waiting for willing available citizens" if enabled else "Construction paused by player"
+	return _result(true,"Construction resumed; eligible idle citizens will be offered work." if enabled else "Construction paused; delivered materials and progress remain held.")
 
 func work_priority(id:String)->int:return int(_work_priorities.get(id,PRIORITY_NORMAL))
 func has_work_priorities()->bool:return not _work_priorities.is_empty()
@@ -1966,7 +2001,7 @@ func cancel(id:String)->Dictionary:
 		r.receipt="";receipt_status="released"
 	r.cancelled_stage=int(r.stage_index);r.cancelled_receipt_status=receipt_status
 	_unindex_occupation(id)
-	r.status="cancelled";r.crew=0;r.blocker="cancelled; completed stages consumed"
+	r.status="cancelled";r.crew=0;r.erase("automatic_waiting");r.blocker="cancelled; completed stages consumed"
 	return _result(true)
 
 ## V1 non-destructive housing appearance. Only an already validated visual
@@ -2294,8 +2329,10 @@ func _work_day(r:Dictionary,day:int)->void:
 	var effective_crew:=int(r.crew)
 	if _named_workday==day:
 		var offered:=int(_named_crew_caps.get(str(r.id),0))
-		effective_crew=offered if automatic_construction and effective_crew>0 and r.status in ["planned","building"] else mini(effective_crew,offered)
-	if effective_crew<=0:r.blocker="assign available willing crew";return
+		effective_crew=offered if automatic_work_requested(r) else mini(effective_crew,offered)
+	if effective_crew<=0:
+		r.blocker="Waiting for willing available citizens" if bool(r.get("automatic_waiting",false)) else "Construction paused by player" if automatic_construction and r.status in ["planned","building"] and int(r.crew)==0 else "assign available willing crew"
+		return
 	var available_work:=effective_crew*HOURS_PER_DAY
 	var d:Dictionary=_record_definition(r)
 	if r.status=="repairing":
@@ -2351,7 +2388,7 @@ func _work_day(r:Dictionary,day:int)->void:
 		if r.has("delivered_units"):r.delivered_units=0
 		if r.has("construction_upgrade"):r.labor_remainder=0
 		if int(r.stage_index)==d.stages.size():
-			r.status="complete";r.crew=0;r.condition=MAX_CONDITION
+			r.status="complete";r.crew=0;r.erase("automatic_waiting");r.condition=MAX_CONDITION
 			if str(r.definition_id) in Upgrades.TRAINING_IDS:r.training_completed_day=day
 
 # Only the existing construction-stage owner reserves materials. Existing
@@ -2536,7 +2573,7 @@ func material_queue_forecast(id:String,day:int)->Dictionary:
 	for key in req:
 		available[key]=int(_stock.available(key))
 		if int(req[key])>int(available[key]):missing[key]=int(req[key])-int(available[key])
-	var result:Dictionary={"id":id,"day":day,"stage":str(bill.name),"priority":work_priority(id),"crew_requested":int(selected.crew),"requirements":req.duplicate(),"available_now":available,"available_after_earlier":available.duplicate(),"missing_after_earlier":missing,"held":{},"earlier_requests":0,"earlier_affordable":0,"earlier_blocked":0,"earlier_held":0,"earlier_paused":0,"status":"paused" if int(selected.crew)==0 else "stock_only","receipt_capacity":int(_stock.receipt_capacity_remaining()) if _stock.has_method("receipt_capacity_remaining") else -1}
+	var result:Dictionary={"id":id,"day":day,"stage":str(bill.name),"priority":work_priority(id),"crew_requested":int(selected.crew),"automatic_waiting":bool(selected.get("automatic_waiting",false)),"requirements":req.duplicate(),"available_now":available,"available_after_earlier":available.duplicate(),"missing_after_earlier":missing,"held":{},"earlier_requests":0,"earlier_affordable":0,"earlier_blocked":0,"earlier_held":0,"earlier_paused":0,"status":"paused" if int(selected.crew)==0 and not automatic_work_requested(selected) else "stock_only","receipt_capacity":int(_stock.receipt_capacity_remaining()) if _stock.has_method("receipt_capacity_remaining") else -1}
 	if not str(selected.receipt).is_empty():
 		if str(selected.receipt)!=str(bill.receipt) or not _reserved(str(bill.receipt),req,"reserved"):return _result(false,"Existing stage material receipt is not valid.")
 		result.held=req.duplicate();result.missing_after_earlier={};result.status="held"
@@ -2546,7 +2583,7 @@ func material_queue_forecast(id:String,day:int)->Dictionary:
 		for resource in full:
 			var delivered:=int(full[resource])-int(req.get(resource,0))
 			if delivered>0:result.held[resource]=delivered
-	if int(selected.crew)==0:return _result(true,"",result)
+	if int(selected.crew)==0 and not automatic_work_requested(selected):return _result(true,"",result)
 	var balances:Dictionary=available.duplicate();var lines:=req.size()
 	# MAX_INSTANCES bounds enumeration. Only 256 preceding active fresh
 	# requests / 4096 material lines are examined on a single review tap.
@@ -2557,7 +2594,7 @@ func material_queue_forecast(id:String,day:int)->Dictionary:
 		if row.status not in ["planned","building","repairing"] or Portable.active(row):continue
 		if not str(row.receipt).is_empty():
 			result.earlier_held+=1;continue
-		if int(row.crew)==0:
+		if int(row.crew)==0 and not automatic_work_requested(row):
 			result.earlier_paused+=1;continue
 		var earlier_bill:=_material_forecast_bill(row)
 		var needs:Dictionary=earlier_bill.requirements
@@ -2643,7 +2680,7 @@ func progress(id:String)->Dictionary:
 		material_done=int(r.get("delivered_units",material_total if not str(r.receipt).is_empty() else 0))
 		stage_action="collect" if material_done<material_total else "build"
 	elif r.status=="repairing":stage_action="repair"
-	result["material_total"]=material_total;result["material_done"]=material_done;result["material_delivered"]=material_done==material_total;result["stage_action"]=stage_action
+	result["automatic_waiting"]=bool(r.get("automatic_waiting",false));result["material_total"]=material_total;result["material_done"]=material_done;result["material_delivered"]=material_done==material_total;result["stage_action"]=stage_action
 	if r.has("construction_upgrade"):
 		result["construction_upgrade"]=r.construction_upgrade.duplicate(true)
 		if int(r.stage_index)<d.stages.size() and r.status in ["planned","building"]:result["stage_materials"]=_stage_materials(r,d,int(r.stage_index)).duplicate(true)
@@ -2854,6 +2891,7 @@ func _valid_record(r:Dictionary,day:int,serial:int)->bool:
 			if not _whole(ev.resources.get(resource)) or int(ev.resources[resource])!=int(refund[resource]):return false
 		if int(r.cancelled_stage)!=-1 or not str(r.cancelled_receipt_status).is_empty() or bool(r.repair_active) or int(r.repair_labor)!=0 or int(r.crew)!=0 or not str(r.receipt).is_empty():return false
 	var active:=str(r.status) in ["planned","building"]
+	if r.has("automatic_waiting") and (typeof(r.automatic_waiting)!=TYPE_BOOL or not r.automatic_waiting or not active or not r.has("delivered_units") or int(r.crew)!=0):return false
 	if r.has("delivered_units"):
 		if not _whole(r.delivered_units) or int(r.delivered_units)<0:return false
 		if i<d.stages.size() and (active or r.status=="cancelled"):
@@ -3501,7 +3539,7 @@ func settlement_needs_snapshot(limit:int=NEEDS_LIMIT)->Dictionary:
 				if status=="repairing":missing=_missing(req)
 				else:missing=_local_construction_missing(r,_partial_remaining(r,req) if r.has("delivery_rows") else req)
 			if not missing.is_empty():priority=0;title="Missing materials"
-			elif crew==0:priority=1;title="Awaiting crew"
+			elif crew==0:priority=1;title="Waiting for idle citizens" if automatic_work_requested(r) else "Awaiting crew"
 			elif str(r.blocker).begins_with("ledger"):priority=0;title="Ledger check requires attention"
 			else:title="Work queued" if status=="planned" else "Work in progress"
 		elif status=="complete" and int(r.condition)<MIN_OPERATIONAL_CONDITION:
@@ -3546,6 +3584,8 @@ func reconcile_city_workforce(capacity:int)->bool:
 		var row:Dictionary=_records[id]
 		if row.status not in ["planned","building","repairing"] and not Portable.active(row):continue
 		var release:=mini(excess,int(row.crew));row.crew-=release;excess-=release
+		if release>0 and int(row.crew)==0 and automatic_construction and row.has("delivered_units") and row.status in ["planned","building"]:
+			row["automatic_waiting"]=true
 	if excess>0:
 		var jobs:Array=_stock.active_jobs();jobs.sort();jobs.reverse()
 		for id in jobs:
@@ -3583,6 +3623,9 @@ func execute_command(cmd:Dictionary)->Dictionary:
 		"transfer_project_worker":
 			if cmd.size()!=7 or not cmd.get("source_id") is String or not cmd.get("target_id") is String or not _whole(cmd.get("day")) or not _whole(cmd.get("expected_source")) or not _whole(cmd.get("expected_target")):return _result(false,"invalid_command")
 			return transfer_project_worker(cmd.source_id,cmd.target_id,int(cmd.day),int(cmd.expected_source),int(cmd.expected_target))
+		"set_automatic_work":
+			if cmd.size()!=7 or not cmd.get("instance_id") is String or not cmd.get("enabled") is bool or not _whole(cmd.get("day")) or not _whole(cmd.get("expected_crew")) or not cmd.get("expected_waiting") is bool:return _result(false,"invalid_command")
+			return set_automatic_work(cmd.instance_id,cmd.enabled,int(cmd.day),int(cmd.expected_crew),cmd.expected_waiting)
 		"set_work_priority":
 			if cmd.size()!=6 or not cmd.get("work_id") is String or not _whole(cmd.get("priority")) or not _whole(cmd.get("day")) or not _whole(cmd.get("expected_priority")):return _result(false,"invalid_command")
 			return set_work_priority(cmd.work_id,int(cmd.priority),int(cmd.day),int(cmd.expected_priority))

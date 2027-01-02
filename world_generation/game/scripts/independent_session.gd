@@ -1088,6 +1088,7 @@ func _valid_area(order:Variant,day:int)->bool:
 	if not order is Dictionary:return false
 	if order.is_empty():return true
 	if order.size()!=6 or order.get("task") not in SEARCH_TASKS or not Tiles.enabled(world):return false
+	if order.task in Loose.MineralOutcrop.NativeRock.RESOURCES and not Loose.MineralOutcrop.NativeRock.enabled(world):return false
 	for key in ["x","z","w","h","day"]:
 		var value:Variant=order.get(key)
 		if not (value is int or value is float) or not is_finite(value) or value<0 or value>100000000 or value!=int(value):return false
@@ -1449,6 +1450,7 @@ func cultivation_view(actor_lat:float,actor_lon:float,day:int)->Dictionary:
 	result["pasture_report"]=_pasture_report()
 	result["pending_area_count"]=pending_area_count()
 	result["max_area_orders"]=MAX_AREA_ORDERS
+	result["native_rock_search"]=Loose.MineralOutcrop.NativeRock.enabled(world)
 	result["seed_search"]=Tiles.enabled(world) and camp!=null and loose!=null
 	result["seed_search_ready"]=bool(result.seed_search) and synchronized(day)
 	if farms!=null:result["farms"]=farms.view(day,current_techs(),current_era())
@@ -1691,7 +1693,7 @@ func command(raw:Dictionary,expected_day:int)->Dictionary:
 		if _site_read_guard.is_valid() and not bool(_site_read_guard.call()):return {"ok":false,"reason":"Wait for the authoritative world boundary"}
 		if raw.action=="farm_harvest_early":
 			if raw.size()!=3:return {"ok":false,"reason":"Select an actual growing farm for emergency harvest"}
-			return farms.harvest_early(raw.instance_id,expected_day)
+			return farms.harvest_early(raw.instance_id,expected_day,current_techs(),current_era())
 		if raw.action=="farm_survey":
 			if raw.size()!=3:return {"ok":false,"reason":"Select an actual farm for the soil survey"}
 			return farms.survey_soil(raw.instance_id)

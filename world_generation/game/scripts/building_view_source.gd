@@ -207,16 +207,6 @@ func render_snapshot(lat:float,lon:float,max_distance_m:float,limit:int)->Dictio
 	var rows:Array=[]
 	var work_budget:Array[int]=[ROAD_SAMPLES_PER_REFRESH]
 	var pending_routes:=0
-	var yard_groups:Dictionary={}
-	if owner.has_method("starter_storage_groups"):
-		var actual:Variant=owner.starter_storage_groups()
-		if actual is Array:
-			for group in actual:
-				if not group is Dictionary:continue
-				var site_id:=str(group.get("id",""));var resource:=str(group.get("resource",""));var units:=int(group.get("units",0))
-				if site_id.is_empty() or resource.is_empty() or units<=0:continue
-				if not yard_groups.has(site_id):yard_groups[site_id]={}
-				yard_groups[site_id][resource]=int(yard_groups[site_id].get(resource,0))+units
 	for r in owner.building_view_nearest(lat,lon,max_distance_m,limit):
 		var xy:Array=world.local_xy(float(r.lat),float(r.lon))
 		var row:={"id":str(r.id),"definition_id":str(r.definition_id),"status":str(r.status),"condition":int(r.condition),"orientation_deg":int(r.get("orientation_deg",0)),"distance_m":float(r.distance_m),"position":[float(xy[0]),float(r.height_m)-float(world.anchor_height),float(xy[1])]}
@@ -241,14 +231,15 @@ func render_snapshot(lat:float,lon:float,max_distance_m:float,limit:int)->Dictio
 			if not projection.ok:return {"ok":false,"reason":"plot_surface_unavailable"}
 			if projection.pending:pending_routes+=1;continue
 			row["plot_surface"]=projection.samples
-			if Plots.is_storage_yard(str(row.definition_id)) and row.status in ["complete","repairing"] and yard_groups.has(row.id):
-				var groups:Array=[]
-				var resource_keys:Array=yard_groups[row.id].keys();resource_keys.sort()
-				for resource in resource_keys.slice(0,8):groups.append({"resource":resource,"units":int(yard_groups[row.id][resource])})
-				if not groups.is_empty():row["storage_groups"]=groups
 			if (Plots.is_farm(str(row.definition_id)) or alias_plot) and row.status in ["complete","repairing"] and _farms_ref!=null:
 				var crop:=CropVisuals.from_owner(_farms_ref.get_ref(),row.id)
 				if not crop.is_empty():row["crop_visual"]=crop
+		# Project only selected visible nearby open sites; each exact held
+		# resource is retained rather than the former starter-only first 8.
+		if row.distance_m<=125.0 and row.status in ["complete","repairing"] and (Plots.is_storage_yard(str(row.definition_id)) or SpecialStorage.is_open_stockpile(str(row.definition_id))) and owner.has_method("open_storage_groups"):
+			var groups:Array=[]
+			for group in owner.open_storage_groups(row.id):groups.append({"resource":group.resource,"units":group.units})
+			if not groups.is_empty():row["storage_groups"]=groups
 		if (Lights.has(str(row.definition_id)) or SolarLight.matches(owner.definition(str(row.definition_id)),owner) or OilExtras.matches(owner.definition(str(row.definition_id)),owner)) and _lighting_ref!=null:
 			var lighting=_lighting_ref.get_ref()
 			if lighting!=null:row["lamp_funded"]=bool(lighting.state(row.id).get("lit",false))

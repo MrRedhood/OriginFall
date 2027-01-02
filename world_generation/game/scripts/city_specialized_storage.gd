@@ -91,6 +91,13 @@ static func _load()->bool:
 static func _static_init()->void:_load()
 static func has(id:String)->bool:return _load() and _defs.has(id)
 static func is_storage(id:String)->bool:return has(id)
+# The stockpile style is an explicitly open-sided canopy, unlike enclosed
+# stores, bins and warehouses. Expose its actual source envelope to visuals.
+static func is_open_stockpile(id:String)->bool:return has(id) and _rows[id].style=="stockpile"
+static func open_stockpile_dimensions(id:String)->Vector3:
+	if not is_open_stockpile(id):return Vector3.ZERO
+	var row:Dictionary=_rows[id]
+	return Vector3(float(row.width_m),float(row.height_m),float(row.depth_m))
 static func definition(id:String)->Dictionary:return _defs.get(id,{}).duplicate(true) if has(id) else {}
 static func capacity(id:String)->int:return int(_defs[id].capacity) if has(id) else 0
 static func lot_limit(id:String)->int:return clampi(ceili(capacity(id)/5.0),1,500) if has(id) else 0

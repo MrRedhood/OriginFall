@@ -31,9 +31,11 @@ var resolver:=Resolver.new()
 var presenter:=Presenter.new()
 var actors:Dictionary={}
 var fire:Node3D
+# Legacy node/API names remain valid for the founding-site preview.
+# A settlement standard contains no actual flame, emission or warmth service.
 var flames:Node3D
 var firelight:OmniLight3D
-var _phase:=0.0
+var _founding_flag:MeshInstance3D
 var _camp_id:=0
 var _living_ids:Array=[]
 var _unrendered_residents:=0
@@ -463,87 +465,77 @@ func _v1_refresh(focus:Vector3,zoom:float,paused:bool,selected_id:String="",qual
 	_v1_sync_fallback()
 	if _v1_enabled:_v1_marker(far_count+_unrendered_residents+maxi(0,_targets.size()-V1_INSTANCE_CAP),zoom,focus)
 
-func _piece(parent:Node3D,mesh:Mesh,at:Vector3,scale_by:Vector3,angle:float)->void:
-	var part:=MeshInstance3D.new()
-	part.mesh=mesh
-	part.position=at
-	part.rotation.y=angle
-	part.scale=scale_by
-	part.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	parent.add_child(part)
+static func _flag_triangle(mesh:SurfaceTool,a:Vector3,b:Vector3,c:Vector3,tint:Color)->void:
+	var normal:Vector3=(c-a).cross(b-a).normalized()
+	for point in [a,b,c]:
+		mesh.set_normal(normal)
+		mesh.set_color(tint)
+		mesh.add_vertex(point)
 
-func _surface(tint:Color,glow:bool=false)->StandardMaterial3D:
-	var mat:=StandardMaterial3D.new()
-	mat.albedo_color=tint
-	mat.roughness=.92
-	if glow:
-		mat.emission_enabled=true
-		mat.emission=tint
-		mat.emission_energy_multiplier=1.45
-	return mat
+static func _flag_quad(mesh:SurfaceTool,a:Vector3,b:Vector3,c:Vector3,d:Vector3,tint:Color)->void:
+	_flag_triangle(mesh,a,b,c,tint)
+	_flag_triangle(mesh,a,c,d,tint)
 
 func _make_fire()->void:
 	fire=Node3D.new()
-	fire.name="Campfire"
+	fire.name="Campfire" # Historical node path; founding marker only.
 	add_child(fire)
-	# Founding marker is purely presentation: no heating service, storage,
-	# building capacity or other simulation ownership is created here.
-	var flag:=Node3D.new()
-	flag.name="SettlementFlag"
-	fire.add_child(flag)
-	var pole:=CylinderMesh.new()
-	pole.height=2.8;pole.top_radius=.045;pole.bottom_radius=.055;pole.radial_segments=6
-	pole.material=_surface(Color("#766044"))
-	_piece(flag,pole,Vector3(.9,1.4,.6),Vector3.ONE,0)
-	var banner:=BoxMesh.new()
-	banner.size=Vector3(.92,.56,.025);banner.material=_surface(Color("#28796d"))
-	_piece(flag,banner,Vector3(1.4,2.35,.6),Vector3.ONE,0)
-	var binding:=BoxMesh.new()
-	binding.size=Vector3(.09,.56,.03);binding.material=_surface(Color("#ead0a0"))
-	_piece(flag,binding,Vector3(1.81,2.35,.6),Vector3.ONE,0)
-	# One short-range, shadowless source for faces and ground at night.
-	# Its parent also hides it during a rejected placement and on teardown.
-	firelight=OmniLight3D.new()
-	firelight.name="Firelight"
-	firelight.position=Vector3(0,1.45,0)
-	firelight.light_color=Color("#ffb366")
-	firelight.light_energy=2.4
-	firelight.light_specular=.15
-	firelight.omni_range=11.0
-	firelight.omni_attenuation=1.25
-	firelight.shadow_enabled=false
-	firelight.distance_fade_enabled=true
-	firelight.distance_fade_begin=70
-	firelight.distance_fade_length=25
-	fire.add_child(firelight)
-	var stone:=SphereMesh.new()
-	stone.radial_segments=7
-	stone.rings=3
-	stone.material=_surface(Color("#756d62"))
-	for i in 12:
-		var a:=TAU*i/12
-		_piece(fire,stone,Vector3(cos(a)*.78,.1,sin(a)*.78),Vector3(.33,.26+.04*(i%3),.4),-a)
-	var wood:=CylinderMesh.new()
-	wood.radial_segments=7
-	wood.material=_surface(Color("#553422"))
-	for i in 5:
-		var a:=TAU*i/5
-		_piece(fire,wood,Vector3(cos(a)*.32,.29,sin(a)*.32),Vector3(.18,.42,.18),-a)
-		fire.get_child(-1).rotate_object_local(Vector3.BACK,.81)
-	flames=Node3D.new()
-	fire.add_child(flames)
-	for i in 2:
-		var flame:=CylinderMesh.new()
-		flame.top_radius=.01
-		flame.radial_segments=6
-		flame.material=_surface(Color("#ff651c") if i==0 else Color("#ffb735"),true)
-		_piece(flames,flame,Vector3(.18*i,.54+.13*i,0),Vector3(.68-.29*i,.52,.68-.29*i),0)
+	var mesh:=SurfaceTool.new()
+	mesh.begin(Mesh.PRIMITIVE_TRIANGLES)
+	# Slim six-sided timber pole placed exactly at the chosen terrain point.
+	# The lower end is flush with the terrain and no fire pit is created.
+	var pole_color:=Color("#786044")
+	for i in 6:
+		var a:=TAU*float(i)/6.0
+		var b:=TAU*float(i+1)/6.0
+		var foot_a:=Vector3(cos(a)*.08,0,sin(a)*.08)
+		var foot_b:=Vector3(cos(b)*.08,0,sin(b)*.08)
+		var top_a:=Vector3(cos(a)*.054,3.05,sin(a)*.054)
+		var top_b:=Vector3(cos(b)*.054,3.05,sin(b)*.054)
+		_flag_quad(mesh,foot_a,top_a,top_b,foot_b,pole_color.lightened(float(i%3)*.055))
+		_flag_triangle(mesh,Vector3.ZERO,foot_a,foot_b,pole_color)
+		_flag_triangle(mesh,Vector3(0,3.05,0),top_b,top_a,pole_color)
+	# Original gently rippled standard, distinctive cream hoist and ochre
+	# tail. One double-sided surface with per-vertex colors; no transparency,
+	# textures, extra materials, nodes, lights or animation allocations.
+	var cloth:Array[Vector3]=[Vector3(.04,2.90,0),Vector3(.20,2.90,.035),Vector3(.86,2.85,.15),Vector3(1.48,2.81,-.07),Vector3(1.97,2.76,.07)]
+	var base:Array[Vector3]=[Vector3(.04,1.70,0),Vector3(.20,1.70,.035),Vector3(.86,1.73,.15),Vector3(1.48,1.77,-.07),Vector3(1.97,1.82,.07)]
+	var colors:Array[Color]=[Color("#e9d1a2"),Color("#28796d"),Color("#246a62"),Color("#cfac65")]
+	for i in 4:
+		_flag_quad(mesh,base[i],cloth[i],cloth[i+1],base[i+1],colors[i])
+	# Contrasting diamond emblem, duplicated on both faces of a single flat
+	# cloth strip. The cloth is planar inside that strip; small depth offset
+	# keeps the emblem entirely independent of the fixed lighting angle.
+	for side:float in [-1.0,1.0]:
+		var axis:=Vector3(.62,-.04,-.22)
+		var emblem_center:Vector3=(cloth[2]+base[3])*.5+Vector3(0,0,.012*side)
+		var offset:=axis.normalized()*.22
+		var upper:=emblem_center+Vector3(0,.33,0)
+		var lower:=emblem_center-Vector3(0,.33,0)
+		_flag_quad(mesh,upper,emblem_center+offset,lower,emblem_center-offset,Color("#efdbb0"))
+	var material:=StandardMaterial3D.new()
+	material.vertex_color_use_as_albedo=true
+	material.cull_mode=BaseMaterial3D.CULL_DISABLED
+	material.roughness=.92
+	mesh.set_material(material)
+	_founding_flag=MeshInstance3D.new()
+	_founding_flag.name="SettlementFlag"
+	_founding_flag.mesh=mesh.commit()
+	_founding_flag.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	fire.add_child(_founding_flag)
 
-func preview_fire(at:Vector3,valid:bool,zoom:float)->void:
+# Bounded read-only runtime evidence for both Godot and Android smoke tests.
+# Count real geometry and child nodes, not a constant courtesy flag.
+func founding_flag_report()->Dictionary:
+	if not is_instance_valid(fire) or not is_instance_valid(_founding_flag) or _founding_flag.mesh==null:return {}
+	var lights:=fire.find_children("*","Light3D",true,false).size()
+	return {"fire":fire.is_visible_in_tree(),"flag_meshes":fire.find_children("*","MeshInstance3D",true,false).size(),
+		"flag_triangles":int(_founding_flag.mesh.get_faces().size()/3),"firelight":lights>0}
+
+func preview_fire(at:Vector3,valid:bool,_zoom:float)->void:
 	if fire==null:_make_fire()
 	fire.position=at
 	fire.visible=valid
-	firelight.visible=zoom<90
 	_paused=true
 
 # An opening walk is presentation only. Never replay it after loading a
@@ -1092,7 +1084,6 @@ func refresh(w,camp,owner,focus:Vector3,zoom:float,paused:bool,living_override:V
 	# leave the settled population visually stuck outside its actual camp.
 	if _paused and (not _arriving.is_empty() or not _entering.is_empty()):_end_arrival()
 	fire.visible=fire.position.distance_to(focus)<LIMIT_M*2
-	firelight.visible=zoom<90 and fire.position.distance_squared_to(focus)<90.0*90.0
 	_queue.clear()
 	_v1_refresh(focus,zoom,paused,selected_id,quality)
 	_sync_thermal_indicators(people,focus,zoom,selected_id)
@@ -1106,10 +1097,6 @@ func _process(delta:float)->void:
 	if not state.ok and not _queue.is_empty():
 		for i in _queue:
 			if _recipes[i].get("lod",{}).get("path")==state.path:_defer_retry(i,true)
-	if fire!=null and fire.visible and not _paused:
-		_phase=fmod(_phase+delta,TAU)
-		flames.scale.y=1.0+.09*sin(_phase*12)+.07*cos(_phase*21)
-		if firelight.visible:firelight.light_energy=2.4+.12*sin(_phase*7)+.08*cos(_phase*13)
 	if _queue.is_empty() or not presenter.pending.is_empty():return
 	var index:int=_queue.front()
 	var recipe:Dictionary=_recipes[index]

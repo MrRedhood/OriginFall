@@ -279,8 +279,8 @@ func prepare_workday(day:int,survival,production,farms=null)->bool:
 		for id in ids:craft_remaining+=int(production.job(id).workers)
 	for tier in tiers:
 		for r in builds:
-			if (r.status in ["planned","building","repairing"] or Portable.active(r)) and int(r.crew)>0 and (not prioritized or _owner.work_priority(str(r.id))==tier):
-				var requested:=int(r.crew)
+			if (r.status in ["planned","building","repairing"] or Portable.active(r)) and (int(r.crew)>0 or _owner.automatic_work_requested(r)) and (not prioritized or _owner.work_priority(str(r.id))==tier):
+				var requested:=maxi(int(r.crew),1) if _owner.automatic_work_requested(r) else int(r.crew)
 				var people:Array=[]
 				if ranked and _owner.automatic_construction and r.has("delivered_units") and r.status in ["planned","building"]:
 					requested=mini(requested,mini(_owner.automatic_useful_crew(r),maxi(0,available.size()-essentials-craft_remaining)))
@@ -725,6 +725,18 @@ func profile(entity_id:String)->Dictionary:
 		var building:Dictionary=_owner.get_instance(str(shift.get("station","")))
 		if Forage.admitted(_owner,building):current=Forage.profession(str(building.definition_id))
 	return {"entity_id":entity_id,"interests":interests,"preferred":INTERESTS[ranked[0]],"current_role":current,"last_profession":last_profession(entity_id),"last_work_day":int(record.get("last_day",0)),"work_history":record.get("roles",{}).duplicate(true),"current_station":str(shift.get("station",""))}
+
+# Bounded selected-job display; only actual reconciled craft shifts.
+func station_worker_names(job_id:String,survival,day:int,limit:int=16)->Array:
+	if job_id.is_empty() or day!=last_day or survival==null or limit<1 or limit>32:return []
+	var names:Array=[]
+	for id in _shifts:
+		var row:Dictionary=_shifts[id]
+		if row.get("role")!="craftsman" or row.get("station")!=job_id:continue
+		var person:Dictionary=survival.resident_profile(str(id))
+		if not person.is_empty():names.append(str(person.get("display_name","Citizen")))
+		if names.size()>=limit:break
+	return names
 
 func workplace_specialty(entity_id:String,production)->Dictionary:
 	var shift:Dictionary=_shifts.get(entity_id,{})

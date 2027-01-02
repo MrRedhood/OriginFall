@@ -69,12 +69,12 @@ func _source_quote(station:String,row:Dictionary,source:Dictionary,day:int,era:S
 	if not _source_route(row,source,day):return {"ready":false,"reason":"No safe dry route within 96 m"}
 	if not _build.vegetation_occupation(float(source.lat),float(source.lon),0.0).is_empty():return {"ready":false,"reason":"Source is covered by construction"}
 	if not _camp_route(row,day):return {"ready":false,"reason":"No safe local worker route from camp within 96 m"}
-	if Forage.has(str(row.definition_id)):
+	if Forage.has(str(row.definition_id)) and not Forage.is_surface(str(row.definition_id)):
 		return _loose.quote(source.id,float(source.lat),float(source.lon),era,true,true)
 	return _loose.quote(source.id,float(row.lat),float(row.lon),era,true)
 func _choices(station:String,row:Dictionary,day:int,era:String)->Array:
 	var out:Array=[];var seen:Dictionary={}
-	if Forage.has(str(row.definition_id)):
+	if Forage.has(str(row.definition_id)) and not Forage.is_surface(str(row.definition_id)):
 		# At most 49 deterministic 32m cells. Paid local camp and worker
 		# route still required; no full-map seed search or new source stock.
 		var mode:=Forage.mode(str(row.definition_id))
@@ -123,7 +123,7 @@ func view(instance:String,lat:float,lon:float,day:int,era:String)->Dictionary:
 		if not d.is_empty():
 			var q:=_source_quote(instance,row,d,day,era) if ready else {}
 			selected={"id":d.id,"resource_id":d.resource_id,"resource":str(_stock.resource(d.resource_id).get("name",d.resource_id)),"stock":int(_loose.sites.get(d.id,{}).get("remaining",d.capacity)),"available":int(q.get("available",0)),"reason":str(q.get("reason",reason)),"bind_ready":bool(q.get("ready",false))}
-	return {"kind":"wilderness_collection" if Forage.has(str(row.definition_id)) else "surface_collection","id":instance,"definition_id":row.definition_id,"ready":ready,"reason":reason,"binding":binding,"selected":selected,"candidates":candidates,"worker_limit":MAX_WORKERS_PER_SITE,"units_per_worker":4 if Forage.mode(str(row.definition_id))=="seed" else MAX_UNITS}
+	return {"kind":"wilderness_collection" if Forage.has(str(row.definition_id)) and not Forage.is_surface(str(row.definition_id)) else "surface_collection","id":instance,"definition_id":row.definition_id,"ready":ready,"reason":reason,"binding":binding,"selected":selected,"candidates":candidates,"worker_limit":MAX_WORKERS_PER_SITE,"units_per_worker":4 if Forage.mode(str(row.definition_id))=="seed" else MAX_UNITS}
 func bind_source(instance:String,source_id:String,lat:float,lon:float,day:int,era:String)->Dictionary:
 	var row:=_record(instance)
 	if not _local(row,lat,lon) or not _build.is_operational(instance) or not synchronized(day) or not _boundary(day):return _fail("Complete accessible worksite and completed day required")
@@ -173,7 +173,7 @@ func advance_day(day:int,worker_ids:Array,era:String,serial:int)->Dictionary:
 			if not q.get("ready",false):break
 			var units:=mini(_source_units(row,d),int(q.available));var requested:="manual:"+str(serial+1)
 			if units<=0:break
-			var forage:=Forage.has(str(row.definition_id))
+			var forage:=Forage.has(str(row.definition_id)) and not Forage.is_surface(str(row.definition_id))
 			var result:Dictionary=_loose.gather({"api":1,"action":"gather_loose","request_id":requested,"source_id":d.id,"quantity":units},float(d.lat) if forage else float(row.lat),float(d.lon) if forage else float(row.lon),era,true,forage)
 			if not result.ok:break
 			if result.get("replayed",false):return _fail("Unexpected repeated surface work receipt",serial)

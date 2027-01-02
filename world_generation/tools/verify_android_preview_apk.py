@@ -73,7 +73,7 @@ def main():
     p.add_argument("--apk", type=Path, required=True)
     p.add_argument("--abi", choices=["arm64-v8a","armeabi-v7a","x86","x86_64","universal","native-integrated"], required=True)
     p.add_argument("--sdk", type=Path, required=True)
-    p.add_argument("--application-id", choices=["com.originfall.preview","com.originfall.preview.feedback"], default="com.originfall.preview", help="Explicit side-by-side private feedback package; normal CI remains canonical.")
+    p.add_argument("--application-id", choices=["com.originfall.preview","com.originfall.preview.feedback","com.originfall.preview.city"], default="com.originfall.preview", help="Explicit side-by-side private feedback package; normal CI remains canonical.")
     p.add_argument("--stage-manifest", type=Path, required=True)
     p.add_argument("--texture-report", type=Path, help="Verified actual ETC2 file report")
     p.add_argument("--report", type=Path, required=True)

@@ -4,6 +4,7 @@ extends RefCounted
 ## remain in the workshop. No automatic technology grants from age alone.
 const EarlyCraft=preload("res://game/scripts/city_early_hide_food_workshops.gd")
 const Playability=preload("res://game/scripts/city_playability.gd")
+const YoungHarvest=preload("res://game/scripts/city_young_crop_harvest.gd")
 const SeedEfficiency=preload("res://game/scripts/city_seed_efficiency.gd")
 const SolarLight=preload("res://game/scripts/city_solar_streetlight_catalog.gd")
 const Lights=preload("res://game/scripts/city_outdoor_lighting_catalog.gd")
@@ -173,6 +174,10 @@ func bind(owner,catalog,base:Array)->void:
 		_node("agriculture_specialized","Specialized Fibre & Oilseed Crops",ages.find("Copper Age"),5,"agriculture_basic")
 		# These are new actual field methods, not retroactively required
 		# prerequisites for previously purchased agriculture or farm plans.
+		if YoungHarvest.supported(owner,catalog):
+			var young:=_node(YoungHarvest.GATE,"Selective Young Crop Harvest",ages.find(YoungHarvest.ERA),0,"agriculture_basic")
+			young.methods=["Harvest carrots, turnips, beetroot, radishes, lettuce, spinach, parsnips and kale where available from 40% suitable growth instead of 60%. Useful when a poor season threatens your harvest. Remaining growth is sacrificed; no extra seeds or yield, no grain or fruit bonus."]
+			_tag(young,"Food");_tag(young,"Plants")
 		var seed_selection:=_node(SeedEfficiency.SELECTION,"Seed Grading & Spacing",ages.find(SeedEfficiency.SELECTION_ERA),0,"agriculture_basic")
 		seed_selection.methods=["Reduce owned field propagation stock required for future sowings by up to 10%; whole-unit rounding, one-unit minimum, original crop labor, weather, seasons and yield remain."]
 		var seed_precision:=_node(SeedEfficiency.PRECISION,"Precision Seed Allocation",ages.find(SeedEfficiency.PRECISION_ERA),0,SeedEfficiency.SELECTION)

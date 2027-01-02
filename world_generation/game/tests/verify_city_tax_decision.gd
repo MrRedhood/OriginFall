@@ -166,7 +166,7 @@ func run()->void:
 		var event:=InputEventMouseButton.new();event.position=point;event.global_position=point;event.button_index=MOUSE_BUTTON_LEFT;event.pressed=pressed
 		root.push_input(event,false)
 	for i in 8:await process_frame
-	ck(alert_hud._research_selection=="medicine_intermediate" and alert_hud._research_search.text=="id:medicine_intermediate" and prior_button.visible and alert_hud._research_unlock.disabled and alert_hud._research_category=="All" and alert_hud._research_branch.is_empty() and alert_hud._research_status=="all","Actual compact physical tap follows precisely intermediate medicine (no purchase)")
+	ck(alert_hud._research_selection=="medicine_intermediate" and alert_hud._research_search.text.is_empty() and alert_hud._research_query_text()=="id:medicine_intermediate" and prior_button.visible and alert_hud._research_unlock.disabled and alert_hud._research_category=="All" and alert_hud._research_branch.is_empty() and alert_hud._research_status=="all","Actual compact physical tap follows precisely intermediate medicine (no purchase)")
 	root.size=Vector2i(960,600)
 	for i in 8:await process_frame
 	prior_box=Rect2(Geometry.window_from_local(prior_button)*Vector2.ZERO,Geometry.window_from_local(prior_button).basis_xform(prior_button.size))
@@ -176,7 +176,7 @@ func run()->void:
 		var event:=InputEventMouseButton.new();event.position=point;event.global_position=point;event.button_index=MOUSE_BUTTON_LEFT;event.pressed=pressed
 		root.push_input(event,false)
 	for i in 8:await process_frame
-	ck(alert_hud._research_selection=="medicine_novice" and alert_hud._research_search.text=="id:medicine_novice" and not prior_button.visible and alert_hud._research_unlock.disabled,"Wide physical tap follows exactly novice medicine and hides absent prior")
+	ck(alert_hud._research_selection=="medicine_novice" and alert_hud._research_search.text.is_empty() and alert_hud._research_query_text()=="id:medicine_novice" and not prior_button.visible and alert_hud._research_unlock.disabled,"Wide physical tap follows exactly novice medicine and hides absent prior")
 	prior_button.pressed.emit()
 	ck(alert_hud._research_selection=="medicine_novice" and w.research.snapshot()==research_before and w.production.snapshot()==stock_before_prereq,"Hidden stale action rejected; prerequisite browsing does not mutate points, stock or purchases")
 	scene._notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST);await process_frame

@@ -15,6 +15,8 @@ const PAGE_SIZE:=50
 var catalog
 var construction_catalog
 var asset_catalog
+const PlayerText=preload("res://game/scripts/player_readable_text.gd")
+const Connections=preload("res://game/scripts/asset_connections.gd")
 const ProfilePanel=preload("res://game/scripts/asset_profile_panel.gd")
 var mode:OptionButton
 var search:LineEdit
@@ -59,6 +61,7 @@ signal gathering_requested(resource_id:String)
 signal recipe_workshop_requested(instance_id:String,recipe_id:String)
 signal layout_requested
 var _all_assets:Array[Dictionary]=[]
+var _asset_kinds:Dictionary={}
 var _asset_rows_loaded:=false
 var _resource_rows_loaded:=false
 var _recipe_rows_loaded:=false
@@ -72,6 +75,7 @@ const ResourceVisuals=preload("res://game/scripts/resource_visuals.gd")
 var visuals
 var icon:TextureRect
 var _icon_asset_id:=""
+var _icon_group:=""
 var _icon_resources:Array[String]=[]
 var dependency:VBoxContainer
 var dependency_button:Button
@@ -86,19 +90,28 @@ func _init(icon_source=null)->void:
 
 func _release_icon()->void:
 	if not is_instance_valid(icon):return
-	icon.texture=null;icon.hide()
+	icon.texture=null;icon.tooltip_text="";icon.hide()
 
 func _reset_icon_selection()->void:
-	_icon_asset_id="";_icon_resources.clear();_release_icon()
+	_icon_asset_id="";_icon_group="";_icon_resources.clear();_release_icon()
 
 func _refresh_selected_icon()->void:
 	_release_icon()
 	if not is_instance_valid(icon) or selected_id.is_empty():return
-	if not _icon_asset_id.is_empty():icon.texture=visuals.asset_icon(_icon_asset_id)
+	if not _icon_asset_id.is_empty():
+		icon.texture=visuals.asset_icon(_icon_asset_id)
+		if icon.texture==null and mode.selected==2:
+			# Reuse the exact same preview policy as the actual building
+			# catalog, loading at most the selected exterior card.
+			icon.texture=AssetArt.picture(_icon_asset_id)
+			if icon.texture!=null:icon.tooltip_text="Building design preview"
 	if icon.texture==null:
 		for resource in _icon_resources:
 			var tex:Texture2D=visuals.resource_icon(resource)
 			if tex!=null:icon.texture=tex;break
+	if icon.texture==null and not _icon_group.is_empty():
+		icon.texture=AssetArt.icon(_icon_group)
+		icon.tooltip_text="Category symbol; individual appearance not loaded"
 	icon.visible=icon.texture!=null
 
 func _icon_visibility_changed()->void:
@@ -113,7 +126,7 @@ func bind(data)->void:
 	catalog=data
 	_supply=SupplyCoverage.new(data)
 	if is_instance_valid(dependency):dependency.model.bind(catalog,asset_catalog,visuals);_leave_dependency(false)
-	_workflow.bind(data);_all_resources.clear();_all_assets.clear();_filtered.clear()
+	_workflow.bind(data);_all_resources.clear();_all_assets.clear();_filtered.clear();_asset_kinds.clear()
 	_resource_rows_loaded=false;_recipe_rows_loaded=false;_asset_rows_loaded=false;_asset_group=""
 	_optional_members.clear()
 	if is_instance_valid(optional_pack_filter):optional_pack_filter.clear();optional_pack_filter.hide()
@@ -324,7 +337,7 @@ func _open_dependency_reference(kind:String,id:String)->bool:
 func open_recipe_reference(id:String)->bool:
 	if not ready_ui or catalog==null or catalog.recipe(id).is_empty():return false
 	_leave_dependency(false)
-	mode.select(1);search.text=id;timer.stop()
+	mode.select(1);search.clear();timer.stop()
 	_ensure_rows(1)
 	if era_filter.item_count>0:era_filter.select(0);station_filter.select(0)
 	_filter()
@@ -348,6 +361,8 @@ func _filter()->void:
 	if mode.selected==1:
 		_filtered=_workflow.search(needle,str(era_filter.get_selected_metadata()) if era_filter.selected>=0 else "",str(station_filter.get_selected_metadata()) if station_filter.selected>=0 else "")
 		_page=0;_render_page();return
+	if mode.selected==2 and asset_catalog!=null and asset_catalog.has_method("reference_connection_kinds"):
+		_asset_kinds=asset_catalog.reference_connection_kinds()
 	var rows:Array[Dictionary]=_wildlife_rows.call() if mode.selected==3 and _wildlife_rows.is_valid() else (_all_assets if mode.selected==2 else _all_resources)
 	var category:String=str(category_filter.get_selected_metadata()) if mode.selected==2 and category_filter.selected>=0 else ""
 	var pack:String=str(optional_pack_filter.get_selected_metadata()) if mode.selected==2 and optional_pack_filter.selected>0 else ""
@@ -356,8 +371,18 @@ func _filter()->void:
 		if not pack.is_empty() and not members.has(r.id):continue
 		if not category.is_empty() and r.get("category","")!=category:continue
 		if mode.selected==2 and not _asset_group.is_empty() and r.get("group","")!=_asset_group:continue
-		if mode.selected==2 and connection_filter.selected>0 and asset_catalog!=null and asset_catalog.has_method("connection_kind") and asset_catalog.connection_kind(str(r.id))!=str(connection_filter.get_selected_metadata()):continue
+		if mode.selected==2 and connection_filter.selected>0 and asset_catalog!=null and asset_catalog.has_method("connection_kind") and str(_asset_kinds.get(r.id,"reference"))!=str(connection_filter.get_selected_metadata()):continue
 		if needle.is_empty() or r.search.contains(needle):_filtered.append(r)
+	if mode.selected==2:
+		# Owner-connected entries precede archival designs. Keep an exact,
+		# stable ordering even when duplicate names appear within a category.
+		_filtered.sort_custom(func(a,b):
+			var a_ref:bool=_asset_kinds.get(a.id,"reference")=="reference"
+			var b_ref:bool=_asset_kinds.get(b.id,"reference")=="reference"
+			if a_ref!=b_ref:return not a_ref
+			var an:String=str(a.name).to_lower()
+			var bn:String=str(b.name).to_lower()
+			return an<bn if an!=bn else a.id<b.id)
 	_page=0;_render_page()
 
 func _render_page()->void:
@@ -365,9 +390,25 @@ func _render_page()->void:
 	var pages:=maxi(1,ceili(float(_filtered.size())/PAGE_SIZE))
 	_page=clampi(_page,0,pages-1)
 	for i in range(_page*PAGE_SIZE,mini(_filtered.size(),(_page+1)*PAGE_SIZE)):
-		var r:Dictionary=_filtered[i];list.add_item(r.name+" • "+str(r.station_name) if mode.selected==1 else r.name);list.set_item_metadata(list.item_count-1,r.id)
+		var r:Dictionary=_filtered[i]
+		var label:=PlayerText.clean(str(r.name)+" • "+str(r.station_name) if mode.selected==1 else str(r.name))
+		if mode.selected==2:
+			# A reusable category glyph is not a unique model preview. The
+			# selected card still loads its verified material/model artwork.
+			var kind:String=str(_asset_kinds.get(r.id,"reference"))
+			var badge:String=str(Connections.KINDS.get(kind,"Reference only"))
+			label+=" • "+badge
+			list.add_item(label,AssetArt.icon(str(r.get("group","All"))))
+			list.set_item_tooltip(list.item_count-1,PlayerText.clean(str(r.name))+" • "+badge+" • "+str(r.category))
+		else:list.add_item(label)
+		list.set_item_metadata(list.item_count-1,r.id)
 	page_label.text="%d / %d • %d results"%[_page+1,pages,_filtered.size()]
 	prev.disabled=_page==0;next.disabled=_page>=pages-1
+
+func _input_names(ids:Array)->String:
+	var names:PackedStringArray=[]
+	for id in ids:names.append(catalog.resource_name(str(id)) if catalog.has_resource(str(id)) else "Unknown ingredient")
+	return ", ".join(names)
 
 func _recipe_details(r:Dictionary)->String:
 	if r.is_empty():return "No supported recipe"
@@ -378,10 +419,10 @@ func _recipe_details(r:Dictionary)->String:
 	var chain:Dictionary=_supply.recipe_source_chain(str(r.id),construction_catalog,context) if _supply!=null else {}
 	if chain.get("executable")==true:
 		if chain.get("input_chain_witness")==true:lines.append("Executable recipe; abstract input acquisition chain witnessed.")
-		else:lines.append("Executable recipe, upstream acquisition route incomplete. Exact unresolved inputs: "+", ".join(chain.unresolved_input_ids)+".")
+		else:lines.append("Executable recipe, upstream acquisition route incomplete. Unresolved ingredients: "+_input_names(chain.unresolved_input_ids)+".")
 	elif chain.get("executable")==false:
 		lines.append("Reference only: no executable construction route verified for this exact recipe.")
-		if chain.get("input_chain_witness")==false:lines.append("Exact unresolved input IDs: "+", ".join(chain.unresolved_input_ids)+".")
+		if chain.get("input_chain_witness")==false:lines.append("Unresolved ingredients: "+_input_names(chain.unresolved_input_ids)+".")
 	elif not chain.is_empty():
 		lines.append("Source-chain witness unknown; no compatible construction owner/world revision verified.")
 	if not chain.is_empty():lines.append(str(chain.source_chain_scope))
@@ -390,7 +431,7 @@ func _recipe_details(r:Dictionary)->String:
 	for id in r.outputs:lines.append("• %s × %d"%[catalog.resource(id).get("name",id),int(r.outputs[id])])
 	if int(r.loss_units)>0:lines.append("Accounted loss: %d unit(s)"%int(r.loss_units))
 	lines.append("Actual production requires valid inventory, unlocked knowledge, completed compatible building, voluntary/assigned available labor and elapsed game time.")
-	return "\n".join(lines)
+	return PlayerText.clean("\n".join(lines))
 
 func _selected(i:int)->void:
 	if i<0 or i>=list.item_count:return
@@ -420,6 +461,7 @@ func _selected(i:int)->void:
 		_asset_resource_picker.visible=_asset_resource_picker.item_count>0;_asset_resource_button.visible=_asset_resource_picker.visible
 		_asset_link_row.visible=_asset_build_button.visible or _asset_resource_picker.visible
 		_icon_asset_id=selected_id
+		_icon_group=str(_filtered[_page*PAGE_SIZE+i].get("group","All"))
 		_icon_resources.append(str(profile.get("resource_id","")))
 	elif mode.selected==1:
 		var recipe:Dictionary=catalog.recipe(selected_id)
@@ -537,7 +579,7 @@ func _resource_details(id:String,preserve:bool=false)->String:
 	lines.append("Gameplay: "+gameplay)
 	lines.append("Actual game source and availability")
 	for line in supply.get("lines",[]):lines.append(str(line))
-	return "\n\n".join(lines)
+	return PlayerText.clean("\n\n".join(lines))
 
 
 func find_reference(query:String,recipe_mode:bool=false)->int:
@@ -564,7 +606,7 @@ func open_asset_reference(id:String)->bool:
 	# Resolve the canonical definition before changing the existing view.
 	if asset_catalog.definition(id).is_empty():return false
 	_leave_dependency(false)
-	mode.select(2);_asset_group="";search.text=id;timer.stop();_ensure_rows(2)
+	mode.select(2);_asset_group="";search.clear();timer.stop();_ensure_rows(2)
 	if category_filter.item_count>0:category_filter.select(0)
 	if is_instance_valid(connection_filter):connection_filter.select(0)
 	if optional_pack_filter.item_count>0:optional_pack_filter.select(0)
@@ -575,7 +617,7 @@ func open_asset_reference(id:String)->bool:
 func open_resource_reference(id:String)->bool:
 	if not ready_ui or catalog==null or not catalog.has_resource(id):return false
 	_leave_dependency(false)
-	mode.select(0);search.text=id;timer.stop();_filter()
+	mode.select(0);search.clear();timer.stop();_filter()
 	if not select_reference(id):return false
 	show();return true
 
@@ -730,4 +772,4 @@ func _live_recipe(recipe:Dictionary,preserve:bool=false)->String:
 	_gather_reselect=_sync_recipe_picker(gather_choices,gather_button,shortages,_gather_reselect,preserve)
 	_station_reselect=_sync_recipe_picker(station_choices,station_button,workplaces,_station_reselect,preserve)
 	lines.append("Stock is available inventory, excluding reservations. Open the workplace to submit production. Nearby discovery may not contain a matching harvestable source.")
-	return "\n".join(lines)
+	return PlayerText.clean("\n".join(lines))

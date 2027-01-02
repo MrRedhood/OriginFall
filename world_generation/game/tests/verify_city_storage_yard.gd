@@ -57,6 +57,35 @@ func run()->void:
 	var ret:Dictionary=restored.transfer_local_cache({"api":1,"action":"cache_retrieve","instance_id":id,"lot_id":lot.receipt},geo[0],geo[1],12)
 	check(ret.ok and p2.available("oak_branch")==n and p2.reservation(lot.receipt).status=="released","Retrieve original lot")
 	check(not restored.transfer_local_cache({"api":1,"action":"cache_retrieve","instance_id":id,"lot_id":lot.receipt},geo[0],geo[1],12).ok,"No duplicate release")
+	# Advanced durable goods are admitted only after actual stock ownership.
+	# This paid yard and its real ledger use the same reservation/restore path.
+	for rid in Storage.OPEN_YARD_DURABLE:
+		check(not p2.resource(rid).is_empty(),"Exact canonical outdoor admissible resource "+rid)
+	for rid in ["oak_plank","fired_brick","copper_ingot","cork_sheet_stock","steel_rebar"]:
+		check(not deposit(restored,id,rid,20,geo,2).ok,"No unowned advanced stock minted "+rid)
+		check(p2.credit_external(rid,20,"test:yard:acquired:"+rid),"Existing canonical fixture acquisition for "+rid)
+	var advanced_lots:=[]
+	var rid_index:=0
+	for rid in ["oak_plank","fired_brick","copper_ingot","cork_sheet_stock","steel_rebar"]:
+		rid_index+=1
+		var advanced:=deposit(restored,id,rid,20,geo,1+rid_index)
+		check(advanced.ok and p2.available(rid)==0,"Actual 20 units in outdoor custody "+rid)
+		if advanced.ok:advanced_lots.append(advanced.receipt)
+	check(restored.local_cache_view(id,geo[0],geo[1],12).used==100 and restored.open_storage_groups(id).size()==5,"Five genuine independent material groups")
+	for banned in ["deer_meat","crude_oil","quicklime","concrete_mix","lead_ingot","titanium_sponge"]:
+		check(p2.credit_external(banned,1,"test:yard:rejected:"+banned),"Own rejected stock "+banned)
+		var before:=p2.available(banned)
+		check(not deposit(restored,id,banned,1,geo,7).ok and p2.available(banned)==before,"Incompatible outdoor deposit rejected without stock loss "+banned)
+	var adv_saved:Dictionary=JSON.parse_string(JSON.stringify(restored.snapshot()))
+	var adv_stock:Dictionary=JSON.parse_string(JSON.stringify(p2.snapshot()))
+	var p3=Production.new(catalog);check(p3.restore(adv_stock),"Advanced stock ledger restored")
+	var advanced_clone=make(world,p3);check(advanced_clone.restore(adv_saved),"Actual advanced custody restores")
+	check(advanced_clone.open_storage_groups(id)==restored.open_storage_groups(id),"Exact five advanced groups survive restoration")
+	for token in advanced_lots:
+		check(advanced_clone.transfer_local_cache({"api":1,"action":"cache_retrieve","instance_id":id,"lot_id":token},geo[0],geo[1],12).ok,"Retrieve restored advanced stock")
+	for rid in ["oak_plank","fired_brick","copper_ingot","cork_sheet_stock","steel_rebar"]:
+		check(p3.available(rid)==20,"Exact advanced stock returned "+rid)
+	check(advanced_clone.open_storage_groups(id).is_empty() and p3.audit().valid,"No advanced ghost stock or fabricated material")
 	check(Classifier.building(small,catalog,c).effects.has("owned_storage"),"Playable compiler recognizes exact owner")
 	var profile=Profiles.new(catalog);profile.construction_catalog=c
 	check(profile.definition(yard).name=="Open dry storage yard","Gameplay-only profile")

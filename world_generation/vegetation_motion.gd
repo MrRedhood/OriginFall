@@ -44,7 +44,9 @@ func build_mesh(source: Mesh, binding: Dictionary, lod: String="R1", geometric_r
 		mat.set_shader_parameter("vertex_color",original.vertex_color_use_as_albedo)
 		var cutout:bool=original.transparency==BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
 		mat.set_shader_parameter("cutout",cutout)
-		var seasonal:bool=cutout and binding.get("phenology","")=="temperate_deciduous"
+		var solid:bool=source.get_meta("originfall_solid_canopy",false)
+		mat.set_shader_parameter("solid_canopy",solid)
+		var seasonal:bool=(cutout or solid) and binding.get("phenology","")=="temperate_deciduous"
 		mat.set_shader_parameter("seasonal_canopy",seasonal)
 		mat.set_shader_parameter("canopy_fraction",1.0)
 		mat.set_shader_parameter("autumn_amount",0.0)

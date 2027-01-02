@@ -34,7 +34,7 @@ func run()->void:
 		var returned:Dictionary=owner.transfer_local_cache({"api":1,"action":"cache_retrieve","instance_id":built,"lot_id":lot},row.lat,row.lon,owner.current_day())
 		check(returned.ok and stock.audit().valid,"Actual exact owned-lot retrieval and stock audit "+id)
 	# Original cold-chain, underwater storage and energy generation references remain blocked.
-	for id in ["BLD-001823","BLD-001827","BLD-000734","BLD-000740","BLD-000717"]:
+	for id in ["BLD-001823","BLD-001826","BLD-000734","BLD-000740","BLD-000717"]:
 		check(not Aux.aux_has(id) and not Cache.supports(id) and Classifier.building(owner.definition(id),catalog,owner).status==Classifier.REFERENCE,"No false stock, energy or marine operation "+id)
 	var hub:String=sites[Aux.AUX_HAUL];var depot_id:=depot(owner,stock,Assets.LOADING,250)
 	if depot_id.is_empty():quit(1);return

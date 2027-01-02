@@ -35,7 +35,8 @@ var area_size:Label
 var area_control:Callable
 const CoastalDebris=preload("res://game/scripts/coastal_debris_stock.gd")
 const Ore=preload("res://game/scripts/ore_weathering_stock.gd")
-const AREA_ACTIONS:=["wood","stone","seeds","crops","herbs","animals","spring_water","halite","gypsum_rock","native_copper","cassiterite","kaolin_clay"]+Ore.RESOURCES+CoastalDebris.RESOURCES
+const NativeRock=preload("res://game/scripts/native_surface_rock_stock.gd")
+const AREA_ACTIONS:=["wood","stone","seeds","crops","herbs","animals","spring_water","halite","gypsum_rock","native_copper","cassiterite","kaolin_clay"]+Ore.RESOURCES+CoastalDebris.RESOURCES+NativeRock.RESOURCES
 
 func area_selection(width:int,height:int)->void:
 	area_send.disabled=width<=0 or height<=0
@@ -48,6 +49,7 @@ func _area_controls(col:Control)->void:
 	for title in ["Collect wood","Collect stones","Search for seeds","Search for crops","Gather herbs","Search for domestic animals","Collect spring water","Collect salt crust","Collect gypsum","Collect native copper","Collect cassiterite","Collect kaolin clay"]:area_task.add_item(title)
 	for id in Ore.RESOURCES:area_task.add_item("Collect "+Ore.title(id).to_lower())
 	for title in ["Collect coastal beach pebbles","Collect coastal driftwood"]:area_task.add_item(title)
+	for id in NativeRock.RESOURCES:area_task.add_item("Collect "+id.replace("_"," "))
 	area_box.add_child(area_task)
 	area_size=Label.new();area_size.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;area_box.add_child(area_size)
 	area_pick=Button.new();area_pick.toggle_mode=true;area_pick.text="Select search area";area_pick.custom_minimum_size.y=44;area_box.add_child(area_pick)
@@ -164,6 +166,11 @@ func refresh()->void:
 	var v:Dictionary=provider.call() if provider.is_valid() else {}
 	boundary_ready=bool(v.get("ready",false))
 	area_box.visible=area_control.is_valid()
+	var native_ready:=bool(v.get("native_rock_search",false))
+	for i in range(AREA_ACTIONS.size()-NativeRock.RESOURCES.size(),AREA_ACTIONS.size()):
+		area_task.set_item_disabled(i,not native_ready)
+		area_task.get_popup().set_item_tooltip(i,"" if native_ready else "Requires a new 500 km world")
+	if not native_ready and area_task.selected>=AREA_ACTIONS.size()-NativeRock.RESOURCES.size():area_task.select(0)
 	# Terrain selection is a read-only preview; keep it cancellable even
 	# while a world boundary is pending or the queue is full. The authoritative
 	# send command rejects any actual unavailable queue admission.

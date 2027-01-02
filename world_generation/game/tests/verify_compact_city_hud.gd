@@ -36,20 +36,23 @@ func run()->void:
 		var b:=Button.new();b.text="Action";ui.add_child(b);commands.append(b);b.pressed.connect(func():clicks.append(i))
 	for i in 4:
 		var b:=Button.new();b.text="Build";ui.add_child(b);actions.append(b);b.pressed.connect(func():clicks.append(i+10))
-	var m:=Button.new();ui.add_child(m)
+	var m:=Button.new();ui.add_child(m);m.pressed.connect(func():clicks.append("return"))
 	var clock:=HBoxContainer.new();ui.add_child(clock);var picker:=OptionButton.new();clock.add_child(picker)
 	var map:=TextureRect.new();ui.add_child(map);map.hide()
 	hud=HUD.new();hud.configure(ui,labels[0],labels[1],labels[2],commands,actions,m,clock,map,labels[3])
 	# Match the actual independent virtual setup before enabling the city HUD.
 	hud._decorate(hud._map_button,"World map","Map","map","WorldHUDMap");hud._map_button.text="World map"
-	hud.configure_needs(func():return {},Callable())
+	var needs_state:Dictionary={"ok":false}
+	hud.configure_needs(func():return needs_state,Callable())
 	hud.configure_stocks(func():return {"oak_branch":54,"maple_log":18,"rainwater":14})
 	var catalog=Catalog.new();ck(catalog.valid,"real catalog valid")
 	hud.enable_city_layout(func(group):clicks.append(group),func():return {"population":30,"temperature":23,"research_points":0},func():return {"oak_branch":54,"maple_log":18,"rainwater":14},catalog)
 	var journal_state:Dictionary={"day":15,"entries":[{"day":15,"text":"Thirty citizens settled"}]}
 	hud.configure_city_journal(func():return journal_state,Callable())
-	hud.configure_city_research(func():return {},Callable())
+	hud.configure_city_research(func(_cat,_offset,_limit,_query,_branch,_status):return {},Callable())
 	hud.configure_city_finance(func():return {})
+	hud.configure_time(func():return {"day":15,"speed":1.0})
+	hud.configure_virtual_benchmark(func():clicks.append("benchmark"))
 	hud.configure_city_workforce(func():return {})
 	ck(not is_instance_valid(hud._planning_button),"No district planning control in default HUD")
 	hud._refresh_city_stock_detail()
@@ -57,12 +60,40 @@ func run()->void:
 	for screen in [Vector2i(640,320),Vector2i(1600,720)]:
 		root.size=screen;await frames(12)
 		var bounds:=Rect2(Vector2.ZERO,Vector2(screen)).grow(1.5)
-		for c in [hud._map_button,hud._status_button,hud._needs_button,hud._menu,hud._pause_button,hud._speed_picker,hud._city_stats,hud._city_stock_scroll,hud._city_dock_scroll,hud._journal_button,bench._toggle]:
+		for c in [hud._map_button,hud._status_button,hud._needs_button,hud._city_menu_toggle,hud._pause_button,hud._speed_picker,hud._city_stats,hud._city_stock_scroll,hud._city_dock_scroll,hud._journal_button,bench._toggle]:
 			ck(bounds.encloses(rect(c)),"physical bounds "+str(screen)+" "+c.name+" "+str(rect(c)))
-		for c in [hud._map_button,hud._status_button,hud._needs_button,hud._menu,hud._pause_button,hud._speed_picker,hud._journal_button,bench._toggle]:
+		for c in [hud._map_button,hud._status_button,hud._needs_button,hud._city_menu_toggle,hud._pause_button,hud._speed_picker,hud._journal_button,bench._toggle]:
 			ck(rect(c).size.x>=47.5 and rect(c).size.y>=47.5,"48px tap "+str(screen)+" "+c.name+" "+str(rect(c)))
 		ck(hud._map_button.text.is_empty() and hud._map_button.icon==hud._icon("map") and hud._map_button.icon!=null and hud._map_button.icon_alignment==HORIZONTAL_ALIGNMENT_CENTER and hud._map_button.get_meta("city_icon_only",false) and hud._map_button.get_meta("world_action","")=="World map" and hud._map_button.get_meta("full_caption","")=="World map" and hud._map_button.get_meta("short_caption","")=="Map" and hud._map_button.tooltip_text=="World map","Exact icon-only map; unchanged action, accessible caption and tooltip")
 		ck(not bench._panel.visible,"benchmark closed")
+		ck(not hud._menu.visible and hud._city_menu_toggle.visible,"City menu no longer exits on a single accidental tap")
+		ck(hud._header.mouse_filter==Control.MOUSE_FILTER_IGNORE and hud._dock.mouse_filter==Control.MOUSE_FILTER_IGNORE,"Invisible decorative frame cannot intercept map gestures")
+		ck(bounds.encloses(rect(hud._city_date)) and not rect(hud._city_date).intersects(rect(hud._speed_picker)) and not rect(hud._city_date).intersects(rect(hud._city_stats)),"Date badge separate from clock and stats")
+		ck(hud._city_date_text.text.contains("Year") and hud._city_stat_values[2]!="Preparing settlement","Date and season use actual civil calendar")
+		if screen.x>=1400:ck(absf(rect(hud._city_stats).get_center().x-float(screen.x)*.5)<12.0,"City stats centered on wide playable view")
+		needs_state.merge({"ok":true,"day":15,"attention":3,"projects":3,"production":0,"repair_needs":0,"matches":0,"rows":[]},true)
+		hud._refresh_needs();await frames()
+		ck(hud._city_needs_badge.visible and hud._city_needs_value.text=="3" and hud._needs_button.text=="Needs 3" and "3 tasks" in hud._needs_button.tooltip_text,"Real needs attention kept as visible badge and accessible caption")
+		ck(rect(hud._needs_button).encloses(rect(hud._city_needs_badge)) and hud._city_needs_badge.mouse_filter==Control.MOUSE_FILTER_IGNORE and hud._city_needs_icon.mouse_filter==Control.MOUSE_FILTER_IGNORE,"Needs badge inside touch target and ignores pointer")
+		await press(hud._needs_button);ck(hud._needs_dialog.visible,"Needs badge still opens the real queue")
+		hud.close_details_if_open()
+		needs_state.attention=0;hud._refresh_needs()
+		ck(not hud._city_needs_badge.visible,"Resolved needs clears attention indicator")
+		ck(hud._city_dock_row.get_child(1)==hud._research_button and hud._city_dock_row.get_child(2)==hud._city_categories[0],"Research and Homes stay on first category page")
+		await press(hud._city_menu_toggle)
+		ck(hud._city_menu_panel.visible and bounds.encloses(rect(hud._city_menu_panel)) and not "return" in clicks,"Physical hamburger opens bounded action grid without leaving")
+		for tile in hud._city_menu_tiles.values():
+			if not tile.visible:continue
+			ck(bounds.encloses(rect(tile)) and rect(tile).size.x>=47.5 and rect(tile).size.y>=47.5,"Visible grid tile safely reachable: "+tile.text)
+		await press(hud._city_menu_tiles["City details"])
+		ck(hud._details.visible and not hud._city_menu_panel.visible,"Physical city-details tile uses actual Status dialog")
+		ck(not hud._detail_text.text.contains("chunks") and not hud._detail_text.text.contains("seed"),"Ordinary City details omit developer debug text")
+		ck(hud._virtual_benchmark_button.visible,"Optional Performance opener available")
+		await press(hud._virtual_benchmark_button)
+		ck(not hud._details.visible and "benchmark" in clicks,"Explicit performance opener closes modal and invokes callback")
+		await press(hud._city_menu_toggle);await press(hud._city_menu_tiles["Main menu"])
+		ck(not hud._city_menu_panel.visible and "return" in clicks,"Main-menu tile preserves legacy leave callback")
+		clicks.erase("return")
 		ck(not rect(hud._city_stats).intersects(rect(hud._map_button)),"stats no map overlap")
 		ck(not rect(hud._city_stats).intersects(rect(hud._speed_picker)),"stats no speed overlap")
 		ck(not rect(hud._city_stock_scroll).intersects(rect(hud._journal_button)),"stock/event separate")
@@ -77,6 +108,9 @@ func run()->void:
 		var badge:Dictionary=hud._stock_badges["Timber"]
 		ck(badge.count.text=="72" and rect(badge.body).size.y<rect(timber).size.y,"slim badge shows actual stock with larger touch target")
 		ck(badge.body.mouse_filter==Control.MOUSE_FILTER_IGNORE and badge.icon.mouse_filter==Control.MOUSE_FILTER_IGNORE,"badge cannot intercept stock touch")
+		journal_state.entries[0].text="Thirty citizens settled (BLD-000001)"
+		hud._refresh_journal()
+		ck(not hud._journal_button.text.contains("BLD-000001") and journal_state.entries[0].text.contains("BLD-000001"),"HUD cleans display text only; owner identity unchanged")
 		journal_state["pending"]={"name":"Test choice"}
 		hud._refresh_journal()
 		ck((hud._journal_button.get_theme_stylebox("normal") as StyleBoxFlat).bg_color==HUD.MAROON and "Test choice" in hud._journal_button.text,"urgent decision retains actual name and maroon")

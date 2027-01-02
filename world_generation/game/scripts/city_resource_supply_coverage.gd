@@ -63,15 +63,17 @@ func _route(id:String,kind:String,text:String,asset:String="",extra:Dictionary={
 
 ## Rebuild the compact route index only when the actual generation revision
 ## or independent city mode changes. No runtime profile/model/texture load.
-func _build(revision:int,city_v2:bool,legacy_sphere:bool)->void:
-	var key:="%d:%d:%d"%[revision,int(city_v2),int(legacy_sphere)]
+func _build(revision:int,city_v2:bool,legacy_sphere:bool,native_rock:bool=true)->void:
+	var key:="%d:%d:%d:%d"%[revision,int(city_v2),int(legacy_sphere),int(native_rock)]
 	if key==_cache_key:return
 	_cache_key=key;_source_index.clear()
 	var data:Dictionary=Binding.for_revision(revision)
 	_binding_valid=not data.is_empty()
 	for id in SURFACE_IDS:
 		var text:="Nearby: eligible shallow freshwater sample. Finite accessible source; reach, current conditions and existing stock rules apply." if id in ["river_freshwater","lake_freshwater"] else "Nearby: qualifying seeded geological surface cell. Only finite loose stock; not an underground deposit."
-		_route(id,"nearby",text)
+		if id=="alluvial_clay" and city_v2:
+			_route(id,"nearby",text+" Completed clay gathering and hand-digging sites can assign named workers to eligible loose clay; no terrain excavation or new resource pool.","",{"building_ids":["BLD-001009","BLD-000168"]})
+		else:_route(id,"nearby",text)
 	if not city_v2 and legacy_sphere:
 		_route(Limestone.RESOURCE,"nearby","Nearby: qualifying legacy karst landform; finite loose limestone, not an underground deposit.")
 	for id in Loose.CALDERA_CHOICES:
@@ -131,11 +133,11 @@ func _build(revision:int,city_v2:bool,legacy_sphere:bool)->void:
 		_route(Fireclay.RESOURCE,"nearby","Nearby: V2 finite fireclay fragments in otherwise-empty dry sedimentary margins adjoining verified existing alluvial clay stock; maximum three units/site/day, safe local access, no quarry or guaranteed spawn.")
 		_route(Magnetite.RESOURCE,"nearby","Nearby: V2 finite temperate river placer sand at otherwise-empty dry margin adjoining verified original river sand and actual freshwater; max three units/site/day, no mapped ore reserve or regeneration.")
 		_route(Pumice.RESOURCE,"nearby","Nearby: V2 finite loose pumice fragments at otherwise-empty dry volcanic margins; three units per site/day, safe local access, no mapped deposit, quarry or regeneration.")
-		_route(Limestone.RESOURCE,"nearby","Nearby: seeded V2 finite loose limestone fragments at otherwise-empty dry sedimentary freshwater margins. Requires accessible dry ground; maximum three units per site per day, no regeneration, mapped deposit or quarry. Completed Surface Stone Gathering Camp (BLD-000161) can bind this same eligible finite stock; willing named workers share its daily limit with manual collection.")
+		_route(Limestone.RESOURCE,"nearby","Nearby: seeded V2 finite loose limestone fragments at otherwise-empty dry sedimentary freshwater margins. Requires accessible dry ground; maximum three units per site per day, no regeneration, mapped deposit or quarry. Completed Surface Stone Gathering Camp and Limestone Rubble collection or hand-tool station can bind this same eligible finite stock; willing named workers share its daily limit with manual collection.","",{"building_ids":["BLD-000161","BLD-001709","BLD-001749"]})
 		_route(HaliteCoast.RESOURCE,"nearby","Nearby: seeded finite dry warm low-relief marine salt crust in an otherwise-empty source cell beside actual sea. Safe dry access, at most three units/site/day, no regeneration. Not ocean-water conversion, mine or guaranteed spawn. A local named citizen area-search order can also collect this same finite crust within 160 m of the camp.")
 		for id in SilicaNodule.RESOURCES:
-			_route(id,"nearby","Nearby: seeded finite exposed "+id+" nodules adjoining an actual earlier limestone source on otherwise-empty dry sedimentary ground. Safe local access, three units per site/day, no quarry, conversion, guaranteed spawn or regeneration.")
-		for id in MineralOutcrop.ALL_RESOURCES:
+			_route(id,"nearby","Nearby: seeded finite exposed "+id+" nodules adjoining an actual earlier limestone source on otherwise-empty dry sedimentary ground. Safe local access, three units per site/day, no quarry, conversion, guaranteed spawn or regeneration. Completed matching collection sites assign named workers to the same finite stock.","",{"building_ids":["BLD-000163","BLD-001701"] if id=="flint" else ["BLD-001702","BLD-001742"]})
+		for id in MineralOutcrop.RESOURCES+MineralOutcrop.Ore.RESOURCES+(MineralOutcrop.NativeRock.RESOURCES if native_rock else []):
 			_route(id,"nearby",MineralOutcrop.detail(id)+" Safe dry route, maximum three units per site/day, finite non-regenerating. No mine, guaranteed spawn or fabricated product. Named local citizen search available within 160 m after exact resource era.")
 		for id in Loose.CoastalDebris.RESOURCES:
 			_route(id,"nearby",str(Loose.CoastalDebris.DETAILS[id])+" Maximum three units per site/day, finite and non-regenerating. Named local citizen area search within 160 m, safe dry route. No guaranteed spawn, generic river stock or free goods.")
@@ -163,8 +165,8 @@ func _build(revision:int,city_v2:bool,legacy_sphere:bool)->void:
 			elif id=="sheep_wool":detail+=" Adult wool collection occurs on the 90-day age cycle."
 			_route(id,"livestock",detail,"",{"species_keys":route.species,"building_ids":route.plots})
 
-func source_routes(id:String,revision:int=Binding.LATEST_REVISION,city_v2:bool=true,legacy_sphere:bool=true)->Array:
-	_build(revision,city_v2,legacy_sphere)
+func source_routes(id:String,revision:int=Binding.LATEST_REVISION,city_v2:bool=true,legacy_sphere:bool=true,native_rock:bool=true)->Array:
+	_build(revision,city_v2,legacy_sphere,native_rock)
 	return _source_index.get(id,[]).duplicate(true)
 
 func _select_source_context(construction,context:Dictionary)->void:
@@ -175,7 +177,9 @@ func _select_source_context(construction,context:Dictionary)->void:
 	# V2 source policy. The actual construction world distinguishes it.
 	if not city_v2 and construction!=null and construction.get("_world")!=null:
 		legacy_sphere=not construction.get("_world").has_method("virtual_contract")
-	_build(revision,city_v2,legacy_sphere)
+	var native_rock:=true
+	if construction!=null and construction.get("_world")!=null:native_rock=MineralOutcrop.NativeRock.enabled(construction.get("_world"))
+	_build(revision,city_v2,legacy_sphere,native_rock)
 
 ## Same monotone fixed point as the independent build-time compiler.
 ## The only generators are existing source routes and real executable

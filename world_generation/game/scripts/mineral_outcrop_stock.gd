@@ -6,7 +6,8 @@ extends RefCounted
 const POLICY:="virtual_industrial_outcrop_v1"
 const RESOURCES:=["gypsum_rock","native_copper","cassiterite","kaolin_clay"]
 const Ore=preload("res://game/scripts/ore_weathering_stock.gd")
-const ALL_RESOURCES:=RESOURCES+Ore.RESOURCES
+const NativeRock=preload("res://game/scripts/native_surface_rock_stock.gd")
+const ALL_RESOURCES:=RESOURCES+Ore.RESOURCES+NativeRock.RESOURCES
 const CHANCE:=.28
 const REACH_M:=96.0
 const Footpath=preload("res://game/scripts/pedestrian_path_catalog.gd")
@@ -17,7 +18,7 @@ const DETAILS:={
 	"cassiterite":"Nearby: finite V2 cassiterite fragments in an otherwise-empty dry foothill adjoining actual existing granite stock.",
 	"kaolin_clay":"Nearby: finite V2 weathered kaolin-clay pockets in otherwise-empty humid foothill cells adjoining actual earlier granite fragments."
 }
-static func detail(resource:String)->String:return str(DETAILS.get(resource,"")) if resource in RESOURCES else Ore.detail(resource) if resource in Ore.RESOURCES else ""
+static func detail(resource:String)->String:return str(DETAILS.get(resource,"")) if resource in RESOURCES else Ore.detail(resource) if resource in Ore.RESOURCES else NativeRock.detail(resource) if resource in NativeRock.RESOURCES else ""
 static func enabled(world)->bool:
 	return world!=null and world.has_method("virtual_contract") and world.virtual_contract() in ["originfall.virtual_square.v2","originfall.virtual_square.v3"] and world.has_method("sample_base") and world.has_method("valid_location")
 static func _volcanic_witness(world,lat:float,lon:float)->bool:
@@ -54,7 +55,7 @@ static func candidate(world,row:int,col:int,lat:float,lon:float,base:Dictionary,
 	var capacity:=6+posmod(signature.substr(8,8).hex_to_int(),5)
 	return {"id":"SITE:%s:%d:%d:%s"%[str(world.world_seed),row,col,resource],"kind":"surface_geology","resource_id":resource,"lat":lat,"lon":lon,"capacity":capacity,"interval":0,"rate":0,"plant_id":"","evidence":str(DETAILS[resource])+" Max three units per site/day; no deep deposit, quarry, guaranteed spawn or regeneration. "+POLICY}
 static func is_outcrop(d:Dictionary)->bool:
-	return (d.get("resource_id") in RESOURCES and str(d.get("evidence","")).ends_with(POLICY)) or Ore.is_ore(d)
+	return (d.get("resource_id") in RESOURCES and str(d.get("evidence","")).ends_with(POLICY)) or Ore.is_ore(d) or NativeRock.is_rock(d)
 static func accessible(world,lat:float,lon:float,day:int)->bool:
 	if not enabled(world) or day<0 or not world.valid_location(lat,lon):return false
 	var sample:Dictionary=world.sample(lat,lon,180+day)

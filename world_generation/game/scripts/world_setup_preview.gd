@@ -200,7 +200,8 @@ func generate(seed:int,climate:String,preference:String,region:int=-1)->Dictiona
 	var site:Dictionary={"schema":2,"world_km":500,"seed":str(seed),"climate":climate,"terrain":preference,"region_id":int(address.region_id),"x_m":at.x,"z_m":at.y}
 	var p:=resolve_site(world,site)
 	if p.is_empty():return result
-	var sample:Dictionary=world.sample(p[0],p[1],0)
+	# Live independent settlement weather starts at July model day 180.
+	var sample:Dictionary=world.sample(p[0],p[1],180)
 	var origin:=Vector2i(clampi(at.x-SITE_SIDE_M/2,0,Coord.PLAY_SIDE_M-SITE_SIDE_M),clampi(at.y-SITE_SIDE_M/2,0,Coord.PLAY_SIDE_M-SITE_SIDE_M))
 	var local_bounds:=Rect2i(origin,Vector2i(SITE_SIDE_M,SITE_SIDE_M))
 	var image:=_raster(world,local_bounds,LOCAL_SIZE,preference,[],false)

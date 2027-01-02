@@ -133,6 +133,7 @@ var presenter:Node
 var ghost:MeshInstance3D
 var grid:MeshInstance3D
 var ring:MeshInstance3D
+var footprint_fill:MeshInstance3D
 var _requested:=""
 var _until_ms:=0
 const Art=preload("res://game/ui/colony_art.gd")
@@ -154,6 +155,7 @@ func _hide_preview()->void:
 	set_process(false);_requested=""
 	if is_instance_valid(ghost):
 		ghost.mesh=null;ghost.hide();ring.hide();grid.hide()
+	if is_instance_valid(footprint_fill):footprint_fill.mesh=null;footprint_fill.hide()
 
 func _process(_delta:float)->void:
 	if _requested.is_empty() or not is_instance_valid(presenter) or Time.get_ticks_msec()>_until_ms:
@@ -172,6 +174,7 @@ func _draw_preview(world,quote:Dictionary,day:int,points:PackedVector3Array)->vo
 		ghost.material_override.cull_mode=BaseMaterial3D.CULL_BACK
 		grid=_overlay("PlacementGrid",.8)
 		ring=_overlay("ServiceRadius",.8)
+		footprint_fill=_overlay("QuotedFootprintFill",.22)
 	var tint:Color=COLORS[quote.status]
 	# White architectural ghost distinguishes an unplaced design from
 	# completed art. Keep the terrain ribbon/grid status tint and mark
@@ -180,6 +183,19 @@ func _draw_preview(world,quote:Dictionary,day:int,points:PackedVector3Array)->vo
 	ghost.material_override.albedo_color=Color(silhouette,.48)
 	ghost.position=_at(world,quote.lat,quote.lon,Vector2.ZERO,day)-Vector3.UP*.16
 	ghost.rotation.y=-deg_to_rad(float(quote.orientation_deg))
+	# The exact finite quote perimeter and its sampled center define 8
+	# transparent triangles, not a solid collision surface.
+	var floor_mesh:=ImmediateMesh.new()
+	floor_mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
+	var center:=ghost.position+Vector3.UP*.14
+	for i in points.size():
+		floor_mesh.surface_add_vertex(center)
+		floor_mesh.surface_add_vertex(points[i]-Vector3.UP*.02)
+		floor_mesh.surface_add_vertex(points[(i+1)%points.size()]-Vector3.UP*.02)
+	floor_mesh.surface_end()
+	footprint_fill.mesh=floor_mesh
+	footprint_fill.material_override.albedo_color=Color(tint,.22)
+	footprint_fill.show()
 	if Plots.is_plot(id) and Plots.valid_size(quote.get("plot_width"),quote.get("plot_depth"),id):
 		if not bool(quote.get("dragging",false)):ghost.mesh=Plots.mesh(id,int(quote.plot_width),int(quote.plot_depth));ghost.show()
 	elif Art.SURVEY_MESH.has(id):

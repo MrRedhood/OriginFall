@@ -8,6 +8,8 @@ const NeedsPanel=preload("res://game/scripts/world_needs_panel.gd")
 const FrameObservation=preload("res://game/scripts/frame_observation.gd")
 const Art=preload("res://game/ui/colony_art.gd")
 const SettlementCalendar=preload("res://game/scripts/settlement_calendar.gd")
+const ResearchTreePanel=preload("res://game/ui/research_tree_panel.gd")
+const PlayerText=preload("res://game/scripts/player_readable_text.gd")
 const MAROON:=Color("#762c3d")
 const StockGroups=preload("res://game/scripts/settlement_stock_categories.gd")
 const CITY_SPEEDS:=SettlementCalendar.PLAYER_SPEEDS
@@ -104,6 +106,19 @@ var _city_categories:Array[Button]=[]
 var _city_stats:Label
 var _city_stat_chips:Array[Dictionary]=[]
 var _city_stat_values:Array[String]=["Citizens —","—°C","Preparing settlement"]
+var _city_date:Panel
+var _city_date_text:Label
+var _city_needs_icon:TextureRect
+var _city_needs_badge:Panel
+var _city_needs_value:Label
+var _city_menu_toggle:Button
+var _city_menu_panel:PanelContainer
+var _city_menu_grid:GridContainer
+var _city_menu_tiles:Dictionary={}
+var _city_menu_exit:Button
+var _virtual_benchmark_button:Button
+var _virtual_benchmark_opener:Callable
+var _stat_skin_height:=-1.0
 var _stock_badges:Dictionary={}
 var _dock_prev:Button
 var _dock_next:Button
@@ -131,8 +146,9 @@ var _research_next:Button
 var _research_page:Label
 var _research_offset:=0
 var _research_next_offset:=-1
-const RESEARCH_PAGE_SIZE:=80
-var _research_list:ItemList
+const RESEARCH_PAGE_SIZE:=200
+var _research_list:ResearchTreePanel
+var _research_exact_target:=""
 var _research_info:RichTextLabel
 var _research_unlock:Button
 var _research_prerequisite:Button
@@ -333,9 +349,11 @@ func enable_city_layout(category_handler:Callable,status_provider:Callable,inven
 	# A clear header and slight dark wash underneath the separate category
 	# circles leave more actual terrain visible than a single cream strip.
 	_header.add_theme_stylebox_override("panel",ThemeFactory.box(Color.TRANSPARENT,Color.TRANSPARENT,0,0,0))
-	var dock_surface:=ThemeFactory.box(Color("#24433d44"),Color("#bbd6c766"),22,0,0)
-	dock_surface.shadow_size=2;dock_surface.shadow_color=Color("#20372a55")
-	_dock.add_theme_stylebox_override("panel",dock_surface)
+	_header.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	_dock.add_theme_stylebox_override("panel",ThemeFactory.box(Color("#24433d18"),Color.TRANSPARENT,22,0,0))
+	_dock.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	_make_city_date()
+	_make_city_menu()
 	_city_dock_scroll=ScrollContainer.new();_city_dock_scroll.name="SettlementCategoryDock"
 	_city_dock_scroll.vertical_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
 	_city_dock_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_AUTO
@@ -357,6 +375,7 @@ func enable_city_layout(category_handler:Callable,status_provider:Callable,inven
 		var button:=Button.new();button.name="BuildCategory"+group;button.tooltip_text="World asset guide" if group=="Assets" else "Build: "+group
 		button.set_meta("build_category",group)
 		button.pressed.connect(func():
+			_hide_city_menu()
 			if _city_category_handler.is_valid():_city_category_handler.call(group))
 		_city_dock_row.add_child(button);_city_button(button,Art.icon("Guide" if group=="Assets" else group));_city_categories.append(button)
 	for control in _actions:
@@ -365,6 +384,7 @@ func enable_city_layout(category_handler:Callable,status_provider:Callable,inven
 		if control is Button:_city_button(control,control.icon)
 	for button in [_map_button,_status_button,_needs_button,_menu,_pause_button]:
 		if is_instance_valid(button):_city_button(button,_icon("play") if button==_pause_button else button.icon)
+	_make_city_needs_badge()
 	_city_button(_speed_picker,null,false)
 	_speed_picker.theme=ThemeFactory.create_city()
 	var status_card:PanelContainer=_modal_cards[_details]
@@ -603,17 +623,17 @@ func configure_city_research(provider:Callable,dispatch:Callable)->void:
 	var filters:=HBoxContainer.new();column.add_child(filters)
 	_research_filter=OptionButton.new();_research_filter.fit_to_longest_item=false;_research_filter.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS;_research_filter.custom_minimum_size.y=36;_research_filter.size_flags_horizontal=Control.SIZE_EXPAND_FILL;filters.add_child(_research_filter)
 	_research_filter.item_selected.connect(func(i):
-		_research_category=_research_filter.get_item_text(i);_research_offset=0;_permit_research_default();_refresh_research())
+		_research_exact_target="";_research_category=_research_filter.get_item_text(i);_research_offset=0;_permit_research_default();_refresh_research())
 	_research_branch_filter=OptionButton.new();_research_branch_filter.fit_to_longest_item=false;_research_branch_filter.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS;_research_branch_filter.custom_minimum_size.y=36;_research_branch_filter.size_flags_horizontal=Control.SIZE_EXPAND_FILL;filters.add_child(_research_branch_filter)
 	_research_branch_filter.item_selected.connect(func(i):
-		_research_branch=str(_research_branch_filter.get_item_metadata(i));_research_offset=0;_permit_research_default();_refresh_research())
+		_research_exact_target="";_research_branch=str(_research_branch_filter.get_item_metadata(i));_research_offset=0;_permit_research_default();_refresh_research())
 	_research_status_filter=OptionButton.new();_research_status_filter.fit_to_longest_item=false;_research_status_filter.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS;_research_status_filter.custom_minimum_size.y=36;_research_status_filter.size_flags_horizontal=Control.SIZE_EXPAND_FILL;filters.add_child(_research_status_filter)
 	_research_status_filter.item_selected.connect(func(i):
-		_research_status=str(_research_status_filter.get_item_metadata(i));_research_offset=0;_permit_research_default();_refresh_research())
-	var search_row:=HBoxContainer.new();column.add_child(search_row)
+		_research_exact_target="";_research_status=str(_research_status_filter.get_item_metadata(i));_research_offset=0;_permit_research_default();_refresh_research())
+	var search_row:=filters
 	_research_search=LineEdit.new();_research_search.placeholder_text="Find technology or building";_research_search.max_length=128;_research_search.custom_minimum_size=Vector2(100,34);_research_search.size_flags_horizontal=Control.SIZE_EXPAND_FILL;search_row.add_child(_research_search)
-	_research_search.text_changed.connect(func(_value):_research_offset=0;_permit_research_default())
-	_research_search.text_submitted.connect(func(_value):_research_offset=0;_permit_research_default();_refresh_research())
+	_research_search.text_changed.connect(func(_value):_research_exact_target="";_research_offset=0;_permit_research_default())
+	_research_search.text_submitted.connect(func(_value):_research_exact_target="";_research_offset=0;_permit_research_default();_refresh_research())
 	_research_prev=Button.new();_research_prev.text="‹";_research_prev.custom_minimum_size=Vector2(36,34);search_row.add_child(_research_prev)
 	_research_prev.pressed.connect(func():_research_offset=maxi(0,_research_offset-RESEARCH_PAGE_SIZE);_permit_research_default();_refresh_research())
 	_research_page=Label.new();_research_page.text="0/0";search_row.add_child(_research_page)
@@ -621,13 +641,14 @@ func configure_city_research(provider:Callable,dispatch:Callable)->void:
 	_research_next.pressed.connect(func():
 		if _research_next_offset>=0:_research_offset=_research_next_offset;_permit_research_default();_refresh_research())
 	var body:=HBoxContainer.new();body.size_flags_vertical=Control.SIZE_EXPAND_FILL;column.add_child(body)
-	_research_list=ItemList.new();_research_list.size_flags_horizontal=Control.SIZE_EXPAND_FILL;_research_list.custom_minimum_size=Vector2(200,90);body.add_child(_research_list)
-	_research_list.add_theme_stylebox_override("panel",ThemeFactory.box(Color("#f8f7e8"),CITY_LINE,6,5,4))
-	_research_list.fixed_icon_size=Vector2i(20,20);_research_list.icon_scale=1.0
-	_research_list.add_theme_constant_override("icon_margin",5)
+	_research_list=ResearchTreePanel.new();body.add_child(_research_list)
+	_research_list.put_category_picker(_research_filter)
 	_research_list.item_selected.connect(func(i):
 		if i>=0 and i<_research_rows.size():_research_action_ticket.clear();_research_selection=_research_rows[i].id;_describe_research())
-	_research_info=RichTextLabel.new();_research_info.scroll_active=true;_research_info.custom_minimum_size=Vector2(190,90);_research_info.size_flags_horizontal=Control.SIZE_EXPAND_FILL;body.add_child(_research_info)
+	_research_list.context_selected.connect(func(id):open_research_family(id))
+	_research_list.category_selected.connect(func(category):
+		_research_exact_target="";_research_search.text="";_research_category=category;_research_branch="";_research_offset=0;_permit_research_default();_refresh_research())
+	_research_info=RichTextLabel.new();_research_info.scroll_active=true;_research_info.custom_minimum_size=Vector2(190,90);_research_info.size_flags_horizontal=Control.SIZE_EXPAND_FILL;_research_info.size_flags_stretch_ratio=.58;body.add_child(_research_info)
 	_style_catalog_detail(_research_info)
 	var buttons:=HBoxContainer.new();column.add_child(buttons)
 	_research_unlock=Button.new();_research_unlock.text="Spend points";_research_unlock.custom_minimum_size.y=48;_research_unlock.size_flags_horizontal=Control.SIZE_EXPAND_FILL
@@ -656,8 +677,10 @@ func _permit_research_default()->void:
 
 func _open_research()->void:
 	if not is_instance_valid(_research_dialog):return
+	if not _research_exact_target.is_empty():
+		_research_exact_target="";_research_offset=0;_research_search.text=""
 	_permit_research_default()
-	_popup(_research_dialog,Vector2(650,490));_refresh_research()
+	_popup(_research_dialog,Vector2(1120,650));_refresh_research()
 
 ## External read-only deep link into an exact actual family. Preflight
 ## the authority before opening; never send the purchase dispatcher.
@@ -667,12 +690,12 @@ func open_research_family(id:String)->bool:
 	var candidates:Array=checked.get("nodes",[])
 	if candidates.size()!=1 or str(candidates[0].get("id",""))!=id:return false
 	_research_category="All";_research_branch="";_research_status="all";_research_offset=0
-	_research_search.text="id:"+id;_research_search.release_focus()
+	_research_search.text="";_research_exact_target=id;_research_search.release_focus()
 	_research_action_ticket.clear()
 	_research_allow_default=false
 	_research_owner_key=str(checked.get("owner_key",""))
 	_research_selection=id;_research_message="";_research_signature=""
-	_popup(_research_dialog,Vector2(650,490));_refresh_research()
+	_popup(_research_dialog,Vector2(1120,650));_refresh_research()
 	if _research_selection!=id:_research_dialog.hide();return false
 	return true
 
@@ -728,15 +751,14 @@ func _review_research_prerequisite()->void:
 	if ticket.is_empty():return
 	var target:=str(ticket.target)
 	_research_category="All";_research_branch="";_research_status="all";_research_offset=0
-	_research_search.text="id:"+target;_research_search.release_focus()
+	_research_search.text="";_research_exact_target=target;_research_search.release_focus()
 	_research_allow_default=false
 	_research_selection=target;_research_message="";_research_signature=""
 	_refresh_research()
 
 func _catalog_summary(state:Dictionary)->String:
 	if not state.has("grant_count"):return ""
-	return "Research progress • %d/%d playable families completed\nFull catalog • %d reference-only families, %d distinct technology grants, %d gated buildings, %d linked recipes"%[
-		int(state.get("purchased_playable_count",state.purchased_count)),int(state.get("playable_node_count",state.node_count)),int(state.get("reference_node_count",0)),int(state.grant_count),int(state.gated_building_count),int(state.recipe_count)]
+	return "Research progress • %d/%d playable families completed"%[int(state.get("purchased_playable_count",state.purchased_count)),int(state.get("playable_node_count",state.node_count))]
 
 static func _research_horizon_text(horizon:Dictionary)->String:
 	if horizon.is_empty():return ""
@@ -754,8 +776,17 @@ static func _research_horizon_text(horizon:Dictionary)->String:
 	else:second+=" If one survival receipt/day continues, at most %d slots remain for other work."%spare
 	return first+"\n"+second+" Other owner limits may bind sooner; not a forecast."
 
-# A short estimate remains near the selected family name on small screens;
-# the scrollable detailed clock/receipt report stays available below.
+# A player-facing estimate excludes the developer receipt ledger. The
+# separate _research_horizon_text formatter retains diagnostic evidence.
+static func _research_player_horizon_text(horizon:Dictionary)->String:
+	if horizon.is_empty():return ""
+	if not bool(horizon.get("active",false)):return "No active point clock."
+	var names:Array=horizon.get("tier_names",[])
+	var name:String=", ".join(names) if not names.is_empty() else "Education"
+	var days:=int(horizon.get("remaining_days",0))
+	return "Next earned point: %s · %dy %dd at current rates. Actual clock availability and device speed may be slower; not a forecast."%[name,floori(float(days)/365.0),days%365]
+
+# A short estimate remains near the selected family name on small screens.
 static func _research_next_line(horizon:Dictionary)->String:
 	if horizon.is_empty():return ""
 	if not bool(horizon.get("active",false)):return "No active point clock."
@@ -772,7 +803,7 @@ static func _research_clock_text(state:Dictionary)->String:
 	var bonus:=int(state.get("institute_bonus",0))
 	var rows:PackedStringArray=["Education clocks • one point pool; same-tier schools do not stack"]
 	if bool(state.get("calendar_busy",false)):rows.append("Calendar settling; clock status may update after the next completed day.")
-	var horizon:=_research_horizon_text(state.get("horizon",{}))
+	var horizon:=_research_player_horizon_text(state.get("horizon",{}))
 	if not horizon.is_empty():rows.append(horizon)
 	rows.append("School boost +%d%% from strongest operating institute (3/10/20%%; no stacking). Unaided discovery is never boosted."%bonus)
 	rows.append("Ordinary operating schools qualify; practical schools also need a recorded teacher. Unaided clock runs only without an active school.")
@@ -792,15 +823,19 @@ static func _research_clock_text(state:Dictionary)->String:
 			"left" if active else "left if resumed"])
 	return "\n".join(rows)
 
+# Stable exact deep links are kept outside visible player search text.
+func _research_query_text()->String:
+	return "id:"+_research_exact_target if _research_search.text.is_empty() and not _research_exact_target.is_empty() else _research_search.text
+
 func _refresh_research()->void:
 	if not is_instance_valid(_research_dialog) or not _research_dialog.visible or not _research_provider.is_valid():return
-	var state:Dictionary=_research_provider.call(_research_category,_research_offset,RESEARCH_PAGE_SIZE,_research_search.text,_research_branch,_research_status)
+	var state:Dictionary=_research_provider.call(_research_category,_research_offset,RESEARCH_PAGE_SIZE,_research_query_text(),_research_branch,_research_status)
 	# A researched row can leave the Ready page immediately. Return to the
 	# last actual page instead of showing a stale empty page after purchase.
 	var available_total:=int(state.get("total",0))
 	if _research_offset>0 and _research_offset>=available_total:
 		_research_offset=maxi(0,floori(float(available_total-1)/float(RESEARCH_PAGE_SIZE))*RESEARCH_PAGE_SIZE)
-		state=_research_provider.call(_research_category,_research_offset,RESEARCH_PAGE_SIZE,_research_search.text,_research_branch,_research_status)
+		state=_research_provider.call(_research_category,_research_offset,RESEARCH_PAGE_SIZE,_research_query_text(),_research_branch,_research_status)
 	var owner_key:=str(state.get("owner_key",""))
 	if owner_key!=_research_owner_key:
 		_research_action_ticket.clear()
@@ -823,6 +858,7 @@ func _refresh_research()->void:
 	for category in categories:
 		_research_filter.add_item(str(category))
 		if category==_research_category:_research_filter.select(_research_filter.item_count-1)
+	_research_list.set_categories(categories,_research_category)
 	_research_branch_filter.clear();_research_branch_filter.add_item("All branches");_research_branch_filter.set_item_metadata(0,"")
 	_research_branch_filter.tooltip_text="Branch counts show purchased / playable families; reference-only designs are not progression requirements"
 	var branch_found:bool=_research_branch.is_empty()
@@ -848,25 +884,17 @@ func _refresh_research()->void:
 	_research_page.text="%d–%d/%d"%[mini(_research_offset+1,total),mini(_research_offset+_research_rows.size(),total),total]
 	_research_prev.disabled=_research_offset==0;_research_next.disabled=_research_next_offset<0
 	_research_filter.tooltip_text="%d catalog research families · %d purpose branches"%[int(state.get("node_count",0)),int(state.get("branch_count",0))]
-	_research_list.clear()
+	_research_list.set_rows(_research_rows)
 	var index:=-1
 	for i in _research_rows.size():
-		var row:Dictionary=_research_rows[i]
-		var reference:bool=row.get("playability")=="reference_only"
-		var status:="Researched" if row.unlocked else ("Reference only" if reference else ("Ready • %d RP"%int(row.cost) if row.ready else "Locked • %d RP"%int(row.cost)))
-		var color:=Color("#285b57") if row.unlocked else Color("#2e6845") if row.ready else Color("#52665c") if reference else Color("#85531f")
-		var row_bg:=Color("#d7e9df") if row.unlocked else Color("#e3efda") if row.ready else Color("#f0eee1") if reference else Color("#f3e9d6")
-		var icon_key:="Research" if row.unlocked or row.ready else "Materials" if reference else "Guide"
-		_research_list.add_item(str(row.name)+" • "+status,Art.icon(icon_key,color))
-		_research_list.set_item_custom_fg_color(i,color);_research_list.set_item_custom_bg_color(i,row_bg)
-		_research_list.set_item_tooltip(i,str(row.name)+" — "+status+" • "+str(row.era))
-		if row.id==_research_selection:index=i
+		if _research_rows[i].id==_research_selection:index=i
 	if index<0 and _research_allow_default and not _research_rows.is_empty():index=0
 	_research_allow_default=false
 	var selected:=str(_research_rows[index].id) if index>=0 else ""
-	if selected!=_research_selection:_research_action_ticket.clear()
+	var changed_selection:=selected!=_research_selection
+	if changed_selection:_research_action_ticket.clear()
 	_research_selection=selected
-	if index>=0:_research_list.select(index)
+	_research_list.select(index,index>=0 and (changed_selection or not _research_exact_target.is_empty()))
 	_describe_research()
 
 ## Whole path cost is a budget estimate, not a purchase command. The
@@ -915,21 +943,20 @@ func _describe_research()->void:
 		var path_text:=_research_path_text(row.get("remaining_path",{}))
 		if not path_text.is_empty():lines.append(path_text)
 		if not _research_summary.is_empty():lines.append(_research_summary)
-		lines.append("Unlocks "+str(row.get("playable_building_count",row.buildings.size()))+" operational building plans and "+str(row.grants.size())+" knowledge prerequisites.")
-		if row.has("playability_reason"):lines.append(str(row.playability_reason))
+		lines.append("Unlocks %d buildings and %d recipes."%[int(row.get("playable_building_count",0)),int(row.get("playable_recipe_count",0))])
+		if row.get("playability")=="reference_only":lines.append("Reference only: there is no operational unlock yet.")
 		var references:int=row.buildings.size()-int(row.get("playable_building_count",row.buildings.size()))
-		if references>0:lines.append("%d additional designs are references only; researching does not make them operational."%references)
+		if references>0:lines.append("Related reference designs are not unlocked as working buildings.")
 		# Keep point-clock evidence ahead of potentially hundreds of linked
 		# plans/recipes in the same scrollable details pane.
+		for method in row.get("methods",[]):lines.append("Method: "+str(method))
 		if not _research_progress.is_empty():lines.append("\n"+_research_progress+"\n")
 		lines.append("Categories: "+", ".join(row.categories))
-		if not row.recipes.is_empty():lines.append(str(row.get("playable_recipe_count",row.recipes.size()))+" executable recipe bindings, "+str(row.recipes.size())+" catalog references.")
-		for method in row.get("methods",[]):lines.append("Method: "+str(method))
 		for building in row.buildings:lines.append("• "+str(building.name)+" ("+str(building.era)+")"+(" · Reference only" if building.get("playability")=="reference_only" else ""))
 		if not row.get("unlock_technologies",[]).is_empty():
 			lines.append("Knowledge:")
 			for technology in row.unlock_technologies:lines.append("• "+str(technology.name))
-		elif not row.grants.is_empty():lines.append("Knowledge: "+", ".join(row.grants))
+		elif not row.grants.is_empty():lines.append("Knowledge: %d linked advances"%row.grants.size())
 		if not row.recipes.is_empty():
 			lines.append("Related recipes:")
 			for recipe in row.recipes:lines.append("• "+str(recipe.name)+(" · Reference only" if recipe.get("playability")=="reference_only" else ""))
@@ -939,7 +966,7 @@ func _describe_research()->void:
 		if is_instance_valid(_research_prerequisite) and not str(row.get("missing_prerequisite_id","")).is_empty():
 			_research_prerequisite.show();_research_prerequisite.disabled=false
 			_research_prerequisite.tooltip_text="Review "+str(row.prerequisite)+" (no points spent)"
-		_research_unlock.text="Researched" if row.unlocked else ("Reference only" if row.get("playability")=="reference_only" else "Spend %d points"%int(row.cost))
+		_research_unlock.text="Researched" if row.unlocked else ("Reference only" if row.get("playability")=="reference_only" else "Spend %d %s"%[int(row.cost),"point" if int(row.cost)==1 else "points"])
 		return
 	var prompt:="No research families match this filter" if _research_rows.is_empty() else "Select a technology family to continue."
 	_research_info.text=_research_detail_markup(PackedStringArray([prompt,_research_summary,_research_progress]))
@@ -949,7 +976,7 @@ func configure_city_workforce(provider:Callable,staffing_provider:Callable=Calla
 	_arrival_dispatch=arrival_dispatch
 	_workforce_provider=provider;_staffing_provider=staffing_provider
 	_workforce_button=Button.new();_workforce_button.name="SettlementWorkforce";_workforce_button.text="Workers";_workforce_button.tooltip_text="Citizen jobs and workforce statistics"
-	_city_button(_workforce_button,Art.icon("People"),false);_city_dock_row.add_child(_workforce_button);_city_dock_row.move_child(_workforce_button,mini(3,_city_dock_row.get_child_count()-1))
+	_city_button(_workforce_button,Art.icon("People"),false);_city_dock_row.add_child(_workforce_button)
 	_workforce_button.pressed.connect(_open_workforce)
 	var view:=_new_modal("Citizen professions","SettlementWorkforceDialog")
 	_workforce_dialog=view.overlay
@@ -1151,7 +1178,7 @@ func _refresh_staffing_report(state:Dictionary)->void:
 func configure_city_finance(provider:Callable,reserve_dispatch:Callable=Callable())->void:
 	_finance_provider=provider;_finance_reserve_dispatch=reserve_dispatch
 	_finance_button=Button.new();_finance_button.name="OriginCoinFinance";_finance_button.text="OriginCoin";_finance_button.tooltip_text="OriginCoin trade balance and offers"
-	_city_button(_finance_button,Art.icon("Finance"),false);_city_dock_row.add_child(_finance_button);_city_dock_row.move_child(_finance_button,mini(2,_city_dock_row.get_child_count()-1))
+	_city_button(_finance_button,Art.icon("Finance"),false);_city_dock_row.add_child(_finance_button)
 	_finance_button.pressed.connect(_open_finance)
 	var view:=_new_modal("OriginCoin trading","OriginCoinFinanceDialog")
 	_finance_dialog=view.overlay
@@ -1358,7 +1385,9 @@ func _refresh_journal()->void:
 	if not pending.is_empty():text=prefix+" • Decision: "+str(pending.name)
 	elif not alerts.is_empty():text=prefix+" • "+str(alerts[0].severity)+": "+str(alerts[0].group)+" ("+str(alerts.size())+" alert"+("s" if alerts.size()!=1 else "")+")"
 	elif not rows.is_empty():text=prefix+" • "+str(rows.back().text)
-	_journal_button.text=text;_journal_button.tooltip_text=text
+	text=PlayerText.clean(text)
+	var display_text:=text.replace(prefix+" • ",prefix+"\n")
+	_journal_button.text=display_text;_journal_button.tooltip_text=text
 	var decision:=not pending.is_empty()
 	var urgent:=decision or not alerts.is_empty()
 	if _journal_style_urgent!=int(urgent):
@@ -1402,8 +1431,96 @@ func _refresh_journal()->void:
 		var row:Dictionary=rows[i]
 		var stamp:=SettlementCalendar.date(int(row.day))
 		lines.append("%s %d, Year %d  •  %s"%[stamp.name,stamp.day,stamp.year,row.text])
-	var output:="\n\n".join(lines)
+	var output:=PlayerText.clean("\n\n".join(lines))
 	if _journal_detail.text!=output:_journal_detail.text=output
+
+## Separate date/readout skin; it is not an additional input target.
+func _make_city_date()->void:
+	_city_date=Panel.new();_city_date.name="SettlementDate"
+	_city_date.mouse_filter=Control.MOUSE_FILTER_IGNORE;_root.add_child(_city_date)
+	_city_date_text=Label.new();_city_date_text.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	_city_date_text.text="Year 1";_city_date_text.clip_text=true;_city_date_text.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
+	_city_date_text.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;_city_date_text.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+	_city_date_text.add_theme_color_override("font_color",CITY_INK);_city_date.add_child(_city_date_text)
+
+func _make_city_menu()->void:
+	_city_menu_toggle=_new_button("Settlement menu","Menu","menu","SettlementMenu",_toggle_city_menu)
+	_city_button(_city_menu_toggle,_icon("menu"))
+	if is_instance_valid(_menu):_menu.hide() # Actual existing Leave callback is still connected.
+	_city_menu_panel=PanelContainer.new();_city_menu_panel.name="SettlementMenuGrid";_city_menu_panel.mouse_filter=Control.MOUSE_FILTER_STOP
+	_city_menu_panel.theme=ThemeFactory.create_city()
+	_city_menu_panel.add_theme_stylebox_override("panel",ThemeFactory.city_panel(8,8));_root.add_child(_city_menu_panel)
+	var column:=VBoxContainer.new();column.add_theme_constant_override("separation",5);_city_menu_panel.add_child(column)
+	var heading:=Label.new();heading.text="Settlement";heading.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	heading.add_theme_color_override("font_color",CITY_INK);column.add_child(heading)
+	_city_menu_grid=GridContainer.new();_city_menu_grid.columns=3
+	_city_menu_grid.add_theme_constant_override("h_separation",5);_city_menu_grid.add_theme_constant_override("v_separation",5);column.add_child(_city_menu_grid)
+	for row in [["City details","People",_open_details],["Needs","Services",_open_needs],["Technology","Research",_open_research],["Workers","People",_open_workforce],["Trade","Finance",_open_finance],["Guide","Guide",func():_actions[2].pressed.emit()],["Map","Landscape",func():_map_button.pressed.emit()],["Calendar","Research",_open_calendar],["Save / restore","Stores",_open_world],["Main menu","Homes",func():_menu.pressed.emit()]]:
+		var b:=Button.new();b.text=row[0];b.name="SettlementAction"+str(row[0]).replace(" ","").replace("/","")
+		b.tooltip_text=row[0];b.icon=Art.icon(row[1]);b.icon_alignment=HORIZONTAL_ALIGNMENT_LEFT
+		b.clip_text=true;b.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		b.pressed.connect(_activate_city_menu.bind(row[2]));_city_menu_grid.add_child(b);_city_menu_tiles[row[0]]=b
+	_city_menu_exit=Button.new();_city_menu_exit.text="Close";_city_menu_exit.pressed.connect(_hide_city_menu);column.add_child(_city_menu_exit)
+	_city_menu_panel.hide()
+	# Direct header map and category taps don't leave an obsolete floating card.
+	_map_button.pressed.connect(_hide_city_menu)
+	for i in range(4):
+		if _actions[i] is Button:_actions[i].pressed.connect(_hide_city_menu)
+
+func _activate_city_menu(action:Callable)->void:
+	_hide_city_menu()
+	if action.is_valid():action.call()
+
+func _hide_city_menu()->void:
+	if is_instance_valid(_city_menu_panel):_city_menu_panel.hide()
+
+func _toggle_city_menu()->void:
+	if not is_instance_valid(_city_menu_panel):return
+	if _city_menu_panel.visible:_hide_city_menu();return
+	close_details_if_open()
+	for name in _city_menu_tiles:
+		var visible_now:bool=not _choosing_camp or name in ["Map","Main menu"]
+		if name=="Technology":visible_now=visible_now and is_instance_valid(_research_dialog)
+		elif name=="Trade":visible_now=visible_now and is_instance_valid(_finance_dialog)
+		elif name=="Workers":visible_now=visible_now and is_instance_valid(_workforce_dialog)
+		elif name=="Needs":visible_now=visible_now and is_instance_valid(_needs_dialog)
+		elif name=="Main menu":visible_now=visible_now and is_instance_valid(_menu)
+		_city_menu_tiles[name].visible=visible_now
+	_root.move_child(_city_menu_panel,-1);_city_menu_panel.show();_queue_layout()
+
+func _layout_city_menu(right:float,top:float,bottom:float,width:float)->void:
+	if not is_instance_valid(_city_menu_panel) or not _city_menu_panel.visible:return
+	# A small top-right grid, not a second full-screen interaction layer.
+	# Touch minima, measured text/icon margins and safe geometry decide width.
+	_city_menu_grid.columns=4 if width>=_touch*8.0 else 3
+	var tile_width:=maxf(_touch*1.8,128.0)
+	tile_width=minf(tile_width,(width-28.0)/float(_city_menu_grid.columns))
+	for b in _city_menu_tiles.values():
+		b.custom_minimum_size=Vector2(tile_width,_touch)
+		b.add_theme_font_size_override("font_size",_small_font)
+		b.add_theme_constant_override("icon_max_width",roundi(_touch*.42))
+	_city_menu_exit.custom_minimum_size.y=_touch
+	_city_menu_exit.add_theme_font_size_override("font_size",_font)
+	var preferred:=_city_menu_panel.get_combined_minimum_size()
+	_city_menu_panel.size=Vector2(minf(width,preferred.x),preferred.y)
+	# Place it below the right menu where possible. At very short screens,
+	# align to the safe bottom while retaining every real action.
+	var y:=maxf(top,minf(top+_touch+5.0,bottom-_city_menu_panel.size.y))
+	_city_menu_panel.position=Vector2(right-_city_menu_panel.size.x,y)
+
+## Optional advanced performance controls are reachable intentionally, never
+## as a floating diagnostic over the default playable settlement.
+func configure_virtual_benchmark(opener:Callable)->void:
+	_virtual_benchmark_opener=opener
+	if not is_instance_valid(_virtual_benchmark_button):
+		_virtual_benchmark_button=Button.new();_virtual_benchmark_button.name="WorldHUDVirtualBenchmark";_virtual_benchmark_button.text="Performance"
+		_virtual_benchmark_button.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		_virtual_benchmark_button.pressed.connect(func():
+			_details.hide()
+			if _virtual_benchmark_opener.is_valid():_virtual_benchmark_opener.call())
+		_detail_actions.add_child(_virtual_benchmark_button)
+	_virtual_benchmark_button.visible=opener.is_valid()
+	_last_style_key=Vector3.ZERO;_queue_layout()
 
 func _city_button(button:Button,texture:Texture2D,icon_only:bool=true)->void:
 	if texture!=null:button.icon=texture
@@ -1425,6 +1542,11 @@ func _paint_city_button(button:Button,height:float)->void:
 		var surface:=ThemeFactory.box(color,CITY_LINE,radius,5,3)
 		if state=="focus":surface.bg_color=Color.TRANSPARENT;surface.border_color=Color("#458b7d");surface.set_border_width_all(2)
 		else:surface.shadow_size=2;surface.shadow_color=Color("#23443966")
+		# Render a snug category circle inside its full measured hit rectangle.
+		if circle:
+			var inset:=height*.07
+			surface.expand_margin_left=-inset;surface.expand_margin_right=-inset
+			surface.expand_margin_top=-inset;surface.expand_margin_bottom=-inset
 		button.add_theme_stylebox_override(state,surface)
 	button.add_theme_stylebox_override("disabled",ThemeFactory.box(Color("#e5e7d9"),Color("#9bb3a9"),radius,5,3))
 
@@ -1456,15 +1578,17 @@ func _layout_stat_chips(height:float,widths:Array[float])->void:
 		var remaining:=maxf(1.0,available-x)
 		var w:=minf(widths[i],remaining)
 		panel.position=Vector2(x,(_city_stats.size.y-height)*.5);panel.size=Vector2(w,height)
-		var skin:=ThemeFactory.box(CITY_CREAM,CITY_LINE,roundi(height*.25),0,0)
-		skin.shadow_size=2;skin.shadow_color=Color("#2c423866")
-		panel.add_theme_stylebox_override("panel",skin)
+		if _stat_skin_height!=height:
+			var skin:=ThemeFactory.box(CITY_CREAM,CITY_LINE,roundi(height*.25),0,0)
+			skin.shadow_size=2;skin.shadow_color=Color("#2c423866")
+			panel.add_theme_stylebox_override("panel",skin)
 		var glyph:=height*.53
 		icon.position=Vector2(height*.15,(height-glyph)*.5);icon.size=Vector2(glyph,glyph)
 		label.text=_city_stat_values[i];label.add_theme_font_size_override("font_size",_small_font)
 		label.position=Vector2(height*.74,0);label.size=Vector2(maxf(1.0,w-height*.74-5),height)
 		panel.visible=w>height*.8
 		x+=w+GAP
+	_stat_skin_height=height
 
 func _make_stock_badge(button:Button,group:String)->void:
 	# Keep the genuine >=48px Button and its exact existing text/handler.
@@ -1516,6 +1640,7 @@ func choosing_camp(active:bool)->void:
 	for control in _actions+[_dock,_stock_row,_status_button,_needs_button]:
 		if is_instance_valid(control):control.visible=not active
 	if _city_mode:
+		_hide_city_menu()
 		_stock_row.hide();_city_dock_scroll.visible=not active;_city_stock_scroll.visible=not active
 		_dock_prev.visible=not active;_dock_next.visible=not active
 		if is_instance_valid(_journal_button):_journal_button.visible=not active
@@ -1591,6 +1716,9 @@ func _make_actions_dialog(caption:String,description:String,buttons:Array[Button
 func configure_needs(provider:Callable,navigate:Callable,clothing_dispatch:Callable=Callable(),wash_dispatch:Callable=Callable(),ration_dispatch:Callable=Callable())->void:
 	_needs_provider=provider;_needs_navigation=navigate
 	_needs_button=_new_button("Needs","Needs","needs","WorldHUDNeeds",_open_needs)
+	if _city_mode:
+		_city_button(_needs_button,_needs_button.icon)
+		_make_city_needs_badge()
 	var view:=_new_modal("Settlement needs","WorldHUDNeedsDialog")
 	_needs_dialog=view.overlay
 	_needs_panel=NeedsPanel.new();view.column.add_child(_needs_panel)
@@ -1626,6 +1754,37 @@ func _navigate_economy(identity:String,kind:String,id:String)->bool:
 	if not _economy_navigation.is_valid() or not _economy_navigation.call(identity,kind,id):return false
 	_economy_dialog.hide();return true
 
+func _make_city_needs_badge()->void:
+	if not is_instance_valid(_needs_button) or is_instance_valid(_city_needs_badge):return
+	# The existing button retains its full native accessible caption and tap
+	# action. These ignored children only draw an unclipped symbol and count.
+	_city_needs_icon=TextureRect.new();_city_needs_icon.name="SettlementNeedsIcon"
+	_city_needs_icon.texture=_needs_button.icon;_city_needs_icon.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+	_city_needs_icon.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED;_city_needs_icon.modulate=CITY_INK
+	_city_needs_icon.mouse_filter=Control.MOUSE_FILTER_IGNORE;_needs_button.add_child(_city_needs_icon)
+	for state in ["font_color","font_hover_color","font_pressed_color","font_hover_pressed_color","font_focus_color","font_disabled_color","icon_normal_color","icon_hover_color","icon_pressed_color","icon_focus_color","icon_disabled_color"]:
+		_needs_button.add_theme_color_override(state,Color.TRANSPARENT)
+	_city_needs_badge=Panel.new();_city_needs_badge.name="SettlementNeedsAttention"
+	_city_needs_badge.mouse_filter=Control.MOUSE_FILTER_IGNORE;_needs_button.add_child(_city_needs_badge)
+	_city_needs_value=Label.new();_city_needs_value.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	_city_needs_value.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;_city_needs_value.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+	_city_needs_value.add_theme_color_override("font_color",CITY_CREAM);_city_needs_badge.add_child(_city_needs_value)
+	_city_needs_badge.hide()
+
+func _layout_city_needs_badge(height:float)->void:
+	if not is_instance_valid(_city_needs_icon) or not is_instance_valid(_city_needs_badge) or not is_instance_valid(_city_needs_value):return
+	var icon_size:=height*.36
+	_city_needs_icon.position=Vector2.ONE*(height-icon_size)*.5
+	_city_needs_icon.size=Vector2.ONE*icon_size
+	var badge_h:=maxf(15.0,height*.37);var badge_w:=badge_h*1.5
+	_city_needs_badge.position=Vector2(height-badge_w-1,height*.04)
+	_city_needs_badge.size=Vector2(badge_w,badge_h)
+	_city_needs_value.position=Vector2.ZERO;_city_needs_value.size=_city_needs_badge.size
+	_city_needs_value.add_theme_font_size_override("font_size",maxi(10,roundi(badge_h*.65)))
+	if _city_needs_badge.get_meta("skin_height",0.0)!=height:
+		_city_needs_badge.set_meta("skin_height",height)
+		_city_needs_badge.add_theme_stylebox_override("panel",ThemeFactory.box(MAROON,CITY_CREAM,roundi(badge_h*.5),0,0))
+
 func _refresh_needs()->void:
 	if not _needs_provider.is_valid() or not is_instance_valid(_needs_panel):return
 	var view:Variant=_needs_provider.call()
@@ -1635,6 +1794,10 @@ func _refresh_needs()->void:
 	if view.get("ok",false) and int(view.attention)>0:caption+=" "+str(view.attention)
 	if _needs_button.text!=caption:
 		_needs_button.text=caption;_queue_layout()
+	if is_instance_valid(_city_needs_badge):
+		var total:=int(view.get("attention",0)) if view.get("ok",false) else 0
+		_city_needs_badge.visible=total>0
+		_city_needs_value.text=("99+" if total>99 else str(total)) if total>0 else ""
 	_needs_button.tooltip_text="%d tasks need attention · %d queue entries"%[view.attention,view.matches] if view.get("ok",false) else str(view.get("reason","Workshop preparing"))
 
 func _open_needs()->void:
@@ -1819,7 +1982,10 @@ func _refresh_summary()->void:
 		var date:=SettlementCalendar.date(current_day)
 		var stats_text:="Population %s  •  %s°C  •  %s %d, Year %d  •  %s"%[str(actual.get("population","—")),str(actual.get("temperature","—")),date.name,date.day,date.year,date.season]
 		if bool(actual.get("calendar_catching_up",false)):stats_text+=" • Calendar catching up"
-		var values:Array[String]=["%s Citizens"%str(actual.get("population","—")),"%s°C"%str(actual.get("temperature","—")),"%s %d · Y%d · %s"%[str(date.name).left(3),date.day,date.year,date.season]]
+		var values:Array[String]=["%s Citizens"%str(actual.get("population","—")),"%s°C"%str(actual.get("temperature","—")),str(date.season)]
+		var date_caption:="%s %d · Year %d"%[str(date.name).left(3),date.day,date.year]
+		if is_instance_valid(_city_date_text) and _city_date_text.text!=date_caption:
+			_city_date_text.text=date_caption;_queue_layout()
 		if _city_stats.text!=stats_text or values!=_city_stat_values:_city_stats.text=stats_text;_city_stat_values=values;_queue_layout()
 		_city_stats.tooltip_text=_city_stats.text
 		if is_instance_valid(_research_button):_research_button.text="%d RP"%int(actual.get("research_points",0))
@@ -1877,6 +2043,19 @@ func configure_region_status(provider:Callable)->void:
 	_region_status_provider=provider
 
 func _set_detail_text()->void:
+	if _city_mode:
+		var stats:Dictionary=_city_status_provider.call() if _city_status_provider.is_valid() else {}
+		var current:=_city_stats.text if is_instance_valid(_city_stats) else "Settlement preparing"
+		var date_line:=_city_date_text.text if is_instance_valid(_city_date_text) else ""
+		var wallet:Dictionary=stats.get("origincoin",{})
+		var trade:="Barter" if not wallet.get("active",false) else "%d OriginCoin"%int(wallet.get("public_balance",0))
+		_detail_text.text="%s\n%s\n%d research points · %s\n\nChoose a resource badge, building category or menu action to manage the settlement."%[date_line,current,int(stats.get("research_points",0)),trade]
+		if _benchmark_provider.is_valid():
+			_detail_text.text+="\n\nFrame observation (optional local measurement)."
+			if not frame_observation.report.is_empty():_detail_text.text+="\n"+frame_observation.readable()
+			_start_observation_button.disabled=frame_observation.running
+			_copy_observation_button.disabled=frame_observation.report.is_empty()
+		return
 	_detail_text.text=_headline.text+"\n\n"+_life.text+"\n\n"+_work.text+"\n\n"+_clock_text.text
 	if _region_status_provider.is_valid():
 		var regional:String=str(_region_status_provider.call())
@@ -1910,11 +2089,9 @@ func _fit_modal(dialog:Control)->void:
 		preferred.x=maxf(preferred.x,440.0/stock_scale)
 		preferred.y=maxf(preferred.y,250.0/stock_scale)
 	if dialog==_research_dialog:
-		# Small phones need room for accessible filter rows, result list,
-		# unlock and close. Prefer a compact drawer on normal wide screens.
-		var scale:=maxf(.15,Geometry.window_from_local(_root).y.length())
-		preferred.x=maxf(preferred.x,440.0/scale)
-		preferred.y=maxf(preferred.y,290.0/scale)
+		# Research graph should occupy the landscape workspace; keep side
+		# categories, a real graph viewport, and details physically distinct.
+		preferred=available-Vector2(12,12)
 	if dialog==_economy_dialog and is_instance_valid(_economy_panel):
 		var physical_height:=available.y*Geometry.screen_from_local(_root).y.length()
 		var compact:=physical_height<400.0
@@ -1930,6 +2107,7 @@ func _fit_modal(dialog:Control)->void:
 
 func _popup(dialog:Control,preferred:Vector2)->void:
 	if not is_instance_valid(_root):return
+	_hide_city_menu()
 	for other in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog,_journal_dialog,_research_dialog,_finance_dialog,_workforce_dialog]:
 		if is_instance_valid(other) and other!=dialog:other.hide()
 	_modal_sizes[dialog]=preferred
@@ -1940,6 +2118,7 @@ func _open_calendar()->void:_popup(_calendar,Vector2(570,maxf(250.0,_touch*3+_fo
 func _open_world()->void:_popup(_world_dialog,Vector2(570,maxf(250.0,_touch*3+_font*3+50)))
 
 func close_details_if_open()->bool:
+	if is_instance_valid(_city_menu_panel) and _city_menu_panel.visible:_hide_city_menu();return true
 	for dialog in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog,_journal_dialog,_research_dialog,_finance_dialog,_workforce_dialog]:
 		if is_instance_valid(dialog) and dialog.visible:dialog.hide();return true
 	return false
@@ -1968,7 +2147,7 @@ func _physical_style()->void:
 	if is_instance_valid(_workforce_report_button):
 		_workforce_report_button.custom_minimum_size=Vector2(_touch,_touch)
 		_workforce_report_button.add_theme_font_size_override("font_size",_font)
-	var all:Array=[_map_button,_status_button,_menu,_advance_button,_world_button,_speed_picker,_pause_button,_needs_button,_economy_button]
+	var all:Array=[_map_button,_status_button,_menu,_city_menu_toggle,_advance_button,_world_button,_speed_picker,_pause_button,_needs_button,_economy_button]
 	all.append_array(_city_categories);all.append_array(_journal_choices);all.append_array(_journal_alert_buttons.values());all.append_array(_stock_group_buttons.values());all.append_array(_actions);all.append_array(_calendar_buttons);all.append_array(_world_buttons);all.append_array(_dialog_close_buttons)
 	for control in all:
 		if not is_instance_valid(control):continue
@@ -1993,10 +2172,8 @@ func _physical_style()->void:
 		for filter in [_research_filter,_research_branch_filter,_research_status_filter]:
 			filter.get_popup().add_theme_font_size_override("font_size",_font)
 			filter.get_popup().add_theme_constant_override("v_separation",maxi(8,roundi(_touch-float(_font)*1.3)))
-		_research_list.add_theme_font_size_override("font_size",_font)
+		_research_list.set_density(_touch,_font,_small_font)
 		_research_metric.add_theme_font_size_override("font_size",_small_font)
-		_research_list.fixed_icon_size=Vector2i(clampi(_font+4,18,30),clampi(_font+4,18,30))
-		_research_list.add_theme_constant_override("v_separation",maxi(4,roundi(_touch-float(_font)*1.25)))
 		_research_info.add_theme_font_size_override("normal_font_size",_font)
 		_research_page.add_theme_font_size_override("font_size",_small_font)
 	if is_instance_valid(_speed_picker):
@@ -2014,7 +2191,7 @@ func _physical_style()->void:
 	for label in _popup_labels:label.add_theme_font_size_override("font_size",_font)
 	for title in _dialog_titles:title.add_theme_font_size_override("font_size",_font+4)
 	_detail_text.add_theme_font_size_override("normal_font_size",_font)
-	for button in [_start_observation_button,_copy_observation_button]:
+	for button in [_start_observation_button,_copy_observation_button,_virtual_benchmark_button]:
 		if is_instance_valid(button):
 			button.custom_minimum_size.y=_touch;button.add_theme_font_size_override("font_size",_font)
 
@@ -2148,37 +2325,68 @@ func _update_dock_arrows()->void:
 	_dock_next.disabled=bar.value>=bar.max_value-bar.page-1.0
 
 func _layout_city_header(left:float,right:float,top:float,bottom:float,width:float,compact:bool)->void:
-	# Discrete compact controls; no uninterrupted blank banner across terrain.
+	# Three spatial anchors: date/clock at left, true settlement values in the
+	# center, and actual action controls on the right. Wrap only the readouts
+	# when a 48px physical touch floor makes one line impossible.
 	var h:=_touch
 	var cursor:=right
-	for button in [_menu,_status_button,_needs_button,_map_button]:
+	for button in [_city_menu_toggle,_status_button,_needs_button,_map_button]:
 		if not is_instance_valid(button) or not button.visible:continue
-		button.text="" # Map icon is its own control, never overlaid with text.
+		if button!=_needs_button:button.text=""
+		else:
+			button.clip_text=true
+			# Keep the actual tooltip/caption for the real queue; draw just
+			# the symbol in the narrow circle, not two overlapping labels.
+			button.add_theme_color_override("font_color",Color.TRANSPARENT)
+			button.add_theme_color_override("font_hover_color",Color.TRANSPARENT)
+			button.add_theme_color_override("font_pressed_color",Color.TRANSPARENT)
+			button.add_theme_color_override("font_hover_pressed_color",Color.TRANSPARENT)
 		cursor-=h;button.position=Vector2(cursor,top);button.size=Vector2(h,h);_paint_city_button(button,h);cursor-=GAP
+	_layout_city_needs_badge(h)
 	var clock_w:=maxf(h*2.3,112.0)
 	_clock.position=Vector2(left,top);_clock.size=Vector2(clock_w,h)
 	_speed_picker.fit_to_longest_item=false
-	_speed_picker.custom_minimum_size.x=_touch
-	_pause_button.custom_minimum_size.x=_touch
+	_speed_picker.custom_minimum_size.x=_touch;_pause_button.custom_minimum_size.x=_touch
 	_paint_city_button(_pause_button,h);_paint_city_button(_speed_picker,h)
 	_brand.visible=false;_context.visible=false;_compact_clock.visible=false;_event.visible=false
 	_city_stats.add_theme_font_size_override("font_size",_small_font)
 	var chip_height:=h*.75
 	var widths:=_chip_widths(chip_height)
-	var label_min:=widths[0]+widths[1]+widths[2]+2.0*GAP+10.0
-	var inline_left:=left+clock_w+GAP
+	var stat_min:=widths[0]+widths[1]+widths[2]+2.0*GAP+10.0
+	_city_date_text.add_theme_font_size_override("font_size",_small_font)
+	var date_font:Font=_city_date_text.get_theme_font("font")
+	var date_w:=ceilf(date_font.get_string_size(_city_date_text.text,HORIZONTAL_ALIGNMENT_LEFT,-1,_small_font).x+14.0)
+	var inline_left:=left+clock_w+GAP+date_w+GAP
 	var inline_width:=cursor-inline_left
-	var stat_x:=inline_left if inline_width>=label_min else left
-	var stat_y:=top if inline_width>=label_min else top+h+3.0
-	var stat_h:=h if stat_y==top else maxf(24.0,float(_small_font)*1.65+7.0)
-	if stat_y!=top:
+	var stat_x:=inline_left
+	var stat_y:=top
+	var stat_h:=h
+	var date_x:=left+clock_w+GAP
+	var date_y:=top+(h-chip_height)*.5
+	var stat_w:=minf(stat_min,inline_width)
+	if inline_width>=stat_min:
+		stat_x=clampf(left+(width-stat_min)*.5,inline_left,cursor-stat_min)
+	else:
+		stat_y=top+h+3.0
+		stat_h=maxf(24.0,float(_small_font)*1.65+7.0)
 		chip_height=stat_h-2.0;widths=_chip_widths(chip_height)
-		label_min=widths[0]+widths[1]+widths[2]+2.0*GAP+10.0
-	var stat_w:=minf(label_min,inline_width if stat_y==top else width)
+		stat_min=widths[0]+widths[1]+widths[2]+2.0*GAP+10.0
+		date_x=left;date_y=stat_y+1.0
+		var lower_left:=date_x+date_w+GAP
+		stat_w=minf(stat_min,maxf(1.0,right-lower_left))
+		stat_x=clampf(left+(width-stat_w)*.5,lower_left,maxf(lower_left,right-stat_w))
+	_city_date.position=Vector2(date_x,date_y);_city_date.size=Vector2(date_w,chip_height)
+	if _city_date.get_meta("skin_height",-1.0)!=chip_height:
+		_city_date.set_meta("skin_height",chip_height)
+		var date_skin:=ThemeFactory.box(Color("#dbe9dc"),CITY_LINE,roundi(chip_height*.23),0,0)
+		date_skin.shadow_size=1;date_skin.shadow_color=Color("#2c423855")
+		_city_date.add_theme_stylebox_override("panel",date_skin)
+	_city_date_text.position=Vector2(4,0);_city_date_text.size=Vector2(maxf(1.0,date_w-8.0),chip_height)
 	_fit_label(_city_stats,stat_x+5.0,stat_y,stat_w-10.0,stat_h)
 	_layout_stat_chips(chip_height,widths)
 	hud_bottom=stat_y+stat_h
 	_header.position=Vector2(stat_x,stat_y);_header.size=Vector2(stat_w,stat_h)
+	_layout_city_menu(right,top,bottom,width)
 	var dock_h:=h+10.0
 	_action_top=bottom-dock_h if not _choosing_camp else bottom
 	for child in _city_dock_row.get_children():
@@ -2192,7 +2400,7 @@ func _layout_city_header(left:float,right:float,top:float,bottom:float,width:flo
 	var arrows:=required>width and not _choosing_camp
 	_dock_prev.visible=arrows;_dock_next.visible=arrows
 	var dock_width:=minf(width,required+2.0) if not arrows else width
-	var dock_x:=left+(width-dock_width)*0.5
+	var dock_x:=right-dock_width
 	var arrow_space:=h+GAP if arrows else 0.0
 	_dock.position=Vector2(dock_x-3,_action_top-3);_dock.size=Vector2(dock_width+6,dock_h+6)
 	_city_dock_scroll.position=Vector2(dock_x+arrow_space,_action_top);_city_dock_scroll.size=Vector2(maxf(1.0,dock_width-arrow_space*2.0),dock_h)
@@ -2201,7 +2409,7 @@ func _layout_city_header(left:float,right:float,top:float,bottom:float,width:flo
 	_update_dock_arrows.call_deferred()
 	_city_stock_scroll.position=Vector2(left,hud_bottom+4.0)
 	var journal_h:=h+2.0 if is_instance_valid(_journal_button) and not _choosing_camp else 0.0
-	var rail_width:=maxf(h*1.65,84.0)
+	var rail_width:=maxf(h*1.5,72.0)
 	for button in _stock_group_buttons.values():
 		button.add_theme_font_size_override("font_size",_small_font);button.custom_minimum_size=Vector2(0,h)
 		button.add_theme_constant_override("icon_max_width",roundi(h*.35))
@@ -2213,7 +2421,8 @@ func _layout_city_header(left:float,right:float,top:float,bottom:float,width:flo
 	for group in _stock_badges:_layout_stock_badge(group)
 	if is_instance_valid(_journal_button):
 		_journal_button.position=Vector2(left,_action_top-journal_h-4.0)
-		_journal_button.size=Vector2(clampf(width*.33,170.0,320.0),maxf(h,journal_h))
+		var ui_scale:=maxf(.15,Geometry.screen_from_local(_root).x.length())
+		_journal_button.size=Vector2(clampf(width*.32,180.0/ui_scale,280.0/ui_scale),maxf(h,journal_h))
 		_journal_button.add_theme_font_size_override("font_size",_small_font)
 	for label in _stock_names.values():label.add_theme_font_size_override("font_size",maxi(12,_small_font-2))
 	for value in _stock_cells.values():value.add_theme_font_size_override("font_size",_font)

@@ -19,6 +19,7 @@ uniform bool moving = true;
 // Only validated deciduous foliage surfaces opt in. Existing shared material
 // and MultiMesh instance phase are reused; opaque bark never disappears.
 uniform bool seasonal_canopy = false;
+uniform bool solid_canopy = false;
 uniform float canopy_fraction = 1.0;
 uniform float autumn_amount = 0.0;
 uniform vec3 autumn_pigment = vec3(1.42,0.82,0.24);
@@ -45,7 +46,7 @@ void fragment() {
     vec4 tex = texture(base_texture,UV)*base_color;
     if (vertex_color) { tex *= COLOR; }
     if (cutout && tex.a < cutoff) { discard; }
-    if (seasonal_canopy) {
+    if (seasonal_canopy && (!solid_canopy || COLOR.a < 0.75)) {
         // Stagger complete individual canopies deterministically over several
         // game weeks. No transparent materials or per-plant draw calls.
         if (canopy_fraction <= 0.0 || (canopy_fraction < 1.0 && instance_leaf_phase >= canopy_fraction)) { discard; }

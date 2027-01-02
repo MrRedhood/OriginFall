@@ -1,6 +1,7 @@
 extends VBoxContainer
 ## Compact, bounded supply-chain browser. Navigation only, never a
 ## production command or implicit collection. Every link uses exact IDs.
+const PlayerText=preload("res://game/scripts/player_readable_text.gd")
 const View=preload("res://game/scripts/recipe_dependency_view.gd")
 const ThemeFactory=preload("res://game/ui/workbench_theme.gd")
 const MAX_DEPTH:=8
@@ -70,7 +71,7 @@ func start(kind:String,id:String)->bool:
 
 func navigate(kind:String,id:String)->bool:
 	if not model.exists(kind,id):
-		_message("No exact reference for this ID.");return false
+		_message("This reference is not in the current guide.");return false
 	for i in range(history.size()-1,-1,-1):
 		if history[i].kind==kind and history[i].id==id:
 			history.resize(i+1);_render(true);return true
@@ -113,10 +114,10 @@ func _clear()->void:
 	prev_paths=null;next_paths=null;station_link=null;full_reference=null;discovery_button=null
 
 func _text(parent:Container,text:String,color:Color=ThemeFactory.INK)->Label:
-	var label:=Label.new();label.text=text;label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;label.add_theme_font_size_override("font_size",_font);label.add_theme_color_override("font_color",color);parent.add_child(label);_labels.append(label);return label
+	var label:=Label.new();label.text=PlayerText.clean(text);label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;label.add_theme_font_size_override("font_size",_font);label.add_theme_color_override("font_color",color);parent.add_child(label);_labels.append(label);return label
 
 func _button(parent:Container,text:String,action:Callable,tip:String="")->Button:
-	var b:=Button.new();b.text=text;b.tooltip_text=tip if not tip.is_empty() else text;b.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS;b.clip_text=true
+	var b:=Button.new();b.text=PlayerText.clean(text);b.tooltip_text=PlayerText.clean(tip if not tip.is_empty() else text);b.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS;b.clip_text=true
 	b.custom_minimum_size=Vector2(_touch,_touch);b.size_flags_horizontal=Control.SIZE_EXPAND_FILL;b.add_theme_font_size_override("font_size",_font)
 	parent.add_child(b);b.pressed.connect(action);_buttons.append(b);return b
 
@@ -140,12 +141,12 @@ func _render(reset_scroll:bool)->void:
 	if not reset_scroll and data==_view:return
 	var last_y:=scroll.scroll_vertical
 	_view=data;_clear();_message("")
-	heading.text=str(data.name)
+	heading.text=PlayerText.clean(str(data.name))
 	_resource_tabs.visible=data.kind=="resource"
 	if data.kind=="resource":
 		sources_tab.set_pressed_no_signal(node.section=="sources")
 		paths_tab.set_pressed_no_signal(node.section=="producers");paths_tab.text="Recipes "+str(data.total)
-	_text(body,str(data.id)+" • "+str(data.kind).capitalize(),ThemeFactory.MUTED)
+	_text(body,str(data.kind).capitalize()+" reference",ThemeFactory.MUTED)
 	match str(data.kind):
 		"recipe":_recipe(data)
 		"resource":_resource(data,str(node.section))
@@ -158,29 +159,29 @@ func _recipe(d:Dictionary)->void:
 	for material in d.inputs:
 		var amount:=str(material.available)+"/"+str(material.required) if material.available>=0 else "— / "+str(material.required)
 		var line:="%s  ·  %s"%[material.name,amount]
-		var b:=_button(body,line,navigate.bind("resource",str(material.id)),str(material.id)+" · exact current stock where known")
+		var b:=_button(body,line,navigate.bind("resource",str(material.id)),str(material.name)+" · exact current stock where known")
 		b.name="ChainInput_"+str(material.id);ingredient_links.append(b)
 		if int(material.available)>=0 and int(material.available)<int(material.required):b.add_theme_color_override("font_color",ThemeFactory.WARNING)
 	if int(d.input_total)>d.inputs.size():_text(body,"Further ingredients in full recipe reference.",ThemeFactory.MUTED)
 	var station:=_card(body)
 	_text(station,str(d.station_name))
-	_text(station,str(d.station)+" • "+("%d operational matching workplaces"%d.station_count if d.station_count>=0 else "Workplaces not checked"),ThemeFactory.MUTED)
+	_text(station,"Workplaces • "+("%d operational matching workplaces"%d.station_count if d.station_count>=0 else "Workplaces not checked"),ThemeFactory.MUTED)
 	if not d.construction.is_empty():
 		_text(station,"Construction: "+str(d.construction.era)+(" • "+", ".join(d.construction.techs) if not d.construction.techs.is_empty() else ""),ThemeFactory.MUTED)
 	if d.station_profile:
-		station_link=_button(station,"Station profile",navigate.bind("asset",str(d.station)),str(d.station))
+		station_link=_button(station,"Station profile",navigate.bind("asset",str(d.station)),str(d.station_name))
 		station_link.name="ChainStationProfile"
 	if not str(d.station_status).is_empty():_text(station,d.station_status,ThemeFactory.WARNING)
 	for n in d.notes:_text(body,str(n),ThemeFactory.WARNING)
 	_text(body,"Produces",ThemeFactory.ACCENT)
 	for output in d.outputs:
-		var b:=_button(body,"%s × %d"%[output.name,output.units],navigate.bind("resource",str(output.id)),str(output.id))
+		var b:=_button(body,"%s × %d"%[output.name,output.units],navigate.bind("resource",str(output.id)),str(output.name))
 		b.name="ChainOutput_"+str(output.id)
 	if int(d.output_total)>d.outputs.size():_text(body,"Further outputs in full recipe reference.",ThemeFactory.MUTED)
 	if not d.quotes.is_empty():
 		_text(body,"Checked manual request (1 worker)",ThemeFactory.ACCENT)
 		for q in d.quotes:
-			_text(body,str(q.id)+" • "+("Ready to request" if q.ready else "; ".join(q.reasons)),ThemeFactory.MUTED if q.ready else ThemeFactory.WARNING)
+			_text(body,str(q.name)+" • "+("Ready to request" if q.ready else "; ".join(q.reasons)),ThemeFactory.MUTED if q.ready else ThemeFactory.WARNING)
 		if d.station_count>d.quotes.size():_text(body,"%d of %d station instances checked; full recipe guide lists others."%[d.quotes.size(),d.station_count],ThemeFactory.MUTED)
 	full_reference=_button(body,"Open recipe & workplace",_open.bind("recipe",str(d.id)))
 	full_reference.name="ChainOpenRecipe"
@@ -197,14 +198,14 @@ func _resource(d:Dictionary,section:String)->void:
 		if not d.sources.rows.is_empty():
 			_text(body,"Exact supported source profiles",ThemeFactory.ACCENT)
 			for link in d.sources.rows:
-				var b:=_button(body,str(link.name)+" • "+str(link.lane),navigate.bind("asset",str(link.id)),str(link.id)+" — reference only; actual access, maturity, reach and finite stock still apply")
+				var b:=_button(body,str(link.name)+" • "+str(link.lane),navigate.bind("asset",str(link.id)),str(link.name)+" — reference only; actual access, maturity, reach and finite stock still apply")
 				b.name="ChainSource_"+str(link.id);b.disabled=not bool(link.available);source_links.append(b)
 			if int(d.sources.total)>d.sources.rows.size():_text(body,"Additional exact source links not shown in this bounded view.",ThemeFactory.MUTED)
 			_text(body,"Source profile is not a nearby stock receipt.",ThemeFactory.MUTED)
 		else:_text(body,"No exact natural-source profile linked here. Actual reachable sources may still be found through nearby discovery.",ThemeFactory.MUTED)
 		if not d.sources.art.is_empty():
 			var art:Dictionary=d.sources.art
-			var b:=_button(body,"Material appearance: "+str(art.name),navigate.bind("asset",str(art.id)),"Catalog appearance, not a harvestable source: "+str(art.id))
+			var b:=_button(body,"Material appearance: "+str(art.name),navigate.bind("asset",str(art.id)),"Catalog appearance, not a harvestable source: "+str(art.name))
 			b.name="ChainMaterialProfile"
 		discovery_button=_button(body,"Check nearby sources",_find.bind(str(d.id)),"Existing finite source-discovery workflow; no transfer is performed here.")
 		discovery_button.name="ChainCheckNearby"
@@ -218,7 +219,7 @@ func _resource(d:Dictionary,section:String)->void:
 			if route.station_count>=0:_text(card,"%d matching workplaces"%route.station_count,ThemeFactory.MUTED)
 			for note in route.notes:_text(card,str(note),ThemeFactory.WARNING)
 			if not str(route.station_status).is_empty():_text(card,route.station_status,ThemeFactory.WARNING)
-			var b:=_button(card,"View recipe path",navigate.bind("recipe",str(route.id)),str(route.id)+" • "+str(route.station))
+			var b:=_button(card,"View recipe path",navigate.bind("recipe",str(route.id)),str(route.name)+" • "+str(route.station_name))
 			b.name="ChainProducer_"+str(route.id);producer_links.append(b)
 		if d.pages>1:
 			var paging:=HBoxContainer.new();paging.add_theme_constant_override("separation",4);body.add_child(paging)

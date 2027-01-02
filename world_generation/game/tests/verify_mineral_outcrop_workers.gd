@@ -87,7 +87,7 @@ func test_site(resource:String)->int:
  panel.area_control=func(action:String,task:String):
   return s.queue_area(task,center[0],center[1],1,1,day) if action=="send" else {"ok":true,"reason":"Choose exact terrain"}
  var selection:int=MineralUI.AREA_ACTIONS.find(resource)
- check(selection>=8 and panel.area_task.item_count==MineralUI.AREA_ACTIONS.size(),"Actual named resource UI "+resource)
+ check(selection>=8 and panel.area_task.item_count==MineralUI.AREA_ACTIONS.size() and panel.area_task.is_item_disabled(MineralUI.AREA_ACTIONS.find("soapstone")),"Actual named resource UI "+resource)
  panel.area_task.select(selection);panel.area_selection(1,1);panel.area_send.pressed.emit()
  check(s.pending_area_count()==1 and s.production.available(resource)==0,"No instant stock from named UI order "+resource)
  panel.free()

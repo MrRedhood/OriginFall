@@ -108,14 +108,15 @@ func run()->void:
 	var row:Dictionary=scene.virtual_regions.region_snapshot(region)
 	check(row.get("population",-1)==30 and row.get("stocks",{}).is_empty(),"actual regional camp population with no mirrored inventory")
 	scene.hud_layout._open_details()
-	check(scene.hud_layout._detail_text.text.contains("of 2500") and scene.hud_layout._detail_text.text.contains("30 registered residents") and scene.hud_layout._detail_text.text.contains("render window 12 km"),"Live region status with actual camp count and equation clock")
+	var diagnostic:String=str(scene.hud_layout._region_status_provider.call())
+	check(diagnostic.contains("of 2500") and diagnostic.contains("30 registered residents") and diagnostic.contains("render window 12 km") and scene.hud_layout._detail_text.text.contains("30") and not scene.hud_layout._detail_text.text.contains("render window"),"Exact region authority retained; normal city details hides technical counters")
 	scene.hud_layout.close_details_if_open()
 	scene._toggle_cultivation()
 	await process_frame
 	var area_ui=scene.cultivation_panel
 	var area_labels:Array[String]=[]
 	for index in area_ui.area_task.item_count:area_labels.append(area_ui.area_task.get_item_text(index))
-	check(area_ui.area_box.visible and area_labels==["Collect wood","Collect stones","Search for seeds","Search for crops","Gather herbs","Search for domestic animals","Collect spring water","Collect salt crust","Collect gypsum","Collect native copper","Collect cassiterite","Collect kaolin clay","Collect chalcopyrite ore","Collect bornite ore","Collect chalcocite ore","Collect malachite ore","Collect azurite ore","Collect cassiterite ore","Collect gypsum ore","Collect kaolinite ore","Collect magnetite ore","Collect hematite ore","Collect goethite ore","Collect coastal beach pebbles","Collect coastal driftwood"] and CultivationPanel.AREA_ACTIONS==["wood","stone","seeds","crops","herbs","animals","spring_water","halite","gypsum_rock","native_copper","cassiterite","kaolin_clay","chalcopyrite_ore","bornite_ore","chalcocite_ore","malachite_ore","azurite_ore","cassiterite_ore","gypsum_ore","kaolinite_ore","magnetite_ore","hematite_ore","goethite_ore","coastal_beach_pebble","coastal_driftwood"] and not area_ui.seed_search_button.visible,"Exact twenty-five named citizen orders preserve original collection and add finite mineral sources")
+	check(area_ui.area_box.visible and area_labels==["Collect wood","Collect stones","Search for seeds","Search for crops","Gather herbs","Search for domestic animals","Collect spring water","Collect salt crust","Collect gypsum","Collect native copper","Collect cassiterite","Collect kaolin clay","Collect chalcopyrite ore","Collect bornite ore","Collect chalcocite ore","Collect malachite ore","Collect azurite ore","Collect cassiterite ore","Collect gypsum ore","Collect kaolinite ore","Collect magnetite ore","Collect hematite ore","Collect goethite ore","Collect coastal beach pebbles","Collect coastal driftwood","Collect soapstone","Collect serpentinite","Collect schist","Collect quartzite","Collect laterite","Collect gneiss","Collect gabbro","Collect dolomite rock","Collect diorite","Collect conglomerate"] and CultivationPanel.AREA_ACTIONS==["wood","stone","seeds","crops","herbs","animals","spring_water","halite","gypsum_rock","native_copper","cassiterite","kaolin_clay","chalcopyrite_ore","bornite_ore","chalcocite_ore","malachite_ore","azurite_ore","cassiterite_ore","gypsum_ore","kaolinite_ore","magnetite_ore","hematite_ore","goethite_ore","coastal_beach_pebble","coastal_driftwood","soapstone","serpentinite","schist","quartzite","laterite","gneiss","gabbro","dolomite_rock","diorite","conglomerate"] and not area_ui.seed_search_button.visible,"Exact thirty-five named citizen orders preserve old and new finite mineral sources")
 	area_ui.area_pick.button_pressed=true
 	var area_center:Vector2=scene.camera.get_viewport().get_visible_rect().size*0.5
 	var area_press:=InputEventScreenTouch.new();area_press.position=area_center;area_press.index=0;area_press.pressed=true
@@ -167,7 +168,7 @@ func run()->void:
 	hud.close_details_if_open()
 	hud._research_button.pressed.emit()
 	check(hud._research_dialog.visible and hud._research_title.text.contains("0 points"),"Central research menu shows actual zero balance")
-	check(hud._research_info.text.contains("Research progress • 0/") and hud._research_info.text.contains("distinct technology grants") and hud._research_info.text.contains("gated buildings") and hud._research_info.text.contains("linked recipes"),"New settlement shows catalog coverage and zero purchased families")
+	check(hud._research_info.text.contains("Research progress • 0/") and not hud._research_info.text.contains("distinct technology grants") and not hud._research_info.text.contains("receipt slots"),"New settlement shows zero purchased families without internal diagnostics")
 	check(hud._research_title.text.contains("+0%") and hud._research_info.text.contains("35y"),"Research menu exposes actual tier clocks and institute bonus")
 	check(hud._research_status_filter.item_count==5 and hud._research_status_filter.get_item_metadata(1)=="ready","Research has actual ready/locked/done/reference status filters")
 	hud._research_status_filter.select(1);hud._research_status_filter.item_selected.emit(1)
@@ -318,7 +319,7 @@ func run()->void:
 			var event:=InputEventMouseButton.new();event.position=tap;event.global_position=tap;event.button_index=MOUSE_BUTTON_LEFT;event.pressed=pressed;root.push_input(event,false)
 			await process_frame
 		for frame in 8:await process_frame
-		check(hud._research_dialog.visible and hud._research_selection=="medicine_novice" and hud._research_search.text=="id:medicine_novice" and hud._research_unlock.disabled and not browser.visible and not scene.construction_panel.visible,"Physical locked-card click opens exact family without placement or spend "+str(physical_size))
+		check(hud._research_dialog.visible and hud._research_selection=="medicine_novice" and hud._research_search.text.is_empty() and hud._research_query_text()=="id:medicine_novice" and hud._research_unlock.disabled and not browser.visible and not scene.construction_panel.visible,"Physical locked-card click opens exact family without placement or spend "+str(physical_size))
 		hud.close_details_if_open()
 		scene._open_build_category("Services");browser.open_category("All")
 		browser.all_plans.button_pressed=true;browser.all_plans.pressed.emit()

@@ -50,3 +50,12 @@ by its own named worker, material/receipt, save and actual scene tests.
 - Phase verification, no silent test bypass, direct standalone universal APK
   with four Android ABIs and API24 minimum; exact static/package evidence.
   Physical phone FPS/thermal performance still requires physical replay.
+
+## 2027-01-02 evening — construction and UI reference
+Aman supplied 19 additional screenshots of actual town, HUD, technology nodes, placement, production inspector, farms, open-yard stock piles and title screen. He explicitly asked to preserve OriginFall's original identity; do not copy proprietary game art, text, music or exact layout. General workflow references:
+- Official developer/publisher [Settlement Survival Steam page](https://store.steampowered.com/app/1509510/Settlement_Survival/): site selection, constrained supplies, categories of development including construction/logistics.
+- [StrategyWiki professions](https://strategywiki.org/wiki/Settlement_Survival/Professions): builders obtain building inputs before construction work; unoccupied professions contribute labor. Community reference, not a source for proprietary code.
+- [Settlement Survival mobile review](https://www.pockettactics.com/settlement-survival/mobile): grouped resources, event log and bottom build/gather controls; touch placement caveats.
+- [Community construction priority discussion](https://steamcommunity.com/app/1509510/discussions/0/3757723993432975034/): concurrent sites, limited builder slots and material carrying. Community observations, not verified exact developer implementation.
+
+OriginFall acceptance: direct physical ghost move/rotate/cancel/build with appropriate terrain footprint, actual worker site clearance, finite partial material deliveries to the selected building, hammering only after required materials, actual completed structure and no resource/worker creation, explicit pause and priority distinct from a waiting queue, save/restore. Existing real site/career owners remain authoritative; no visual-only or scripted free buildings. Build inspector exposes real quantities, workers, recipe inputs and output throughput where available, never invented information. Technology graph uses real prerequisite relationships and exact existing effect/point authority. Open yard geometry represents real owner lots only. Closed warehouses show no outside stock stacks. New menu uses an original moving-camera scene and the selected original soundtrack, not a copied screenshot or game music.

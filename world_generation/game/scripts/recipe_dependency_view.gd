@@ -172,7 +172,7 @@ func _recipe_node(id:String,context:Dictionary,known:bool,stations:Dictionary)->
 			var reasons:Array=q.get("reasons",[]).duplicate()
 			var capacity:bool=not production.has_method("has_new_job_capacity") or production.has_new_job_capacity()
 			if not capacity:reasons.append("Production job capacity reached")
-			quotes.append({"id":instance.id,"ready":bool(q.get("ready",false)) and capacity,"reasons":reasons})
+			quotes.append({"id":instance.id,"name":instance.name,"ready":bool(q.get("ready",false)) and capacity,"reasons":reasons})
 	var outputs:Array[Dictionary]=[]
 	var keys:Array=recipe.outputs.keys();keys.sort()
 	for material in keys.slice(0,MAX_INPUTS):

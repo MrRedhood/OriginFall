@@ -107,7 +107,11 @@ func _run() -> void:
 	menu.start_requested.connect(func(seed: int, restore: bool): received.append([seed,restore]))
 	menu.exit_requested.connect(func(): exit_count += 1)
 	var buttons := menu.find_children("*","Button",true,false)
-	check(buttons.size() == 3 and buttons[0].text == "Play" and buttons[1].text == "Settings" and buttons[2].text == "Exit","home has exactly Play, Settings, Exit")
+	check(buttons.size()==4 and menu.find_child("ContinueButton",true,false).text=="Continue" and menu.find_child("PlayButton",true,false).text=="New Game" and menu.find_child("SettingsButton",true,false).text=="Settings" and menu.find_child("LanguageButton",true,false)==null,"home has three primary actions and separate exit, no language control")
+	var latest:int=int(storage.list_worlds().worlds[0].seed)
+	menu.find_child("ContinueButton",true,false).pressed.emit()
+	check(received==[[latest,true]],"Continue resumes exact most recent real nonempty save")
+	received.clear()
 	menu.find_child("PlayButton", true, false).pressed.emit()
 	check(menu.page == menu.Page.PLAY, "Play navigates")
 	var line := menu.find_child("WorldSeed",true,false) as LineEdit
@@ -200,7 +204,7 @@ func _run() -> void:
 	check(storage.read_settings() == storage.default_settings(), "corrupt preferences restore defaults")
 	restart.queue_free()
 	if issues.is_empty():
-		print("PASS menu: exact 3 actions, saved-world current/previous dedup and signed seed, no huge body reads, recovery overwrite guard and exact restore signals, live audio/graphics settings and migration, Android Back and confirmed Exit")
+		print("PASS menu: three primary actions plus exit, saved-world current/previous dedup and signed seed, no huge body reads, recovery overwrite guard and exact restore signals, live audio/graphics settings and migration, Android Back and confirmed Exit")
 		quit(0)
 	else:
 		for error in issues:push_error(error)

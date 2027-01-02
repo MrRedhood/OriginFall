@@ -32,7 +32,7 @@ func run()->void:
    unique[rid]=true
  for rid in unique:
   check(supply.describe(rid,s.construction,s.production,scope).source_chain_witness,"Existing genuine acquisition chain "+rid)
- for other in ["PBL-000079","PBL-000061","BLD-000641","BLD-000782","BLD-001827","BLD-006586"]:
+ for other in ["PBL-000079","PBL-000061","BLD-000641","BLD-000782","BLD-001826","BLD-006586"]:
   check(not Shops.aux_has(other) and Classifier.building(s.construction.definition(other),s.catalog,s.construction).status==Classifier.REFERENCE,"No unsupported retail, refrigeration, freight, salt or energy claim "+other)
  check(not Shops.aux_has("BLD-001441") and Trade.supports("BLD-001441") and Classifier.building(s.construction.definition("BLD-001441"),s.catalog,s.construction).effects==["finite_player_material_trade"],"New dry-shore merchant has exact paid trade role, not custody or cargo")
  var camp:Array=w.from_global_meters(750000,750000)

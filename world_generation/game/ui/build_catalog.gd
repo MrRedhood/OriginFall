@@ -76,6 +76,10 @@ var close_button:Button
 var _browse_cache_timer:Timer
 var workshop:Control
 var frame:PanelContainer
+var detail_shell:PanelContainer
+var filter_row:HBoxContainer
+var _dock_bounds:Callable
+var _dock_key:=Vector4.ZERO
 var search:LineEdit
 var grid:Control
 var matches:Array=[]
@@ -155,7 +159,7 @@ class Tile extends Button:
 			draw_string(font,Vector2(5,6+font.get_ascent(badge_font)),stock_badge,HORIZONTAL_ALIGNMENT_CENTER,badge_w-4,badge_font,Color.WHITE)
 		var tint:=Color("#f4c477") if button_pressed else Color("#cce2d1")
 		draw_rect(Rect2(2,h+6,size.x-4,size.y-h-8),tint)
-		var caption:=str(data.name).trim_suffix(" exterior")
+		var caption:=PlayerText.clean(str(data.name)).trim_suffix(" exterior")
 		var first:=""
 		var second:=""
 		for word in caption.split(" "):
@@ -231,7 +235,7 @@ func configure(parent:Control,owner:Control)->void:
 		button.tooltip_text="Open "+button.text
 	close_button=_button(bar,"×",_dismiss)
 	close_button.tooltip_text="Close construction"
-	var filters:=HBoxContainer.new();col.add_child(filters)
+	var filters:=HBoxContainer.new();col.add_child(filters);filter_row=filters
 	for key in GROUPS:
 		var tab:=_button(filters,key,_filter.bind(key))
 		tab.icon=Art.icon(key);tab.tooltip_text=key;tab.toggle_mode=true
@@ -251,13 +255,14 @@ func configure(parent:Control,owner:Control)->void:
 	_browse_cache_timer.timeout.connect(func():
 		if not visible:Art.trim_cold_browse_cache())
 	visibility_changed.connect(func():
+		if _dock_bounds.is_valid():workshop.set_catalog_cover(visible)
 		if not visible:
 			_stop_drag()
 			_clear_tiles()
 			hero.texture=null
 			_browse_cache_timer.start()
 		else:_browse_cache_timer.stop())
-	var detail_shell:=PanelContainer.new();detail_shell.name="CatalogDetailInspector";body.add_child(detail_shell)
+	detail_shell=PanelContainer.new();detail_shell.name="CatalogDetailInspector";body.add_child(detail_shell)
 	detail_shell.add_theme_stylebox_override("panel",Palette.box(Color("#faf8ea"),Color("#94b4a7"),8,2,1))
 	side=VBoxContainer.new();detail_shell.add_child(side)
 	hero=TextureRect.new();hero.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;hero.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED;side.add_child(hero)
@@ -307,7 +312,20 @@ func _review_required_research()->void:
 		hide();workshop.hide()
 
 # Leave the original HUD Build toggle usable while the catalog is open.
+# Keep the live city accessible while the build strip sits above its category dock.
+# Standalone/legacy workshop fixtures retain their original full-screen browser.
+func enable_city_dock(bounds:Callable)->void:
+	_dock_bounds=bounds
+	if detail_shell.get_parent()!=self:detail_shell.reparent(self,false)
+	filter_row.hide()
+	color=Color.TRANSPARENT
+	frame.name="SettlementBuildStrip"
+	_layout.call_deferred()
+
 func _has_point(at:Vector2)->bool:
+	if _dock_bounds.is_valid():
+		var global_point:=get_global_transform()*at
+		return frame.get_global_rect().has_point(global_point) or detail_shell.get_global_rect().has_point(global_point)
 	if is_instance_valid(build_toggle) and build_toggle.is_visible_in_tree():
 		if build_toggle.get_global_rect().has_point(get_global_transform()*at):return false
 		var dock:Node=build_toggle.get_parent().get_parent()
@@ -323,6 +341,9 @@ func _layout()->void:
 		if room>=290:avail.y=minf(avail.y,room)
 	var scale:=maxf(.4,Geometry.screen_from_local(self).y.length())
 	touch=clampf(48.0/scale,48,128);font_size=clampi(roundi(14/scale),16,35)
+	if _dock_bounds.is_valid():
+		_layout_dock(edge,scale)
+		return
 	var bounds:=Vector2(minf(1240,avail.x),minf(800,avail.y))
 	frame.position=Vector2(edge.x,edge.y)+(avail-bounds)*.5;frame.size=bounds
 	title.visible=bounds.x>800 and not all_plans.visible;title.add_theme_font_size_override("font_size",font_size+5)
@@ -343,6 +364,36 @@ func _layout()->void:
 	var space:=maxf(104,bounds.y-2*touch-76)
 	rows=clampi(int(space/(maxf(128,font_size*7.5)+7)),1,3)
 	tile_height=minf(218,floorf((space+7)/rows)-7)
+	_arrange()
+
+func _layout_dock(edge:Vector4,scale:float)->void:
+	var safe:=Vector4(_dock_bounds.call())
+	_dock_key=safe
+	var left:=maxf(edge.x,safe.x+8)
+	var right:=minf(size.x-edge.z,safe.z)
+	var top:=maxf(edge.y,safe.y+6)
+	var bottom:=minf(size.y-edge.w,safe.w-8)
+	var width:=maxf(touch*3,right-left)
+	var height:=maxf(touch*2.6,bottom-top)
+	var inspector_w:=clampf(width*.30,touch*2.8,touch*4.4)
+	var strip_h:=minf(maxf(touch*2.65,height*.42),height)
+	# Short phones use an adjacent inspector rather than covering the center.
+	frame.position=Vector2(left,bottom-strip_h)
+	frame.size=Vector2(maxf(touch*3,width-inspector_w-6),strip_h)
+	detail_shell.position=Vector2(right-inspector_w,top)
+	detail_shell.size=Vector2(inspector_w,height)
+	title.hide();hero.hide();hero.custom_minimum_size.y=0
+	side.custom_minimum_size=Vector2.ZERO
+	for b in nav:
+		b.custom_minimum_size=Vector2(touch,touch)
+		b.add_theme_font_size_override("font_size",font_size)
+		b.add_theme_constant_override("icon_max_width",roundi(touch*.52))
+		if b.text in ["Projects","Craft","Stock"]:b.visible=frame.size.x>=touch*10.0
+	search.custom_minimum_size.x=0
+	search.add_theme_font_size_override("font_size",font_size)
+	info.add_theme_font_size_override("normal_font_size",font_size)
+	rows=1
+	tile_height=maxf(touch*1.35,strip_h-touch-32)
 	_arrange()
 
 # Keep a single horizontal strip in column-major order. The visible window
@@ -384,7 +435,7 @@ func _show_window()->void:
 		tile.restricted=locked.has(d.id)
 		tile.picture=_picture(d)
 		tile.caption_size=font_size-2
-		tile.tooltip_text=d.name
+		tile.tooltip_text=PlayerText.clean(str(d.name))
 		if d.get("playability")==Playability.REFERENCE:tile.tooltip_text+=" · Reference only"
 		tile.base_tip=tile.tooltip_text
 		_update_tile_stock(tile,context)
@@ -440,7 +491,9 @@ func _refresh_visible_stock(context:Dictionary)->void:
 	for tile in _active_tiles.values():_update_tile_stock(tile,context)
 
 func _picture(d:Dictionary)->Texture2D:
-	if d.get("reference_card",false):return Art.icon("All")
+	if d.get("reference_card",false):
+		var actual:=Art.v1_picture(str(d.id)) if _v1_mode else Art.picture(str(d.id))
+		return actual if actual!=null else Art.icon(Art.category(d))
 	var picture:=Art.v1_picture(d.id) if _v1_mode else (Art.exterior(d.cell) if d.has("cell") else Art.picture(d.id))
 	return picture if picture!=null else Art.icon(Art.category(d))
 
@@ -612,6 +665,7 @@ func _process(_delta:float)->void:
 		scroll.scroll_horizontal=maxi(0,old+step)
 		_coast=0 if step!=0 and scroll.scroll_horizontal==old else _coast*exp(-5.5*dt)
 	if not _valid_owner():hide();return
+	if _dock_bounds.is_valid() and Vector4(_dock_bounds.call())!=_dock_key:_layout()
 	if Time.get_ticks_msec()-last_poll>600:
 		last_poll=Time.get_ticks_msec()
 		_refresh_access()
@@ -632,8 +686,18 @@ func _load_remaining_exteriors()->void:
 	for row in exterior_profiles.reference_rows():
 		var id:String=row[0]
 		if existing.has(id) or id.get_slice("-",0) not in ["BLD","PBL","INF","LGT","WTR","HUT"]:continue
-		_unplanned.append({"id":id,"name":row[1],"gallery_group":row[2],"era":row[3],"cell":-1,"reference_card":true,"keywords":(" ".join(row)).to_lower()})
+		_unplanned.append({"id":id,"name":row[1],"gallery_group":_reference_group(str(row[1]),str(row[2])),"era":row[3],"cell":-1,"reference_card":true,"keywords":(" ".join(row)).to_lower()})
 	_unplanned_owner=owner_id
+
+static func _reference_group(name:String,kind:String)->String:
+	var label:=name.to_lower()
+	var words:=label.split(" ",false)
+	if kind=="Water infrastructure exterior":return "Water"
+	if kind=="Lighting asset":return "Services"
+	for spec in [["Research",["school","university","academy","college","research","library","institute"]],["Homes",["house","home","apartment","residence","villa","bungalow","shelter","hut","tent"]],["Stores",["warehouse","storage","stockpile","depot","silo","cellar","granary"]],["Water",["water","aqueduct","reservoir","well","pumping"]],["Food",["farm","orchard","pasture","ranch","livestock","barn","food","fish","bakery","butcher","winery","dairy","mill"]],["Roads",["road","bridge","tunnel","railway","station","airport","harbor","harbour","dock","port"]],["Services",["clinic","hospital","police","firehouse","court","municipal","sanitation","chapel","cemetery","temple","market","park","plaza","theatre","theater"]]]:
+		for word in spec[1]:
+			if words.has(word) or label.begins_with(word+" ") or label.ends_with(" "+word):return spec[0]
+	return "Craft" if kind in ["Building exterior","Late-era civilian building exterior"] else "Services"
 
 func _chosen_identity(d:Dictionary,preserve:bool)->bool:
 	if d.id!=selection.get("id",""):return false
@@ -673,9 +737,10 @@ func _populate(preserve:bool=false)->void:
 		if not query.is_empty() and not words.to_lower().contains(query):continue
 		if _chosen_identity(d,preserve):chosen=matches.size()
 		matches.append(d)
-	if all_plans.visible and all_plans.button_pressed and group=="All":
+	if all_plans.visible and all_plans.button_pressed:
 		_load_remaining_exteriors()
 		for record in _unplanned:
+			if group!="All" and group!=Art.category(record):continue
 			if not query.is_empty() and not record.keywords.contains(query):continue
 			if _chosen_identity(record,preserve):chosen=matches.size()
 			matches.append(record)

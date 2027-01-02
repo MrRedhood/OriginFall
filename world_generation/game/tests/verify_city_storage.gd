@@ -86,6 +86,7 @@ func run()->void:
 	for i in range(5):
 		var view:Dictionary=owner.local_cache_view(ids[i],points[i],0,110)
 		ck(view.lots.size()==1 and view.used==Storage.lot_limit_for(Buildings.IDS[i]),"local lot visible and exact")
+		ck(owner.open_storage_groups(ids[i]).is_empty(),"Closed store custody does not project exterior pallets")
 	# Fill remaining basket and jar exactly, then reject overfill.
 	for units in [10,5]:
 		ck(deposit(owner,ids[0],"acorn",units,points[0],seq).ok,"fill small cache");seq+=1

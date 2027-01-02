@@ -1,7 +1,8 @@
 extends "res://game/tests/verify_city_communal_leisure_session.gd"
 ## Finite actual sedimentary stock, ordinary paid construction and named workers.
 ## Existing authored Stone Gathering Camp gains only a source capability; the
-## dedicated reference-only BLD-001709 is deliberately not silently migrated.
+## dedicated BLD-001709 retains its unchanged paid historic exterior; the
+## separate finite alias is not a procedural replacement.
 const Assets=preload("res://game/scripts/city_surface_worksite_catalog.gd")
 const Loose=preload("res://game/scripts/loose_sources.gd")
 const Margin=preload("res://game/scripts/limestone_margin_stock.gd")
@@ -24,12 +25,12 @@ func run()->void:
 	ck(e.initialize(w,Plants.new(w.world_seed)),"Actual ecology owner")
 	var s:=Session.new()
 	ck(s.configure(w) and s.ensure_gathering(e),"Actual normal V2 session")
-	ck(not Assets.has("BLD-001709") and s.construction.definition("BLD-001709").role=="exterior" and s.construction.definition("BLD-001709").has("exterior_style"),"Historical dedicated visual remains reference-only, no incompatible definition replacement")
+	ck(not Assets.has("BLD-001709") and s.construction.definition("BLD-001709").role=="exterior" and s.construction.definition("BLD-001709").has("exterior_style"),"Historical dedicated exterior stays unchanged, no incompatible definition replacement")
 	ck(JSON.stringify(s.construction.definition(WORKSITE)).sha256_text()==DEFINITION_SHA,"Exactly unchanged historical construction definition, stages and geometry")
 	ck(s.construction.catalog_fingerprint()==BASELINE or s.construction._predecessor_definition_ids(BASELINE).has(WORKSITE),"Exact pre-change construction catalog fingerprint remains restorable")
 	ck(Assets.resources(WORKSITE)==["basalt","cobble","limestone"] and not Assets.supports("BLD-000164","limestone"),"Only actual authored generic surface stone camp supports the new material")
 	var routes:=Supply.new(s.catalog).source_routes("limestone",9,true)
-	ck(routes.size()==1 and str(routes[0].detail).contains(WORKSITE) and str(routes[0].detail).contains("share its daily limit"),"Resource guide exposes real shared stock route rather than new deposit")
+	ck(routes.size()==1 and WORKSITE in routes[0].building_ids and "BLD-001709" in routes[0].building_ids and str(routes[0].detail).contains("share its daily limit"),"Resource guide exposes real shared stock route rather than new deposit")
 	ck(Camp.site(w,CAMP_POINT[0],CAMP_POINT[1]).is_empty() and s.found_camp(CAMP_POINT[0],CAMP_POINT[1]) and s.survival.living_count()==30 and s.surface_worksites!=null,"Actual legal camp and named residents")
 	if failures>0:quit(1);return
 	s.set_site_async_generation(false)

@@ -35,6 +35,7 @@ var _label:Label
 var _toggle:Button
 var _elapsed:float=0.0
 var _interaction_enabled:=true
+var _secondary_only:=false
 var _latest:Dictionary={}
 
 func bind(provider:Callable,window_setter:Callable=Callable(),context_provider:Callable=Callable())->void:
@@ -58,6 +59,7 @@ func _ready()->void:
 	_toggle.toggle_mode=true
 	_toggle.toggled.connect(set_open)
 	controls.add_child(_toggle)
+	_toggle.visible=not _secondary_only
 	_panel=PanelContainer.new()
 	_panel.visible=false
 	_panel.mouse_filter=Control.MOUSE_FILTER_STOP
@@ -117,11 +119,20 @@ func set_interaction_enabled(enabled:bool)->void:
 	if not enabled:set_open(false)
 	visible=enabled
 
+# In city mode diagnostics live behind a real secondary Status action.
+func set_secondary_only(enabled:bool)->void:
+	_secondary_only=enabled
+	if is_instance_valid(_toggle):
+		_toggle.visible=not enabled or (is_instance_valid(_panel) and _panel.visible)
+		_toggle.text="Close stats" if enabled else "Stats"
+
 func set_open(opened:bool)->void:
 	if opened and not _interaction_enabled:return
 	if _panel==null:return
 	_panel.visible=opened
 	_toggle.set_pressed_no_signal(opened)
+	_toggle.visible=not _secondary_only or opened
+	_toggle.text="Close stats" if _secondary_only else "Stats"
 	set_process(opened)
 	if opened:
 		_elapsed=0.0;_refresh()

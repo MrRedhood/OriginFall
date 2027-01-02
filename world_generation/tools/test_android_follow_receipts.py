@@ -36,7 +36,7 @@ class CampPresenceReceipts(unittest.TestCase):
         ids=[f"camp-{n:02d}" for n in range(1,31)]
         return {"men":10,"women":20,"actors":individuals,"visible_residents":30,"branches":54,
                 "resident_ids_sha256":hashlib.sha256(json.dumps(ids,separators=(",",":")).encode()).hexdigest(),
-                "fire":True,"firelight":True,"build":True,
+                "fire":True,"firelight":False,"flag_meshes":1,"flag_triangles":36,"build":True,
                 "citizen_lod":{"individual_actors":individuals,"crowd_instances":30-individuals,"visible_total":30,
                                "fallback_instances":0,"desired_individuals":individuals,"desired_crowd":30-individuals,"individual_close":4}}
 
@@ -46,7 +46,7 @@ class CampPresenceReceipts(unittest.TestCase):
         self.assertFalse(smoke.valid_camp_presence(self.receipt(20)))
 
     def test_reject_missing_residents_placeholders_and_wrong_ids(self):
-        for key,value in [("visible_residents",29),("actors",30),("resident_ids_sha256","0"*64),("build",False)]:
+        for key,value in [("visible_residents",29),("actors",30),("resident_ids_sha256","0"*64),("build",False),("firelight",True),("flag_meshes",2),("flag_triangles",65),("flag_triangles",True)]:
             row=self.receipt(12);row[key]=value
             self.assertFalse(smoke.valid_camp_presence(row),key)
         for key,value in [("crowd_instances",17),("visible_total",29),("fallback_instances",1),("desired_crowd",17),("individual_actors",True),("individual_close",5)]:

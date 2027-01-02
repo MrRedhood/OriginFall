@@ -144,6 +144,9 @@ func _virtual_ready()->bool:
 		recipe_book.enable_asset_group_icons()
 		profile_panel.enable_city_style()
 		construction_panel.enable_city_style()
+		build_catalog.enable_city_dock(_city_build_bounds)
+		construction_panel.configure_floating_placement(build_catalog.get_parent(),_city_placement_bounds)
+		construction_panel.bind_station_workers(_city_station_worker_names)
 		city_journal=SettlementJournal.new()
 		city_zoning=Zoning.new()
 		hud_layout.configure_city_journal(_city_journal_view,_city_journal_choice,_city_life_history_view)
@@ -174,10 +177,18 @@ func _virtual_ready()->bool:
 	virtual_markers=VirtualMarkers.new();virtual_markers.name="VirtualStructureMarkers";add_child(virtual_markers)
 	virtual_markers.bind(world,workshop.construction)
 	virtual_benchmark=VirtualBenchmark.new();virtual_benchmark.bind(snapshot_metrics,set_render_window_km,_benchmark_context);add_child(virtual_benchmark)
+	if world.virtual_contract() in [VirtualCoordinates.CONTRACT,VirtualCoordinates.PLAY_CONTRACT]:
+		virtual_benchmark.set_secondary_only(true)
+		hud_layout.configure_virtual_benchmark(_open_virtual_benchmark)
 	_refresh_virtual_benchmark_visibility()
 	# Existing independent construction/stock owner stays authoritative.
 	return true
 
+
+func _open_virtual_benchmark()->void:
+	if virtual_benchmark==null:return
+	_refresh_virtual_benchmark_visibility()
+	virtual_benchmark.set_open(true)
 
 func _refresh_virtual_benchmark_visibility()->void:
 	if virtual_benchmark==null:return
@@ -188,6 +199,7 @@ func _refresh_virtual_benchmark_visibility()->void:
 		for panel in [profile_panel,construction_panel,build_catalog,recipe_book,gather_panel,cultivation_panel,haul_panel,planning_panel,leave_dialog,recovery_dialog,repair_dialog]:
 			if is_instance_valid(panel) and panel.visible:want=false;break
 	if want and hud_layout!=null:
+		if is_instance_valid(hud_layout._city_menu_panel) and hud_layout._city_menu_panel.visible:want=false
 		for dialog in [hud_layout._details,hud_layout._calendar,hud_layout._world_dialog,hud_layout._needs_dialog,hud_layout._economy_dialog,hud_layout._stock_dialog,hud_layout._journal_dialog,hud_layout._research_dialog,hud_layout._finance_dialog,hud_layout._workforce_dialog]:
 			if is_instance_valid(dialog) and dialog.visible:want=false;break
 	if virtual_benchmark.visible==want:return
@@ -360,6 +372,7 @@ func set_requested_world(seed:int,restore:bool)->void:
 const World=preload("res://planet_world.gd")
 const Living=preload("res://game/scripts/living_world.gd")
 const Motion=preload("res://vegetation_motion.gd")
+const SolidCanopy=preload("res://game/scripts/terrain_solid_canopy.gd")
 const FloraLod=preload("res://game/scripts/vegetation_lod_policy.gd")
 const Solar=preload("res://game/scripts/solar_presentation.gd")
 var sun_light:DirectionalLight3D
@@ -418,6 +431,9 @@ func request_camp_placement()->void:
 	if not is_inside_tree() and not requested_restore:_choose_camp=true
 
 var workshop_status:Label
+const READOUT_PERIOD_MS:=250
+var _readout_last_ms:=-READOUT_PERIOD_MS
+var _readout_updates:=0
 var workshop_button:Button
 var workshop_save:=""
 var _development_fixture_mode:=false
@@ -1125,15 +1141,29 @@ func _frame_observation_snapshot()->Dictionary:
 	var detail_pending:=terrain_detail_pending.size()+(1 if chunk_worker!=null and job_detail_only else 0)
 	return {"ready":worker==null and detail_pending==0 and life_ready and workshop!=null and workshop.ready and not chunks.is_empty(),"world_seed":str(world.world_seed),"quality":str(graphics_preferences.profile),"auto_quality":auto_graphics.enabled(),"quality_ceiling":auto_graphics.maximum_profile(),"fps_cap":int(graphics_preferences.fps_cap),"chunks":chunks.size(),"expected_chunks":needed_cells.size(),"pending_decorations":decoration_queue.size(),"pending_terrain_detail":detail_pending,"pending_natural_packs":pack_requests.size(),"rendered_animals":living.placed_animals if living!=null else 0,"animal_entities":living.ecology.entities.size() if life_ready else -1,"plant_entities":living.plants.plants.size() if life_ready else -1,"game_speed":living.game_speed if living!=null else 0.0,"map_open":map_open,"zoom":zoom}
 
+# Match the 250ms HUD cadence; simulation updates retain the same authority.
+func _refresh_readout_labels(now_ms:int,force:bool=false)->void:
+	if not force and now_ms>=_readout_last_ms and now_ms-_readout_last_ms<READOUT_PERIOD_MS:return
+	_readout_last_ms=now_ms;_readout_updates+=1
+	if living!=null and is_instance_valid(life_label):
+		var life_text:String=living.status_text()
+		if life_label.text!=life_text:life_label.text=life_text
+	if workshop!=null and workshop.ready and is_instance_valid(workshop_status) and workshop.last_error.is_empty():
+		var text:="Manual workshop  •  Day %d  •  %d buildings"%[workshop.construction.current_day(),workshop.construction.instance_count()]
+		if workshop.camp!=null:text="%s  •  %d settlers  •  %d buildings"%[workshop.current_era(),workshop.living_population(),workshop.camp.completed]
+		if workshop.safety!=null:text+="  •  %d last-day safety staff"%workshop.safety.staff_count()
+		if auto_graphics.enabled():text+="  •  "+auto_graphics.label()
+		if workshop_status.text!=text:workshop_status.text=text
+
 func _process(_delta:float)->void:
 	_refresh_virtual_benchmark_visibility()
 	if auto_graphics.enabled():_observe_auto_quality(Time.get_ticks_usec(),_auto_quality_eligible())
+	_refresh_readout_labels(Time.get_ticks_msec())
 	if hud_layout!=null:hud_layout.observe_frame()
 	_camera_gestures.reconcile()
 	_flush_camera_input()
 	_update_close_wildlife_inspection()
 	_update_solar()
-	if living!=null and life_label!=null:life_label.text=living.status_text()
 	if camp_picker!=null:_preview_camp()
 	else:_process_workshop()
 	_city_journal_tick()
@@ -1435,7 +1465,11 @@ func _motion_mesh(id:String,raw:Mesh,mkey:String)->Mesh:
 	if not wind_cache.has(mkey):
 		if wind_cache.size()>=64:wind_cache.erase(wind_cache.keys()[0])
 		var tier:="R2" if mkey.ends_with("_R2") else "R0" if mkey.ends_with("_R0") else "R1"
-		wind_cache[mkey]=motion.build_mesh(raw,vegetation_bindings[id],tier,tier=="R2" and flora_lod.allowed(id,"R2"))
+		var visual_mesh:=raw
+		# Only fresh 500km world mature tree roles, not seedlings or old saved geography.
+		if _is_virtual_world() and world.virtual_contract()==VirtualCoordinates.PLAY_CONTRACT and mkey==id+"_"+tier and tier in ["R1","R2"]:
+			visual_mesh=SolidCanopy.derive(raw,vegetation_bindings[id])
+		wind_cache[mkey]=motion.build_mesh(visual_mesh,vegetation_bindings[id],tier,(tier=="R2" and flora_lod.allowed(id,"R2")) or visual_mesh!=raw)
 	var mesh:Mesh=wind_cache[mkey]
 	motion.update_weather(mesh,living.climate if living!=null else {},living.environment_seconds if living!=null else 0.0,graphics_preferences.profile!="low")
 	return mesh
@@ -1795,6 +1829,13 @@ func _tap_profile(pos:Vector2)->void:
 		if cultivation_panel!=null:cultivation_panel.hide()
 		if haul_panel!=null:haul_panel.hide()
 		selected_natural_id=str(selected.get("instance_id",""))
+		if workshop!=null and workshop.ready and not workshop.construction.get_instance(selected_natural_id).is_empty() and selected.get("observed",{}).has("Construction status") and construction_panel._city_style:
+			if construction_panel.focus_queue_item("project",selected_natural_id):
+				profile_panel.close_profile()
+				construction_panel.show()
+				if not construction_panel._recipes.is_empty():construction_panel._switch_tab(2)
+				_stop_citizen_follow()
+				return
 		profile_panel.open_profile(selected,_gather_actions(selected),_queue_selected_gather)
 		_update_close_wildlife_inspection()
 		var resident_id:=str(selected.get("observed",{}).get("Resident ID",""))
@@ -2086,6 +2127,7 @@ func _rebase_virtual(x:float,z:float)->void:
 	_sync_virtual_window()
 
 func _setup_workshop(prepared=null)->void:
+	_readout_last_ms=-READOUT_PERIOD_MS
 	_stop_citizen_follow()
 	if workshop!=null and workshop.has_method("close_site_clearance"):workshop.close_site_clearance()
 	if settler_view!=null:settler_view.reset()
@@ -2765,6 +2807,23 @@ func _open_build_card_research(building_id:String,family:String)->bool:
 	if build_catalog==null or not build_catalog.visible or str(build_catalog.selection.get("id",""))!=building_id or family.is_empty() or _build_card_research_gate(building_id)!=family:return false
 	return hud_layout.open_research_family(family)
 
+# These coordinates are shared UI-root local units, in the same system
+# as the real category and stock rails. Never consume the center of the map.
+func _city_build_bounds()->Vector4:
+	var rail:Control=hud_layout._city_stock_scroll
+	var left:float=rail.position.x+rail.size.x if is_instance_valid(rail) else 8.0
+	var journal:Control=hud_layout._journal_button
+	if is_instance_valid(journal) and journal.visible:left=maxf(left,journal.position.x+journal.size.x)
+	return Vector4(left,hud_layout.hud_bottom,build_catalog.size.x-8.0,hud_layout._action_top)
+
+func _city_station_worker_names(job_id:String)->Array:
+	if workshop==null or workshop.careers==null or workshop.survival==null or not workshop.synchronized(_current_game_day()):return []
+	return workshop.careers.station_worker_names(job_id,workshop.survival,_current_game_day())
+
+func _city_placement_bounds()->Rect2:
+	var b:=_city_build_bounds()
+	return Rect2(Vector2(b.x+8,b.y+8),Vector2(maxf(1.0,construction_panel.position.x-b.x-16),maxf(1.0,b.w-b.y-16)))
+
 func _open_build_category(group:String)->void:
 	_hide_planning_panel()
 	_stop_citizen_follow()
@@ -2929,14 +2988,6 @@ func _process_workshop()->void:
 		if construction_panel.visible:construction_panel.refresh()
 		if cultivation_panel!=null and cultivation_panel.visible:cultivation_panel.refresh()
 	elif cultivation_panel!=null and cultivation_panel.visible and cultivation_panel.boundary_ready!=(living._at_boundary() and workshop.synchronized(d)):cultivation_panel.refresh()
-	if workshop_status!=null and workshop.last_error.is_empty():
-		workshop_status.text="Manual workshop  •  Day %d  •  %d buildings"%[workshop.construction.current_day(),workshop.construction.instance_count()]
-		if workshop.camp!=null:
-			workshop_status.text="%s  •  %d settlers  •  %d buildings"%[workshop.current_era(),workshop.living_population(),workshop.camp.completed]
-		if workshop.safety!=null:
-			var safety_staff:int=workshop.safety.staff_count()
-			workshop_status.text+="  •  %d last-day safety staff"%safety_staff
-		if auto_graphics.enabled():workshop_status.text+="  •  "+auto_graphics.label()
 	if not pending_gather.is_empty() and living._at_boundary() and workshop.synchronized(d):
 		var request:=pending_gather;pending_gather={}
 		var c:=_workshop_context()

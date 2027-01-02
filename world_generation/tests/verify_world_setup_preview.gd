@@ -36,6 +36,7 @@ func verified(seed:int,climate:String,preference:String,region:int=-1)->Dictiona
 	check(not p.is_empty() and Camp.site(world,p[0],p[1]).is_empty(),"Exact chosen legal camp")
 	check(Preview.valid_site_payload(site,seed,climate) and Coordinates.from_meters(site.x_m,site.z_m,Coordinates.PLAY_SIDE_M).region_id==site.region_id,"Exact canonical region and seed transfer")
 	check(Preview.preference_matches(world.sample(p[0],p[1],0),preference),"Actual chosen biome/terrain, not cosmetic preference")
+	check(is_equal_approx(float(survey.summary.temperature),float(world.sample(p[0],p[1],180).temp)),"Preview reports actual July start weather")
 	check(survey.overview.get_width()==Preview.OVERVIEW_SIZE and survey.local.get_width()==Preview.LOCAL_SIZE,"Bounded actual map images")
 	if region>=0:check(site.region_id==region,"Actual user-chosen region, never silent fallback")
 	var altered:=site.duplicate(true);altered.region_id=(int(site.region_id)+1)%2500

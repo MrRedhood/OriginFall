@@ -54,6 +54,20 @@ static func _compartments_valid(rows:Dictionary,definition_id:String,record:Dict
 			if resource_free(rows,definition_id,record,resource)<0:return false
 	return true
 const STORAGE_WAREHOUSE_CATEGORIES:=["Stone and earth","River & floodplain","Soils and sediments","Ores","Minerals","Mineral-specific extraction products","Stone-specific construction products","Construction products","Refined metals","Textile products","Fiber crops","Gemstones","Named geological resources"]
+# Exact weather-tolerant construction stock only. Ownership and acquisition
+# are still checked by the existing custody reservation, not granted here.
+# No broad construction/metal category: mixtures, powders, caustic/labile
+# industrial ingredients, finished medical stock, food, fuel liquids and
+# lead/titanium sponge are not suitable loose outdoor stock.
+const OPEN_YARD_DURABLE:=[
+	"oak_plank","pine_plank","timber_beam","plywood","oak_veneer","pine_veneer","birch_veneer","cedar_veneer","teak_veneer",
+	"bamboo_strip_stock","bamboo_panel_stock","willow_strip_stock","willow_panel_stock","sorted_cork_bark","seasoned_cork_bark","cork_sheet_stock","cork_panel_stock",
+	"fired_brick","roof_tile","ceramic_pipe","cut_limestone_block","marble_slab","glass_pane","float_glass","reinforced_concrete_beam",
+	"steel_rebar","structural_steel_beam","stoneware_brick_stock","stoneware_tile_stock","porcelain_brick_stock","porcelain_tile_stock",
+	"refractory_brick_stock","refractory_tile_stock","lime_stabilized_brick_stock","lime_stabilized_tile_stock",
+	"concrete_brick_stock","concrete_tile_stock","concrete_pipe_stock","recycled_concrete_component_stock",
+	"refined_copper","copper_ingot","tin_ingot","bronze_ingot","cast_bronze","wrought_iron","pig_iron","carbon_steel","cast_iron",
+	"stainless_steel","tool_steel","aluminum_ingot","zinc_ingot","nickel_ingot","brass_ingot"]
 const DRY_CARGO_KEYS:=["dry_firewood","peat_block","dried_dung_fuel","lignite","bituminous_coal","anthracite","oil_shale","coconut_husk","coconut_coir","bamboo_culm","rattan_cane","cork_bark","common_reed","papyrus_stalk","bulrush_stem","sedge_fiber","willow_withy"]
 const DRY_GRAIN_KEYS:=["amaranth_grain_seed","buckwheat_seed","quinoa_seed","wild_rice_aquatic_grain"]
 const DRY_FOOD_KEYS:=["dried_fish","smoked_meat","dried_fruit","wheat_flour","barley_flour","milk_powder","refined_sugar","corn_starch","pasta","roasted_coffee","camp_dried_wild_forage"]
@@ -141,7 +155,7 @@ func _eligible(stock,id:String,definition_id:String=TYPE_ID)->bool:
 	# freight, a preservation claim, or any automatic stock source.
 	if definition_id==HaulAssets.LOADING and id in Stores.ExpandedStores.FOOD_LOADING_RESOURCES:return true
 	if definition_id==HaulAssets.LOADING and id in Stores.CoastalDepot.Coast.RESOURCES:return true
-	if Plots.is_storage_yard(definition_id):return resource.get("era")=="Stone Age" and (id in ["oak_branch","oak_log","willow_branch","willow_twig","dry_firewood","common_reed_fiber","common_reed_culm","cobble","river_pebble","flint","river_flint_nodule","basalt","river_gravel","river_sand","obsidian"])
+	if Plots.is_storage_yard(definition_id):return id in OPEN_YARD_DURABLE or (resource.get("era")=="Stone Age" and id in ["oak_branch","oak_log","willow_branch","willow_twig","dry_firewood","common_reed_fiber","common_reed_culm","cobble","river_pebble","flint","river_flint_nodule","basalt","river_gravel","river_sand","obsidian"])
 	if SpecialStorage.has(definition_id):return SpecialStorage.storage_allows(definition_id,id)
 	if CivicVariants.is_storage(definition_id):
 		if CivicVariants.tier(definition_id)=="dry-food":return _grain(resource,id) or id in DRY_FOOD_KEYS

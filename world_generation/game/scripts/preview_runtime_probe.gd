@@ -177,7 +177,8 @@ func _observe_camp(scene:Node)->void:
 	for person in session.camp.residents:
 		if person.sex=="male":men+=1
 		if person.sex=="female":women+=1
-	report.merge({"men":men,"women":women,"fire":view.fire.is_visible_in_tree(),"firelight":view.firelight.is_visible_in_tree() and not view.firelight.shadow_enabled,"branches":session.production.available("oak_branch"),"build":scene.workshop_button.is_visible_in_tree(),"build_button":_center(scene.workshop_button)})
+	report.merge(view.founding_flag_report())
+	report.merge({"men":men,"women":women,"branches":session.production.available("oak_branch"),"build":scene.workshop_button.is_visible_in_tree(),"build_button":_center(scene.workshop_button)})
 	var line:="ORIGINFALL_CAMP_SETTLED "+JSON.stringify(report)
 	if line.to_utf8_buffer().size()>STARTUP_LOG_MAX_BYTES:
 		push_error("Camp presence receipt exceeds bounded Android log")

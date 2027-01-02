@@ -3,6 +3,7 @@ extends "res://game/tests/verify_tailor_workshop_session.gd"
 ## custody and save ownership. Fixture credits only ordinary site/ration stock.
 const Coast=preload("res://game/scripts/coastal_debris_stock.gd")
 const Depot=preload("res://game/scripts/city_coastal_debris_depots.gd")
+const OLD_DEPOTS:=["BLD-001735","BLD-001828"]
 const CoastUI=preload("res://game/scripts/cultivation_panel.gd")
 const CoastLoose=preload("res://game/scripts/loose_sources.gd")
 const CampSites=preload("res://game/scripts/settler_camp.gd")
@@ -99,7 +100,7 @@ func run()->void:
  if not need(not home.is_empty() and step_with_ecology(day+8) and paid(home) and s.current_era()!="Stone Age","Actual paid shelter and Neolithic milestone"):quit(1);return
  if not need(s.research.restore({"schema":1,"earned":100,"spent":0,"last_day":day,"purchased":{},"legacy":[]},day,s.camp.rank,s.research.starter),"Explicit inherited research-point fixture only"):quit(1);return
  var depots:Dictionary={}
- for id in Depot.IDS:
+ for id in OLD_DEPOTS:
   var def:Dictionary=s.construction.definition(id)
   check(Shops.aux_matches(def) and s.research.gates[id]==Depot.gate(id) and Classifier.building(def,s.catalog,s.construction).effects==["owned_storage","local_cargo_transfer"],"Exact paid historical coastal custody role "+id)
   if not need(buy_gate(Depot.gate(id)) and seed_bill(id,1,"coastal-store:"+id),"Original coastal depot research and finite bill "+id):quit(1);return
@@ -131,7 +132,7 @@ func run()->void:
  check(s.production.audit().valid and final_after.production==final.production and final_after.construction==final.construction and final_after.loose==final.loose,"Exact owner, depot receipt and source depletion save roundtrip")
  var invalid:=final.duplicate(true)
  for record in invalid.construction.buildings:
-  if record.id==depots[Depot.IDS[0]]:record.accepted_techs.erase("research."+Depot.gate(Depot.IDS[0]))
+  if record.id==depots[OLD_DEPOTS[0]]:record.accepted_techs.erase("research."+Depot.gate(OLD_DEPOTS[0]))
  check(s.load_snapshot(invalid).is_empty(),"Old unproven shell cannot own real coastal receipt")
  for id in depots:
   var inst:String=depots[id];var loc:Dictionary=s.construction.get_instance(inst);var res:String=Depot.row(id)[6][0]
@@ -158,7 +159,7 @@ func run()->void:
   var lot:Dictionary=s.command_local_cache({"api":1,"action":"cache_deposit","instance_id":loading,"resource_id":res,"units":2,"serial":buffer.next_serial},location.lat,location.lon,day)
   if not need(lot.ok,"Actual previously gathered coastal stock in exact loading buffer "+res):quit(1);return
   var cmd:={"api":1,"action":"haul_request","source":loading,"destination":inst,"lot_id":lot.receipt,"vehicle_id":vehicle.vehicle.id,"serial":s.haul.job_serial+1}
-  var opposite:String=Depot.IDS[1] if id==Depot.IDS[0] else Depot.IDS[0]
+  var opposite:String=OLD_DEPOTS[1] if id==OLD_DEPOTS[0] else OLD_DEPOTS[0]
   var bad:=cmd.duplicate(true);bad.destination=depots[opposite]
   check(not s.command_haul(bad,location.lat,location.lon,day).ok,"Other coastal depot rejects wrong cargo "+res)
   var job:Dictionary=s.command_haul(cmd,location.lat,location.lon,day)

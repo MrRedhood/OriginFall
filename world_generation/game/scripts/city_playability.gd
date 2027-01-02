@@ -14,6 +14,7 @@ const Ranger=preload("res://game/scripts/city_forest_ranger.gd")
 const PLAYABLE:="playable"
 const ResearchSupport=preload("res://game/scripts/city_research_support_catalog.gd")
 const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.gd")
+const YoungHarvest=preload("res://game/scripts/city_young_crop_harvest.gd")
 const SeedEfficiency=preload("res://game/scripts/city_seed_efficiency.gd")
 const REFERENCE:="reference_only"
 const Power=preload("res://game/scripts/city_commissioned_power.gd")
@@ -68,7 +69,7 @@ const DIRECT_METHODS:=[
 	"material_efficiency","material_efficiency_advanced","material_precision_prefab","material_modular_fabrication","demolition_salvage",
 	"demolition_recovery","demolition_recycling","animal_processing","safety_watch",
 	"safety_police","agriculture_basic","agriculture_irrigated","agriculture_specialized",
-	SeedEfficiency.SELECTION,SeedEfficiency.PRECISION,
+	SeedEfficiency.SELECTION,SeedEfficiency.PRECISION,YoungHarvest.GATE,
 	"education_school","education_advanced","education_university","outdoor_lighting",
 	"outdoor_oil_lighting","portable_shelters","surface_collection"
 ]
@@ -170,7 +171,7 @@ static func building(d:Dictionary,catalog,owner=null)->Dictionary:
 		if id=="BLD-000100":effects.append("specialist_feather_collection")
 	if FieldAliases.supported(d,owner):effects.append("seasonal_cultivation")
 	if OrchardModules.supported(d,owner):effects.append("perennial_orchard_cultivation")
-	if Forage.supported(d,owner):effects.append("finite_wilderness_collection")
+	if Forage.supported(d,owner):effects.append("finite_surface_collection" if Forage.is_surface(id) else "finite_wilderness_collection")
 	if Plots.PenAliases.supported(d,owner):
 		effects.append_array(["managed_animal_assignment","managed_livestock_upkeep","managed_livestock_reproduction"])
 		products=livestock_plot_products(id,catalog)

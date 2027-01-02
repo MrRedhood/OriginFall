@@ -14,6 +14,10 @@ var current:Dictionary={}
 var _touch:=54.0
 var _font:=16
 var _style_applied:=false
+var actions:HBoxContainer
+var _floating_bounds:Callable
+var _floating_enabled:=false
+var _floating_last:=Rect2()
 # All numeric values originate with the construction authority. Keep
 # unknowns visible and human readable instead of manufacturing a zero.
 static func _number(value:Variant)->bool:
@@ -57,7 +61,7 @@ func configure(rotate:Callable,place:Callable,cancel:Callable)->void:
 	cost_label=Label.new();cost_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;cost_label.max_lines_visible=3;cost_label.clip_text=true;cost_label.add_theme_color_override("font_color",UI.MUTED);cost_label.size_flags_vertical=Control.SIZE_EXPAND_FILL;cost_label.size_flags_horizontal=Control.SIZE_EXPAND_FILL;heading.add_child(cost_label)
 	full_detail=RichTextLabel.new();full_detail.fit_content=false;full_detail.scroll_active=true;full_detail.bbcode_enabled=false;full_detail.size_flags_vertical=Control.SIZE_EXPAND_FILL;add_child(full_detail);full_detail.hide()
 	resized.connect(_adapt_detail)
-	var actions:=HBoxContainer.new();actions.add_theme_constant_override("separation",4);add_child(actions)
+	actions=HBoxContainer.new();actions.add_theme_constant_override("separation",4);add_child(actions)
 	rotate_button=_action(actions,"Rotate",rotate)
 	plan_button=_action(actions,"Build",place);UI.apply_primary(plan_button)
 	cancel_button=_action(actions,"Cancel",cancel)
@@ -67,11 +71,60 @@ func configure(rotate:Callable,place:Callable,cancel:Callable)->void:
 		button.add_theme_color_override("font_color",Color("#153536"))
 	set_mobile_touch_style(_touch,_font)
 	show_receipt({})
+func configure_floating_actions(parent:Control,bounds:Callable)->void:
+	_floating_bounds=bounds
+	if actions.get_parent()==parent:return
+	actions.reparent(parent,false)
+	actions.name="SettlementPlacementActions"
+	actions.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	# Original commands remain connected to the reviewed-site authority.
+	for spec in [[cancel_button,"#e98e72","×"],[rotate_button,"#dfb45c","↻"],[plan_button,"#68be8b","✓"]]:
+		var button:Button=spec[0]
+		button.icon=_action_icon(str(spec[2]))
+		button.expand_icon=true
+		button.icon_alignment=HORIZONTAL_ALIGNMENT_CENTER
+		button.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
+		for state in ["normal","hover","pressed","focus","hover_pressed"]:
+			var tint:=Color(spec[1])
+			button.add_theme_stylebox_override(state,UI.box(tint if state=="normal" else tint.lightened(.12),Color("#fff4dc"),48,4,2))
+		button.add_theme_color_override("font_color",Color.WHITE)
+	actions.move_child(cancel_button,0)
+	actions.hide()
+	set_process(true)
+
+static func _action_icon(glyph:String)->Texture2D:
+	var path:="M17 17L47 47M47 17L17 47" if glyph=="×" else "M13 32C13 19 22 12 34 12C46 12 53 22 53 34C53 46 43 53 32 53M34 4L45 13L34 23" if glyph=="↻" else "M12 32L27 47L51 17"
+	var image:=Image.new()
+	image.load_svg_from_string('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><path d="'+path+'" fill="none" stroke="white" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+	return ImageTexture.create_from_image(image)
+
+func set_floating_visible(enabled:bool)->void:
+	if not _floating_bounds.is_valid():return
+	_floating_enabled=enabled
+	actions.visible=enabled
+	if enabled:_position_actions()
+
+func _process(_delta:float)->void:
+	if _floating_enabled:_position_actions()
+
+func _position_actions()->void:
+	if not _floating_bounds.is_valid():return
+	var r:Rect2=_floating_bounds.call()
+	if r==_floating_last:return
+	_floating_last=r
+	var w:=maxf(_touch,r.size.x)
+	var target_w:=minf(w,_touch*3.6+8)
+	for b in [rotate_button,plan_button,cancel_button]:
+		b.custom_minimum_size=Vector2(_touch,_touch)
+		b.add_theme_constant_override("icon_max_width",roundi(_touch*.42))
+	actions.position=Vector2(r.position.x+(w-target_w)*.5,r.end.y-_touch-7)
+	actions.size=Vector2(target_w,_touch)
+
 func _action(row:HBoxContainer,caption:String,callback:Callable)->Button:
 	var b:=Button.new();b.text=caption;b.size_flags_horizontal=Control.SIZE_EXPAND_FILL;b.pressed.connect(callback);row.add_child(b);return b
 func set_mobile_touch_style(height:float,font:int)->void:
 	if not is_instance_valid(cost_label) or (_style_applied and _touch==height and _font==font):return
-	_style_applied=true;_touch=height;_font=font
+	_style_applied=true;_touch=height;_font=font;_floating_last=Rect2()
 	cost_label.add_theme_font_size_override("font_size",maxi(12,font-1))
 	for b in [rotate_button,plan_button,cancel_button]:
 		b.custom_minimum_size=Vector2(0,height);b.add_theme_font_size_override("font_size",font)
@@ -125,3 +178,6 @@ func _adapt_detail()->void:
 		var survey_caption:String=str(current.get("survey_compact",""))
 		caption=survey_caption if not survey_caption.is_empty() else str(current.get("status",""))+" · "+caption.get_slice("\n",0)
 	if cost_label.text!=caption:cost_label.text=caption
+
+func _exit_tree()->void:
+	if is_instance_valid(actions) and actions.get_parent()!=self:actions.queue_free()

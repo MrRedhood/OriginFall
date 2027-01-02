@@ -42,7 +42,7 @@ func _counts(rows:Dictionary)->Dictionary:
 
 func run()->void:
 	var world:=World.new()
-	ck(world.configure_virtual(20261230,1500000,7,Binding.LATEST_REVISION),"Actual current V2 world")
+	ck(world.configure_virtual(20261230,500000,7,Binding.LATEST_REVISION),"Actual current V3 map")
 	var session:=Session.new()
 	ck(session.configure(world),"Actual construction and research owners")
 	if not session.ready:quit(1);return
@@ -171,7 +171,7 @@ func run()->void:
 	ck(extracted==["aroma_basil_leaf","aroma_chamomile_flower","aroma_oregano_leaf","aroma_peppermint_leaf","aroma_sage_leaf","aroma_vetiver_root"],"Only the six witnessed extractions")
 	for id in extracted:
 		ck(recipes[id].input_chain_witness and recipes[id].stations==["BLD-000117"],"Sealed batch supplier witness "+id)
-	ck(resources.size()==2729 and recipes.size()==1072 and resource_gaps==174 and recipe_gaps==194 and available.size()==906,"Exact supplier-input gaps after finite sources, hazel pruning and researched terminal purchases (not ordinary construction gaps)")
+	ck(resources.size()==2729 and recipes.size()==1072 and resource_gaps==144 and recipe_gaps==174 and available.size()==946,"Exact supplier-input gaps after finite V3 rock sources, hazel pruning and researched terminal purchases (not ordinary construction gaps)")
 	for rid in ManualWorkshops.OreConcentrate.SPECS:
 		ck(recipes[rid].status=="playable" and recipes[rid].input_chain_witness and not recipes[rid].stations.is_empty(),"Exact concentrate workshop and actual input chain "+rid)
 	ck(resources["spring_water"].status=="playable" and resources["spring_water"].source_kinds==["nearby"],"Exact earned local spring water route with no invented producer or import")
@@ -324,11 +324,15 @@ func run()->void:
 		techs[id]={"status":"playable" if needed.has(id) or id in Session.TECHS else "reference_only"}
 	for rid in ManualWorkshops.OreConcentrate.SPECS:
 		ck(techs[ManualWorkshops.OreConcentrate.SPECS[rid].tech].status=="playable","Exact backed concentrate method technology "+rid)
-	ck(_counts(research)=={"playable":95,"reference_only":5} and _counts(techs)=={"playable":92,"reference_only":7},"Two direct material/seed pairs plus eleven exact owned concentrate method tokens; no invented grants")
-	for id in ["material_precision_prefab","material_modular_fabrication","agriculture_seed_selection","agriculture_seed_precision"]:
+	ck(_counts(research)=={"playable":96,"reference_only":5} and _counts(techs)=={"playable":92,"reference_only":7},"Two direct material/seed pairs plus eleven exact owned concentrate method tokens; no invented grants")
+	for id in ["material_precision_prefab","material_modular_fabrication","agriculture_seed_selection","agriculture_seed_precision","agriculture_young_harvest"]:
 		var method:Dictionary=research[id]
 		ck(method.status=="playable" and method.playable_buildings==0 and method.reference_buildings==0 and method.playable_recipes==0 and method.reference_recipes==0 and session.research.nodes[id].grants.is_empty() and id in Classifier.DIRECT_METHODS,"Direct paid research method only, not fabricated building or recipe unlock "+id)
-	ck(definitions.filter(func(d):return d.role=="exterior").size()==1507 and blocked_count==(963-int(preload("res://game/scripts/city_raw_water_catalog.gd").timber_tier())) and actual_count==(2366+int(preload("res://game/scripts/city_census_office.gd").enabled())+int(preload("res://game/scripts/city_grain_elevator.gd").enabled())+int(preload("res://game/scripts/city_manual_reserve_depot.gd").enabled())+int(preload("res://game/scripts/city_glass_workshop.gd").enabled())+int(preload("res://game/scripts/city_segmented_raw_tank.gd").enabled())+int(preload("res://game/scripts/city_seed_bank.gd").enabled())+int(preload("res://game/scripts/city_wood_tool_workshop.gd").enabled())+int(preload("res://game/scripts/city_wood_tub_workshop.gd").enabled())+int(preload("res://game/scripts/city_cobbler_workshop.gd").enabled())) and buildings["PBL-000111"].status=="playable" and buildings["PBL-000161"].effects==["civic_information"] and buildings["PBL-000148"].effects==["finite_player_material_trade"] and buildings["BLD-000030"].effects==["owned_storage","local_cargo_transfer","finite_player_material_trade"] and buildings["BLD-000761"].effects==["owned_storage","local_cargo_transfer","finite_player_material_trade"] and buildings["BLD-930003"].status=="playable" and buildings["BLD-930004"].status=="playable" and buildings["BLD-000141"].effects==["manual_recipe"] and buildings["PBL-000177"].status=="reference_only" and buildings["BLD-000026"].status=="playable" and buildings["BLD-930001"].status=="playable" and buildings["BLD-930002"].status=="playable" and buildings["PBL-000075"].effects==["owned_storage","local_cargo_transfer"],"Exact original exterior definitions retained; verified paid yard, existing root cellar, notice board and two wastewater endpoints gain only exact effects")
+	for id in ["BLD-001827","BLD-001817","BLD-001818","BLD-001819"]:
+		ck(buildings[id].effects==["owned_storage","local_cargo_transfer"],"Exact paid marine storage and local cargo "+id)
+	for id in ["BLD-000163","BLD-001701","BLD-001702","BLD-001742","BLD-001009","BLD-000168","BLD-001709","BLD-001749"]:
+		ck(buildings[id].effects==["finite_surface_collection"],"Exact finite named surface collection "+id)
+	ck(definitions.filter(func(d):return d.role=="exterior").size()==1507 and blocked_count==(951-int(preload("res://game/scripts/city_raw_water_catalog.gd").timber_tier())) and actual_count==(2366+int(preload("res://game/scripts/city_census_office.gd").enabled())+int(preload("res://game/scripts/city_grain_elevator.gd").enabled())+int(preload("res://game/scripts/city_manual_reserve_depot.gd").enabled())+int(preload("res://game/scripts/city_glass_workshop.gd").enabled())+int(preload("res://game/scripts/city_segmented_raw_tank.gd").enabled())+int(preload("res://game/scripts/city_seed_bank.gd").enabled())+int(preload("res://game/scripts/city_wood_tool_workshop.gd").enabled())+int(preload("res://game/scripts/city_wood_tub_workshop.gd").enabled())+int(preload("res://game/scripts/city_cobbler_workshop.gd").enabled())) and buildings["PBL-000111"].status=="playable" and buildings["PBL-000161"].effects==["civic_information"] and buildings["PBL-000148"].effects==["finite_player_material_trade"] and buildings["BLD-000030"].effects==["owned_storage","local_cargo_transfer","finite_player_material_trade"] and buildings["BLD-000761"].effects==["owned_storage","local_cargo_transfer","finite_player_material_trade"] and buildings["BLD-930003"].status=="playable" and buildings["BLD-930004"].status=="playable" and buildings["BLD-000141"].effects==["manual_recipe"] and buildings["PBL-000177"].status=="reference_only" and buildings["BLD-000026"].status=="playable" and buildings["BLD-930001"].status=="playable" and buildings["BLD-930002"].status=="playable" and buildings["PBL-000075"].effects==["owned_storage","local_cargo_transfer"],"Exact original exterior definitions retained; verified paid yard, existing root cellar, notice board and two wastewater endpoints gain only exact effects")
 	var timber_enabled:=preload("res://game/scripts/city_raw_water_catalog.gd").timber_tier()
 	ck((buildings["WTR-000023"].effects==["raw_water_storage"] if timber_enabled else buildings["WTR-000023"].status=="reference_only") and buildings["WTR-000027"].status=="reference_only","Exact developer timber raw-water receiver only; ferrocement and compact V1 blocked")
 	ck(buildings["BLD-000046"].effects==["housing"] and buildings["BLD-000028"].effects==["owned_storage"],"Exact AG batch1 accepted housing and preserved-food custody, no new farm or salting effect")
@@ -404,7 +408,7 @@ func run()->void:
 	ck(buildings["BLD-000929"].status=="playable" and buildings["BLD-000929"].effects==["research_speed_bonus"],"Research institute describes only actual boost")
 	ck(profiles.connection_kind("BLD-003971")=="reference" and profiles.connection_kind("BLD-001301")=="build","Reference and operational housing asset guide filters agree")
 	var counts:Dictionary={"buildings":_counts(buildings),"resources":_counts(resources),"research":_counts(research),"recipes":_counts(recipes),"technology_tokens":_counts(techs)}
-	var report:Dictionary={"schema":1,"scope":"Independent V2 current catalog, conditional owner-backed effects; not guaranteed availability","flora_revision":Binding.LATEST_REVISION,"construction_definitions":actual_count,"exterior_only_definitions":blocked_count,"counts":counts,"buildings":buildings,"resources":resources,"research":research,"recipes":recipes,"technology_tokens":techs}
+	var report:Dictionary={"schema":1,"scope":"Independent V3 current catalog, conditional owner-backed effects; not guaranteed availability","flora_revision":Binding.LATEST_REVISION,"construction_definitions":actual_count,"exterior_only_definitions":blocked_count,"counts":counts,"buildings":buildings,"resources":resources,"research":research,"recipes":recipes,"technology_tokens":techs}
 	var full_raw:=JSON.stringify(report,"",true,true)+"\n"
 	# Keep the checked-in fixture compact and reviewable: exact ID lists and
 	# deterministic per-domain evidence digests. A full machine report can be
@@ -452,7 +456,7 @@ func run()->void:
 	ck(guide.open_resource_reference(gap_resource) and guide.detail.text.contains("upstream acquisition route incomplete") and guide.detail.text.contains("Available owned stock: 0"),"Actual resource UI distinguishes executable mechanism from missing source chain")
 	ck(guide.open_recipe_reference(gap_recipe) and guide.detail.text.contains("Executable recipe, upstream acquisition route incomplete"),"Actual recipe UI labels missing chain without reclassifying executable recipe")
 	var expected_missing:Array=supply.recipe_source_chain(gap_recipe,owner,source_context).unresolved_input_ids
-	ck(expected_missing.all(func(id):return guide.detail.text.contains(id)),"Actual recipe screen names every exact unresolved input ID")
+	ck(expected_missing.all(func(id):return guide.detail.text.contains(catalog.resource_name(id))),"Actual recipe screen names every exact unresolved ingredient")
 	ck(guide.open_recipe_reference("split_oak_log") and guide.detail.text.contains("Executable recipe; abstract input acquisition chain witnessed"),"Actual executable sourced recipe UI distinguishes full abstract chain")
 	ck(guide.open_recipe_reference(Power.REFERENCE_RECIPE_IDS[0]) and guide.detail.text.contains("Reference only: no executable construction route verified"),"Existing blocked recipe remains explicitly reference only")
 	for i in 10:guide.refresh_live_readiness()

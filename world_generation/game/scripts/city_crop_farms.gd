@@ -5,6 +5,7 @@ const FieldAliases=preload("res://game/scripts/city_crop_field_aliases.gd")
 ## entity or resource allocation per tile. All stocks use existing catalog IDs.
 const Herd=preload("res://game/scripts/managed_livestock.gd")
 const Calendar=preload("res://game/scripts/settlement_calendar.gd")
+const YoungHarvest=preload("res://game/scripts/city_young_crop_harvest.gd")
 const SeedEfficiency=preload("res://game/scripts/city_seed_efficiency.gd")
 const POLICY:="city_crop_field_work_v2"
 const SCHEMA:=2
@@ -409,25 +410,27 @@ func _harvest_reason(r:Dictionary,f:Dictionary,day:int)->String:
 	var window:=_harvest_window(int(r.mature_day),CROPS[r.crop])
 	if day<window.x or day>=window.y:return "Harvest in "+Calendar.names(CROPS[r.crop].harvest)
 	return ""
-func _early_reason(r:Dictionary,f:Dictionary,day:int)->String:
+func _early_reason(r:Dictionary,f:Dictionary,day:int,techs:Array=[],era:String="Stone Age")->String:
 	if r.is_empty() or f.is_empty():return "Select a growing field"
 	if not f.operational:return "Repair this farm before harvesting"
 	if _done(r) or int(r.harvest_order_day)>=0:return "Crop finished or harvest already ordered"
 	if int(r.mature_day)>=0:return "Crop mature; use normal harvest"
 	if not _weather_risk_enabled(r) or (r.crop=="bread_wheat" and not _residue_enabled(r)):return "Existing grandfathered crop uses its original harvest policy"
 	var crop:Dictionary=CROPS[r.crop]
-	if int(r.sown_day)<0 or int(r.growth_days)*100<int(crop.days)*EARLY_MIN_PERCENT:return "Emergency cut needs at least 60% of suitable growth"
+	var min_pct:=YoungHarvest.minimum(str(r.crop),techs,era,stock.catalog)
+	if int(r.sown_day)<0 or int(r.growth_days)*100<int(crop.days)*min_pct:return "Emergency cut needs at least %d%% of suitable growth"%min_pct
 	if Calendar.season_slot(day) not in crop.harvest:return "Emergency cut is available in "+Calendar.names(crop.harvest)
 	if day>=_harvest_window(day,crop).y-1:return "No remaining harvest work days before spoilage"
 	return ""
-func harvest_early(instance_id:String,day:int)->Dictionary:
+func harvest_early(instance_id:String,day:int,techs:Array=[],era:String="Stone Age")->Dictionary:
 	if not _boundary(day):return _fail("Wait for completed field and calendar work")
 	var r:Dictionary=rows.get(active.get(instance_id,""),{})
-	var error:=_early_reason(r,_field(instance_id,false),day)
+	var error:=_early_reason(r,_field(instance_id,false),day,techs,era)
 	if not error.is_empty():return _fail(error)
 	# Explicitly forfeit remaining growth. All subsequent labor is harvest
 	# work; neither the crop nor its weather history grows after this order.
 	r.early_harvest=true;r.harvest_order_day=day
+	if int(r.growth_days)*100<int(CROPS[r.crop].days)*EARLY_MIN_PERCENT:r["young_harvest"]=true
 	return {"ok":true,"reason":"Emergency harvest ordered at %d%% growth. Remaining yield forfeited; no stock until workers finish."%floori(float(r.growth_days)*100/int(CROPS[r.crop].days)),"id":str(r.id),"field":instance_id}
 func set_auto_harvest(instance_id:String,enabled:bool,day:int)->Dictionary:
 	if not _boundary(day):return _fail("Wait for completed field and calendar work")
@@ -542,7 +545,7 @@ func validate_alias_research(purchased:Dictionary)->bool:
 	return true
 
 func validate_precision_research(purchased:Dictionary,production_data:Dictionary)->bool:
-	return SeedEfficiency.validate_research(purchased,rows,owner,production_data)
+	return SeedEfficiency.validate_research(purchased,rows,owner,production_data) and YoungHarvest.validate_history(rows,purchased)
 
 func harvest(instance_id:String,day:int)->Dictionary:
 	if not _boundary(day):return _fail("Wait for completed field and calendar work")
@@ -710,11 +713,11 @@ func view(day:int,techs:Array,era:String)->Dictionary:
 			if id=="bread_wheat":crops.back()["straw_base_units"]=int(f.area)
 		var cycle:Dictionary=rows.get(active.get(f.id,""),{})
 		var reason:=_harvest_reason(cycle,f,day)
-		var early_reason:=_early_reason(cycle,f,day)
+		var early_reason:=_early_reason(cycle,f,day,techs,era)
 		var early_quote:Dictionary={}
 		if early_reason.is_empty():
 			var preview:=cycle.duplicate();preview.early_harvest=true
-			early_quote={"units":_harvest_units(preview,CROPS[cycle.crop]),"straw":_straw_units(preview),"ripeness_percent":floori(float(cycle.growth_days)*100/int(CROPS[cycle.crop].days))}
+			early_quote={"units":_harvest_units(preview,CROPS[cycle.crop]),"straw":_straw_units(preview),"ripeness_percent":floori(float(cycle.growth_days)*100/int(CROPS[cycle.crop].days)),"young":int(cycle.growth_days)*100<int(CROPS[cycle.crop].days)*EARLY_MIN_PERCENT}
 		var rule:Dictionary=auto_sow.get(f.id,{}).duplicate(true)
 		if not rule.is_empty():
 			rule["next_crop"]=_next_crop(str(f.id),rule)
@@ -799,6 +802,8 @@ func snapshot()->Dictionary:
 		result={"schema":EARLY_SCHEMA,"policy":EARLY_POLICY,"base":result}
 	if rows.values().any(func(r):return r.has("seed_efficiency_pct")):
 		result={"schema":PRECISION_SCHEMA,"policy":PRECISION_POLICY,"base":result}
+	if rows.values().any(func(r):return r.has("young_harvest")):
+		result={"schema":YoungHarvest.SCHEMA,"policy":YoungHarvest.POLICY,"base":result}
 	return result
 
 func _sow_history_ok(r:Dictionary,f:Dictionary,crop:Dictionary)->bool:
@@ -853,6 +858,10 @@ func _expiry_ok(r:Dictionary,crop:Dictionary)->bool:
 	return int(r.checked_day)<deadline
 func restore(raw:Variant,day:int,production_data:Dictionary)->bool:
 	if not valid or not _whole(day,0,MAX_DAY):return false
+	var young_history:bool=raw is Dictionary and raw.get("schema")==YoungHarvest.SCHEMA
+	if young_history:
+		if raw.size()!=3 or raw.get("policy")!=YoungHarvest.POLICY or not raw.get("base") is Dictionary or raw.base.is_empty():return false
+		raw=raw.base
 	var precision_history:bool=raw is Dictionary and raw.get("schema")==PRECISION_SCHEMA
 	if precision_history:
 		if raw.size()!=3 or raw.get("policy")!=PRECISION_POLICY or not raw.get("base") is Dictionary or raw.base.is_empty():return false
@@ -893,7 +902,7 @@ func restore(raw:Variant,day:int,production_data:Dictionary)->bool:
 		raw=raw.base
 		if raw.is_empty():return false
 	if raw is Dictionary and raw.is_empty():
-		if surveyed_history or early_history or precision_history:return false
+		if surveyed_history or early_history or precision_history or young_history:return false
 		# Older city saves: no historical crop rows; reject unowned farm
 		# receipts rather than ignoring them after a save loses its farm state.
 		for kind in ["external","reservations"]:
@@ -914,6 +923,7 @@ func restore(raw:Variant,day:int,production_data:Dictionary)->bool:
 	var has_surveyed_cycle:=false
 	var has_early_cycle:=false
 	var has_precision_cycle:=false
+	var has_young_cycle:=false
 	var validated_soil:Dictionary={}
 	if not _whole(raw.get("clock"),maxi(0,day-1),day) or not _whole(raw.get("pending_day"),0,day) or not _whole(raw.get("remaining_crew"),0,owner.workforce_snapshot().capacity) or not _whole(raw.get("crew_spent_today"),0,1024):return false
 	var restored_clock:=int(raw.clock);var pending:=int(raw.pending_day);var crew:=int(raw.remaining_crew);var spent:=int(raw.crew_spent_today)
@@ -928,7 +938,7 @@ func restore(raw:Variant,day:int,production_data:Dictionary)->bool:
 	var raw_rows:Dictionary=raw.rows
 	for n in range(1,raw_rows.size()+1):
 		var id:=_cycle_id(n);var v:Variant=raw_rows.get(id)
-		if not v is Dictionary or v.size()!=(14 if legacy else 17+int(v.has("manure"))+int(v.has("fertile_tiles"))+int(v.has("early_harvest"))+int(v.has("seed_efficiency_pct"))+int(v.has("seed_stock"))) or v.get("id")!=id or not v.get("field") is String or not v.get("crop") is String:return false
+		if not v is Dictionary or v.size()!=(14 if legacy else 17+int(v.has("manure"))+int(v.has("fertile_tiles"))+int(v.has("early_harvest"))+int(v.has("seed_efficiency_pct"))+int(v.has("seed_stock"))+int(v.has("young_harvest"))) or v.get("id")!=id or not v.get("field") is String or not v.get("crop") is String:return false
 		if legacy:
 			v=v.duplicate(true);v.weather_streak=0;v.weather_damage_bp=0;v.weather_damage_day=-1
 		var f:=_field(v.field,false)
@@ -962,8 +972,13 @@ func restore(raw:Variant,day:int,production_data:Dictionary)->bool:
 		if v.has("early_harvest"):
 			if not early_history or legacy or n<=cutoff or (v.crop=="bread_wheat" and n<=straw_cutoff) or typeof(v.early_harvest)!=TYPE_BOOL or not v.early_harvest:return false
 			var cut:=int(v.harvest_order_day)
-			if int(v.mature_day)!=-1 or int(v.sown_day)<0 or cut<=int(v.sown_day) or cut>restored_clock or int(v.growth_days)*100<int(crop.days)*EARLY_MIN_PERCENT or int(v.growth_days)>=int(crop.days) or Calendar.season_slot(cut) not in crop.harvest or cut>=_harvest_window(cut,crop).y-1:return false
+			var min_pct:int=EARLY_MIN_PERCENT
+			if v.has("young_harvest"):
+				if not young_history or not YoungHarvest.allows_row(v) or int(v.growth_days)*100>=int(crop.days)*EARLY_MIN_PERCENT:return false
+				min_pct=YoungHarvest.YOUNG_PCT;has_young_cycle=true
+			if int(v.mature_day)!=-1 or int(v.sown_day)<0 or cut<=int(v.sown_day) or cut>restored_clock or int(v.growth_days)*100<int(crop.days)*min_pct or int(v.growth_days)>=int(crop.days) or Calendar.season_slot(cut) not in crop.harvest or cut>=_harvest_window(cut,crop).y-1:return false
 			has_early_cycle=true
+		elif v.has("young_harvest"):return false
 		elif int(v.harvest_order_day)>=0 and (int(v.mature_day)<0 or int(v.harvest_order_day)<int(v.mature_day) or (int(v.harvest_order_day)>restored_clock and not (pending!=0 and int(v.harvest_order_day)==pending and checked==pending and restored_auto.has(v.field) and int(v.harvest_work)==0))):return false
 		if int(v.harvest_day)>=0 and int(v.harvest_order_day)<0:return false
 		if not _sow_history_ok(v,f,crop) or not _growth_history_ok(v,f,crop,cutoff) or not _harvest_history_ok(v,f,crop) or not _expiry_ok(v,crop):return false
@@ -991,7 +1006,7 @@ func restore(raw:Variant,day:int,production_data:Dictionary)->bool:
 		if row.has("fertile_tiles"):row.fertile_tiles=int(row.fertile_tiles)
 		if row.has("seed_efficiency_pct"):row.seed_efficiency_pct=int(row.seed_efficiency_pct)
 		new_rows[id]=row
-	if new_active.size()>MAX_ACTIVE or early_history!=has_early_cycle or surveyed_history!=has_surveyed_cycle or residue!=has_residue_cycle or precision_history!=has_precision_cycle:return false
+	if new_active.size()>MAX_ACTIVE or early_history!=has_early_cycle or surveyed_history!=has_surveyed_cycle or residue!=has_residue_cycle or precision_history!=has_precision_cycle or young_history!=has_young_cycle:return false
 	# During bounded daily work, processed cycles must form a prefix of
 	# the day's active cycles. Rows that just ended still count in that prefix.
 	if pending!=0:

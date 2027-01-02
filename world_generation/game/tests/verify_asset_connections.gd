@@ -71,18 +71,31 @@ func run()->void:
 	root.add_child(guide);guide.asset_catalog=profiles;guide.bind(catalog);guide.bind_workshop(session.construction,session.production,func():return {})
 	guide.open_asset_browser()
 	ck(guide._filtered.size()==4275 and guide._all_assets.size()==4275,"Complete guide browses all original asset identities")
+	var groups:Dictionary={}
+	var seen_reference:=false
+	var ordered:=true
+	for row in guide._filtered:
+		groups[row.category]=true
+		if profiles.connection_kind(row.id)=="reference":seen_reference=true
+		elif seen_reference:ordered=false
+	ck(ordered and seen_reference and groups.size()==29,"All categories navigable; owner-connected entries before reference-only entries")
+	for i in guide.list.item_count:
+		var id:String=guide.list.get_item_metadata(i)
+		var label:String=guide.list.get_item_text(i)
+		ck(not label.contains(id) and label.contains(profiles._connections.KINDS[profiles.connection_kind(id)]) and guide.list.get_item_icon(i)!=null,"Visible card has actual connection status, a category icon and hidden exact identity")
 	guide.connection_filter.select(1);guide.connection_filter.item_selected.emit(1)
 	ck(guide._filtered.size()==counts.build and guide._filtered.all(func(r):return profiles.connection_kind(str(r.id))=="build"),"Playable blueprint filter reflects actual owner")
 	guide.connection_filter.select(4);guide.connection_filter.item_selected.emit(4)
 	ck(guide._filtered.size()==counts.reference,"Reference-only assets remain accessible")
 	ck(guide.open_asset_reference(Housing.IDS[0]) and guide._asset_build_button.visible,"Direct blueprint review resets old filter")
+	ck(guide.search.text.is_empty() and guide.selected_id==Housing.IDS[0] and not guide.detail.text.contains(Housing.IDS[0]),"Direct exact asset selection does not expose internal identity")
 	var emitted:Array=[]
 	guide.asset_build_requested.connect(func(id):emitted.append(id))
 	guide._asset_build_button.pressed.emit()
 	ck(emitted==[Housing.IDS[0]] and session.construction.instance_count(true)==0,"Review action does not place or grant stock")
 	ck(guide.open_asset_reference("EST-000003") and guide._asset_resource_button.visible and not guide._asset_build_button.visible,"Exact stock link navigates to resource without granting ownership")
 	guide._asset_resource_button.pressed.emit()
-	ck(guide.mode.selected==0 and guide.selected_id=="dry_firewood","Actual linked inventory resource navigation")
+	ck(guide.mode.selected==0 and guide.selected_id=="dry_firewood" and guide.search.text.is_empty(),"Actual linked inventory resource navigation")
 	ck(guide.open_asset_reference("VEH-000002") and guide._asset_build_button.visible and guide._asset_build_button.text=="Open logistics","Real carrier guide links to logistics")
 	var carriers:Array=[]
 	guide.asset_transport_requested.connect(func(id):carriers.append(id))

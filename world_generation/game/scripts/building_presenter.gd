@@ -52,6 +52,10 @@ const MAX_CACHED_PACKS:=3
 const StatusIcons=preload("res://game/scripts/construction_status_icons.gd")
 const Outline=preload("res://game/scripts/construction_outline.gd")
 const SupplyPiles=preload("res://game/scripts/starter_supply_piles.gd")
+const MAX_VISIBLE_PALLET_YARDS:=8
+const MAX_VISIBLE_PALLETS:=96
+var _yard_pallets_left:=MAX_VISIBLE_PALLETS
+var _yard_sites_left:=MAX_VISIBLE_PALLET_YARDS
 const MAX_STATUS_BADGES:=8
 const STATUS_BADGE_SCREEN_WIDTH:=68.0
 const STATUS_BADGE_SCREEN_HEIGHT:=24.3
@@ -499,7 +503,7 @@ func _validated_rows(raw,limit:int,max_distance_m:float)->Dictionary:
 				row["crop_visual"]=r.crop_visual.duplicate(true)
 		elif r.has("crop_visual") or r.has("plot_width") or r.has("plot_depth") or r.has("plot_surface"):return {"ok":false}
 		if r.has("storage_groups"):
-			if not Plots.is_storage_yard(str(r.definition_id)) or r.status not in ["complete","repairing"] or not SupplyPiles.valid(r.storage_groups):return {"ok":false}
+			if (not Plots.is_storage_yard(str(r.definition_id)) and not SpecialStorage.is_open_stockpile(str(r.definition_id))) or r.status not in ["complete","repairing"] or not SupplyPiles.valid(r.storage_groups):return {"ok":false}
 			row["storage_groups"]=r.storage_groups.duplicate(true)
 		if r.has("portable_phase"):
 			if not PortableCatalog.has(str(r.definition_id)) or r.status!="complete" or not _valid_number(r.portable_phase) or float(r.portable_phase)!=floorf(float(r.portable_phase)) or int(r.portable_phase) not in [0,1,2]:return {"ok":false}
@@ -747,27 +751,48 @@ func _update_status_badges(rows:Array)->void:
 			if is_instance_valid(_status_badges[key]):_status_badges[key].hide();_status_badges[key].queue_free()
 			_status_badges.erase(key)
 
-func _refresh_yard_piles(node:MeshInstance3D,row:Dictionary)->void:
+func _remove_yard_piles(node:MeshInstance3D)->void:
 	var piles:=node.get_node_or_null("StarterSupplyPiles") as MeshInstance3D
+	if piles!=null:piles.hide();node.remove_child(piles);piles.queue_free()
+
+func _refresh_yard_piles(node:MeshInstance3D,row:Dictionary)->void:
 	var groups:Array=row.get("storage_groups",[])
-	if groups.is_empty() or not Plots.is_storage_yard(str(row.definition_id)) or row.distance_m>STATUS_BADGE_DISTANCE_M:
-		if piles!=null:piles.hide();node.remove_child(piles);piles.queue_free()
-		return
-	# Daily ration units can change without changing the symbolic pile
-	# shape. Update exact group metadata without reallocating mesh buffers
-	# until an actual resource/group level changes.
-	var signature:Array=[int(row.plot_width),int(row.plot_depth),SupplyPiles.signature(groups)]
+	var is_yard:=Plots.is_storage_yard(str(row.definition_id))
+	var is_shelter:=SpecialStorage.is_open_stockpile(str(row.definition_id))
+	if groups.is_empty() or row.status not in ["complete","repairing"] or (not is_yard and not is_shelter) or row.distance_m>STATUS_BADGE_DISTANCE_M or _yard_sites_left<=0 or _yard_pallets_left<groups.size():
+		_remove_yard_piles(node);return
+	var width:float=float(row.get("plot_width",0));var depth:float=float(row.get("plot_depth",0))
+	var heights:Array=row.get("plot_surface",[]);var floor_y:=.055
+	if is_shelter:
+		var dims:=SpecialStorage.open_stockpile_dimensions(str(row.definition_id))
+		width=dims.x*.64;depth=dims.z*.60;heights=[];floor_y=dims.y*.045+.008
+	var pallet_limit:=mini(SupplyPiles.MAX_PALLETS,_yard_pallets_left)
+	var projection_key:Array=[width,depth,heights,floor_y,pallet_limit]
+	var piles:=node.get_node_or_null("StarterSupplyPiles") as MeshInstance3D
+	if piles!=null and not piles.is_queued_for_deletion() and piles.get_meta("groups",[])==groups and piles.get_meta("projection_key",[])==projection_key:
+		var cached:Array=piles.get_meta("pallet_layout",[])
+		if not cached.is_empty():
+			_yard_pallets_left-=cached.size();_yard_sites_left-=1
+			return
+	var layout:=SupplyPiles.layout(groups,pallet_limit)
+	if layout.is_empty():_remove_yard_piles(node);return
+	_yard_pallets_left-=layout.size();_yard_sites_left-=1
+	# Same rounded capacity tier and footprint keep the exact mesh resource.
+	# Exact held groups and visual pallet amounts are metadata, never a ledger.
+	var signature:Array=[width,depth,heights,floor_y]
+	for pallet in layout:signature.append([pallet.resource,pallet.index,pallet.stage])
 	if piles!=null and not piles.is_queued_for_deletion() and piles.get_meta("visual_signature",[])==signature:
-		if piles.get_meta("groups",[])!=groups:piles.set_meta("groups",groups.duplicate(true))
+		piles.set_meta("projection_key",projection_key)
+		if piles.get_meta("groups",[])!=groups:piles.set_meta("groups",groups.duplicate(true));piles.set_meta("pallet_layout",layout)
 		return
 	if piles!=null and piles.is_queued_for_deletion():piles=null
-	var mesh:=SupplyPiles.mesh(groups,int(row.plot_width),int(row.plot_depth))
-	if mesh==null:return
+	var mesh:=SupplyPiles.mesh_for_layout(layout,width,depth,heights,floor_y)
+	if mesh==null:_remove_yard_piles(node);return
 	if piles==null:
 		piles=MeshInstance3D.new();piles.name="StarterSupplyPiles"
 		piles.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		node.add_child(piles)
-	piles.mesh=mesh;piles.set_meta("visual_signature",signature);piles.set_meta("groups",groups.duplicate(true));piles.show()
+	piles.mesh=mesh;piles.set_meta("projection_key",projection_key);piles.set_meta("visual_signature",signature);piles.set_meta("groups",groups.duplicate(true));piles.set_meta("pallet_layout",layout);piles.show()
 
 func _render_footpath(row:Dictionary,pos:Vector3,yaw:float,state:String)->bool:
 	var key:=str(row.id)
@@ -888,6 +913,7 @@ func refresh(lat:float,lon:float,max_distance_m:float=420.0)->Dictionary:
 		return {"ok":false,"reason":"invalid_building_view_snapshot"}
 	var wanted:Dictionary={}
 	var unresolved:=int(result.pending_routes)
+	_yard_pallets_left=MAX_VISIBLE_PALLETS;_yard_sites_left=MAX_VISIBLE_PALLET_YARDS
 	for row in result.rows:
 		# Packed shelter has no erected exterior; pending work keeps its real ownership.
 		if int(row.get("portable_phase",-1)) in [1,2]:continue
@@ -928,8 +954,12 @@ func refresh(lat:float,lon:float,max_distance_m:float=420.0)->Dictionary:
 			var mesh:=ExteriorArt.mesh(str(row.definition_id)) if Exteriors.has(str(row.definition_id)) else SafetyBuildings.mesh(str(row.definition_id)) if SafetyBuildings.has(str(row.definition_id)) else TrainingBuildings.mesh(str(row.definition_id)) if TrainingBuildings.has(str(row.definition_id)) else StorageBuildings.mesh(str(row.definition_id)) if StorageBuildings.has(str(row.definition_id)) else Industry.mesh(str(row.definition_id)) if Industry.has(str(row.definition_id)) else ExtraHousing.mesh(str(row.definition_id)) if ExtraHousing.has(str(row.definition_id)) else CivicVariants.mesh(str(row.definition_id)) if CivicVariants.has(str(row.definition_id)) else SpecialStorage.mesh(str(row.definition_id)) if SpecialStorage.has(str(row.definition_id)) else HaulCatalog.mesh(str(row.definition_id)) if HaulCatalog.has(str(row.definition_id)) else RecipeVariants.mesh(str(row.definition_id)) if RecipeVariants.has(str(row.definition_id)) else RawWaterCatalog.mesh(str(row.definition_id)) if RawWaterCatalog.has(str(row.definition_id)) else HygieneCatalog.mesh(str(row.definition_id)) if HygieneCatalog.has(str(row.definition_id)) else PracticalSchool.mesh(str(row.definition_id)) if PracticalSchool.has(str(row.definition_id)) else SurfaceCatalog.mesh(str(row.definition_id)) if SurfaceCatalog.has(str(row.definition_id)) else SnackCatalog.mesh(str(row.definition_id)) if SnackCatalog.has(str(row.definition_id)) else MasonryCatalog.mesh(str(row.definition_id)) if MasonryCatalog.has(str(row.definition_id)) else PortableCatalog.mesh(str(row.definition_id))
 			if mesh==null:unresolved+=1;continue
 			var asset_id:=str(row.definition_id)+"_fixed"
-			if _eligible_for_batch(row,d,state):_store_batch(key,mesh,asset_id,"procedural_fixed",str(d.id),pos,yaw,state)
-			else:_individual(key,mesh,str(d.id),pos,yaw,state,row);_last[key]=asset_id
+			var open_stockpile:=SpecialStorage.is_open_stockpile(str(row.definition_id))
+			var show_piles:bool=open_stockpile and row.distance_m<=STATUS_BADGE_DISTANCE_M and not row.get("storage_groups",[]).is_empty() and _yard_sites_left>0 and _yard_pallets_left>=row.storage_groups.size()
+			if not show_piles and _eligible_for_batch(row,d,state):_store_batch(key,mesh,asset_id,"procedural_fixed",str(d.id),pos,yaw,state)
+			else:
+				_individual(key,mesh,str(d.id),pos,yaw,state,row);_last[key]=asset_id
+				if open_stockpile:_refresh_yard_piles(_visible_nodes[key],row)
 			continue
 		if Footpath.is_route(str(row.definition_id)):
 			if not _render_footpath(row,pos,yaw,state):unresolved+=1

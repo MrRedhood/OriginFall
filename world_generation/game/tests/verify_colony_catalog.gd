@@ -201,8 +201,8 @@ func check_settlers()->void:
 		expected_triangles+=count
 	if ProjectSettings.get_setting("application/config/v1_content_tier","legacy")!="v1":check(expected_triangles==15000,"Exact original thirty R1 triangle count")
 	check(visual.fire.visible and visual.actors.size()==30 and tier_ok and expected_triangles<=30*650 and visual.presenter.active_budget().triangles==expected_triangles,"Thirty checked R1 rigs, exact current triangle budget and visible campfire")
-	check(visual.firelight.is_visible_in_tree() and not visual.firelight.shadow_enabled and visual.firelight.omni_range==11.0,"One bounded camp light at close range")
-	check(visual.fire.has_node("SettlementFlag") and visual.fire.get_node("SettlementFlag").get_child_count()==3,"Founding marker has bounded original flag geometry, separate from gameplay services")
+	check(not visual.founding_flag_report().firelight and visual.firelight==null and visual.flames==null,"Pure founding marker with no light or fire")
+	check(visual.fire.has_node("SettlementFlag") and visual.founding_flag_report().flag_meshes==1 and visual.founding_flag_report().flag_triangles==36 and visual.fire.get_child_count()==1,"Single original flag mesh within the 64-triangle budget, separate from gameplay services")
 	var cmd:={"api":1,"action":"place","definition_id":"BLD-000001","lat":p[0],"lon":p[1],"accept_conditional":true}
 	var rejected:Dictionary=s.command(cmd,0)
 	check(not rejected.ok and "Keep the settlement marker clear" in rejected.get("blockers",[]),"Protect the settlement marker")
@@ -246,7 +246,7 @@ func check_settlers()->void:
 	raw.production.inventory.hazelnut+=1
 	check(restored.load_snapshot(raw).is_empty(),"Reject inflated opening ledger")
 	visual.refresh(w,s.camp,s.construction,Vector3.ZERO,450,true)
-	check(visual.actors.is_empty() and not visual.firelight.is_visible_in_tree(),"Distant rigs and firelight retired")
+	check(visual.actors.is_empty() and not visual.founding_flag_report().firelight,"Distant rigs and firelight retired")
 	visual.queue_free()
 	await frames()
 
@@ -324,17 +324,26 @@ func check_camp_placement()->void:
 	check(await _wait_for(func():return not scene.map_open and picker.visible),"Actual atlas closes and camp picker returns")
 	await frames()
 	var wet:Array=[]
-	for i in 256:
-		var cell:Array=scene.world.center(Vector2i(i,World.HEIGHT/2))
-		if scene.world.sample(cell[0],cell[1],0).water!="none":
-			wet=cell
-			break
+	# A 256-point transect misses narrow actual rivers on new 500km
+	# geography. Choose an authoritative channel centre, verify real water.
+	if scene.world.has_method("virtual_contract"):
+		var z:float=float(scene.world.side_length_m)*.5
+		var channels:PackedFloat64Array=scene.world.terrain.channel_row(z)
+		for i in range(0,channels.size(),2):
+			var point:Array=scene.world.from_global_meters(channels[i],z)
+			if scene.world.valid_location(point[0],point[1]) and scene.world.sample(point[0],point[1],0).water in ["river","freshwater lake","ocean"]:
+				wet=point;break
+	else:
+		for i in 256:
+			var cell:Array=scene.world.center(Vector2i(i,World.HEIGHT/2))
+			if scene.world.sample(cell[0],cell[1],0).water!="none":
+				wet=cell;break
 	check(not wet.is_empty(),"Wet site fixture")
 	if not wet.is_empty():
 		scene._jump(wet[0],wet[1])
 		check(await _wait_for(func():return picker.hint.text.contains("dry land")),"Wet ground explains rejection")
 		scene._place_camp()
-		check(not scene.settler_view.firelight.is_visible_in_tree(),"Invalid preview casts no light")
+		check(not scene.settler_view.fire.is_visible_in_tree() and not scene.settler_view.founding_flag_report().firelight,"Invalid wet preview hides the marker and casts no light")
 		check(picker.confirm.disabled and session.camp==null and session.production.inventory_snapshot().is_empty(),"No founding on water")
 	await _click_at(Geometry.point(picker.reset_site,picker.reset_site.size*.5))
 	check(await _wait_for(func():return not picker.confirm.disabled),"Suggested site restored")
@@ -348,7 +357,7 @@ func check_camp_placement()->void:
 		check(scene.camp_picker==null and session.production.available("oak_branch")==54 and scene.workshop_button.visible and scene.living.game_speed>0,"One shipment, HUD and clock restored")
 		check(await _wait_for(func():return not scene.settler_view._arriving.is_empty()),"Settler walk-in starts")
 		check(await _wait_for(func():return scene.settler_view.actors.size()==30 and scene.settler_view._arriving.is_empty()),"All 30 arrive")
-		check(not scene.site_footprint.marker.visible and scene.settler_view.fire.position.distance_to(scene.target)<.2,"Preview replaced by permanent fire")
+		check(not scene.site_footprint.marker.visible and scene.settler_view.fire.position.distance_to(scene.target)<.2,"Preview replaced by permanent settlement flag")
 		root.size=Vector2i(640,320)
 		await frames()
 		await _click_at(Geometry.point(scene.workshop_button,scene.workshop_button.size*.5))
@@ -372,10 +381,19 @@ func check_camp_placement()->void:
 		check(strip.scroll_horizontal>300 and menu.selection.id==first_id and not menu._active_tiles.has(0),"Touch swipe across buttons scrolls without selecting")
 		await _touch_strip(finish,start)
 		check(strip.scroll_horizontal<2 and menu._active_tiles.has(0),"Reverse touch swipe recycles the first column")
-		var roads=menu.tabs[menu.GROUPS.find("Roads")]
-		await _click_at(Geometry.point(roads,roads.size*.5))
+		# The independent city strip deliberately hides its legacy tabs.
+		# Navigate the visible dock using the same page buttons as a player.
+		var hud=scene.hud_layout
+		var dock:ScrollContainer=hud._city_dock_scroll
+		var roads:Button=dock.find_child("BuildCategoryRoads",true,false)
+		for page in 4:
+			if roads!=null and dock.get_global_rect().has_point(roads.get_global_rect().get_center()):break
+			if not hud._dock_next.is_visible_in_tree() or hud._dock_next.disabled:break
+			await _click_at(Geometry.point(hud._dock_next,hud._dock_next.size*.5))
+		var reachable:=roads!=null and roads.is_visible_in_tree() and dock.get_global_rect().has_point(roads.get_global_rect().get_center())
+		if reachable:await _click_at(Geometry.point(roads,roads.size*.5))
 		var road_ids:Array=menu.matches.map(func(d):return str(d.id));road_ids.sort()
-		check(menu.group=="Roads" and road_ids==["BLD-000751","BLD-920001"] and menu._active_tiles.has(0),"Only unlocked Stone Age pedestrian path and real loading depot are visible")
+		check(reachable and menu.group=="Roads" and road_ids==["BLD-000751","BLD-920001"] and menu._active_tiles.has(0),"Only unlocked Stone Age pedestrian path and real loading depot are visible")
 		check(not session.research.locked_building("BLD-000038").is_empty() and menu.locked.has("BLD-000038") and preload("res://game/ui/colony_art.gd").v1_picture("BLD-000038") is AtlasTexture and not scene.site_footprint.marker.visible,"Neolithic road remains researched-locked and authored card is retained off the starter menu")
 		await _click_at(Geometry.point(menu.close_button,menu.close_button.size*.5))
 		check(not menu.visible and menu.grid.get_child_count()==0 and menu.hero.texture==null and not scene.construction_panel.visible,"Close releases images and restores gameplay")

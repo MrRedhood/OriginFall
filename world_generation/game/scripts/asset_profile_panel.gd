@@ -88,7 +88,7 @@ func open_profile(profile:Dictionary,actions:Array=[],dispatcher:Callable=Callab
 	var resident_name:=str(observed.get("Name","")) if not str(observed.get("Resident ID","")).is_empty() else ""
 	# A real selected citizen has a resident identity distinct from the
 	# reusable visual asset. Keep current.name and the guide reference intact.
-	title_label.text=resident_name if not resident_name.is_empty() else str(profile.get("name","Unknown asset"))
+	title_label.text=PlayerText.clean(resident_name if not resident_name.is_empty() else str(profile.get("name","Unknown asset")))
 	title_label.tooltip_text=""
 	reference_button.visible=resident_name.is_empty()
 	_refresh_icon()
@@ -101,7 +101,7 @@ func open_profile(profile:Dictionary,actions:Array=[],dispatcher:Callable=Callab
 func set_action_status(message:String,pending:bool=false,successful:bool=false)->void:
 	action_pending=pending
 	if action_feedback!=null:
-		action_feedback.text=message
+		action_feedback.text=PlayerText.clean(message)
 		action_feedback.visible=not message.is_empty()
 		action_feedback.add_theme_color_override("font_color",(UITheme.CITY_MUTED if pending else (UITheme.CITY_GOOD if successful else UITheme.CITY_WARN)) if _city_style else (UITheme.MUTED if pending else (UITheme.SUCCESS if successful else UITheme.WARNING)))
 	if action_bar!=null:
@@ -169,7 +169,7 @@ static func profile_text(profile:Dictionary)->String:
 		if not rule.is_empty():_line(lines,"Site requirements","%s • maximum slope %s°"%[rule,str(plan.get("max_slope_deg",0))])
 		if str(plan.get("role",""))=="shelter":_line(lines,"Housing capacity",str(plan.get("capacity",0))+" residents")
 		if str(plan.get("role",""))=="safety":_line(lines,"Safety staffing capacity",str(plan.get("capacity",0))+" staff")
-		if not plan.get("techs",[]).is_empty():_line(lines,"Required knowledge",", ".join(plan.techs))
+		if not plan.get("techs",[]).is_empty():_line(lines,"Required knowledge",", ".join(plan.get("technology_names",plan.techs.map(func(id):return str(id).replace("_"," ").capitalize()))))
 		if not plan.get("workstation_tags",[]).is_empty():_line(lines,"Workstation capabilities",", ".join(plan.workstation_tags))
 		for stage in plan.stages:
 			var requirements:PackedStringArray=[]

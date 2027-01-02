@@ -2,6 +2,18 @@ extends "res://game/tests/verify_city_communal_leisure_session.gd"
 const Plots=preload("res://game/scripts/livestock_plot_catalog.gd")
 const YardPanel=preload("res://game/scripts/construction_panel.gd")
 const Art=preload("res://game/ui/colony_art.gd")
+const Pallets=preload("res://game/scripts/starter_supply_piles.gd")
+const SourceView=preload("res://game/scripts/building_view_source.gd")
+const Presenter=preload("res://game/scripts/building_presenter.gd")
+func projected(source,point:Array,site_id:String)->Dictionary:
+	# Large sloped yards may take two frames of bounded surface generation.
+	for attempt in 4:
+		var snap:Dictionary=source.render_snapshot(point[0],point[1],125.0,48)
+		if not snap.get("ok",false):return {}
+		for row in snap.rows:
+			if row.id==site_id:return row
+	return {}
+
 func run()->void:
 	var w:=Virtual.new()
 	ck(w.configure_virtual(20261230,1500000,0,9),"Actual seeded V2 virtual world")
@@ -48,6 +60,7 @@ func run()->void:
 	if not placed.ok:quit(1);return
 	var inst:String=placed.instance.id;var point:Array=[placed.instance.lat,placed.instance.lon]
 	ck(not s.command_local_cache({"api":1,"action":"cache_deposit","instance_id":inst,"resource_id":"oak_branch","units":1,"serial":1},point[0],point[1],0).ok,"No construction capacity granted")
+	ck(s.construction.open_storage_groups(inst).is_empty(),"Unfinished yard has no visual goods")
 	ck(s.command({"api":1,"action":"set_crew","instance_id":inst,"workers":4},0).ok,"Actual available named workers requested")
 	var day:=0
 	for n in range(1,4):
@@ -64,11 +77,48 @@ func run()->void:
 	ck(lot.ok and s.production.available("oak_branch")==available-10,"Actual normal owned stock custody")
 	var v:Dictionary=s.construction.local_cache_view(inst,point[0],point[1],day)
 	ck(v.ready and v.capacity==80 and v.used==10,"4×5 capacity exact")
+	ck(s.construction.starter_yard_id.is_empty() and s.construction.open_storage_groups(inst)==[{"id":inst,"resource":"oak_branch","units":10}],"Actual non-starter yard projects its own exact held lot")
+	var source:=SourceView.new();ck(source.configure(w,s.construction),"Actual read-only view bound to real world and custody")
+	var row:=projected(source,point,inst)
+	ck(row.get("storage_groups",[])==[{"resource":"oak_branch","units":10}],"Real visible projection has exactly one material")
+	var presenter:=Presenter.new();root.add_child(presenter)
+	var visible:=MeshInstance3D.new();presenter.add_child(visible)
+	visible.mesh=Plots.mesh(yard,4,5,row.get("plot_surface",[]))
+	presenter._refresh_yard_piles(visible,row)
+	var pile:=visible.get_node_or_null("StarterSupplyPiles") as MeshInstance3D
+	ck(pile!=null and pile.get_meta("pallet_layout",[]).size()==1 and pile.get_meta("pallet_layout")[0].stage==1,"Actual rendered partial branch pallet")
+	if pile==null:quit(1);return
+	var mesh_before:=pile.mesh
+	var lot2:Dictionary=s.command_local_cache({"api":1,"action":"cache_deposit","instance_id":inst,"resource_id":"oak_branch","units":1,"serial":2},point[0],point[1],day)
+	ck(lot2.ok,"Another real received lot of same resource")
+	row=projected(source,point,inst);presenter._refresh_yard_piles(visible,row)
+	ck(pile.mesh==mesh_before and pile.get_meta("groups")==[{"resource":"oak_branch","units":11}],"Actual same-stage mesh reused, exact held amount updated")
+	var lot3:Dictionary=s.command_local_cache({"api":1,"action":"cache_deposit","instance_id":inst,"resource_id":"oak_branch","units":10,"serial":3},point[0],point[1],day)
+	ck(lot3.ok,"Real third held lot crosses visual packing threshold")
+	row=projected(source,point,inst);presenter._refresh_yard_piles(visible,row)
+	ck(pile.mesh!=mesh_before and pile.get_meta("pallet_layout")[0].stage==2 and pile.get_meta("groups")==[{"resource":"oak_branch","units":21}],"Actual quantity drives next pallet geometry step")
+	var stone_available:int=s.production.available("river_pebble")
+	var stone:Dictionary=s.command_local_cache({"api":1,"action":"cache_deposit","instance_id":inst,"resource_id":"river_pebble","units":4,"serial":4},point[0],point[1],day)
+	ck(stone.ok and s.production.available("river_pebble")==stone_available-4,"Real stone ownership deposited separately")
+	row=projected(source,point,inst);presenter._refresh_yard_piles(visible,row)
+	ck(pile.get_meta("pallet_layout").size()==2 and pile.get_meta("pallet_layout")[0].kind=="bundle" and pile.get_meta("pallet_layout")[1].kind=="rock","Separate actual material stacks, never mixed")
+	var outside:=row.duplicate(true);outside.distance_m=126.0;presenter._refresh_yard_piles(visible,outside)
+	ck(visible.get_node_or_null("StarterSupplyPiles")==null,"Distant goods culled without changing their owner")
+	ck(s.construction.local_cache_view(inst,point[0],point[1],day).used==25 and s.production.audit().valid,"Visual cull leaves 25 held units and ledger conserved")
 	var saved:=_checkpoint(w,s,e)
 	var restored:Dictionary=s.load_snapshot(JSON.parse_string(JSON.stringify(saved,"",true,true)))
-	ck(not restored.is_empty() and s.production.audit().valid and s.construction.local_cache_view(inst,point[0],point[1],day).used==10,"Actual full checkpoint stored yard")
+	ck(not restored.is_empty() and s.production.audit().valid and s.construction.local_cache_view(inst,point[0],point[1],day).used==25,"Actual full checkpoint stored yard")
 	if restored.is_empty():quit(1);return
 	e=restored.ecology
-	ck(s.command_local_cache({"api":1,"action":"cache_retrieve","instance_id":inst,"lot_id":lot.receipt},point[0],point[1],day).ok and s.production.available("oak_branch")==available,"Actual restored lot exact release")
+	ck(source.configure(w,s.construction),"Restored authority rebind for palette")
+	row=projected(source,point,inst);presenter._refresh_yard_piles(visible,row)
+	var restored_pile:=visible.get_node_or_null("StarterSupplyPiles") as MeshInstance3D
+	ck(restored_pile!=null and restored_pile.get_meta("groups",[])==[{"resource":"oak_branch","units":21},{"resource":"river_pebble","units":4}],"Reload reproduces exact real held pallet groups")
+	for held in [lot,lot2,lot3,stone]:
+		ck(s.command_local_cache({"api":1,"action":"cache_retrieve","instance_id":inst,"lot_id":held.receipt},point[0],point[1],day).ok,"Actual restored lot exact release")
+	ck(s.production.available("oak_branch")==available and s.production.available("river_pebble")==stone_available,"Withdrawal returns only originally owned stock")
+	row=projected(source,point,inst);presenter._refresh_yard_piles(visible,row)
+	ck(visible.get_node_or_null("StarterSupplyPiles")==null and not row.has("storage_groups") and s.production.audit().valid,"Empty yard has no ghost piles after withdrawal")
+	presenter.queue_free();await process_frame
 	print("CITY_STORAGE_YARD_SESSION_QA checks=",checks," failures=",failures," named_builders=",builders)
 	quit(1 if failures else 0)

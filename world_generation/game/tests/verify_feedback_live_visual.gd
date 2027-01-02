@@ -135,10 +135,12 @@ func run()->void:
 	# Actual now-stocked shelter construction order, from the ordinary named
 	# owner command path with exact free terrain and finite yard materials.
 	var before_piles:Mesh=node.get_node("StarterSupplyPiles").mesh
+	var before_pile_signature:Variant=node.get_node("StarterSupplyPiles").get_meta("visual_signature",[]).duplicate(true)
 	ck(await advance_one_day(scene,4),"additional ration/supply day")
 	await wait_for(func():return node.get_node_or_null("StarterSupplyPiles")!=null,10000)
 	await process_frame;await process_frame
-	ck(node.get_node("StarterSupplyPiles").mesh==before_piles,"actual same symbolic pile levels reuse geometry when held units change")
+	var after_piles:MeshInstance3D=node.get_node("StarterSupplyPiles")
+	ck((after_piles.mesh==before_piles)==(after_piles.get_meta("visual_signature",[])==before_pile_signature),"actual pallet meshes reused exactly when real material stages and layout are unchanged")
 	scene.workshop.set_site_async_generation(false)
 	var next_site:Array=[]
 	for radius in [20.0,30.0,40.0]:

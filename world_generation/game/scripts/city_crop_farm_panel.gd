@@ -138,7 +138,7 @@ func _select_field(index:int)->void:
 	early_button.visible=not cycle.is_empty() and not bool(cycle.get("early_harvest",false)) and int(cycle.get("mature_day",-1))<0
 	early_button.disabled=not panel_ready or not bool(field.get("early_ready",false))
 	early_button.tooltip_text=str(field.get("early_reason",""))
-	early_button.text="Emergency cut · %d units"%int(early.units) if not early.is_empty() else "Emergency cut (reduced yield)"
+	early_button.text=("%s · %d units"%["Young crop harvest" if early.get("young",false) else "Emergency cut",int(early.units)]) if not early.is_empty() else "Emergency cut (reduced yield)"
 	auto_harvest_button.set_pressed_no_signal(bool(field.get("auto_harvest",false)))
 	auto_harvest_button.text="Auto-harvest: ON" if auto_harvest_button.button_pressed else "Auto-harvest: OFF"
 	auto_harvest_button.disabled=not panel_ready or (not auto_harvest_button.button_pressed and not bool(field.get("auto_harvest_can_enable",false)))
