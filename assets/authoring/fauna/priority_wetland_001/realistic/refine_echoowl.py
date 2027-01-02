@@ -29,15 +29,15 @@ def owl_real(B,base,accent):
   ex,ey,ez=surf(cy,cz+.009,.003)
   B.ell((ex,ey,ez),(.009,.029,.031),(.20,.11,.035),'head',detail=-3)
   B.ell((ex+.006,ey,ez),(.005,.018,.020),(.018,.014,.008),'head',detail=-5)
-  B.ell((-.045,sg*.202,.475),(.174,.066,.26),base,'wing_'+side,detail=-2,palette=lambda p:mix(base,accent,.10+.32*max(0,sin(p[2]*61+p[0]*22))))
+  B.ell((-.045,sg*.202,.475),(.174,.066,.26),base,'wing_'+side',detail=-2,palette=lambda p:mix(base,accent,.10+.32*max(0,sin(p[2]*61+p[0]*22))))
   if B.lev>=2:
    for j in range(5 if B.lev==2 else 13):
     t=j/(4 if B.lev==2 else 12);z=.38+t*.18
     root=(-.015,sg*.263,z+.04);end=(-.20-0.026*t,sg*.237,z-.06)
     B.membrane([root,(-.09,sg*.267,z+.024),end,(-.14,sg*.269,z-.025)],mix(base,accent,.28+.11*sin(j*2)),'wing_'+side)
-  B.sweep([(.05,sg*.105,.18),(.095,sg*.114,.06)],[.026,.019],(.47,.35,.21),'wing_'+side,sides=5)
+  B.sweep([(.05,sg*.105,.18),(.095,sg*.114,.06)],[.026,.019],(.47,.35,.21),'wing_'+side',sides=5)
   if B.lev>=1:
-   for k in (-1,0,1):B.sweep([(.095,sg*.114,.06),(.16,sg*.114+k*.028,.016)],[.01,.002],(.28,.22,.16),'wing_'+side,sides=4)
+   for k in (-1,0,1):B.sweep([(.095,sg*.114,.06),(.16,sg*.114+k*.028,.016)],[.01,.002],(.28,.22,.16),'wing_'+side',sides=4)
   if B.lev>=2:B.sweep([(-.01,sg*.16,.875),(-.05,sg*.20,.957)],[.023,.003],base,'head',sides=5)
  B.sweep([(.172,0,.700),(.223,0,.681),(.226,0,.640)],[.027,.020,.003],(.44,.31,.16),'head',sides=6)
  B.membrane([(-.15,-.10,.30),(-.35,-.14,.18),(-.38,.12,.18),(-.15,.10,.30)],base,'tail')
