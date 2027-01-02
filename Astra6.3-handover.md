@@ -305,3 +305,353 @@
 
 ### 2027-01-01 23:08 IST — Aman replaced the entire active queue
 Previous queue retired intact in docs/production/agent_task_archive/Astra6.3_pre_20270101_2308.md. Historic test/review/acceptance entries remain unchanged. NEW AS-F01–AS-F32 future work only, isolated under future_work/astra/. Do not modify the 06:00 IST APK sources, assets, workflow, export, runtime or tests. Dot is continuing the morning-build work independently; no prior task carries over as an active assignment. See Astra6.3.md for new task scope and proof requirements.
+
+### 2027-01-02 08:16 IST — Astra cloud — AS-F01–AS-F32 future prototype claim
+- Baseline 8a5eff732c53d4022d45c775a63386799b37a420. Read replaced queue and both handovers. Retired work retained locally outside current changes. Parallel isolated F01–10, F11–19, F20–26 and F27–32 work under future_work/astra/ only. No APK, runtime, release, workflows or other owners changed.
+
+### 2027-01-02 — AS-F01 through AS-F32 isolated verification
+
+All cases use OriginFall baseline `8a5eff732c53d4022d45c775a63386799b37a420`. The rerun used checkout `7129850a8519662a27c5b2348c47c402150d144c` after Dot updated the map and clock. The active assignment file and native pin were unchanged. F20 covers both sizes and F27 includes 2×, 3× and 5× alongside the requested historical stress rates. No gameplay controls changed.
+
+Run `python3 future_work/astra/verify.py --originai ../ai` with a clean OriginAI checkout at `33020999be6d9322372675cea72cb85af9d36e24`. Python 3.12 assertions enabled. All 32 harness processes exited successfully. AS-F30 has a target blocker. AS-F29 uses fixture evidence only. Timings are host observations. The original queue stays unchanged under the two-path write restriction.
+
+#### AS-F01 — Population store · ✅ · future prototype — not integrated
+
+- Baseline `8a5eff732c53d4022d45c775a63386799b37a420` · [future_work/astra/F01/](future_work/astra/F01/README.md) · Packed identity and household arrays with 64 households per visible district, deterministic names and durable death rows in a disposable SQLite file.
+- Run `python3 future_work/astra/F01/run.py` · 0 harness failures.
+- The scan is linear. Peak Python allocations exclude SQLite native buffers, file storage and process overhead. Reopening checks archival history only. Next, benchmark indexed district paging, persistent save generations and Android PSS before raising population limits.
+
+```text
+F01 PASS live=1000 archived=4 peak_python_bytes=94807 ms=16.53 replay=4c9155eb469ec7e8
+F01 PASS live=10000 archived=40 peak_python_bytes=157507 ms=64.30 replay=2b694bdcf99f666b
+F01 PASS live=100000 archived=400 peak_python_bytes=1370612 ms=746.15 replay=53a84dadc38cf38c
+```
+
+#### AS-F02 — Life course · ✅ · future prototype — not integrated
+
+- Baseline `8a5eff732c53d4022d45c775a63386799b37a420` · [future_work/astra/F02/](future_work/astra/F02/README.md) · Annual transitions for 40 birth cohorts.
+- Run `python3 future_work/astra/F02/run.py` · 0 harness failures.
+- Synthetic enrollment delays and dropout rates illustrate state transitions. Family links are test pairs. Cohorts enter externally. Next, connect school attendance, family choices and permanent life-event identities to a single calendar.
+
+```text
+F02 PASS people=10000 families=5000 dropouts=1625 retired=3750 cohorts=[(4, 2250), (5, 2500), (6, 2500), (7, 2500), (8, 250)] replay=a7f255dcf5328196
+```
+
+#### AS-F03 — Labor replacement · ✅ · future prototype — not integrated
+
+- Baseline `8a5eff732c53d4022d45c775a63386799b37a420` · [future_work/astra/F03/](future_work/astra/F03/README.md) · Higher-priority vacancies choose the nearest available qualified worker with a stable identity tie-break.
+- Run `python3 future_work/astra/F03/run.py` · 0 harness failures.
+- Distance is one-dimensional. No commute delay, household restrictions or wages are inferred. Next, use measured routes and verify unique worker authorization against the career ledger.
+
+```text
+F03 PASS labor=96 solo_days=12 crew_days=4 replacement=3 apprentice_tier=1
+```
+
+#### AS-F04 — Road graph · ✅ · future prototype — not integrated
+
+- Baseline `8a5eff732c53d4022d45c775a63386799b37a420` · [future_work/astra/F04/](future_work/astra/F04/README.md) · Bounded Dijkstra with positive integer travel costs, bridge and tunnel restrictions, congestion penalties, at most eight neighbors and at most 4,096 settled nodes.
+- Run `python3 future_work/astra/F04/run.py` · 0 harness failures.
+- The budget can reject reachable destinations. Topology edits invalidate all cached routes. Grade and time values are fixtures. Next, measure selective invalidation and chunk boundaries against a streamed map.
+
+```text
+F04 PASS queries=100 nodes=1600 reroute_seconds=5 mean_us=1939.9
+```
+
+#### AS-F05 — Emergency dispatch · ✅ · future prototype — not integrated
+
+- Baseline `8a5eff732c53d4022d45c775a63386799b37a420` · [future_work/astra/F05/](future_work/astra/F05/README.md) · Earliest predicted arrival reserves one qualified worker, one compatible vehicle and a round trip of fuel.
+- Run `python3 future_work/astra/F05/run.py` · 0 harness failures.
+- Uses F04. The depot model conservatively expires every route on any network edit. Only the receipt history round-trips through JSON. Next, connect witnessed fuel debits, patient state and return tracking to the live calendar.
+
+```text
+F05 PASS trips=3 served=2 aborted=1 fuel_reserved=10 original_fuel=14
+```
+
+#### AS-F06 — Intersection queues · ✅ · future prototype — not integrated
+
+- Baseline `8a5eff732c53d4022d45c775a63386799b37a420` · [future_work/astra/F06/](future_work/astra/F06/README.md) · A grid of 2,500 intersections handles FIFO shuttles on fixed lines with intermediate boarding, eight seats and one departure per intersection per tick.
+- Run `python3 future_work/astra/F06/run.py` · 0 harness failures.
+- Uses F04. Travel occupies one tick per edge. Distant trips are summarized by stops. Trip IDs are retained for this finite scenario. Next, add bounded historical compaction and partial-window route crossings before long runs.
+
+```text
+F06 PASS nodes=2500 routes=200 p95_us=3863.2 active_cap=32 offscreen=468 passengers=220
+```
+
+#### AS-F07 — Optional zoning · ✅ · future prototype — not integrated
+
+- Baseline `8a5eff732c53d4022d45c775a63386799b37a420` · [future_work/astra/F07/](future_work/astra/F07/README.md) · Research and opt-in control five land uses.
+- Run `python3 future_work/astra/F07/run.py` · 0 harness failures.
+- Parcel and road availability are supplied fixtures. Mixed demand is evenly split. No cancellation or market prices. Next, bind parcels to surveyed tiles and route loss to the network revision.
+
+```text
+F07 PASS projects=5 spaces=18 demand_left=3 timber_spent=36 brick_spent=18
+```
+
+#### AS-F08 — District indicators · ✅ · future prototype — not integrated
+
+- Baseline `8a5eff732c53d4022d45c775a63386799b37a420` · [future_work/astra/F08/](future_work/astra/F08/README.md) · Compare tile-level access and congestion against editable district thresholds.
+- Run `python3 future_work/astra/F08/run.py` · 0 harness failures.
+- Scores are illustrative. Service and traffic counts are synthetic observations. Recommendations have no automatic spending authority. Next, consume real service coverage and route throughput, then calibrate thresholds against saved scenarios.
+
+```text
+F08 PASS tiles=256 edited_tiles=128 pressure=133 overloaded_pct=300
+```
+
+#### AS-F09 — Redevelopment · ✅ · future prototype — not integrated
+
+- Baseline `8a5eff732c53d4022d45c775a63386799b37a420` · [future_work/astra/F09/](future_work/astra/F09/README.md) · Two homes compete for crews and temporary beds.
+- Run `python3 future_work/astra/F09/run.py` · 0 harness failures.
+- A fixed two-phase upgrade preserves the existing frame. This model reserves temporary beds but does not move rendered residents. Next, use household assignments, stage receipts and persistent failure/recovery records.
+
+```text
+F09 PASS shifts=6 level=2 returned_residents=4 salvage=2 loss=2
+```
+
+#### AS-F10 — Blueprint sandbox · ✅ · future prototype — not integrated
+
+- Baseline `8a5eff732c53d4022d45c775a63386799b37a420` · [future_work/astra/F10/](future_work/astra/F10/README.md) · Normalize and quarter-turn a district, recompute bills and occupied cells on placement, reject stale or forged terms and refund only untouched tickets.
+- Run `python3 future_work/astra/F10/run.py` · 0 harness failures.
+- Fixed 12 by 12 test land and three sample definitions. Shifts are supplied hours, with no worker selection or terrain tests. Next, connect the plan to real definitions, terrain surveys and paid construction shifts.
+
+```text
+F10 PASS turns=4 tiles=16 logs=17 stone=16 hours=80 refunds=1
+```
+
+#### AS-F11 — Local grid · ✅ · future prototype — not integrated
+
+- Baseline `8a5eff732c53d4022d45c775a63386799b37a420` · [future_work/astra/F11/](future_work/astra/F11/README.md) · Tests radial transformers, local fuel and solar capacity, stored charge, spill, a feeder outage and one paid repair.
+- Run `python3 future_work/astra/F11/run.py` · 0 harness failures.
+- One installed source, ideal storage and fixed priority. Dispatch timings are single host samples. Next, benchmark deeper feeder trees and bind receipt IDs to paid equipment inventory.
+
+```text
+AS-F11 PASS loads=100 dispatch_ms=0.089 fuel=5 restored=1 delivered=40
+AS-F11 PASS loads=1000 dispatch_ms=3.984 fuel=5 restored=1 delivered=40
+AS-F11 PASS loads=10000 dispatch_ms=8.870 fuel=5 restored=1 delivered=40
+```
+
+#### AS-F12 — Water and sewer · ✅ · future prototype — not integrated
+
+- Baseline `8a5eff732c53d4022d45c775a63386799b37a420` · [future_work/astra/F12/](future_work/astra/F12/README.md) · Runs 10,000 household requests through 100 branches with pressure loss, reach, sewer constraints, finite reservoir and drain capacity.
+- Run `python3 future_work/astra/F12/run.py` · 0 harness failures.
+- Abstract pressure and fully mixed storage. Previously sealed supply remains available during a source closure. Next, bind upstream state to a watershed owner and compare pressure and service loss on actual tiles.
+
+```text
+AS-F12 PASS homes=10000 deliveries=4000 water_balance=10000
+```
+
+#### AS-F13 — Heat and cooling · ✅ · future prototype — not integrated
+
+- Baseline `8a5eff732c53d4022d45c775a63386799b37a420` · [future_work/astra/F13/](future_work/astra/F13/README.md) · Tests separate thermal networks, hop limits, housing insulation, fuel order and cold, hot and neutral weather.
+- Run `python3 future_work/astra/F13/run.py` · 0 harness failures.
+- Abstract per-turn energy with one capacity budget. No thermal inertia or shared circuit owner. Next, connect household IDs, weather samples and electricity allocations to the district ledger.
+
+```text
+AS-F13 PASS cold=-22 hot=50 comfortable_winter=2 comfortable_summer=1 neutral_cost=0
+```
+
+#### AS-F14 — Household waste · ✅ · future prototype — not integrated
+
+- Baseline `8a5eff732c53d4022d45c775a63386799b37a420` · [future_work/astra/F14/](future_work/astra/F14/README.md) · Debits meals before material enters bounded bins.
+- Run `python3 future_work/astra/F14/run.py` · 0 harness failures.
+- One vehicle, a fixed road star, one material class and no biological degradation. Next, feed actual ration receipts into the collection queue and obtain road travel times.
+
+```text
+AS-F14 PASS meals=12 collected=10 recovered=4 conversion_loss=2 buried=4 pending=2 custody=60
+```
+
+#### AS-F15 — Sanitation and contact · ✅ · future prototype — not integrated
+
+- Baseline `8a5eff732c53d4022d45c775a63386799b37a420` · [future_work/astra/F15/](future_work/astra/F15/README.md) · Compares fictional crowd, sanitation and capacity modifiers.
+- Run `python3 future_work/astra/F15/run.py` · 0 harness failures.
+- Game-only probabilities and permanent immunity within the fixture. No real medical calibration. Next, bind daily contact groups to actual attendance and water and treatment receipts.
+
+```text
+AS-F15 PASS residents=40 cases=20 recovered=20 cross_group=0 replay=equal
+```
+
+#### AS-F16 — Work injuries · ✅ · future prototype — not integrated
+
+- Baseline `8a5eff732c53d4022d45c775a63386799b37a420` · [future_work/astra/F16/](future_work/astra/F16/README.md) · Derives abstract injury points from named shifts and allowed jobs.
+- Run `python3 future_work/astra/F16/run.py` · 0 harness failures.
+- Illustrative shift points, one role per worker and one care cost. Next, bind to occupation history, actual job output and the medicine store.
+
+```text
+AS-F16 PASS validated_visits=3 recovered=2 kits=0 waiting=1
+```
+
+#### AS-F17 — Severe weather · ✅ · future prototype — not integrated
+
+- Baseline `8a5eff732c53d4022d45c775a63386799b37a420` · [future_work/astra/F17/](future_work/astra/F17/README.md) · Replays warning, impact and repair days for fire, flood, frost and storm.
+- Run `python3 future_work/astra/F17/run.py` · 0 harness failures.
+- A single staffed vehicle and fixed severity. The replay uses a trusted starting fixture and treats the hazard sequence as external input. Next, supply weather events and validate destination capacity and travel receipts against the road network.
+
+```text
+AS-F17 PASS warnings=4 paid_trips=2 repairs=11 remaining_damage=14 replay=equal
+```
+
+#### AS-F18 — Life and care · ✅ · future prototype — not integrated
+
+- Baseline `8a5eff732c53d4022d45c775a63386799b37a420` · [future_work/astra/F18/](future_work/astra/F18/README.md) · Admits living citizens to bounded refuge and elder lodging.
+- Run `python3 future_work/astra/F18/run.py` · 0 harness failures.
+- One seven-day mood rule with no inheritance or cemetery map. Next, link the registry to actual citizen IDs, housing and service records.
+
+```text
+AS-F18 PASS citizens=5 lifetime_deaths=3 graves=1 cremations=2 animal_records=0 morale=100
+```
+
+#### AS-F19 — Education credits · ✅ · future prototype — not integrated
+
+- Baseline `8a5eff732c53d4022d45c775a63386799b37a420` · [future_work/astra/F19/](future_work/astra/F19/README.md) · Combines duplicate schools by tier, keeps independent clocks, and awards unaided discovery only when no school is active.
+- Run `python3 future_work/astra/F19/run.py` · 0 harness failures.
+- Uses 365-day years and six real seconds per game day at 1×. Higher speeds are isolated stress inputs. A clock bound and ordered purchase replay cannot independently verify historical attendance. Next, reconcile calendar units and school staffing with the live ledger before mapping any actual save formats.
+
+```text
+AS-F19 PASS speed_profiles=7 years=105 earned=11 spent=6 v1_migrations=1 rejected=3
+```
+
+#### AS-F20 — Off-window supply and demand · ✅ · future prototype — not integrated
+
+- Baseline `8a5eff732c53d4022d45c775a63386799b37a420` · [future_work/astra/F20/](future_work/astra/F20/README.md) · The requested 1,500 km square and the newer 500 km square both use 12 km cells.
+- Run `python3 future_work/astra/F20/run.py` · 0 harness failures.
+- Coarse grain only. Untouched hinterland stays in equilibrium. Window moves are grid aligned. Connect boundary stock transfers to the foreground ledger before integration.
+
+```text
+AS-F20 PASS km=1500 cells=15625 days=365 replay_days=214 peak_deltas=151 bytes=1680 shipped=196811 failures=0
+AS-F20 PASS km=500 cells=1764 days=365 replay_days=214 peak_deltas=54 bytes=579 shipped=65053 failures=0
+```
+
+#### AS-F21 — Multi-stop cargo custody · ✅ · future prototype — not integrated
+
+- Baseline `8a5eff732c53d4022d45c775a63386799b37a420` · [future_work/astra/F21/](future_work/astra/F21/README.md) · Two shipments compete on a shared caravan, ship, rail and road route.
+- Run `python3 future_work/astra/F21/run.py` · 0 harness failures.
+- One fixed route with abstract fuel including caravan provisions. Attach route choice and vehicle occupancy to the navigation model.
+
+```text
+AS-F21 PASS modes=4 deliveries=2 units=11 spoilage=8 fuel_spent=20 queued=5 failures=0
+```
+
+#### AS-F22 — Finite merchant contracts · ✅ · future prototype — not integrated
+
+- Baseline `8a5eff732c53d4022d45c775a63386799b37a420` · [future_work/astra/F22/](future_work/astra/F22/README.md) · Demand depends on unfilled inventory targets.
+- Run `python3 future_work/astra/F22/run.py` · 0 harness failures.
+- One local commodity pair with instant settlement on explicit delivery. Connect settlement to verified arrival receipts.
+
+```text
+AS-F22 PASS prices=5,4,3,2 shipments=3 cancelled=1 goods=18 coin_transferred=66 failures=0
+```
+
+#### AS-F23 — Warehouse distribution · ✅ · future prototype — not integrated
+
+- Baseline `8a5eff732c53d4022d45c775a63386799b37a420` · [future_work/astra/F23/](future_work/astra/F23/README.md) · Each day, a shared road offers 20 units of hauling capacity less occupied slots.
+- Run `python3 future_work/astra/F23/run.py` · 0 harness failures.
+- Single daily delivery step and fixed market capacities. Replace synthetic road occupancy and refrigeration energy with dispatch and grid measurements.
+
+```text
+AS-F23 PASS days=6 road_busy_pct=0,25,50,75,100 delivered=90,90,60,30,0 outage_waste=21 failures=0
+```
+
+#### AS-F24 — Powered plywood factory · ✅ · future prototype — not integrated
+
+- Baseline `8a5eff732c53d4022d45c775a63386799b37a420` · [future_work/astra/F24/](future_work/astra/F24/README.md) · A finite crew builds BLD-000159 in three paid stages.
+- Run `python3 future_work/astra/F24/run.py` · 0 harness failures.
+- The motor, two energy units per active hour, eight-hour service and wear interval are proposed fixture rules. Bind paid equipment, operator credentials and hourly grid authorization to their owners before integration.
+
+```text
+AS-F24 PASS build_hours=916 batches=3 plywood=30 loss=6 energy=42 buffer_cap=10 failures=0
+```
+
+#### AS-F25 — Cooperative household economy · ✅ · future prototype — not integrated
+
+- Baseline `8a5eff732c53d4022d45c775a63386799b37a420` · [future_work/astra/F25/](future_work/astra/F25/README.md) · A household member accepts a shift for a share of finished bread.
+- Run `python3 future_work/astra/F25/run.py` · 0 harness failures.
+- One voluntary daily shift per member with immediate completion. Household shares depend on household size. Link to actual attendance, ownership and trading receipts.
+
+```text
+AS-F25 PASS shifts=2 in_kind_bread=5 unmet_water=1 trade_balance=3 coin_total=15 failures=0
+```
+
+#### AS-F26 — Coverage and wellbeing · ✅ · future prototype — not integrated
+
+- Baseline `8a5eff732c53d4022d45c775a63386799b37a420` · [future_work/astra/F26/](future_work/astra/F26/README.md) · Ninety residents in three districts compete for four finite service types by backlog and distance.
+- Run `python3 future_work/astra/F26/run.py` · 0 harness failures.
+- Distances use a line and coefficients are game fixtures. Calibrate against settlement observations and replace line distances with network reach.
+
+```text
+AS-F26 PASS residents=90 low=58.57 recovered=72.78 events_day20=190 environment_stockout_day=23 failures=0
+```
+
+#### AS-F27 — Long clock corpus · ✅ · future prototype — not integrated
+
+- Baseline `8a5eff732c53d4022d45c775a63386799b37a420` · [future_work/astra/F27/](future_work/astra/F27/README.md) · Two seeded duration schedules run at seven rates, each with three journal reopens, a historical fixture migration, and an uninterrupted 1× control.
+- Run `python3 future_work/astra/F27/run.py` · 0 harness failures.
+- Uses the F31 fixture formats and abstract hour steps. The faster rates exercise backlog only. Next, compare against the independent calendar at safe save boundaries.
+
+```text
+seed=17 speed=1 frames=24000 hours=24000 jobs=4024 digest=7dabeff4f40d3e6d
+seed=17 speed=2 frames=12001 hours=24000 jobs=4024 digest=7dabeff4f40d3e6d
+seed=17 speed=3 frames=8001 hours=24000 jobs=4024 digest=7dabeff4f40d3e6d
+seed=17 speed=5 frames=4801 hours=24000 jobs=4024 digest=7dabeff4f40d3e6d
+seed=17 speed=8 frames=3001 hours=24000 jobs=4024 digest=7dabeff4f40d3e6d
+seed=17 speed=30 frames=801 hours=24000 jobs=4024 digest=7dabeff4f40d3e6d
+seed=17 speed=120 frames=201 hours=24000 jobs=4024 digest=7dabeff4f40d3e6d
+seed=49 speed=1 frames=24000 hours=24000 jobs=4018 digest=2c66b7a79be6a1ee
+seed=49 speed=2 frames=12001 hours=24000 jobs=4018 digest=2c66b7a79be6a1ee
+seed=49 speed=3 frames=8001 hours=24000 jobs=4018 digest=2c66b7a79be6a1ee
+seed=49 speed=5 frames=4801 hours=24000 jobs=4018 digest=2c66b7a79be6a1ee
+seed=49 speed=8 frames=3001 hours=24000 jobs=4018 digest=2c66b7a79be6a1ee
+seed=49 speed=30 frames=801 hours=24000 jobs=4018 digest=2c66b7a79be6a1ee
+seed=49 speed=120 frames=201 hours=24000 jobs=4018 digest=2c66b7a79be6a1ee
+PASS 14 resumed runs 2 controls failures=0
+```
+
+#### AS-F28 — Sliding window GLES benchmark · ✅ · future prototype — not integrated
+
+- Baseline `8a5eff732c53d4022d45c775a63386799b37a420` · [future_work/astra/F28/](future_work/astra/F28/README.md) · An EGL pbuffer renders instanced synthetic triangle fans at 1,600, 480 or 160 triangles per citizen.
+- Run `python3 future_work/astra/F28/run.py` · 0 harness failures.
+- Requires Linux libEGL and libGLESv2. Software rendering and Python peak allocations describe this process only. Synthetic geometry omits materials, animations and GPU memory accounting. Next, repeat on a physical phone using actual character meshes, GPU allocation counters and animation workloads.
+
+```text
+renderer=llvmpipe (LLVM 19.1.7, 256 bits)
+PASS frames=120 p95_ms=56.651 p99_ms=85.763 draws_avg=76.0 triangles_avg=182045.3 python_peak_bytes=586072 staged=11938 evicted=3008 peak_batches=8930 failures=0
+```
+
+#### AS-F29 — Android read-only sampler · ✅ fixture harness only · future prototype — not integrated
+
+- Baseline `8a5eff732c53d4022d45c775a63386799b37a420` · [future_work/astra/F29/](future_work/astra/F29/README.md) · The adb harness reads API, ABI, declared GLES version, PSS, thermal status when available, PID changes and system memory.
+- Run `python3 future_work/astra/F29/run.py` · 0 harness failures.
+- Fixture-only validation. The live path needs adb and an authorized device. A non-QEMU result is unverified hardware. Unknown thermal data stays unknown. The monitor cannot prove a restart cause, GLES context creation or game state restoration. Next, capture separate confirmed emulator and physical traces using python3 future_work/astra/F29/run.py --serial SERIAL --package PACKAGE --samples 60. Confirm recovery against actual save generations.
+
+```text
+PASS fixtures API=24,33 rejected=23 pressure=1 restart=1 recovery=1 failures=0 live=unrun
+```
+
+#### AS-F30 — Pinned OriginAI interoperability · BLOCKED for Android x86 · future prototype — not integrated
+
+- Baseline `8a5eff732c53d4022d45c775a63386799b37a420` · [future_work/astra/F30/](future_work/astra/F30/README.md) · Checks a clean MrRedhood/OriginAI checkout at 33020999be6d9322372675cea72cb85af9d36e24.
+- Run `python3 future_work/astra/F30/run.py ../ai` · 0 harness failures.
+- BLOCKED for Android x86. The pinned build.rs explicitly excludes i686-linux-android. Both OriginFall native Android scripts enumerate arm64, arm32 and x86_64 only. Host execution of the linked i386 file returned ENOEXEC and qemu-i386 was absent. No Rust cdylib, Android target or extension was certified. The standalone player ABI set is unchanged. Next, requires an upstream pin supporting i686, matching Rust target, CMake, Android NDK 28.2.13676358, API 24 linker, both GDExtensions and an x86 device or emulator smoke. Use Linux g++ with -m32 and -m64 for this probe.
+
+```text
+PASS pinned Linux ELF32 i386 link and 2 x86_64 native tests; i386_execution=blocked-ENOEXEC
+BLOCKED Android x86 upstream_target=false ndk_compiler=false device_smoke=unrun
+```
+
+#### AS-F31 — Receipt journal · ✅ · future prototype — not integrated
+
+- Baseline `8a5eff732c53d4022d45c775a63386799b37a420` · [future_work/astra/F31/](future_work/astra/F31/README.md) · Appends checksummed transfers with sequence and predecessor identity.
+- Run `python3 future_work/astra/F31/run.py` · 0 harness failures.
+- Single writer on a local POSIX filesystem. Compaction keeps all history in the checkpoint so storage and replay still grow with lifetime transfers. V1 and V2 are fixtures. Next, test crash injection across file and directory sync boundaries and page immutable history before integration.
+
+```text
+PASS events=256 market=256 rejected=3 quarantines=2 migration=2-1-2 failures=0
+```
+
+#### AS-F32 — Tiny-screen HUD input · ✅ · future prototype — not integrated
+
+- Baseline `8a5eff732c53d4022d45c775a63386799b37a420` · [future_work/astra/F32/](future_work/astra/F32/README.md) · Godot 4.8 headless SubViewports test five safe areas down to 152 pixels wide.
+- Run `python3 future_work/astra/F32/run.py` · 0 harness failures.
+- Requires godot on PATH. Mouse events use actual GUI hit testing. Safe areas and distances are fixtures. No physical multitouch, rendered camera or screen reader test. Next, repeat with cutouts, TalkBack and actual gestures on Android before changing production controls.
+
+```text
+PASS HUD safe_areas=5 controls=20 clicks=50 failures=0
+```
