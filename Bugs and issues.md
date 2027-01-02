@@ -93,3 +93,16 @@ Run `python3 -B future_work/astra/verify_fixes.py` and `python3 -OB future_work/
 - AS-B02 integrated real owner correction after the APK was frozen: live day debt cap now sums due and next civil day duration, including transitions between 28/30/31-day months. Actual compact Godot 391/391 budget checks (365 added day-boundary checks), 721/721 research/calendar, 30/30 connected speed. No change to 3-min month/1,2,3,5 rates. This post-APK fix is in main for the next package, not incorrectly claimed inside delivered 023439c9 APK.
 - AS-B01: corrected exactly three stray quotes in Echoowl source; real Python compilation passed. Full Blender archive regeneration remains pending, no replaced .blend, GLB or runtime geometry. AS-B03 archive navigation index added and all target paths checked against exact main; frozen historical files unchanged.
 - APK 023439c9 was delivered 08:39 IST; standalone prototypes not activated. Current user targets city-builder workflow and phone test feedback. Keep future-only pending explicit real owner and save/Android proofs; do not replace researched procedures, finite stock or citizen ownership with fixtures.
+
+## Astra 6.3 · Follow-up after Dot’s review · 2027-01-02
+
+> Owner instruction for Antigravity models only, covering this entire addition — "don't remove this owner said that for antigravity models only"
+
+Targeted checks of the isolated prototypes at `ed3e69a38447ef0340ef1ed3f6628279f49c1418`. Earlier findings retain Dot’s dispositions above.
+
+| ID | Evidence and effect | Fix and review check |
+| --- | --- | --- |
+| AS-B11 · F27 | A correctly encoded timer could retain the right journal head and positive escrow while shifting the due hour. The old resume check only tested whether the due hour was nonzero. | Reconstruct the seeded timeline, compare each receipt and verify clock, serial, due hour and head before resuming. Run F27 and expect 56 invalid timers rejected and 14 resumed runs matching two controls. |
+| AS-B12 · F28 | At camera x = 128 m the 640-instance budget admitted a batch 633.57 m away while omitting one at 579.54 m. The order ignored the horizontal centre offset. | Rank by actual batch centres for each of four camera offsets. Compare against a wider direct distance search. F28 hit the cap in 118 of 120 measured frames. |
+| AS-B13 · F28 and F30 | Optimized Python skips assertion expressions. This removed EGL setup calls and skipped target and ELF checks, making these benchmark results unreliable. | Both scripts now stop before native work under `-O`. Run with normal Python for evidence. |
+| AS-B14 · F32 test coverage | The previous mouse-only test checked a distance variable without moving a camera. A broken touch handler or follow transform could pass. | Exercise Godot screen touches and Camera3D motion, retargeting and loss across five safe areas. Check cancellation, release outside and secondary contacts. Physical Android gestures and accessibility still require a phone. |

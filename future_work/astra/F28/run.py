@@ -5,6 +5,10 @@ import os
 import time
 import tracemalloc
 
+# The GL validation harness requires assertions. Stop before loading native code.
+if not __debug__:
+    raise SystemExit("Run F28 with Python assertions enabled")
+
 os.environ.setdefault('EGL_PLATFORM','surfaceless')
 egl = C.CDLL('libEGL.so.1')
 gl = C.CDLL('libGLESv2.so.2')
@@ -63,7 +67,24 @@ frames = []
 staged = evicted = peak = calls = tris = 0
 resident = {}
 lod_counts = [0,0,0]
-offsets = sorted(((i,j) for i in range(-5,6) for j in range(-5,5)), key=lambda t:t[0]**2+(t[1]+.5)**2)
+def nearby(phase):
+    # Both axes are measured from batch centres, including sub-column motion.
+    candidates = []
+    for dx in range(-5, 6):
+        for dz in range(-5, 6):
+            squared = (dx*128 + 64 - phase)**2 + (dz*128 + 64)**2
+            if squared <= 640**2:
+                candidates.append((squared,dx,dz))
+    return sorted(candidates)
+
+
+# The fixed 32 m step has four possible positions in a 128 m column.
+ordered = {phase:nearby(phase) for phase in range(0,128,32)}
+for phase, batches in ordered.items():
+    reference = sorted((math.hypot(i*128+64-phase,k*128+64),i,k)
+                       for i in range(-6,7) for k in range(-6,7))
+    assert [(i,k) for _,i,k in batches] == [(i,k) for d,i,k in reference if d<=640]
+capped = 0
 tracemalloc.start()
 for frame in range(132):
     start = time.perf_counter_ns()
@@ -81,12 +102,11 @@ for frame in range(132):
     gl.glClear(0x4000)
     draws = triangles = visible = 0
     # Restrict visible radius to 640 m and at most 640 instances.
-    for dx,dz in offsets:
+    for squared,dx,dz in ordered[x%128]:
+        if visible >= 640:
+            break
         col = x//128 + dx
-        distance = math.hypot(col*128+64-x, dz*128+64)
-        if distance > 640 or visible>=640:
-            continue
-        level = 0 if distance<128 else 1 if distance<320 else 2
+        level = 0 if squared<128**2 else 1 if squared<320**2 else 2
         count = min(resident[col][dz],640-visible)
         faces = (1600,480,160)[level]
         gl.glUniform2f(origin,C.c_float((col*128+20-x)/680),C.c_float((dz*128+20)/680))
@@ -100,17 +120,19 @@ for frame in range(132):
     assert gl.glGetError()==0 and draws<=100 and 0<visible<=640
     if frame>=12:
         frames.append((time.perf_counter_ns()-start)/1e6)
+        capped += visible == 640
         calls += draws
         tris += triangles
 allocation = tracemalloc.get_traced_memory()[1]
 tracemalloc.stop()
+assert capped > 0
 assert peak<=95*94 and staged-evicted==len(resident)*94 and evicted and all(lod_counts)
 pixels = (C.c_ubyte*(320*180*4))()
 gl.glReadPixels(0,0,320,180,0x1908,0x1401,pixels)
 assert max(pixels[::4])>100 and gl.glGetError()==0
 frames.sort()
 print('renderer='+renderer)
-print(f'PASS frames={len(frames)} p95_ms={frames[113]:.3f} p99_ms={frames[118]:.3f} draws_avg={calls/120:.1f} triangles_avg={tris/120:.1f} python_peak_bytes={allocation} staged={staged} evicted={evicted} peak_batches={peak} failures=0')
+print(f'PASS frames={len(frames)} p95_ms={frames[113]:.3f} p99_ms={frames[118]:.3f} draws_avg={calls/120:.1f} triangles_avg={tris/120:.1f} python_peak_bytes={allocation} staged={staged} evicted={evicted} peak_batches={peak} capped_frames={capped} failures=0')
 function(egl,'eglMakeCurrent',U,P,P,P,P)(d,None,None,None)
 function(egl,'eglDestroyContext',U,P,P)(d,ctx)
 function(egl,'eglDestroySurface',U,P,P)(d,surface)

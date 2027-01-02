@@ -18,3 +18,7 @@ BLOCKED for Android x86. The pinned build.rs explicitly excludes i686-linux-andr
 ## Next step
 
 Requires an upstream pin supporting i686, matching Rust target, CMake, Android NDK 28.2.13676358, API 24 linker, both GDExtensions and an x86 device or emulator smoke. Use Linux g++ with -m32 and -m64 for this probe.
+
+## Header gates
+
+Compile contract.c as freestanding C11 and C++17 with GCC at both pointer widths. Check sizes, field offsets, session alignment against uint64_t, capacity, versions and eight public function declarations. If ANDROID_NDK_HOME supplies the Linux API 24 i686 compiler, also syntax-check both languages against its headers. Passing these checks cannot establish Rust World alignment, runtime calling conventions or device compatibility. No upstream source is modified.

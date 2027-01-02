@@ -18,3 +18,7 @@ Uses the F31 fixture formats and abstract hour steps. The faster rates exercise 
 ## Next step
 
 Compare against the independent calendar at safe save boundaries.
+
+## Resume validation
+
+At each reopen, reconstruct jobs directly from the seed through the requested boundary. Check the order, timestamps, amounts and owners of every receipt, including unfinished escrow. Reject inconsistent clock, serial, due hour and journal head even inside a correctly encoded envelope. The 14 resumed runs include 56 deliberately inconsistent timers. This tests the abstract job timeline independently of frame stepping.

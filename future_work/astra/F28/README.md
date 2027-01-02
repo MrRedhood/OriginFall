@@ -18,3 +18,7 @@ Requires Linux libEGL and libGLESv2. Software rendering and Python peak allocati
 ## Next step
 
 Repeat on a physical phone using actual character meshes, GPU allocation counters and animation workloads.
+
+## Visibility order
+
+The 32 m step visits four positions inside each 128 m column. Precompute nearest-first batches for each position using squared centre distances. Compare every order with a wider reference search and count measured frames that reach the 640-instance cap. The script refuses optimized Python before initializing EGL because validation depends on assertions.
