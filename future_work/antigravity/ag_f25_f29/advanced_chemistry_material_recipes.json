@@ -1,0 +1,37 @@
+{
+  "task": "AG-F25",
+  "description": "Advanced sustainable chemistry/material manufacturing recipes with explicit missing finite ingredient sources; no production claims or hazardous instructions.",
+  "recipes": [
+    {
+      "recipe_id": "REC-CHEM-01",
+      "name": "Bio-Based Polymer Synthesis",
+      "era": "modern",
+      "workstation": "chemical_synthesis_lab",
+      "inputs": {
+        "plant_cellulose_extract": 10,
+        "organic_acid_catalyst": 2,
+        "thermal_energy_units": 5
+      },
+      "outputs": {
+        "bioplastic_resin": 8,
+        "purified_water_byproduct": 2
+      },
+      "missing_finite_ingredient_source": "sulfur_deposit_refinement_node"
+    },
+    {
+      "recipe_id": "REC-CHEM-02",
+      "name": "Catalytic Hydrogen Fuel Cell Stack Preparation",
+      "era": "modern",
+      "workstation": "electrochemistry_workshop",
+      "inputs": {
+        "platinum_catalyst_fraction": 1,
+        "proton_exchange_membrane": 2,
+        "structural_carbon_composite": 4
+      },
+      "outputs": {
+        "hydrogen_fuel_cell": 1
+      },
+      "missing_finite_ingredient_source": "platinum_group_ore_vein"
+    }
+  ]
+}

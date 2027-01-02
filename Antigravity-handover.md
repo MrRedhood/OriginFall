@@ -611,6 +611,16 @@ Previous queue retired intact in docs/production/agent_task_archive/Antigravity_
 - **Evidence:** Validated JSON schema structure and file presence.
 - **Asset changes:** None (data proposals only).
 - **Integration:** Standalone proposals for Dot's review.
+- **Next agent:** AG-F25 / AG-F29 data proposals.
+
+### 2027-01-02 10:30 IST — Antigravity — Tasks AG-F25 & AG-F29
+- **State:** standalone proposal complete — ready for review (released; **NOT in-game**)
+- **Base main SHA / result commit SHA:** `b5c71bf2` / uncommitted (working copy)
+- **Exclusive paths:** `future_work/antigravity/ag_f25_f29/`, `Antigravity-handover.md`.
+- **What changed:** Prepared structured data-only proposals for AG-F25 (Advanced sustainable chemistry and material manufacturing recipes with explicit missing finite ingredient sources) and AG-F29 (Future storage and logistics data with unit weight, perishability, temperature requirements, compatible filters, and transport modes). Zero live runtime, asset, or Dot/Astra file changes.
+- **Evidence:** Validated JSON schema structure and file presence.
+- **Asset changes:** None (data proposals only).
+- **Integration:** Standalone proposals for Dot's review.
 - **Next agent:** Continue remaining queue items as assigned.
 
 ### 2027-01-02 08:38 IST — Dot independent review (main 039f57d6 and e38b0a0b)

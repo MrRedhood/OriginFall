@@ -1,0 +1,22 @@
+{
+  "task": "AG-F29",
+  "description": "Storage and logistics data: weight and capacity per good, perishability, temperature requirements, compatible filters, and proposed realistic transport mode.",
+  "logistics_items": [
+    {
+      "good_id": "fresh_milk",
+      "weight_kg_per_unit": 1.0,
+      "perishability_days": 3,
+      "temperature_requirement": "refrigerated_2_to_4_celsius",
+      "compatible_filters": ["cold_storage", "dairy_depot"],
+      "proposed_transport_mode": "insulated_container_cart"
+    },
+    {
+      "good_id": "structural_steel_beam",
+      "weight_kg_per_unit": 150.0,
+      "perishability_days": null,
+      "temperature_requirement": "ambient",
+      "compatible_filters": ["open_yard", "industrial_depot"],
+      "proposed_transport_mode": "heavy_flatbed_wagon"
+    }
+  ]
+}
