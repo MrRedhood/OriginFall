@@ -19,7 +19,7 @@ const SPECIAL:={"FAU-000030":{"deer_fat":2,"deer_bone":2,"deer_sinew":1},"FAU-00
 const DAY_TICKS:=21600
 
 static func enabled(world)->bool:
-	return world!=null and world.has_method("virtual_contract") and world.virtual_contract()=="originfall.virtual_square.v2"
+	return world!=null and world.has_method("virtual_contract") and world.virtual_contract() in ["originfall.virtual_square.v2","originfall.virtual_square.v3"]
 
 static func empty_state()->Dictionary:
 	return {"version":1,"last_day":0,"attempts":0,"records":{},"origin":[]}

@@ -145,7 +145,7 @@ func register_candidate(item:Dictionary,actor_lat:float,actor_lon:float,permitte
 	return false
 
 func selective_felling_enabled()->bool:
-	return world!=null and not ecology.test_mode and world.has_method("virtual_contract") and world.virtual_contract()=="originfall.virtual_square.v2"
+	return world!=null and not ecology.test_mode and world.has_method("virtual_contract") and world.virtual_contract() in ["originfall.virtual_square.v2","originfall.virtual_square.v3"]
 
 ## Read-only conservative materialized woodland reserve. Never count
 ## unloaded visuals, saplings, non-timber stock, depleted/felled trees or

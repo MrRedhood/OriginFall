@@ -26,7 +26,7 @@ func wait_for(condition:Callable,timeout_msec:int=30000)->bool:
 
 func find_clay(world)->Dictionary:
 	# Use real seeded river-bank grid definitions; no artificial stock receipt.
-	for z in [300000.0,500000.0,750000.0,1000000.0,1200000.0]:
+	for z in [100000.0,166666.0,250000.0,333333.0,400000.0]:
 		for channel in 5:
 			var phase:float=world.terrain.phase
 			var center:float=(channel+0.5)*float(world.side_length_m)/5.0
@@ -65,7 +65,7 @@ func run()->void:
 	check(scene.world.atlas.size()<128 and not scene.atlas_panel.catalog.is_bound(),"legacy atlas not prepared")
 	var map_button:Button=scene.hud_layout._map_button
 	check(map_button.get_meta("world_action","")=="World map" and map_button.get_meta("full_caption","")=="World map" and map_button.get_meta("short_caption","")=="Map" and map_button.tooltip_text=="World map" and map_button.get_meta("city_icon_only",false) and map_button.text.is_empty() and map_button.icon!=null and map_button.icon==scene.hud_layout._icon("map") and map_button.icon_alignment==HORIZONTAL_ALIGNMENT_CENTER,"Exact responsive mobile icon-only World map with unchanged action and accessible labels")
-	check(scene.render_window_km==12 and scene.virtual_horizon.requested.size()==36 and scene.world.side_length_m==1500000,"default hard bounded 12km render window in 1500km map")
+	check(scene.render_window_km==12 and scene.virtual_horizon.requested.size()==36 and scene.world.side_length_m==500000,"default hard bounded 12km render window in 500km map")
 	check(scene.camp_picker!=null and scene.workshop.camp==null,"real camp placement flow, not a disconnected map demo")
 	if scene.virtual_benchmark!=null and scene.virtual_benchmark.has_method("set_interaction_enabled"):
 		check(not scene.virtual_benchmark.visible,"benchmark cannot intercept unconfirmed camp placement")
@@ -104,11 +104,11 @@ func run()->void:
 	check(scene.workshop.camp.residents.size()==30 and scene.workshop.camp.point==chosen,"exact existing 30 settlers/camp location preserved")
 	check(scene.workshop.production.available("oak_branch")==54,"real earlier camp material shipment unchanged")
 	var cm:Array=scene.world.global_meters(chosen[0],chosen[1])
-	var region:=C.region(cm[0],cm[1])
+	var region:=C.region(cm[0],cm[1],scene.world.side_length_m)
 	var row:Dictionary=scene.virtual_regions.region_snapshot(region)
 	check(row.get("population",-1)==30 and row.get("stocks",{}).is_empty(),"actual regional camp population with no mirrored inventory")
 	scene.hud_layout._open_details()
-	check(scene.hud_layout._detail_text.text.contains("of 22500") and scene.hud_layout._detail_text.text.contains("30 registered residents") and scene.hud_layout._detail_text.text.contains("render window 12 km"),"Live region status with actual camp count and equation clock")
+	check(scene.hud_layout._detail_text.text.contains("of 2500") and scene.hud_layout._detail_text.text.contains("30 registered residents") and scene.hud_layout._detail_text.text.contains("render window 12 km"),"Live region status with actual camp count and equation clock")
 	scene.hud_layout.close_details_if_open()
 	scene._toggle_cultivation()
 	await process_frame
@@ -232,10 +232,11 @@ func run()->void:
 	check(hud._stock_detail.text.contains("Maple log"),"Full category includes currently empty catalog resources")
 	hud.close_details_if_open()
 	check(not hud._stock_dialog.visible and scene.workshop.production.inventory_snapshot()==inventory,"Stock inspection and close never mutate inventory")
-	check(scene.clock_picker.item_count==9 and scene.clock_picker.get_item_metadata(5)==5.0,"Ordered pause, 1–5×, advanced speeds")
-	for i in range(1,6):
+	check(scene.clock_picker.item_count==5 and scene.clock_picker.get_item_metadata(4)==5.0,"Ordered pause, 1x, 2x, 3x, 5x only")
+	for i in range(1,5):
 		scene.clock_picker.select(i);scene.clock_picker.item_selected.emit(i)
-		check(scene.living.game_speed==float(i),"Actual time rate %dx"%i)
+		var rate:float=CivilCalendar.PLAYER_SPEEDS[i]
+		check(scene.living.game_speed==rate,"Actual time rate %dx"%int(rate))
 	hud._toggle_pause();check(scene.living.game_speed==0.0,"HUD pause controls simulation")
 	hud._toggle_pause();check(scene.living.game_speed==5.0,"HUD resume restores selected speed")
 	# Geometry, menu browsing and touch checks below await different numbers of
@@ -586,14 +587,14 @@ func run()->void:
 		check(not scene.virtual_benchmark.visible,"benchmark cannot intercept expanded map controls")
 	scene._toggle_map()
 	check(not root.disable_3d and not scene.map_open,"3D resumes without replacing world")
-	var far:=C.to_geo(1499900.0,1499900.0)
+	var far:=C.to_geo(499900.0,499900.0,scene.world.side_length_m)
 	scene._jump(far[0],far[1])
 	scene.set_render_window_km(16)
 	await process_frame
 	await process_frame
 	check(scene.virtual_horizon.requested.size()==36,"runtime hard maximum 12km")
 	var bounds:Array=scene.virtual_horizon.metrics().coarse_bounds_m
-	check(bounds[2]==C.SIDE_M and bounds[3]==C.SIDE_M and bounds[2]-bounds[0]==12000.0,"far boundary exactly physical world edge")
+	check(bounds[2]==C.PLAY_SIDE_M and bounds[3]==C.PLAY_SIDE_M and bounds[2]-bounds[0]==12000.0,"far boundary exactly physical world edge")
 	check(scene.workshop.camp.residents.size()==30 and scene.workshop.production.available("oak_branch")==54,"camera jump cannot grant or delete citizens or stock")
 	check(scene._visible_region_status().contains("No registered regional population"),"Distant untouched region shows actual absence, not invented stock")
 	scene._jump(chosen[0],chosen[1])
@@ -638,15 +639,15 @@ func run()->void:
 	var path:="user://originfall_world_%s.json"%SEED
 	check(await wait_for(func():return FileAccess.file_exists(path) and scene.workshop_save=="",60000),"actual atomic game save")
 	var saved:=Workshop._read_verified_payload(path)
-	check(saved.code=="payload" and saved.data.atlas==V.atlas_identity(SEED),"save identifies new virtual contract")
+	check(saved.code=="payload" and saved.data.atlas==V.atlas_identity(SEED,C.PLAY_SIDE_M),"save identifies new virtual contract")
 	if saved.code=="payload":
 		var view:Dictionary=saved.data.view
-		check(not C.to_meters(view.virtual_position).is_empty() and str(view.virtual_region_state.seed)==str(SEED),"canonical coordinate and equation checkpoint persisted")
+		check(not C.to_meters(view.virtual_position,scene.world.side_length_m).is_empty() and str(view.virtual_region_state.seed)==str(SEED),"canonical coordinate and equation checkpoint persisted")
 		check(view.has("city_journal") and view.has("city_calendar_credit") and saved.data.has("research") and saved.data.has("citizen_careers") and saved.data.has("citizen_education") and saved.data.has("citizen_money") and saved.data.has("civic_services"),"Journal, accelerated clock credit, research, careers, education, money and civic services persisted")
 		var bad_research:Dictionary=saved.data.duplicate(true);bad_research.research.spent=999
 		check(scene.workshop.load_snapshot(bad_research).is_empty(),"Invalid research point balance rejected atomically")
 		var malformed:Dictionary=saved.data.duplicate(true)
-		malformed.view.virtual_position.region_id=C.REGION_COUNT*C.REGION_COUNT-1
+		malformed.view.virtual_position.region_id=C.PLAY_REGION_COUNT*C.PLAY_REGION_COUNT-1
 		check(scene.workshop.load_snapshot(malformed).is_empty(),"tampered tuple rejected before applying save")
 		# Separate scratch authority from the real checksummed game. Grant one
 		# earned RP only in this test harness to exercise the purchase entrypoint
@@ -706,12 +707,15 @@ func run()->void:
 		reopened.living._process(CivilCalendar.day_seconds(prior_day)+0.001)
 		reopened.living.game_speed=0.0
 		check(await wait_for(func():return reopened._current_game_day()==prior_day+1 and reopened._economy_settled(),30000),"Actual paid 1× city day runs all bounded day work")
-		var date_day:int=reopened._current_game_day()
-		reopened.living.city_calendar_credit=0.0
-		reopened.living.game_speed=5.0
-		reopened.living._process(CivilCalendar.day_seconds(date_day)/5.0+0.001)
-		reopened.living.game_speed=0.0
-		check(await wait_for(func():return reopened._current_game_day()==date_day+1 and reopened._economy_settled(),30000),"Actual 5× rate purchases same one simulated day in one fifth real delta")
+		for rate in [2.0,3.0,5.0]:
+			var date_day:int=reopened._current_game_day()
+			var ration_before:int=reopened.workshop.survival.total_water
+			reopened.living.city_calendar_credit=0.0
+			reopened.living.game_speed=rate
+			reopened.living._process(CivilCalendar.day_seconds(date_day)/rate+0.001)
+			reopened.living.game_speed=0.0
+			check(await wait_for(func():return reopened._current_game_day()==date_day+1 and reopened._economy_settled(),30000),"Actual %d× rate purchases one fully completed shared day"%int(rate))
+			check(reopened.workshop.survival.total_water==ration_before+30 and reopened.workshop.construction.current_day()==date_day+1 and reopened.workshop.survival.last_day==date_day+1,"Exactly one citizen ration and construction boundary per actual day at %d×"%int(rate))
 		var paused_day:int=reopened._current_game_day()
 		reopened.living._process(180.0)
 		check(reopened._current_game_day()==paused_day,"Paused automatic city clock acquires no time")

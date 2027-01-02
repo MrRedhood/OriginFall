@@ -59,7 +59,7 @@ func run()->void:
 	check(selected(a,careers,education,worker,13,techs)==actual and JSON.stringify([a.owner.snapshot(),a.survival.snapshot(),careers.snapshot(),education.snapshot(),a.stock.snapshot()],"",true,true)==before,"Repeated selected profile changes no authoritative record")
 	var visual:Dictionary={"asset_id":"CIT-QA","name":"Shared appearance","observed":{"Resident ID":worker,"Name":a.survival.resident_profile(worker).display_name,"Follow activity":"At settlement","Career & education":Selection.profile_text(actual)}}
 	var text:=ProfilePanel.profile_text(visual)
-	check(text.count("Career & education")==1 and text.find("Current movement")<text.find("Career & education") and text.find("Career & education")<text.find("Appearance archetype"),"One prominent career section, separate from live movement and appearance")
+	check(text.count("Career & education")==1 and text.find("Current movement")<text.find("Career & education") and not text.contains("Appearance archetype") and not text.contains(worker) and not text.contains("Asset ID"),"One prominent career section and live movement without internal visual IDs")
 	check(named_day(a,careers,education,14,techs),"Actual next completed day after recipe")
 	var after:=selected(a,careers,education,worker,14,techs)
 	check(after.recorded_role=="" and after.last_duty=="Production craftsman" and after.last_duty_day==13 and after.workplace=="" and after.recipe=="","No stale current role or historical workplace fabricated after shift ends")

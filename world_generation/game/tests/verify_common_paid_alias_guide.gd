@@ -67,7 +67,7 @@ func _tier(tier:String)->void:
 		ck(description.contains("Related paid blueprint") and description.contains("this city's content tier") and not description.contains("separate developer/V2 paid plan") and description.contains("reference estimate — no placement"),"Correct common content scope and historical reference "+original)
 		ck(not desk.select_building_definition(original),"Original cannot enter paid site directly "+original)
 		desk.hide()
-		if not ck(guide.open_asset_reference(original) and guide.selected_id==original and guide._asset_build_button.visible and guide._asset_build_button.text=="Review related blueprint" and guide.detail.text.contains(target),"Actual review action "+original):continue
+		if not ck(guide.open_asset_reference(original) and guide.selected_id==original and guide._asset_build_button.visible and guide._asset_build_button.text=="Review related blueprint" and guide.detail.text.contains(p.related_blueprint_name) and not guide.detail.text.contains(target),"Actual review action "+original):continue
 		await process_frame
 		guide.browser_scroll.ensure_control_visible(guide._asset_build_button);await process_frame
 		ck((Geo.point(guide._asset_build_button,guide._asset_build_button.size)-Geo.point(guide._asset_build_button,Vector2.ZERO)).y>=48 and guide.wants_fullscreen_guide(320),"48px mobile target "+original)

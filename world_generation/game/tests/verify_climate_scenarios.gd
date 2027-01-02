@@ -62,7 +62,7 @@ func run()->void:
 	if scene==null:controller.queue_free();await process_frame;quit(1);return
 	check(await wait_for(func():return scene.worker==null and scene.workshop!=null and scene.workshop.ready and scene.camp_picker!=null and not scene.camp_picker.confirm.disabled,90000),"Actual harsh-scenario world and dry camp available")
 	if scene.camp_picker==null or scene.camp_picker.confirm.disabled:controller.queue_free();await process_frame;quit(1);return
-	check(scene.world.climate_scenario()=="harsh" and scene.world.side_length_m==C.SIDE_M and scene.render_window_km==12,"World scenario preserves geometry/window bounds")
+	check(scene.world.climate_scenario()=="harsh" and scene.world.side_length_m==C.PLAY_SIDE_M and scene.render_window_km==12,"World scenario preserves geometry/window bounds")
 	scene._place_camp()
 	check(scene.workshop.camp!=null,"Actual selected camp starts in scenario")
 	if scene.workshop.camp!=null:

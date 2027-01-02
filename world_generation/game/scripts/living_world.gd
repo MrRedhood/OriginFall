@@ -25,7 +25,40 @@ var tick_target:=0
 const SettlementCalendar=preload("res://game/scripts/settlement_calendar.gd")
 var city_calendar_credit:=0.0
 var time_debt:=0.0
-var game_speed:=8.0
+var game_speed:=1.0:
+	set(value):
+		game_speed=SettlementCalendar.player_speed(value)
+var _application_calendar_held:=false
+var _discard_resume_delta:=false
+# Non-authoritative animated environment clock follows the selected rate;
+# wall-time display retries and completed tree-fall transitions remain
+# separate so cosmetic assets can still materialize while paused.
+var environment_seconds:=0.0
+
+func effective_speed()->float:
+	return 0.0 if startup_calendar_held or _application_calendar_held else game_speed
+
+func restore_city_calendar_credit(value:float)->void:
+	if ecology==null:return
+	city_calendar_credit=minf(SettlementCalendar.day_seconds(int(ecology.tick)/Ecology.DAY_TICKS),maxf(0.0,value)) if is_finite(value) else 0.0
+
+func render_solar_tick()->int:
+	if ecology==null:return 0
+	var tick:int=ecology.tick
+	var current:int=tick/Ecology.DAY_TICKS
+	if world==null or not world.has_method("virtual_contract") or world.virtual_contract() not in ["originfall.virtual_square.v2","originfall.virtual_square.v3"] or calendar_target>current:return tick
+	# Smooth day/night projection from the same paid civil-clock credit.
+	# It cannot advance any ecology, production, birth, ration or building.
+	if ecology.fast_day>0:return (current+1)*Ecology.DAY_TICKS-1
+	var fraction:=clampf(city_calendar_credit/SettlementCalendar.day_seconds(current),0.0,1.0)
+	return maxi(tick,current*Ecology.DAY_TICKS+mini(Ecology.DAY_TICKS-1,floori(fraction*Ecology.DAY_TICKS)))
+
+func _notification(what:int)->void:
+	if what==NOTIFICATION_APPLICATION_PAUSED:
+		_application_calendar_held=true
+	elif what==NOTIFICATION_APPLICATION_RESUMED and _application_calendar_held:
+		_application_calendar_held=false
+		_discard_resume_delta=true
 # The actual world-entry curtain owns only the clock gate. Keep the chosen
 # speed, accrued credit and pending work unchanged until first interactive
 # view; focus/asset publication and validated restore still run.
@@ -108,7 +141,7 @@ func _reset(w)->bool:
 		message="Life catalog failed";return false
 	if not _view_source.configure(world,ecology,plants):
 		message="Life view catalog failed";return false
-	presenter.clear_entities();presenter.set_detail_limit(mini(presenter.max_near,6) if world.has_method("virtual_contract") and world.virtual_contract()=="originfall.virtual_square.v2" else presenter.max_near);actor_snapshots.clear();_clear_display_tracks();visual_stages.clear();visual_scales.clear();watched_by_chunk.clear();watched_candidates.clear();fall_ids.clear()
+	presenter.clear_entities();presenter.set_detail_limit(mini(presenter.max_near,6) if world.has_method("virtual_contract") and world.virtual_contract() in ["originfall.virtual_square.v2","originfall.virtual_square.v3"] else presenter.max_near);actor_snapshots.clear();_clear_display_tracks();visual_stages.clear();visual_scales.clear();watched_by_chunk.clear();watched_candidates.clear();fall_ids.clear()
 	ready_for_life=false;tick_target=0;calendar_target=0;time_debt=0;city_calendar_credit=0.0;last_published=-1;focus_key="";message="Materializing seeded wildlife and vegetation"
 	return true
 
@@ -296,11 +329,11 @@ func _present(delta:float)->void:
 	# falls keep their existing visual_seconds behavior. Manual calendar
 	# skips hold biological poses until the final authoritative snapshot.
 	var calendar_busy:bool=ecology!=null and (calendar_target>ecology.tick/Ecology.DAY_TICKS or ecology.fast_day>0)
-	var visual_paused:bool=startup_calendar_held or game_speed<=0.0 or calendar_busy
+	var visual_paused:bool=effective_speed()<=0.0 or calendar_busy
 	var focus_xy:Array=world.local_xy(focus_lat,focus_lon)
 	var visual_center:=Vector2(float(focus_xy[0]),float(focus_xy[1]))
 	var v1_lod:bool=V1Roster.applies(world) and ProjectSettings.get_setting("application/config/v1_content_tier","legacy")=="v1"
-	var compact_lod:bool=v1_lod and world.virtual_contract()=="originfall.virtual_square.v2"
+	var compact_lod:bool=v1_lod and world.virtual_contract() in ["originfall.virtual_square.v2","originfall.virtual_square.v3"]
 	var stable_view:=visual_center==_paused_view_center and _virtual_view_zoom==_paused_view_zoom and v1_lod==_paused_view_v1 and compact_lod==_paused_view_compact
 	_paused_view_center=visual_center;_paused_view_zoom=_virtual_view_zoom;_paused_view_v1=v1_lod;_paused_view_compact=compact_lod
 	for actor in actor_snapshots:
@@ -339,13 +372,14 @@ func _present(delta:float)->void:
 		# only repeated identical transform/resolution writes, not the render
 		# interpolation or any biological tick. An active close inspection
 		# always follows the original replacement/async loading path.
-		if close_inspection_id.is_empty() and previous!=null and previous.publication==_visual_publication and previous.position==drawn and previous.bearing==heading and previous.want_near==want_near and previous.get("detail","near" if want_near else "far")==detail and previous.paused==visual_paused and previous.in_motion==in_motion and presenter.retains_normal_visual(actor.id,want_near,previous.token):
+		if close_inspection_id.is_empty() and previous!=null and previous.publication==_visual_publication and previous.position==drawn and previous.bearing==heading and previous.want_near==want_near and previous.get("detail","near" if want_near else "far")==detail and previous.paused==visual_paused and previous.get("rate",1.0)==effective_speed() and previous.in_motion==in_motion and presenter.retains_normal_visual(actor.id,want_near,previous.token):
 			visual_reuses+=1
 			continue
 		var snap:Dictionary=actor.duplicate()
 		snap.visual_detail=detail
 		snap.low_poly=compact_lod
 		snap.visual_paused=visual_paused
+		snap.visual_speed=effective_speed()
 		snap.visual_in_motion=in_motion
 		visual_applications+=1
 		if not presenter.show_entity(snap,drawn,heading,actor.action):
@@ -353,7 +387,7 @@ func _present(delta:float)->void:
 			visual_retry_after[actor.id]=visual_seconds+(0.12 if presenter.get_last_error().begins_with("Preparing") else 2.0)
 		else:
 			visual_retry_after.erase(actor.id)
-			_visual_receipts[actor.id]={"publication":_visual_publication,"position":drawn,"bearing":heading,"want_near":want_near,"detail":detail,"paused":visual_paused,"in_motion":in_motion,"token":presenter.normal_visual_token(actor.id)}
+			_visual_receipts[actor.id]={"publication":_visual_publication,"position":drawn,"bearing":heading,"want_near":want_near,"detail":detail,"paused":visual_paused,"rate":effective_speed(),"in_motion":in_motion,"token":presenter.normal_visual_token(actor.id)}
 	for id in visual_retry_after.keys():
 		if not desired.has(id):visual_retry_after.erase(id)
 	for id in displays.keys():
@@ -367,18 +401,20 @@ const CITY_FAST_SLICE_WORK:=48
 const CITY_FAST_WORK_USEC:=2500
 func _advance_automatic_city_day(target_day:int,delta:float)->void:
 	var slices:=1
-	if game_speed>=8.0 and delta<=.025:
-		slices=4 if game_speed>=30.0 else 2
+	if game_speed>=3.0 and delta<=.025:
+		slices=3 if game_speed>=5.0 else 2
 	var start:=Time.get_ticks_usec()
 	for i in slices:
 		var step:Dictionary=ecology.advance_days(target_day,CITY_FAST_SLICE_WORK)
 		if int(step.get("remaining",0))<=0 or Time.get_ticks_usec()-start>=CITY_FAST_WORK_USEC:break
 
 func _process(delta:float)->void:
+	if _discard_resume_delta:
+		_discard_resume_delta=false
+		delta=0.0
 	visual_seconds+=delta
-	var city_clock:bool=world!=null and world.has_method("virtual_contract") and world.virtual_contract()=="originfall.virtual_square.v2"
-	if not startup_calendar_held and city_clock and ecology!=null and ready_for_life and game_speed>0.0 and calendar_target<=int(ecology.tick)/Ecology.DAY_TICKS:
-		city_calendar_credit=minf(SettlementCalendar.CREDIT_LIMIT,city_calendar_credit+maxf(0.0,delta)*game_speed)
+	environment_seconds+=maxf(0.0,delta)*effective_speed()
+	var city_clock:bool=world!=null and world.has_method("virtual_contract") and world.virtual_contract() in ["originfall.virtual_square.v2","originfall.virtual_square.v3"]
 	for id in fall_ids.keys():
 		var v:Dictionary=journal.visual(id,fall_ids[id],visual_seconds)
 		if v.state=="felled":
@@ -395,7 +431,7 @@ func _process(delta:float)->void:
 	# behind the loading surface. Do not start a new day, spend saved credit,
 	# advance a queued order or grant any new production while input is held.
 	if _at_boundary() and pending_save!="none" and (not startup_calendar_held or pending_save=="restore"):_apply_save()
-	if startup_calendar_held:
+	if startup_calendar_held or _application_calendar_held:
 		_present(delta)
 		return
 	# A connected independent workshop/loose-source adapter must finish the
@@ -414,6 +450,8 @@ func _process(delta:float)->void:
 			tick_target=ecology.tick;time_debt=0;city_calendar_credit=0.0;calendar_target=0;message="Calendar advance completed";calendar_completed=true
 	elif city_clock:
 		var completed_day:int=int(ecology.tick)/Ecology.DAY_TICKS
+		if ready_for_life and game_speed>0.0:
+			city_calendar_credit=SettlementCalendar.live_credit(completed_day,city_calendar_credit,delta,game_speed)
 		# Each paid day uses the existing bounded coarse-day simulation.
 		# Never jump the calendar or skip construction/crop/stock reconciliation.
 		if not ecology.pending.is_empty():

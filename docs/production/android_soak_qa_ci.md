@@ -18,7 +18,7 @@ CI artifact has a one-day retention and is never a release artifact.
 
 The QA scenario is the identical checked host scenario: fixed seed,
 actual camp/30 citizens, finite and explicitly labeled test-only stock
-transactions, eight actual shelter plans, actual 1×/8×/120× speed controls,
+transactions, eight actual shelter plans, actual 1×/3×/5× speed controls,
 fixed Performance graphics, 12 km window, three real 15-second samples.
 The QA main scene does not exist in the normal stage or APK. The
 automation refuses a physical phone, installs the separate QA package on
@@ -29,7 +29,9 @@ three complete measured receipts. It fails on runtime diagnostics,
 missing or interrupted samples, incorrect device/package/ABI or differing
 payloads. No player grant or simulation change is shipped.
 
-## Local verification and limits
+## Archived local verification and limits
+
+The following baseline measurements preceded the 2027-01-02 speed-control revision and used 1×/8×/120×. Current 1×/3×/5× samples require fresh actual CI evidence.
 
 The separate QA stage preparation safety checks passed 3/3, including
 refusal of existing/nested destinations and normal-stage fixture leakage.

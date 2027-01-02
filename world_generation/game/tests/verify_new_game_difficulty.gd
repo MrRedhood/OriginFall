@@ -99,7 +99,7 @@ func run()->void:
 	if scene==null:controller.queue_free();await process_frame;quit(1);return
 	check(await wait_for(func():return scene.worker==null and scene.workshop!=null and scene.workshop.ready and scene.camp_picker!=null and not scene.camp_picker.confirm.disabled,90000),"Actual legal camp placement prepared")
 	if scene.camp_picker==null or scene.camp_picker.confirm.disabled:controller.queue_free();await process_frame;quit(1);return
-	check(scene.camp_picker.heading.text.contains("Extreme") and scene.world.side_length_m==1500000 and scene.render_window_km==12,"Actual marker shows challenge; physical map size unchanged")
+	check(scene.camp_picker.heading.text.contains("Extreme") and scene.world.side_length_m==500000 and scene.render_window_km==12,"Actual marker shows challenge; physical map size unchanged")
 	scene._place_camp()
 	check(scene.workshop.camp!=null and scene.camp_picker==null,"Actual selected marker founds camp")
 	if scene.workshop.camp!=null:
@@ -114,5 +114,5 @@ func run()->void:
 			check(not restored.is_empty() and peer.camp.difficulty=="extreme" and peer.production.available("rainwater")==210,"File restore preserves exact nondefault opening challenge")
 			peer.close_site_clearance()
 	controller.queue_free();await process_frame
-	print("NEW_GAME_DIFFICULTY_QA checks=",checks," failures=",failures," profiles=4 settlers=30 hard_map_km=1500 window_km=12")
+	print("NEW_GAME_DIFFICULTY_QA checks=",checks," failures=",failures," profiles=4 settlers=30 hard_map_km=500 window_km=12")
 	quit(1 if failures else 0)

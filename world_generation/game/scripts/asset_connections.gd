@@ -81,7 +81,7 @@ func load_index(reference_rows:Array)->bool:
 	return true
 
 func _virtual()->bool:
-	return _world!=null and _world.has_method("virtual_contract") and _world.virtual_contract() in ["originfall.virtual_square.v1","originfall.virtual_square.v2"]
+	return _world!=null and _world.has_method("virtual_contract") and _world.virtual_contract() in ["originfall.virtual_square.v1","originfall.virtual_square.v2","originfall.virtual_square.v3"]
 
 func kind(id:String)->String:
 	if _buildings.has(id):return "build"
@@ -96,8 +96,8 @@ func kind(id:String)->String:
 		elif core in ["fauna_spawn","fauna_life"]:return "living"
 		if core=="citizen":return "living"
 		if core=="natural_visual" and int(row[1])>=0 and int(row[1])<=int(_world.flora_revision()):return "living"
-		if _orchard.has(id) and _world.virtual_contract()=="originfall.virtual_square.v2" and int(_world.flora_revision())>=Orchards.REVISION:return "living"
-		if _crop.has(id) and _world.virtual_contract()=="originfall.virtual_square.v2" and Crops.crop_supported_at_revision(str(_crop[id]),int(_world.flora_revision())):return "living"
+		if _orchard.has(id) and _world.virtual_contract() in ["originfall.virtual_square.v2","originfall.virtual_square.v3"] and int(_world.flora_revision())>=Orchards.REVISION:return "living"
+		if _crop.has(id) and _world.virtual_contract() in ["originfall.virtual_square.v2","originfall.virtual_square.v3"] and Crops.crop_supported_at_revision(str(_crop[id]),int(_world.flora_revision())):return "living"
 	if not row[0].is_empty():return "stock"
 	return "reference"
 

@@ -1,4 +1,5 @@
 extends SceneTree
+const PlayerText=preload("res://game/scripts/player_readable_text.gd")
 const Profiles=preload("res://game/scripts/asset_profiles.gd")
 const Catalog=preload("res://production_catalog.gd")
 const PanelView=preload("res://game/scripts/asset_profile_panel.gd")
@@ -45,7 +46,7 @@ func _run()->void:
 			else:
 				check(rec.linked_resources.is_empty() and rec.recipes.is_empty() and rec.used_in.is_empty(),"No invented resource or recipe "+id)
 			check(panel.open_profile(rec),"Actual profile panel opens "+id)
-			check(panel.body.text.contains(rec.description) and panel.body.text.contains(rec.acquire) and panel.body.text.contains(rec.status) and panel.body.text.contains(id),"Actual profile body renders exact source-specific content "+id)
+			check(panel.body.text.contains(PlayerText.clean(rec.description)) and panel.body.text.contains(PlayerText.clean(rec.acquire)) and panel.body.text.contains(PlayerText.clean(rec.status)) and not panel.body.text.contains(id) and panel.current.asset_id==id,"Actual profile body renders exact source-specific content "+id)
 			check(p.cache_count()<=3,"Bounded asset shards "+id)
 			panel.close_profile()
 			enriched+=1

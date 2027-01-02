@@ -140,7 +140,7 @@ static func text(report:Dictionary)->Array[String]:
 			var shortage:Array[String]=[]
 			for material in r.shortage:shortage.append("%s ×%d"%[str(material),int(r.shortage[material])])
 			lines.append("%s — %.1f%% · %s%s"%[r.name,float(r.condition)/100.0,r.status,(" · missing "+", ".join(shortage)) if not shortage.is_empty() else ""])
-		if report.local.truncated_repairs:lines.append("Additional repair cases omitted; use Plan condition survey.")
+		if report.local.truncated_repairs:lines.append("More repair cases are available in Projects.")
 	if report.has("coordination"):
 		for r in report.coordination:lines.append("%s: %d actual shifts · %d willing · %d requested · shortfall ≥%d."%[r.role,r.recorded,r.willing,r.requested,r.minimum_shortfall])
 	lines.append("Current settlement totals")

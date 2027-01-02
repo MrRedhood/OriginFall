@@ -32,7 +32,7 @@ const PRODUCTS={
 }
 
 static func enabled(world)->bool:
-	return world!=null and world.has_method("virtual_contract") and world.virtual_contract()=="originfall.virtual_square.v2" and world.has_method("flora_revision") and int(world.flora_revision())>=MIN_REVISION
+	return world!=null and world.has_method("virtual_contract") and world.virtual_contract() in ["originfall.virtual_square.v2","originfall.virtual_square.v3"] and world.has_method("flora_revision") and int(world.flora_revision())>=MIN_REVISION
 
 static func products_for_revision(revision:int)->Dictionary:
 	if revision<MIN_REVISION:return {}

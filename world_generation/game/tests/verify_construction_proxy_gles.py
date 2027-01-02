@@ -92,8 +92,8 @@ def projection(parts):
     m=np.eye(4);m[:3,:3]=rot;m[:3,3]=-center
     return np.diag([1/span,W/(span*H),-1/max(1.,hi[2]-lo[2]),1])@m
 source=(base/'game/scripts/building_presenter.gd').read_text()
-assert 'Color(0.40,0.75,0.95,0.48)' in source
-assert 'Color(1.0,0.78,0.48,0.82)' in source
+assert 'Color(0.96,0.98,0.94,0.40)' in source
+assert 'Color(0.98,0.99,0.97,0.75)' in source
 assert 'Color(0.65,0.56,0.48)' in source
 file=base/'game/building_assets/Priority_Industrial_002.glb'
 r2=glb(file,'PBL-000014_R2');r1=glb(file,'PBL-000014_R1')
@@ -113,9 +113,9 @@ def render(parts,tint,vertex,unshaded):
     out=np.empty((H,W,4),dtype=np.uint8);g('glReadPixels',None,I,I,I,I,U,U,P)(0,0,W,H,0x1908,0x1401,out.ctypes.data)
     assert g('glGetError',U)()==0
     return np.flipud(out).copy()
-renders=[render(r2,(.4,.75,.95,.48),False,True),render(r2,(1,.78,.48,.82),True,False),render(r1,(1,1,1,1),True,False),render(r1,(.65,.56,.48,1),True,False)]
+renders=[render(r2,(.96,.98,.94,.40),False,True),render(r2,(.98,.99,.97,.75),False,True),render(r1,(1,1,1,1),True,False),render(r1,(.65,.56,.48,1),True,False)]
 contact=Image.new('RGB',(W*2,(H+25)*2),(25,29,35));draw=ImageDraw.Draw(contact)
-for i,(im,label) in enumerate(zip(renders,['Planned · existing R2 blue ghost','Building · existing R2 colored warm proxy','Complete · original R1 colors','Damaged · R1 shaded original colors'])):
+for i,(im,label) in enumerate(zip(renders,['Planned · translucent ivory architecture','Building · active ivory architecture','Complete · original R1 colors','Damaged · R1 shaded original colors'])):
     x=i%2*W;y=i//2*(H+25);contact.paste(Image.fromarray(im[:,:,:3]),(x,y+25));draw.text((x+8,y+5),label,fill=(244,244,244))
 assert np.count_nonzero(np.any(renders[0]!=renders[1],axis=2))>1000
 assert np.count_nonzero(np.any(renders[2]!=renders[3],axis=2))>1000

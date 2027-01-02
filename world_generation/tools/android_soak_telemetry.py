@@ -340,7 +340,7 @@ def main():
     parser.add_argument("--serial", required=True, help="Explicit authorized ADB device/emulator serial")
     parser.add_argument("--package", default="com.originfall.preview")
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--speeds", nargs="+", type=int, choices=(1, 8, 120), default=[1, 8, 120])
+    parser.add_argument("--speeds", nargs="+", type=int, choices=(1, 2, 3, 5), default=[1, 3, 5])
     parser.add_argument("--seconds", type=int, choices=(15, 60, 180), default=60)
     parser.add_argument("--window", type=int, choices=(8, 10, 12), default=12)
     parser.add_argument("--poll", type=int, choices=range(2, 31), default=5)

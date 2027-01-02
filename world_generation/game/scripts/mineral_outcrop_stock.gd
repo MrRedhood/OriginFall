@@ -19,7 +19,7 @@ const DETAILS:={
 }
 static func detail(resource:String)->String:return str(DETAILS.get(resource,"")) if resource in RESOURCES else Ore.detail(resource) if resource in Ore.RESOURCES else ""
 static func enabled(world)->bool:
-	return world!=null and world.has_method("virtual_contract") and world.virtual_contract()=="originfall.virtual_square.v2" and world.has_method("sample_base") and world.has_method("valid_location")
+	return world!=null and world.has_method("virtual_contract") and world.virtual_contract() in ["originfall.virtual_square.v2","originfall.virtual_square.v3"] and world.has_method("sample_base") and world.has_method("valid_location")
 static func _volcanic_witness(world,lat:float,lon:float)->bool:
 	for i in 8:
 		var angle:=float(i)*TAU/8.0

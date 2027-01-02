@@ -7,6 +7,8 @@ const SCHEMA := 2
 const LEGACY_SCHEMA := 1
 const REGION_METERS := 10000
 const REGION_COUNT := 150
+const PLAY_REGION_COUNT := 50
+const PLAY_SCHEMA := 3
 const LEGACY_REGION_COUNT := 100
 var region_count: int = REGION_COUNT
 const MAX_DAY := 40000000
@@ -38,7 +40,7 @@ var _active_min := Vector2i(-1, -1)
 var _active_max := Vector2i(-1, -1)
 
 func configure(world_seed: int, regions_per_side: int = REGION_COUNT) -> void:
-	assert(regions_per_side in [REGION_COUNT,LEGACY_REGION_COUNT])
+	assert(regions_per_side in [PLAY_REGION_COUNT,REGION_COUNT,LEGACY_REGION_COUNT])
 	region_count=regions_per_side
 	seed = world_seed
 	day = 0
@@ -198,6 +200,13 @@ func record_active_mortality(region:Vector2i,living:int)->bool:
 	_regions[key].population=living
 	return true
 
+# Hot-path population read does not duplicate unrelated regional stocks, cargo
+# or rate dictionaries. Preserve pending/unoccupied visibility semantics.
+func region_population(region:Vector2i)->int:
+	var key:=region_key(region,region_count)
+	if _pending_day!=0 or not _regions.has(key):return -1
+	return int(_regions[key].population)
+
 func region_snapshot(region: Vector2i) -> Dictionary:
 	var key := region_key(region,region_count)
 	if _pending_day != 0 or not _regions.has(key):
@@ -332,19 +341,19 @@ func snapshot() -> Dictionary:
 	var pending: Dictionary = {}
 	if _pending_day != 0:
 		pending = {"day": _pending_day, "region_cursor": _region_cursor, "stock_cursor": _stock_cursor, "route_cursor": _route_cursor}
-	var out := {"schema": LEGACY_SCHEMA if region_count==LEGACY_REGION_COUNT else SCHEMA, "seed": str(seed), "day": day, "regions": _regions.duplicate(true), "routes": _routes.duplicate(true), "pending": pending}
-	if region_count==REGION_COUNT:out["region_count"]=region_count
+	var out := {"schema": PLAY_SCHEMA if region_count==PLAY_REGION_COUNT else LEGACY_SCHEMA if region_count==LEGACY_REGION_COUNT else SCHEMA, "seed": str(seed), "day": day, "regions": _regions.duplicate(true), "routes": _routes.duplicate(true), "pending": pending}
+	if region_count!=LEGACY_REGION_COUNT:out["region_count"]=region_count
 	return out
 
 ## Strict, all-or-nothing snapshot validation. No camera caches or elapsed
 ## wall-clock timing serialized; no missing records manufactured at load.
 func restore(data: Dictionary) -> bool:
-	if not _integer(data.get("schema"), LEGACY_SCHEMA, SCHEMA) or not data.get("seed") is String or not str(data.seed).is_valid_int() or not _integer(data.get("day"), 0, MAX_DAY):
+	if not _integer(data.get("schema"), LEGACY_SCHEMA, PLAY_SCHEMA) or not data.get("seed") is String or not str(data.seed).is_valid_int() or not _integer(data.get("day"), 0, MAX_DAY):
 		return false
 	if str(int(data.seed)) != data.seed or not data.get("regions") is Dictionary or not data.get("routes") is Dictionary:
 		return false
-	var incoming_count:int=LEGACY_REGION_COUNT if int(data.schema)==LEGACY_SCHEMA else REGION_COUNT
-	if int(data.schema)==SCHEMA and not _integer(data.get("region_count"),REGION_COUNT,REGION_COUNT):return false
+	var incoming_count:int=PLAY_REGION_COUNT if int(data.schema)==PLAY_SCHEMA else LEGACY_REGION_COUNT if int(data.schema)==LEGACY_SCHEMA else REGION_COUNT
+	if int(data.schema)!=LEGACY_SCHEMA and not _integer(data.get("region_count"),incoming_count,incoming_count):return false
 	if int(data.schema)==LEGACY_SCHEMA and data.has("region_count"):return false
 	var regions: Dictionary = data.regions
 	var routes: Dictionary = data.routes

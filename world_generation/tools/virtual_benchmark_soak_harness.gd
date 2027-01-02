@@ -149,7 +149,7 @@ func run()->void:
 	await get_tree().process_frame
 	ck(not benchmark._observation.running and benchmark.report().soak_samples.is_empty(),"Changed speed cancels incomplete observation")
 	var samples:Array=[]
-	for speed in [1.0,8.0,120.0]:
+	for speed in [1.0,3.0,5.0]:
 		var picker:OptionButton=scene.hud_layout._speed_picker
 		var index:int=scene.hud_layout._speed_values.find(speed)
 		picker.select(index);picker.item_selected.emit(index)

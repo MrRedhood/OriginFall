@@ -8,7 +8,7 @@ const CHANCE:=.42
 const REACH_M:=96.0
 
 static func candidate(world,row:int,col:int,lat:float,lon:float,base:Dictionary)->Dictionary:
-	if world==null or not world.has_method("virtual_contract") or world.virtual_contract()!="originfall.virtual_square.v2" or not world.has_method("valid_location") or not world.valid_location(lat,lon):return {}
+	if world==null or not world.has_method("virtual_contract") or world.virtual_contract() not in ["originfall.virtual_square.v2","originfall.virtual_square.v3"] or not world.has_method("valid_location") or not world.valid_location(lat,lon):return {}
 	if base.get("water")!="none" or int(base.get("ocean",0))!=0 or int(base.get("biome",-1)) in [0,8,10,14]:return {}
 	if float(base.get("height",0))<100.0 or float(base.get("moisture",1))>.70:return {}
 	var signature:String=("%s:%s:%d:%d"%[POLICY,str(world.world_seed),row,col]).sha256_text()

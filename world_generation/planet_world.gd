@@ -65,8 +65,9 @@ static func saved_flora_revision(data:Dictionary,seed:int)->int:
 	# the user chooses the same numerical RNG seed.
 	var virtual_atlas:=("originfall.virtual_square.v1:%s"%str(seed)).sha256_text()
 	var virtual_atlas_v2:=("originfall.virtual_square.v2:%s"%str(seed)).sha256_text()
-	if value in [FLORA_WILD_EXPANSION,FLORA_BOTANICAL_CLIPPING,FLORA_VEGETABLE_SEEDS,FLORA_SPECIALTY_FIELDS,FLORA_PERENNIAL_ORCHARDS,FLORA_WIDER_ORCHARDS,FLORA_INDUSTRIAL_FIELDS] and data.get("atlas")!=virtual_atlas_v2:return -1
-	if (seed==SEED and data.get("atlas") not in [virtual_atlas,virtual_atlas_v2]) or data.get("flora_contract")!=flora_contract(int(value)):return -1
+	var virtual_atlas_v3:=("originfall.virtual_square.v3:%s"%str(seed)).sha256_text()
+	if value in [FLORA_WILD_EXPANSION,FLORA_BOTANICAL_CLIPPING,FLORA_VEGETABLE_SEEDS,FLORA_SPECIALTY_FIELDS,FLORA_PERENNIAL_ORCHARDS,FLORA_WIDER_ORCHARDS,FLORA_INDUSTRIAL_FIELDS] and data.get("atlas") not in [virtual_atlas_v2,virtual_atlas_v3]:return -1
+	if (seed==SEED and data.get("atlas") not in [virtual_atlas,virtual_atlas_v2,virtual_atlas_v3]) or data.get("flora_contract")!=flora_contract(int(value)):return -1
 	return int(value)
 
 var generator_revision:=1

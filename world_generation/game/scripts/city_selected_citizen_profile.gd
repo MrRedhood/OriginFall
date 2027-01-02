@@ -12,6 +12,7 @@ static func report(id:String,day:int,survival,careers,education,owner,production
 	# Minors are not offered jobs or presented occupational decisions.
 	if not availability.adult:
 		result["home"]=survival.home_report(id,day)
+		_name_home(result.home,owner)
 		return result
 	var work_site:=""
 	var career:Dictionary=careers.profile(id)
@@ -31,6 +32,7 @@ static func report(id:String,day:int,survival,careers,education,owner,production
 			var def:Dictionary=owner.definition(str(building.definition_id))
 			result.workplace="%s (%s)"%[str(def.get("name",station)),station]
 	result["home"]=survival.home_report(id,day,work_site)
+	_name_home(result.home,owner)
 	result["aspiration"]=str(career.preferred);result["aspiration_implemented"]=false
 	var willing:Array[String]=[];var refused:=0
 	for interest in career.interests:
@@ -44,15 +46,20 @@ static func report(id:String,day:int,survival,careers,education,owner,production
 	result["willing_count"]=willing.size();result["declined_count"]=refused
 	return result
 
+static func _name_home(home:Dictionary,owner)->void:
+	if not home.get("assigned",false):return
+	var building:Dictionary=owner.get_instance(str(home.get("site","")))
+	if not building.is_empty():home["site_name"]=str(owner.definition(str(building.definition_id)).get("name","Shelter"))
+
 static func profile_text(result:Dictionary)->String:
 	if result.is_empty():return ""
 	var day:=int(result.day)
-	var lines:PackedStringArray=["Evidence: completed game day %d"%day,"Work status: "+str(result.availability)]
+	var lines:PackedStringArray=["As of game day %d"%day,"Work status: "+str(result.availability)]
 	var home:Dictionary=result.get("home",{})
 	if home.get("assigned",false):
 		if home.get("interim",false):lines.append("Interim shelter · moves when permanent space opens")
 		if home.get("courtyard",false):lines.append("Courtyard house · elder volunteers welcome")
-		lines.append("%s %s · %d residents · %d beds · %d reserved for births"%["Home" if home.get("settled",false) else "Planned home",home.site,home.residents,home.capacity,home.reserved])
+		lines.append("%s %s · %d residents · %d beds · %d reserved for births"%["Home" if home.get("settled",false) else "Planned home",str(home.get("site_name","Shelter")),home.residents,home.capacity,home.reserved])
 		if home.has("commute"):
 			var trip:Dictionary=home.commute
 			lines.append("Estimated work route · %d m over %d segments · %.1f%% less time than walking directly"%[roundi(trip.distance_m),trip.segments,trip.saving_pct])
@@ -72,13 +79,13 @@ static func profile_text(result:Dictionary)->String:
 		var willing:Array=result.willing_roles
 		if bool(result.available):
 			lines.append("Willing to consider: "+(", ".join(willing) if not willing.is_empty() else "No implemented roles")+(" (+%d other roles)"%(int(result.willing_count)-willing.size()) if int(result.willing_count)>willing.size() else ""))
-			lines.append("Preference screen excludes %d implemented roles; willingness is not qualification or assignment."%int(result.declined_count))
+			lines.append("Preferences do not guarantee a job.")
 		else:lines.append("Not offering adult labor now; role preferences cannot override this.")
 	var study:Dictionary=result.get("education",{})
 	if not study.is_empty():
 		var attained:Array=study.attained
 		lines.append("Education attained: "+(", ".join(attained) if not attained.is_empty() else "None recorded"))
-		if not str(study.actual_school).is_empty():lines.append("Attended last completed day: %s (%s)"%[str(study.actual_school),str(study.actual_school_id)])
+		if not str(study.actual_school).is_empty():lines.append("Attended last completed day: %s"%str(study.actual_school))
 		elif int(study.last_attended)>0:lines.append("Last attendance: game day %d"%int(study.last_attended))
 		else:lines.append("No attendance recorded.")
 		if study.completed:lines.append("All modeled education stages completed.")
@@ -96,4 +103,4 @@ static func profile_text(result:Dictionary)->String:
 				else:lines.append("Attendance still needs a willing teacher, a seat and an available learner.")
 				if int(study.specialist_campuses)>0:lines.append("Specialist campuses also require eligible practical mentors.")
 				if study.adult_next_day:lines.append("Adult study needs free labor time; work and voluntary decisions may interrupt it.")
-	return "\n".join(lines)
+	return preload("res://game/scripts/player_readable_text.gd").clean("\n".join(lines))

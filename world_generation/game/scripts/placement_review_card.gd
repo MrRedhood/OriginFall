@@ -59,7 +59,7 @@ func configure(rotate:Callable,place:Callable,cancel:Callable)->void:
 	resized.connect(_adapt_detail)
 	var actions:=HBoxContainer.new();actions.add_theme_constant_override("separation",4);add_child(actions)
 	rotate_button=_action(actions,"Rotate",rotate)
-	plan_button=_action(actions,"Plan",place);UI.apply_primary(plan_button)
+	plan_button=_action(actions,"Build",place);UI.apply_primary(plan_button)
 	cancel_button=_action(actions,"Cancel",cancel)
 	for spec in [[rotate_button,"#eeba60"],[plan_button,"#94d7bb"],[cancel_button,"#f6ac8c"]]:
 		var button:Button=spec[0]
@@ -106,7 +106,7 @@ func show_receipt(receipt:Dictionary)->void:
 	cancel_button.disabled=not bool(receipt.get("preview",false))
 	cancel_button.text="Resume" if bool(receipt.get("cancelled",false)) else "Cancel"
 	rotate_button.tooltip_text="Rotate the current footprint one cardinal step"
-	plan_button.tooltip_text="Plan only this reviewed blueprint; construction still requires materials and labor"
+	plan_button.tooltip_text="Start this reviewed construction project; materials and citizen labor are still required"
 	cancel_button.tooltip_text="Resume site preview" if bool(receipt.get("cancelled",false)) else "Cancel preview only; no placed project is removed"
 
 func _adapt_detail()->void:
@@ -120,7 +120,7 @@ func _adapt_detail()->void:
 	var line_height:=maxf(float(_font+6),float(cost_label.get_line_height()+2))
 	var height:=line_height*(3.0 if wide else (1.0 if show_costs else 2.0))
 	if cost_label.custom_minimum_size.y!=height:cost_label.custom_minimum_size.y=height
-	var caption:=str(current.get("summary" if wide else "compact_summary","Choose a blueprint and review its site."))
+	var caption:=str(current.get("summary" if wide else "compact_summary","Choose a building and review its site."))
 	if show_costs and not wide:
 		var survey_caption:String=str(current.get("survey_compact",""))
 		caption=survey_caption if not survey_caption.is_empty() else str(current.get("status",""))+" · "+caption.get_slice("\n",0)

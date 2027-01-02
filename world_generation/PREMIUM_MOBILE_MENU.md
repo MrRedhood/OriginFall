@@ -1,11 +1,28 @@
 # Premium mobile menu and world selection
 
 Original Android-oriented OriginFall main-menu presentation:
-restrained forest/slate gradient, warm accent, existing original emblem,
-readable large title hierarchy, and an adaptive home action rail. On narrow
-landscape or larger accessibility text, Play is placed before the hero instead
-of below promotional content. Full pages scroll without hiding persistent
-navigation or feedback.
+full-bleed original city render (the same 1280×720 195 KiB game-asset
+illustration used on the loading screen), a fixed wordmark over the
+landscape, a translucent parchment/sea-glass action panel and adaptive
+home action rail. A transparent scenic space retains the landscape on wide
+screens; compact or enlarged-text layouts put Play immediately below the
+title instead of beneath promotional content. Full pages scroll without
+hiding persistent navigation or feedback.
+
+The decorative menu season changes on entry/return using its own randomized
+generator, separate from every simulation seed. Spring blossoms, summer
+motes, autumn leaves and winter flakes use one CanvasItem with exactly
+24 moving elements and at most 15 ornament updates per second. No 3D
+world, new image, shaders, particle scene trees or additional live gameplay
+owner is instantiated. The background illustration is requested after the
+first menu frame and released while the menu is hidden; seasonal updates
+stop on other pages or in an active world.
+
+The real bootstrap/world-load ProgressBar now displays a liquid reservoir.
+Measured progress fills the exact reported width with an animated water
+highlight. An unknown phase instead shows a moving ripple over an empty
+vessel, with no made-up completion. Failure hides the bar, and retry or
+resume retains the existing real scene/loading state contract.
 
 ## Player flows
 
@@ -41,7 +58,7 @@ unimplemented gameplay has been added.
 
 Headless Godot actual menu interaction tests cover 720×480, 960×600,
 1280×720, 1600×720 and 2400×1080 logical landscape at 100%, 125% and 150% menu
-text sizes. The prior settings/storage, menu-controller and native probe
+text sizes. Actual scenic/loading QA covers all four season effects, bounds and hidden processing, release/reload of original art, exact water fractions, and indeterminate/failure/retry states. The prior settings/storage, menu-controller and native probe
 regression paths remain separate. Android density/safe-area visual acceptance
 and physical device performance remain unverified; logical touch tests are
 not screenshots or hardware tests.

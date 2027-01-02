@@ -36,7 +36,7 @@ func run()->void:
 	var scene=controller.world
 	ck(scene!=null and await wait_until(func():return scene.workshop!=null and scene.workshop.ready and scene.camp_picker!=null,60000),"Actual city ready")
 	if scene==null or scene.camp_picker==null:quit(1);return
-	ck(is_instance_valid(scene.planning_panel) and is_instance_valid(scene.hud_layout._planning_button) and not scene.hud_layout._planning_button.visible,"Planning cannot interrupt camp arrival")
+	ck(is_instance_valid(scene.planning_panel) and not is_instance_valid(scene.hud_layout._planning_button),"Planning cannot interrupt camp arrival")
 	ck(await Camp.place(self,scene),"Actual camp placement")
 	scene.living.game_speed=0.0
 	ck(await wait_until(func():return scene._economy_settled() and scene.settler_view.actors.size()==30 and scene.settler_view._arriving.is_empty(),90000),"Real thirty-person settled city")
@@ -79,8 +79,8 @@ func run()->void:
 	var geo_a:Array=scene.world.from_global_meters(float(bounds.x)+.1,float(bounds.z)+.1)
 	var geo_b:Array=scene.world.from_global_meters(float(bounds.x+bounds.width)-.1,float(bounds.z+bounds.depth)-.1)
 	var hud=scene.hud_layout
-	ck(hud._planning_button.visible,"Actual mobile planning control after camp")
-	hud._planning_button.pressed.emit();var panel=scene.planning_panel
+	ck(not is_instance_valid(hud._planning_button),"No player-facing district plan entry after camp")
+	scene._open_planning_panel();var panel=scene.planning_panel
 	ck(panel.visible and not scene.virtual_benchmark.visible,"Real Plan button opens tool and shelters benchmarking UI")
 	root.size=Vector2i(640,320)
 	for i in 6:await process_frame
@@ -241,7 +241,7 @@ func run()->void:
 	var advanced:bool=await wait_until(func():return scene._current_game_day()>=target_day and scene.living.calendar_target==0 and scene._economy_settled(),150000)
 	ck(advanced and w.construction.structurally_ready(str(placed.id)) and int(w.construction.get_instance(str(placed.id)).condition)<10000,"Actual completed paid source and elapsed daily wear")
 	if advanced and w.construction.structurally_ready(str(placed.id)):
-		hud._planning_button.pressed.emit()
+		scene._open_planning_panel()
 		panel.find_child("PlanningTabs",true,false).current_tab=1
 		panel._overlay_mode.select(9);panel._overlay_mode.item_selected.emit(9)
 		for i in 6:await process_frame

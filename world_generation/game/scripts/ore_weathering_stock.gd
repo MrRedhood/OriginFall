@@ -9,7 +9,7 @@ const PRECURSOR:={"chalcopyrite_ore":"native_copper","bornite_ore":"native_coppe
 const MAX_WITNESS_REACH:=96.0
 const CHANCE:=.30
 static func enabled(world)->bool:
- return world!=null and world.has_method("virtual_contract") and world.virtual_contract()=="originfall.virtual_square.v2" and world.has_method("sample_base") and world.has_method("valid_location")
+ return world!=null and world.has_method("virtual_contract") and world.virtual_contract() in ["originfall.virtual_square.v2","originfall.virtual_square.v3"] and world.has_method("sample_base") and world.has_method("valid_location")
 static func title(id:String)->String:return id.replace("_"," ").capitalize()
 static func detail(id:String)->String:
  return "Nearby: modeled finite V2 weathered "+id.replace("_"," ")+" fragments in an otherwise-empty cell adjoining an actual earlier "+str(PRECURSOR[id]).replace("_"," ")+" physical source. Independent ore identity, not a conversion of that source."

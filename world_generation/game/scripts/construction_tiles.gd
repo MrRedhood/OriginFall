@@ -4,7 +4,7 @@ extends RefCounted
 const TILE_M:=1.0
 const POLICY:="city_tiles_1m_v1"
 static func enabled(world)->bool:
-	return world!=null and world.has_method("virtual_contract") and world.virtual_contract()=="originfall.virtual_square.v2" and world.has_method("global_meters") and world.has_method("from_global_meters")
+	return world!=null and world.has_method("virtual_contract") and world.virtual_contract() in ["originfall.virtual_square.v2","originfall.virtual_square.v3"] and world.has_method("global_meters") and world.has_method("from_global_meters")
 static func dimensions(def:Dictionary,orientation:int)->Vector2i:
 	var w:=ceili(float(def.site_width_m)/TILE_M)
 	var d:=ceili(float(def.site_depth_m)/TILE_M)

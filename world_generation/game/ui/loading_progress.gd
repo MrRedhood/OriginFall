@@ -5,6 +5,7 @@ extends CanvasLayer
 signal retry_requested
 signal back_requested
 const ART_PATH = "res://game/ui/loading_city.webp"
+const WaterBar=preload("res://game/ui/water_loading_progress.gd")
 var _root:Control
 var _art:TextureRect
 var _status:Label
@@ -35,9 +36,7 @@ func _ready()->void:
 	var content:=VBoxContainer.new();content.alignment=BoxContainer.ALIGNMENT_END;content.add_theme_constant_override("separation",8);margin.add_child(content)
 	var title:=Label.new();title.text="ORIGINFALL";title.add_theme_font_size_override("font_size",35);title.add_theme_color_override("font_color",Color("#f0e4c9"));content.add_child(title)
 	_status=Label.new();_status.name="LoadingPhase";_status.add_theme_font_size_override("font_size",22);_status.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;content.add_child(_status)
-	_bar=ProgressBar.new();_bar.name="ActualLoadingProgress";_bar.custom_minimum_size=Vector2(0,16);_bar.show_percentage=false;_bar.max_value=1.0
-	var fill:=StyleBoxFlat.new();fill.bg_color=Color("#b8c9b3");fill.set_corner_radius_all(8);_bar.add_theme_stylebox_override("fill",fill)
-	var bg:=StyleBoxFlat.new();bg.bg_color=Color("#354b48");bg.set_corner_radius_all(8);_bar.add_theme_stylebox_override("background",bg)
+	_bar=WaterBar.new();_bar.name="ActualLoadingProgress";_bar.custom_minimum_size=Vector2(0,22);_bar.show_percentage=false;_bar.max_value=1.0
 	content.add_child(_bar)
 	_detail=Label.new();_detail.add_theme_font_size_override("font_size",15);_detail.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;content.add_child(_detail)
 	var actions:=HBoxContainer.new();content.add_child(actions)
@@ -68,6 +67,8 @@ func show_phase(title:String,detail:String="",fraction:float=-1.0)->void:
 	_root.show();_status.text=title;_detail.text=detail
 	_bar.show();_bar.indeterminate=fraction<0.0
 	if fraction>=0.0:_bar.value=clampf(fraction,0.0,1.0)
+	else:_bar.value=0.0
+	_bar.queue_redraw()
 	_retry.hide();_back.hide()
 func show_failure(detail:String,allow_back:bool=true)->void:
 	_root.show();_status.text="Could not finish loading"

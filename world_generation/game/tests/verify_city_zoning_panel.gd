@@ -23,7 +23,7 @@ func run()->void:
 	var day:int=scene._current_game_day()
 	var owner=scene.workshop
 	var panel=scene.planning_panel
-	scene.hud_layout._planning_button.pressed.emit()
+	scene._open_planning_panel()
 	var tabs:TabContainer=panel.find_child("PlanningTabs",true,false)
 	ck(tabs.get_tab_count()==3 and not tabs.is_tab_hidden(2),"Actual third Zones tab in the Plan UI")
 	tabs.current_tab=2

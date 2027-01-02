@@ -10,7 +10,7 @@ const CHANCE:=.35
 const REACH_M:=64.0
 
 static func candidate(world,row:int,col:int,lat:float,lon:float,base:Dictionary)->Dictionary:
-	if world==null or not world.has_method("virtual_contract") or world.virtual_contract()!="originfall.virtual_square.v2" or not world.has_method("valid_location") or not world.valid_location(lat,lon):return {}
+	if world==null or not world.has_method("virtual_contract") or world.virtual_contract() not in ["originfall.virtual_square.v2","originfall.virtual_square.v3"] or not world.has_method("valid_location") or not world.valid_location(lat,lon):return {}
 	# V2 mountain cells have older cobble sources and must never be replaced.
 	# Only a dry, relatively high, non-alpine foothill cell is considered.
 	if base.get("water")!="none" or int(base.get("ocean",0))!=0 or int(base.get("biome",-1)) not in [2,3,4,5,7] or float(base.get("height",0))<300.0 or float(base.get("moisture",1))>.70:return {}

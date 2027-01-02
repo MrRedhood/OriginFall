@@ -130,13 +130,15 @@ func _virtual_ready()->bool:
 		_virtual_setup_error="V1 construction cards did not validate"
 		return false
 	render_window_km=_virtual_window_config()
+	material.set_shader_parameter("stylized_valley",world.side_length_m==VirtualCoordinates.PLAY_SIDE_M)
 	map.set_virtual_world(true,world.side_length_m)
 	hud_layout._decorate(hud_layout._map_button,"World map","Map","map","WorldHUDMap")
 	hud_layout._map_button.text="World map"
 	hud_layout._queue_layout()
-	if world.virtual_contract()==VirtualCoordinates.CONTRACT:
+	if world.virtual_contract() in [VirtualCoordinates.CONTRACT,VirtualCoordinates.PLAY_CONTRACT]:
 		hud_layout.enable_city_layout(_open_build_category,_city_status,_city_inventory,workshop.catalog,_city_inventory_revision,_city_reserved_inventory)
 		hud_layout.configure_city_storage(_city_storage_view)
+		hud_layout.configure_city_accessible_rations(_city_accessible_rations)
 		hud_layout.configure_city_stock_guide(_open_city_stock_guide)
 		if _choose_camp and workshop.camp==null:_starting_speed=1.0
 		recipe_book.enable_asset_group_icons()
@@ -163,7 +165,8 @@ func _virtual_ready()->bool:
 				planning_panel.visibility_changed.connect(_refresh_virtual_benchmark_visibility)
 				ui_root.resized.connect(_layout_planning_panel)
 				_layout_planning_panel()
-			hud_layout.configure_city_planning(_open_planning_panel)
+			# District planning remains an internal historical compatibility API.
+			# Player construction uses the direct category-card placement flow.
 	new_button.text="New world"
 	virtual_horizon=VirtualHorizon.new();virtual_horizon.name="VirtualHorizon";add_child(virtual_horizon)
 	virtual_horizon.configure(world,render_window_km)
@@ -322,7 +325,7 @@ func _apply_auto_visual_profile()->void:
 	graphics_preferences=auto_graphics.effective_preferences()
 	if is_inside_tree() and camera!=null and living!=null:
 		Graphics.apply_preferences(graphics_preferences,get_viewport(),camera,living.presenter)
-		if _is_virtual_world() and world.virtual_contract()==VirtualCoordinates.CONTRACT:
+		if _is_virtual_world() and world.virtual_contract() in [VirtualCoordinates.CONTRACT,VirtualCoordinates.PLAY_CONTRACT]:
 			living.presenter.set_detail_limit(mini(living.presenter.max_near,6))
 	_refresh_water_materials()
 	if sky_environment!=null:world_effects.reset(sky_environment,animated_water_material);last_solar_tick=-1
@@ -551,7 +554,7 @@ func startup_loading_snapshot()->Dictionary:
 	var total:=needed_cells.size()
 	var count:=chunks.size()
 	var owners_ready:bool=workshop!=null and workshop.ready and living!=null and living.ready_for_life and living.focus_job==null and living.requested.is_empty()
-	# Actual first-view mesh count; do not confuse 12km with loading 1,500km.
+	# Actual first-view mesh count; do not confuse 12km with loading the full world.
 	var terrain_ready:=total>0 and count>=total and pending.is_empty()
 	if not terrain_ready:
 		return {"title":"Streaming local terrain…","detail":"%d / %d local chunks published."%[count,total],"fraction":float(count)/float(total) if total>0 and count<total else -1.0}
@@ -633,7 +636,7 @@ func _ready()->void:
 	site_footprint.presenter=building_presenter
 	build_catalog=preload("res://game/ui/build_catalog.gd").new()
 	build_catalog.configure(root,construction_panel)
-	build_catalog.configure_research_shortcut(_build_card_research_gate,_open_build_card_research)
+	build_catalog.configure_research_shortcut(_build_card_research_gate,_open_build_card_research,_build_card_research_title)
 	build_catalog.exterior_profiles=profile_catalog
 	construction_panel.catalog=build_catalog
 	build_catalog.preview_requested.connect(func(id:String):
@@ -685,7 +688,9 @@ func _ready()->void:
 		if map_open or workshop==null or not workshop.ready or workshop.construction.definition(id).is_empty():return
 		construction_panel.refresh()
 		if construction_panel.select_building_definition(id):
-			recipe_book.hide();gather_panel.hide();construction_panel.show())
+			recipe_book.hide();gather_panel.hide();construction_panel.show()
+			if not construction_panel._review_mode:construction_panel._toggle_review_mode()
+			else:construction_panel._refresh_site())
 	var nearby:=Button.new();nearby.text="Gather nearby";nearby.position=Vector2(298,144);nearby.custom_minimum_size=Vector2(137,40);root.add_child(nearby);nearby.pressed.connect(func():pending_discovery=true;living.message="Discovering reachable sources")
 	cultivation_panel=CultivationPanel.new();root.add_child(cultivation_panel);cultivation_panel.bind(_cultivation_view,_workshop_command);cultivation_panel.area_control=_area_control if IndependentSession.Tiles.enabled(world) else Callable();cultivation_panel.hide()
 	haul_panel=HaulPanel.new();root.add_child(haul_panel);haul_panel.bind(_haul_view,_haul_quote,_workshop_command);haul_panel.hide()
@@ -725,7 +730,7 @@ func _ready()->void:
 	for i in HUDLayout.SPEEDS.size():
 		var speed:float=HUDLayout.SPEEDS[i]
 		clock_picker.add_item("Paused" if speed==0.0 else "%d×"%int(speed));clock_picker.set_item_metadata(i,speed)
-	clock_picker.select(2);clock_bar.add_child(clock_picker)
+	clock_picker.select(1);clock_bar.add_child(clock_picker)
 	clock_picker.item_selected.connect(func(i):
 		var speed:Variant=clock_picker.get_item_metadata(i)
 		if (speed is int or speed is float) and speed in HUDLayout.CITY_SPEEDS:living.game_speed=float(speed))
@@ -884,7 +889,7 @@ func _place_camp()->void:
 	_preview_camp()
 	if camp_picker.confirm.disabled:return
 	var ll:=world.geodesic(world.anchor_lat,world.anchor_lon,target.x,-target.z)
-	if not workshop.found_camp(ll[0],ll[1],requested_difficulty):
+	if not workshop.found_camp(ll[0],ll[1],requested_difficulty,true):
 		camp_picker.display("Cannot settle here. Try another site.")
 		return
 	if virtual_regions!=null:
@@ -1053,7 +1058,7 @@ func _update_camera(sampled_surface:Dictionary={})->void:
 	var title:String=World.BIOMES[f.biome]
 	if f.ocean>0:title=world.features.oceans[f.ocean-1].name
 	elif f.forest_id>0:title=world.features.forests[f.forest_id-1].name+" • "+title
-	var area_text: String=("%s × %s km" % ["1,500" if world.side_length_m==VirtualCoordinates.SIDE_M else "1,000","1,500" if world.side_length_m==VirtualCoordinates.SIDE_M else "1,000"]) if _is_virtual_world() else "10,000,000,000,000 km² (legacy)"
+	var area_text: String=("%d × %d km" % [int(world.side_length_m)/1000,int(world.side_length_m)/1000]) if _is_virtual_world() else "10,000,000,000,000 km² (legacy)"
 	label.text="ORIGINFALL  •  %s  •  seed %s\n%s | %.1f°C | %s | %s | %s | chunks %d/%d"%[area_text,world.world_seed,Solar.weather(f.get("climate",{})).caption,f.temp,f.get("landform",title),f.season,f.get("soil_type","terrain"),chunks.size(),needed_cells.size()]
 
 func _schedule()->void:
@@ -1089,8 +1094,9 @@ func _schedule()->void:
 
 func _update_solar()->void:
 	if living==null or living.ecology==null or living.focus_job!=null or sun_light==null:return
-	var tick:int=living.ecology.tick
-	if last_solar_tick>=0 and abs(tick-last_solar_tick)<24 and last_solar_target.distance_to(target)<8:return
+	var tick:int=living.render_solar_tick()
+	var sampling_step:=1800 if _is_virtual_world() else 24
+	if last_solar_tick>=0 and abs(tick-last_solar_tick)<sampling_step and last_solar_target.distance_to(target)<8:return
 	last_solar_tick=tick;last_solar_target=target
 	var ll:=world.geodesic(world.anchor_lat,world.anchor_lon,target.x,-target.z)
 	# Actual camera-local sample, not last published life-focus weather. Reuse
@@ -1105,6 +1111,7 @@ func _update_solar()->void:
 	sun_light.look_at_from_position(light_position,Vector3.ZERO,axis)
 	sun_light.light_energy=float(sky.sun_energy);sun_light.light_color=sky.sun_color
 	sky_environment.background_color=sky.sky
+	if virtual_horizon!=null:virtual_horizon.set_sky_color(sky.sky)
 	sky_environment.ambient_light_energy=float(sky.ambient_energy)
 	sky_environment.ambient_light_color=sky.ambient_color
 	world_effects.apply(graphics_preferences.profile,sky_environment,camera,animated_water_material,sky,sampled.get("climate",{}))
@@ -1130,6 +1137,7 @@ func _process(_delta:float)->void:
 	if camp_picker!=null:_preview_camp()
 	else:_process_workshop()
 	_city_journal_tick()
+	if is_instance_valid(settler_view) and living!=null:settler_view.set_simulation_speed(living.effective_speed())
 	if virtual_regions!=null and virtual_regions.day<_current_game_day():
 		virtual_regions.advance_budgeted(_current_game_day(),128)
 	settler_refresh-=_delta
@@ -1138,7 +1146,10 @@ func _process(_delta:float)->void:
 		# The survival owner supplies a render-only projection capped at the
 		# display budget; gameplay still uses its full authoritative roster.
 		var roster:Dictionary=workshop.survival.render_roster(SettlerView.V1_INSTANCE_CAP) if workshop.survival!=null else {}
-		settler_view.refresh(world,workshop.camp,workshop.construction,target,zoom,_startup_calendar_held or living.game_speed<=0,null,null,workshop.search_walks,roster,followed_citizen_id,str(graphics_preferences.profile))
+		var work_visuals:Variant=null
+		if workshop.careers!=null and workshop.careers.has_method("construction_visual_assignments"):
+			work_visuals=workshop.careers.construction_visual_assignments(workshop.careers.last_day)
+		settler_view.refresh(world,workshop.camp,workshop.construction,target,zoom,_startup_calendar_held or living.game_speed<=0,null,null,workshop.search_walks,roster,followed_citizen_id,str(graphics_preferences.profile),work_visuals)
 	_update_citizen_follow()
 	_update_vegetation_motion()
 	if worker!=null:
@@ -1369,7 +1380,11 @@ func _process_dirty_vegetation()->void:
 func _update_vegetation_motion()->void:
 	if living==null:return
 	var wind_enabled:bool=graphics_preferences.profile!="low"
-	motion.update_active_weather(living.climate,living.visual_seconds,wind_enabled,not wind_enabled)
+	motion.update_active_weather(living.climate,living.environment_seconds,wind_enabled,not wind_enabled)
+	if wind_enabled:
+		animated_water_material.set_shader_parameter("simulation_seconds",living.environment_seconds)
+		if is_instance_valid(world_effects.particles) and world_effects.particles.visible:
+			world_effects.particle_material.set_shader_parameter("simulation_seconds",living.environment_seconds)
 	for i in range(falling_nodes.size()-1,-1,-1):
 		var row:Dictionary=falling_nodes[i]
 		if not is_instance_valid(row.node):falling_nodes.remove_at(i);continue
@@ -1381,7 +1396,7 @@ func _update_vegetation_motion()->void:
 # Render-local chunk bands change only on camera-cell or quality changes.
 # No lifecycle writes or per-frame traversal of stationary vegetation.
 func _compact_life_lod()->bool:
-	return _is_virtual_world() and world.virtual_contract()==VirtualCoordinates.CONTRACT
+	return _is_virtual_world() and world.virtual_contract() in [VirtualCoordinates.CONTRACT,VirtualCoordinates.PLAY_CONTRACT]
 
 func _refresh_vegetation_lod(focus:Vector2i)->void:
 	var profile:String=graphics_preferences.profile
@@ -1422,7 +1437,7 @@ func _motion_mesh(id:String,raw:Mesh,mkey:String)->Mesh:
 		var tier:="R2" if mkey.ends_with("_R2") else "R0" if mkey.ends_with("_R0") else "R1"
 		wind_cache[mkey]=motion.build_mesh(raw,vegetation_bindings[id],tier,tier=="R2" and flora_lod.allowed(id,"R2"))
 	var mesh:Mesh=wind_cache[mkey]
-	motion.update_weather(mesh,living.climate if living!=null else {},living.visual_seconds if living!=null else 0.0,graphics_preferences.profile!="low")
+	motion.update_weather(mesh,living.climate if living!=null else {},living.environment_seconds if living!=null else 0.0,graphics_preferences.profile!="low")
 	return mesh
 
 func _request_decoration_pack(file:String)->bool:
@@ -1979,7 +1994,7 @@ func _unhandled_input(e:InputEvent)->void:
 	get_viewport().set_input_as_handled()
 	if gesture.has("tap"):
 		_flush_camera_input()
-		if camp_picker!=null or (construction_panel.visible and (not construction_panel.survey.is_empty() or (construction_panel._review_mode and not construction_panel._preview_cancelled))):
+		if camp_picker!=null or (construction_panel.visible and not build_catalog.visible and (not construction_panel.survey.is_empty() or (construction_panel._active_tab==0 and not construction_panel._current_def.is_empty() and not construction_panel._preview_cancelled))):
 			# Recenter on tapped terrain. No tap places or reserves a site.
 			var origin:=camera.project_ray_origin(gesture.tap)
 			var ray:=camera.project_ray_normal(gesture.tap)
@@ -2473,6 +2488,8 @@ func _city_reserve_alerts()->Array[Dictionary]:
 	_journal_reserve_key=key;_journal_reserve_alerts=[]
 	_journal_diet=workshop.survival.diet_view(int(workshop.survival.last_day))
 	var reserve:Dictionary=workshop.survival.ration_reserve_view()
+	var accessible:=_city_accessible_rations()
+	reserve.food+=int(accessible.get("hazelnut",0));reserve.water+=int(accessible.get("rainwater",0))
 	var people:int=reserve.population
 	if people<=0:return _journal_reserve_alerts
 	# Warn early from actual available eligible stock, never overcount
@@ -2665,6 +2682,10 @@ func _city_inventory()->Dictionary:
 	if workshop==null or not workshop.ready:return {}
 	return workshop.production.inventory_snapshot()
 
+func _city_accessible_rations()->Dictionary:
+	if workshop==null or not workshop.ready:return {}
+	return workshop.construction.accessible_starter_rations()
+
 func _city_reserved_inventory()->Dictionary:
 	if workshop==null or not workshop.ready:return {}
 	return workshop.production.reserved_stock_snapshot()
@@ -2673,7 +2694,7 @@ func _city_status()->Dictionary:
 	var population:int=workshop.living_population() if workshop!=null and workshop.ready else 0
 	# The exact camera surface temperature is already sampled for the HUD.
 	var temperature:Variant=_city_temperature
-	return {"population":population,"temperature":temperature,"origincoin":workshop.money.purchase_state() if workshop!=null and workshop.money!=null else {},"research_points":workshop.research.points() if workshop!=null and workshop.research!=null else 0,"calendar_catching_up":living!=null and living.city_calendar_credit>=12.0}
+	return {"population":population,"temperature":temperature,"origincoin":workshop.money.purchase_state() if workshop!=null and workshop.money!=null else {},"research_points":workshop.research.points() if workshop!=null and workshop.research!=null else 0,"calendar_catching_up":living!=null and living.city_calendar_credit+0.000001>=CivilCalendar.day_seconds(_current_game_day())}
 
 func _layout_planning_panel()->void:
 	if is_instance_valid(planning_panel) and is_instance_valid(ui_root):
@@ -2735,6 +2756,10 @@ func _show_planning_coverage(data:Dictionary)->void:
 func _build_card_research_gate(building_id:String)->String:
 	if map_open or workshop==null or not workshop.ready or workshop.camp==null or workshop.research==null:return ""
 	return workshop.research.locked_playable_building_family(building_id)
+
+func _build_card_research_title(family:String)->String:
+	if workshop==null or workshop.research==null:return ""
+	return str(workshop.research.nodes.get(family,{}).get("name",""))
 
 func _open_build_card_research(building_id:String,family:String)->bool:
 	if build_catalog==null or not build_catalog.visible or str(build_catalog.selection.get("id",""))!=building_id or family.is_empty() or _build_card_research_gate(building_id)!=family:return false
@@ -2857,18 +2882,19 @@ func _sync_city_population()->bool:
 	var d:=_current_game_day()
 	if not workshop.synchronized(d) or virtual_regions.day!=d:return false
 	var point:Array=world.global_meters(workshop.camp.point[0],workshop.camp.point[1])
-	var region=VirtualCoordinates.region(point[0],point[1])
-	var current:Dictionary=virtual_regions.region_snapshot(region)
-	if current.is_empty():return false
-	if int(current.population)==workshop.living_population():return true
+	var region=VirtualCoordinates.region(point[0],point[1],world.side_length_m)
+	var current:int=virtual_regions.region_population(region)
+	if current<0:return false
+	var actual:int=workshop.living_population()
+	if current==actual:return true
 	if workshop.survival.has_method("monthly_birth_counts") and workshop.survival.has_method("monthly_death_counts"):
 		var births:=0;var deaths:=0
 		for count in workshop.survival.monthly_birth_counts().values():births+=int(count)
 		for count in workshop.survival.monthly_death_counts().values():deaths+=int(count)
 		var arrivals:int=workshop.survival.arrival_count() if workshop.survival.has_method("arrival_count") else 0
-		if workshop.camp.residents.size()+births+arrivals-deaths!=workshop.living_population():return false
+		if workshop.camp.residents.size()+births+arrivals-deaths!=actual:return false
 		return virtual_regions.reconcile_active_citizens(region,workshop.camp.residents.size(),births,deaths,arrivals)
-	return virtual_regions.record_active_mortality(region,workshop.living_population())
+	return virtual_regions.record_active_mortality(region,actual)
 
 func _process_workshop()->void:
 	if workshop==null or not workshop.ready or living==null or living.ecology==null or living.focus_job!=null or living.world!=world:return
@@ -3023,7 +3049,7 @@ func _process_workshop()->void:
 						if city_journal!=null:
 							city_journal=SettlementJournal.new()
 							if view.has("city_journal"):city_journal.restore(view.city_journal,_current_game_day())
-							living.city_calendar_credit=float(view.get("city_calendar_credit",0.0))
+							living.restore_city_calendar_credit(float(view.get("city_calendar_credit",0.0)))
 					zoom=minf(float(view.zoom),_maximum_zoom());_jump(float(view.lat),float(view.lon))
 				living.message="World restored" if restored.get("restore_generation")=="current" else "Previous generation restored; damaged current remains preserved."
 
@@ -3121,7 +3147,7 @@ func _prepare_world_start(seed:int,restore:bool,catalog):
 
 func _prepare_initial_world(seed:int,restore:bool=false):
 	var use_virtual:=requested_virtual and not restore
-	var virtual_side:int=VirtualCoordinates.SIDE_M
+	var virtual_side:int=VirtualCoordinates.PLAY_SIDE_M
 	var climate_id:=requested_climate if use_virtual else "temperate"
 	var fauna_revision:=7 if use_virtual else 0
 	var flora_version:=World.FLORA_INDUSTRIAL_FIELDS if use_virtual else World.FLORA_SEED_STOCK
@@ -3133,9 +3159,10 @@ func _prepare_initial_world(seed:int,restore:bool=false):
 			var saved:Dictionary=IndependentSession._read_verified_payload(candidate)
 			if saved.code=="payload" and saved.data.get("world_seed")==str(seed):
 				var saved_atlas:Variant=saved.data.get("atlas")
-				if saved_atlas==VirtualWorld.atlas_identity(seed,VirtualCoordinates.LEGACY_SIDE_M):
-					use_virtual=true;virtual_side=VirtualCoordinates.LEGACY_SIDE_M
-				else:use_virtual=saved_atlas==VirtualWorld.atlas_identity(seed)
+				use_virtual=false
+				for side in [VirtualCoordinates.PLAY_SIDE_M,VirtualCoordinates.SIDE_M,VirtualCoordinates.LEGACY_SIDE_M]:
+					if saved_atlas==VirtualWorld.atlas_identity(seed,side):
+						use_virtual=true;virtual_side=side;break
 				if use_virtual:
 					var saved_climate:Variant=saved.data.get("climate_scenario","temperate")
 					if not ClimateScenarios.valid_climate(saved_climate) or (saved.data.has("climate_scenario") and saved_climate=="temperate") or (virtual_side==VirtualCoordinates.LEGACY_SIDE_M and saved_climate!="temperate"):return {"recovery_required":true}

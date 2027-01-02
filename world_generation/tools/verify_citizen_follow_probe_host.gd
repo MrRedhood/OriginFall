@@ -49,16 +49,19 @@ func run()->void:
 	if failures:quit(1);return
 	ck(await Camp.place(self,world),"Actual camp confirmation")
 	ck(await wait_until(func():return probe._camp_reported,90000),"Actual 30 residents arrived")
-	ck(await wait_until(func():return planning(probe).get("state","")=="ready"),"Real planning readiness")
+	ck(await wait_until(func():return planning(probe).get("state","")=="ready"),"Real direct-build readiness")
 	if failures:quit(1);return
 	var plan:=planning(probe)
 	if not plan.get("paused",false):ck(await at(plan.pause),"Physical pause")
 	ck(await wait_until(func():return planning(probe).get("paused",false) and planning(probe).get("settled",false)),"Completed paused game day")
 	plan=planning(probe)
-	ck(await at(plan.button),"Physical Plan button")
-	ck(await wait_until(func():return planning(probe).get("state")=="opened"),"Actual planning panel opened")
+	ck(plan.get("planning_removed",false) and await at(plan.button),"Physical Build dock; no Plan control")
+	ck(await wait_until(func():return planning(probe).get("state")=="browsing"),"Actual live construction browser")
 	if failures:quit(1);return
-	ck(await at(planning(probe).close),"Physical planning close")
+	ck(await at(planning(probe).card),"Physical unlocked card")
+	ck(await wait_until(func():return planning(probe).get("state")=="opened"),"Actual direct-build preview")
+	if failures:quit(1);return
+	ck(await at(planning(probe).close),"Physical preview close")
 	ck(await no_error_or_state(probe,"ready"),"Actual unobstructed visible citizen candidate: "+str(probe._follow_last))
 	if failures:quit(1);return
 	var ready:Dictionary=probe._follow_last.duplicate(true)

@@ -64,7 +64,7 @@ func _ready()->void:
 	terrain_picker=_picker(controls,"SetupTerrain",Preview.PREFERENCES,func(id):return Preview.NAMES[id],"balanced")
 	detail_label=_label("",15,UI.CITY_MUTED);controls.add_child(detail_label)
 	generate_button=_button("Generate map preview","GenerateMapPreview",_generate);generate_button.size_flags_horizontal=Control.SIZE_EXPAND_FILL;controls.add_child(generate_button)
-	controls.add_child(_label("1,500 × 1,500 km seamless world. The active 3D window is bounded to 12 × 12 km. Starting terrain selects a location, not a new world size or terrain generator.",14,UI.CITY_MUTED))
+	controls.add_child(_label("500 × 500 km seamless world. The active 3D window is bounded to 12 × 12 km. Starting terrain selects a location, not a new world size or terrain generator.",14,UI.CITY_MUTED))
 	var view:=_card(_layout)
 	view.add_child(_label("SEE YOUR WORLD",14,UI.CITY_GOOD))
 	_map_status=_label("Generate a preview from the exact seed.",18);view.add_child(_map_status)

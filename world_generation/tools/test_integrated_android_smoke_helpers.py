@@ -122,16 +122,16 @@ class RuntimeMatrixTests(unittest.TestCase):
         self.assertTrue(common.same_map_view(good,{**good,"center":[.65,.5],"zoom":2.0}))
         self.assertFalse(common.same_map_view(good,{**good,"accepted_points":1}))
         self.assertFalse(common.same_map_view(good,{**good,"camera":[.2,.8]}))
-        virtual={**good,"world_contract":"originfall.virtual_square.v2","world_size_km":[1500,1500],
+        virtual={**good,"world_contract":"originfall.virtual_square.v3","world_size_km":[500,500],
                  "texture":[256,256],"render_window_km":12,"coarse_loaded":36,"coarse_requested":36,
-                 "coarse_bounds_m":[494000,494000,506000,506000]}
+                 "coarse_bounds_m":[244000,244000,256000,256000]}
         self.assertTrue(common.valid_map_state(virtual,True,True,3))
         for bad in ({"render_window_km":16},{"coarse_loaded":35},{"texture":[1000,500]},
                     {"coarse_bounds_m":[494000,494000,508000,506000]},
                     {"coarse_bounds_m":[-2000,0,10000,12000]}):
             self.assertFalse(common.valid_map_state({**virtual,**bad},True,True,3))
     def test_split_startup_receipt_is_exact_and_cannot_override_acceptance(self):
-        primary={"schema":1,"ok":True,"actual_menu":True,"world_seed":"20261227","os":"Android","renderer":"gl_compatibility","world_contract":common.VIRTUAL_CONTRACT,"world_size_km":[1500,1500],"virtual_window":{"render_window_km":12,"coarse_loaded":36,"coarse_requested":36,"coarse_pending":0,"coarse_bounds_m":[494000,494000,506000,506000]}}
+        primary={"schema":1,"ok":True,"actual_menu":True,"world_seed":"20261227","os":"Android","renderer":"gl_compatibility","world_contract":common.VIRTUAL_CONTRACT,"world_size_km":[500,500],"virtual_window":{"render_window_km":12,"coarse_loaded":36,"coarse_requested":36,"coarse_pending":0,"coarse_bounds_m":[244000,244000,256000,256000]}}
         diagnostic={"schema":1,"world_elapsed_ms":4000,"settled_ms":2000,"max_chunk_apply_ms":8,"max_decoration_apply_ms":4,"process_frame_samples":32,"p95_process_frame_ms":70.0,"static_memory_bytes":100000000,"static_memory_peak_bytes":150000000,"engine":"4.8-stable (official)","virtual_window_diagnostics":{"coarse_sector_m":2000,"coarse_triangles":18432,"coarse_max_upload_usec":4000,"coarse_publications":36,"coarse_evictions":0}}
         full=common.reconstruct_startup_report(primary,diagnostic)
         self.assertTrue(common.valid_virtual_window({**full,**full["virtual_window"]}))

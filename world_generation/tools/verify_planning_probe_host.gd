@@ -1,6 +1,6 @@
 extends SceneTree
 ## Host physical input uses the actual developer-stage Android observer and
-## coordinates. No direct planning commands or fabricated receipt strings.
+## coordinates. No direct build commands or fabricated receipt strings.
 const Menu=preload("res://game/ui/world_menu_controller.tscn")
 const Camp=preload("res://tests/fixtures/confirm_camp.gd")
 const Geometry=preload("res://game/scripts/physical_screen_geometry.gd")
@@ -46,28 +46,35 @@ func run()->void:
 	ck(await Camp.place(self,w),"Actual observed camp")
 	ck(await wait_until(func():return probe._camp_reported,90000),"Thirty resident settlement receipt")
 	if failures:quit(1);return
-	ck(await wait_until(func():return is_state(probe,"ready")),"Actual planning control and readiness receipt")
+	ck(await wait_until(func():return is_state(probe,"ready")),"Actual direct-build dock readiness receipt")
 	if failures:quit(1);return
 	var ready:=state(probe)
+	ck(ready.get("planning_removed",false),"No player-facing district plan entry")
 	if not ready.get("paused",false):
 		ck(await at(ready.pause),"Actual pause touch")
-	ck(await wait_until(func():return state(probe).get("paused",false) and state(probe).get("settled",false)),"Planning at completed paused day")
+	ck(await wait_until(func():return state(probe).get("paused",false) and state(probe).get("settled",false)),"Direct build inspection at completed paused day")
 	ready=state(probe)
-	ck(await at(ready.button),"Actual planning dock touch")
-	ck(await wait_until(func():return is_state(probe,"opened")),"Actual planning panel receipt")
+	ck(await at(ready.button),"Actual building dock touch")
+	ck(await wait_until(func():return is_state(probe,"browsing")),"Actual operational browser card receipt")
+	if failures:quit(1);return
+	var browsing:=state(probe)
+	ck(await at(browsing.card),"One physical unlocked building card touch")
+	ck(await wait_until(func():return is_state(probe,"opened")),"Actual direct map preview receipt")
 	if failures:quit(1);return
 	var opened:=state(probe)
-	ck(int(opened.close_px_height)>=47,"Physical close target at 640×320")
-	ck(await at(opened.overlay_tab),"Actual planning overlay tab touch")
-	ck(await wait_until(func():return is_state(probe,"overlay")),"Actual coverage tab receipt")
+	ck(int(opened.close_px_height)>=47 and int(opened.rotate_px_height)>=47 and opened.build_label=="Build" and opened.definition==browsing.definition and opened.preview_visible,"Physical mobile controls and exact rendered preview")
+	ck(await at(opened.rotate),"Actual Rotate touch")
+	ck(await wait_until(func():return is_state(probe,"rotated")),"Actual rotated preview")
 	if failures:quit(1);return
-	var overlay:=state(probe)
-	ck(int(overlay.refresh_px_height)>=47,"Physical inspect target")
-	ck(await at(overlay.refresh),"Actual inspect coverage touch")
-	ck(await wait_until(func():return is_state(probe,"coverage")),"Actual world mesh coverage receipt")
-	var drawn:=state(probe)
-	ck(drawn.get("triangles")==324 and drawn.get("samples")==181 and drawn.get("mode")=="water","Measured real bounded coverage geometry")
-	ck(await at(drawn.close),"Actual planning close touch")
-	ck(await wait_until(func():return is_state(probe,"closed") and state(probe).get("coverage_hidden",false)),"Actual overlay cleared and world returns")
+	var rotated:=state(probe)
+	ck(rotated.orientation==(int(opened.orientation)+90)%360 and rotated.definition==opened.definition,"Rotation changes exact quoted orientation, not the definition")
+	ck(await at(rotated.move),"Actual unobstructed terrain tap")
+	ck(await wait_until(func():return is_state(probe,"moved")),"Actual repositioned preview receipt")
+	if failures:quit(1);return
+	var moved:=state(probe)
+	ck(moved.site!=rotated.site and moved.orientation==rotated.orientation and moved.definition==opened.definition,"Actual preview moves with the tapped terrain")
+	ck(await at(moved.close),"Actual preview close touch")
+	ck(await wait_until(func():return is_state(probe,"closed") and state(probe).get("preview_hidden",false)),"Actual outline cleared and world returns")
+	for row in [browsing,opened,rotated,moved,state(probe)]:ck(row.get("site_count")==ready.get("site_count") and row.get("stock_sha256")==ready.get("stock_sha256"),"No construction or stock mutation before Build")
 	print("PLANNING_PROBE_HOST_QA checks=",checks," failures=",failures)
 	controller.queue_free();await process_frame;await process_frame;quit(1 if failures else 0)

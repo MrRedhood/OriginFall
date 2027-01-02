@@ -119,8 +119,8 @@ class FollowReceipts(unittest.TestCase):
 
     def test_post_follow_map_requires_fresh_sequence(self):
         core={"seed":"20261227","map_visible":False,"expanded":False,"hidden_3d":False,"texture":[256,256],
-              "world_contract":smoke.VIRTUAL_CONTRACT,"world_size_km":[1500,1500],"render_window_km":12,
-              "coarse_loaded":36,"coarse_requested":36,"coarse_bounds_m":[744000,744000,756000,756000],
+              "world_contract":smoke.VIRTUAL_CONTRACT,"world_size_km":[500,500],"render_window_km":12,
+              "coarse_loaded":36,"coarse_requested":36,"coarse_bounds_m":[244000,244000,256000,256000],
               "chunks":25,"center":[.5,.5],"camera":[.5,.5],"zoom":1.0,"accepted_points":0,
               "buttons":{"World map":[457,27]},"sequence":7}
         fresh=dict(core,sequence=8)

@@ -79,6 +79,7 @@ func _button(caption:String,tip:String,action:Callable)->Button:
 func set_virtual_world(enabled:bool,side_m:int=VirtualCoordinates.SIDE_M)->void:
 	is_virtual_world=enabled
 	virtual_side_m=side_m
+	if is_instance_valid(_backdrop):_backdrop.color=Color("#a1c3d1") if enabled else Color("#122324")
 	if _shader!=null:_shader.set_shader_parameter("wrap_x",not enabled)
 	if is_instance_valid(expand_button):
 		expand_button.tooltip_text="Expand virtual world overview" if enabled else "Expand map or return to named features"

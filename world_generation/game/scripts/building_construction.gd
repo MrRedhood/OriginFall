@@ -86,6 +86,242 @@ var _nearest_candidates:Array=[]
 var _occupation_rank:=0
 var _path_layout_revision:=0 # derived read-only snap-cache invalidation; never persisted
 const MAX_CREW := 16 # per project
+const AUTO_PROJECT_POLICY:="named_material_delivery_v1"
+const CARRY_UNITS_PER_SHIFT:=24
+const STARTER_DRY_IDS:=["oak_branch","river_pebble","willow_twig","common_reed_fiber","oak_leaf"]
+const STARTER_SUPPLY_IDS:=STARTER_DRY_IDS+BasketStorage.STARTER_PROVISIONS
+var automatic_construction:=false
+var starter_yard_id:=""
+var starter_stocked:Array=[]
+# Presentation evidence for actual committed material deliveries, bounded to
+# this calendar day. Never a second inventory or a worker authorization.
+var _delivery_sources:Dictionary={}
+var _delivery_source_day:=-1
+var _starter_stock_routes:Dictionary={}
+var _starter_stock_route_day:=-1
+func enable_automatic_construction()->bool:
+	if not tile_placement_enabled() or camp_center.size()!=2 or _day!=0 or not _records.is_empty():return false
+	automatic_construction=true
+	return true
+func mark_starter_yard(id:String)->bool:
+	if not automatic_construction or not starter_yard_id.is_empty() or not _records.has(id) or str(_records[id].definition_id)!=Plots.STORAGE_YARD:return false
+	starter_yard_id=id
+	_records[id]["starter_provision_bins"]=true
+	return true
+func _material_units(req:Dictionary)->int:
+	var total:=0
+	for resource in req:total+=int(req[resource])
+	return total
+
+# Actual owner-backed stage state and upper bound on useful supplemental
+# worker shifts. A player explicitly pausing a project still wins.
+func automatic_useful_crew(r:Dictionary)->int:
+	if not automatic_construction or int(r.get("crew",0))<=0 or r.get("status") not in ["planned","building"] or Portable.active(r):return 0
+	var d:=_record_definition(r)
+	var i:=int(r.stage_index)
+	if i>=d.stages.size():return 0
+	var req:=_stage_materials(r,d,i)
+	var total:=_material_units(req)
+	if r.has("delivered_units"):
+		var remaining:=total-int(r.delivered_units)
+		if remaining>0:
+			if str(r.receipt).is_empty() and _construction_supply_plan(r,req).is_empty():return 0
+			return mini(MAX_CREW,ceili(float(remaining)/CARRY_UNITS_PER_SHIFT))
+	var remaining_hours:=int(d.stages[i].labor_hours)-int(r.stage_labor)
+	return mini(MAX_CREW,ceili(float(remaining_hours)*_height_work_factor(d)/HOURS_PER_DAY))
+static var _measured_building_heights:Dictionary={}
+static var _height_loaded:=false
+func _height_work_factor(d:Dictionary)->float:
+	# Existing measured R0 records or the exact procedural visual envelope.
+	# Ground elevation is never treated as building height.
+	if Plots.is_plot(str(d.get("id",""))):return 1.0
+	var height:=float(d.get("height_m",0.0))
+	if height<=0.0 and d.has("exterior_style"):
+		# CityExteriorArt._parts has an 8 m tower shell, 5.4 m compound
+		# shell and associated stepped roof/chimney. No scene loads here.
+		match str(d.exterior_style):
+			"tower":height=8.18 if ERA_ORDER.find(d.era)>=7 else 9.46
+			"compound":height=7.4
+			_:height=0.0
+	if height<=0.0 and not d.has("exterior_style"):
+		if not _height_loaded:
+			_height_loaded=true
+			for path in ["city_surface_worksites","city_specialized_storage","city_material_stockpiles","city_recipe_variants","city_masonry_workshops","city_housing_expansion","city_portable_shelters"]:
+				var source_path:String="res://game/data/"+str(path)+".json"
+				if not FileAccess.file_exists(source_path):continue
+				var data:Variant=JSON.parse_string(FileAccess.get_file_as_string(source_path))
+				if not data is Dictionary or not data.get("records") is Array:continue
+				for row in data.records:
+					var ext:Variant=row.get("r0_max_mm")
+					var base:Variant=row.get("r0_min_mm")
+					if not ext is Array or ext.size()!=3 or not base is Array or base.size()!=3 or not row.get("source_mesh_sha256") is String or str(row.source_mesh_sha256).length()!=64:continue
+					var y:float=(float(ext[1])-float(base[1]))/1000.0
+					if is_finite(y) and y>0.0 and absf(y-float(row.get("height_m",-1.0)))<.021:_measured_building_heights[str(row.id)]=y
+		height=float(_measured_building_heights.get(str(d.get("id","")),0.0))
+	return clampf(1.0+maxf(0.0,height-4.0)/12.0,1.0,3.0)
+
+# A source plan may open complete, unlocked real storage lots when global
+# owned stock cannot cover an exact stage bill. No special credit or alias.
+# Whole-lot retrieval returns surplus to the available stock owner.
+func _construction_supply_plan(r:Dictionary,req:Dictionary)->Dictionary:
+	var need:Dictionary={}
+	for res in req:
+		var deficit:int=int(req[res])-_stock.available(str(res))
+		if deficit>0:need[res]=deficit
+	var picks:Array=[]
+	if not need.is_empty():
+		var sites:Array=_basket_storage.active.keys()
+		sites.sort_custom(func(a,b):
+			var aa:Dictionary=_records.get(a,{})
+			var bb:Dictionary=_records.get(b,{})
+			var da:float=_world.distance_m(r.lat,r.lon,aa.get("lat",r.lat),aa.get("lon",r.lon))
+			var db:float=_world.distance_m(r.lat,r.lon,bb.get("lat",r.lat),bb.get("lon",r.lon))
+			return da<db if da!=db else str(a)<str(b))
+		var released:Dictionary={}
+		for site in sites:
+			var record:Dictionary=_records.get(site,{})
+			if record.is_empty() or not is_operational(str(site)) or _world.distance_m(r.lat,r.lon,record.lat,record.lon)>BasketStorage.REACH_M:continue
+			var rows:Dictionary=_basket_storage.active[site]
+			var ids:Array=rows.keys();ids.sort()
+			for lot_id in ids:
+				var lot:Dictionary=rows[lot_id]
+				var res:String=str(lot.resource)
+				if int(need.get(res,0))<=0 or _basket_storage._haul_locks.has(lot_id) or (str(site)==starter_yard_id and res in BasketStorage.STARTER_PROVISIONS):continue
+				var n:=int(lot.units)
+				if _stock.available(res)+int(released.get(res,0))+n>_stock.MAX_STOCK:continue
+				picks.append({"site":site,"lot_id":lot_id,"res":res,"units":n})
+				released[res]=int(released.get(res,0))+n
+				need[res]=maxi(0,int(need[res])-n)
+				if need.values().all(func(n):return int(n)==0):break
+			if need.values().all(func(n):return int(n)==0):break
+		if need.values().any(func(n):return int(n)>0):return {}
+	if _stock.receipt_capacity_remaining()<1:return {}
+	return {"lots":picks}
+
+func _local_construction_missing(r:Dictionary,req:Dictionary)->Dictionary:
+	var missing:=_missing(req)
+	if not automatic_construction or missing.is_empty():return missing
+	var remaining:Dictionary=missing.duplicate()
+	for site in _basket_storage.active:
+		var record:Dictionary=_records.get(site,{})
+		if record.is_empty() or not is_operational(str(site)) or _world.distance_m(r.lat,r.lon,record.lat,record.lon)>BasketStorage.REACH_M:continue
+		for lot_id in _basket_storage.active[site]:
+			if _basket_storage._haul_locks.has(lot_id):continue
+			var lot:Dictionary=_basket_storage.active[site][lot_id]
+			var resource:String=str(lot.resource)
+			if remaining.has(resource) and not (str(site)==starter_yard_id and resource in BasketStorage.STARTER_PROVISIONS):
+				var n:=int(remaining[resource])-int(lot.units)
+				if n>0:remaining[resource]=n
+				else:remaining.erase(resource)
+		if remaining.is_empty():break
+	return remaining
+
+func _collect_stage(r:Dictionary,rec:String,req:Dictionary,day:int)->bool:
+	var plan:=_construction_supply_plan(r,req)
+	if plan.is_empty():
+		r.blocker="materials: "+JSON.stringify(_local_construction_missing(r,req));return false
+	var source:Array=camp_center.duplicate()
+	# Multiple exact source lots can contribute. The first actual lot is a
+	# presentation route hint; never claim an unverified precise source.
+	var all_sources:Dictionary={}
+	for pick in plan.lots:
+		var record:Dictionary=_records[pick.site]
+		var released:Dictionary=_basket_storage.transfer(_world,_stock,record,true,true,{"action":"cache_retrieve","lot_id":pick.lot_id},float(record.lat),float(record.lon))
+		if not released.ok:
+			r.blocker="Storage retrieval unavailable";return false
+		all_sources[pick.site]=[float(record.lat),float(record.lon)]
+	if not _reserve(r,rec,req):return false
+	if all_sources.size()==1:source=all_sources.values()[0]
+	elif all_sources.size()>1:source=[]
+	elif not starter_yard_id.is_empty() and is_operational(starter_yard_id):
+		# Global available stock is settlement common stock, not a second
+		# copy of the dry goods already reserved in the starter yard.
+		source=camp_center.duplicate()
+	_delivery_sources[str(r.id)]=source
+	return true
+func construction_delivery_point(id:String,day:int)->Array:
+	return _delivery_sources.get(id,[]).duplicate() if _delivery_source_day==day else []
+
+# Actual opening inventories and provision crates use the same cache
+# receipts, with at most CARRY_UNITS_PER_SHIFT per named idle adult.
+# Rations are released from the accessible crates before ordinary survival.
+func stock_starter_yard(day:int,workers:Array)->Array:
+	var used:Array=[]
+	if not automatic_construction or day!=_day or pending_work() or starter_yard_id.is_empty() or not is_operational(starter_yard_id):return used
+	var row:Dictionary=_records[starter_yard_id]
+	if _starter_stock_route_day!=day:_starter_stock_route_day=day;_starter_stock_routes.clear()
+	for res in STARTER_SUPPLY_IDS:
+		if res in starter_stocked:continue
+		var owned:int=_stock.available(res)
+		if owned<=0:starter_stocked.append(res);continue
+		while owned>0:
+			var candidates:Array=[]
+			for worker in workers:
+				if worker not in used:candidates.append(worker)
+			if candidates.is_empty():return used
+			var remaining:=BasketStorage.resource_free(_basket_storage.active.get(starter_yard_id,{}),str(row.definition_id),row,res)
+			var cap:=BasketStorage.lot_limit_for(str(row.definition_id),row) if res in BasketStorage.STARTER_PROVISIONS else CARRY_UNITS_PER_SHIFT
+			var n:=mini(owned,mini(remaining,mini(cap,candidates.size()*CARRY_UNITS_PER_SHIFT)))
+			if n<=0:return used
+			var deposited:Dictionary=_basket_storage.transfer(_world,_stock,row,true,true,{"action":"cache_deposit","resource_id":res,"units":n,"serial":_basket_storage.serial+1},float(row.lat),float(row.lon))
+			if not deposited.ok:return used
+			for i in ceili(float(n)/CARRY_UNITS_PER_SHIFT):
+				var worker:String=str(candidates[i]);used.append(worker)
+				_starter_stock_routes[worker]={"day":day,"site":[float(row.lat),float(row.lon)],"source":camp_center.duplicate(),"action":"collect","site_open":true,"storage_delivery":true,"radius":_record_radius(row)+0.85}
+			owned-=n
+		if owned<=0:starter_stocked.append(res)
+	return used
+
+# Direct ration access from the opening crates. This is not a new food
+# supplier or external credit: whole cache lots return to the single
+# available inventory before the sole ordinary ration owner debits them.
+# A damaged open yard does not lock starving residents out of their own crates.
+# A read-only exact subset of held inventory: accessible local opening
+# crates, not construction escrow, other cache lots or cargo in transit.
+func accessible_starter_rations()->Dictionary:
+	if starter_yard_id.is_empty() or not _records.has(starter_yard_id) or camp_center.size()!=2:return {}
+	var row:Dictionary=_records[starter_yard_id]
+	if row.status not in ["complete","repairing"] or not BasketStorage.starter_bins(str(row.definition_id),row) or _world.distance_m(camp_center[0],camp_center[1],row.lat,row.lon)>BasketStorage.REACH_M:return {}
+	var result:Dictionary={}
+	for lot_id in _basket_storage.active.get(starter_yard_id,{}):
+		var lot:Dictionary=_basket_storage.active[starter_yard_id][lot_id]
+		var resource:String=str(lot.resource)
+		if resource in BasketStorage.STARTER_PROVISIONS and not _basket_storage._haul_locks.has(lot_id):result[resource]=int(result.get(resource,0))+int(lot.units)
+	return result
+
+func release_starter_rations(day:int,survival)->void:
+	if not automatic_construction or starter_yard_id.is_empty() or survival==null or not survival.synchronized(day-1) or day!=_day or pending_work():return
+	var row:Dictionary=_records.get(starter_yard_id,{})
+	if row.is_empty() or row.status not in ["complete","repairing"] or not BasketStorage.starter_bins(str(row.definition_id),row):return
+	if _world.distance_m(camp_center[0],camp_center[1],row.lat,row.lon)>BasketStorage.REACH_M:return
+	var reserve:Dictionary=survival.ration_reserve_view()
+	var deficit:Dictionary={"hazelnut":maxi(0,int(reserve.population)-int(reserve.food)),"rainwater":maxi(0,int(reserve.population)-int(reserve.water))}
+	if deficit.values().all(func(n):return int(n)<=0):return
+	var lots:Dictionary=_basket_storage.active.get(starter_yard_id,{})
+	var ids:Array=lots.keys();ids.sort()
+	for lot_id in ids:
+		var lot:Dictionary=lots[lot_id]
+		var resource:String=str(lot.resource)
+		if int(deficit.get(resource,0))<=0 or _basket_storage._haul_locks.has(lot_id):continue
+		var released:Dictionary=_basket_storage.transfer(_world,_stock,row,true,true,{"action":"cache_retrieve","lot_id":lot_id},float(row.lat),float(row.lon))
+		if released.ok:deficit[resource]=maxi(0,int(deficit[resource])-int(lot.units))
+		if deficit.values().all(func(n):return int(n)<=0):break
+
+func starter_delivery_assignments(day:int)->Dictionary:
+	return _starter_stock_routes.duplicate(true) if _starter_stock_route_day==day else {}
+
+func starter_storage_groups()->Array:
+	var groups:Array=[]
+	if starter_yard_id.is_empty() or not _records.has(starter_yard_id):return groups
+	var row:Dictionary=_records[starter_yard_id]
+	if row.status not in ["complete","repairing"]:return groups
+	var totals:Dictionary={}
+	for lot in _basket_storage.active.get(starter_yard_id,{}).values():
+		totals[lot.resource]=int(totals.get(lot.resource,0))+int(lot.units)
+	var resources:=totals.keys();resources.sort()
+	for res in resources:
+		groups.append({"site":[float(row.lat),float(row.lon)],"id":starter_yard_id,"resource":str(res),"units":int(totals[res])})
+	return groups
 const MAX_WORKFORCE := 30
 const MAX_CITY_WORKFORCE := 1024
 var camp_center:Array=[]
@@ -205,6 +441,7 @@ func configure(world, production, catalog:Dictionary, initial_day:int=0, crew_to
 	_daily_workforce=null
 	_district_tick_target=-1
 	_named_workday=-1;_named_crew_caps={}
+	automatic_construction=false;starter_yard_id="";starter_stocked=[];_delivery_sources={};_delivery_source_day=-1;_starter_stock_routes={};_starter_stock_route_day=-1
 	_world=world;_stock=production;_defs=validated;_catalog=catalog.duplicate(true);_catalog_hash=""
 	_build_housing_styles()
 	camp_center=[];_records={};_work_priorities.clear();_portable_destinations={};_basket_storage=BasketStorage.new();_occupied_cells.clear();_clear_nearest_cache();_occupation_rank=0;_serial=0;_recipe_serial=0;_pending={};_day=initial_day;_crew_total=crew_total;_world_seed=int(world.world_seed)
@@ -856,7 +1093,7 @@ func _assess_excluding(definition_id:String,lat:float,lon:float,day:int,techs:Ar
 	if not is_finite(float(site.get("slope_degrees",INF))) or float(site.get("slope_degrees",INF))<0 or float(site.get("slope_degrees",INF))>float(d.max_slope_deg):blockers.append("slope exceeds "+str(d.max_slope_deg)+" degrees")
 	var needed:String=d.era
 	if not camp_center.is_empty():
-		needed=preload("res://game/scripts/settler_camp.gd").required(d,ERA_ORDER,_world.has_method("virtual_contract") and _world.virtual_contract()=="originfall.virtual_square.v2")
+		needed=preload("res://game/scripts/settler_camp.gd").required(d,ERA_ORDER,_world.has_method("virtual_contract") and _world.virtual_contract() in ["originfall.virtual_square.v2","originfall.virtual_square.v3"])
 		if _world.distance_m(lat,lon,camp_center[0],camp_center[1])<radius+1.5:blockers.append("Keep the settlement marker clear")
 	if ERA_ORDER.find(era)<ERA_ORDER.find(needed):blockers.append("requires "+needed)
 	for t in d.techs:
@@ -1010,6 +1247,7 @@ func _planned_record(id:String,definition_id:String,lat:float,lon:float,day:int,
 		row["labor_remainder"]=0
 	if material_plan!=MaterialPlans.STANDARD:row["material_plan"]=material_plan
 	if s.has("tiles"):row["tiles"]=s.tiles.duplicate(true)
+	if automatic_construction:row["delivered_units"]=0
 	if Plots.is_plot(definition_id):row["plot_width"]=int(plot_width);row["plot_depth"]=int(plot_depth)
 	return row
 
@@ -1755,7 +1993,7 @@ func expected_demolition_external_ids()->Array:
 
 func _build_housing_styles()->void:
 	_housing_styles.clear();_housing_mechanics.clear()
-	if _world==null or not _world.has_method("virtual_contract") or _world.virtual_contract() not in ["originfall.virtual_square.v1","originfall.virtual_square.v2"]:return
+	if _world==null or not _world.has_method("virtual_contract") or _world.virtual_contract() not in ["originfall.virtual_square.v1","originfall.virtual_square.v2","originfall.virtual_square.v3"]:return
 	for d in _defs.values():
 		if d.role!="shelter":continue
 		var key:String=str(d.get("archetype_id",d.id))
@@ -1927,7 +2165,9 @@ func _work_day(r:Dictionary,day:int)->void:
 	if portable:
 		_work_portable(r,_record_definition(r),day);return
 	var effective_crew:=int(r.crew)
-	if _named_workday==day:effective_crew=mini(effective_crew,int(_named_crew_caps.get(str(r.id),0)))
+	if _named_workday==day:
+		var offered:=int(_named_crew_caps.get(str(r.id),0))
+		effective_crew=offered if automatic_construction and effective_crew>0 and r.status in ["planned","building"] else mini(effective_crew,offered)
 	if effective_crew<=0:r.blocker="assign available willing crew";return
 	var available_work:=effective_crew*HOURS_PER_DAY
 	var d:Dictionary=_record_definition(r)
@@ -1951,7 +2191,19 @@ func _work_day(r:Dictionary,day:int)->void:
 	var stage:Dictionary=d.stages[i]
 	var materials:=_stage_materials(r,d,i)
 	var rec:=_stage_receipt(str(r.id),i)
-	if not _reserve(r,rec,materials):return
+	if r.has("delivered_units"):
+		var needed:=_material_units(materials)
+		if _delivery_source_day!=day:_delivery_sources.clear();_delivery_source_day=day
+		if str(r.receipt).is_empty() and not _collect_stage(r,rec,materials,day):return
+		r.status="building"
+		# A named collection shift moves actual escrowed goods before any
+		# hammer labor; the stage cannot complete until all units delivered.
+		if int(r.delivered_units)<needed:
+			r.delivered_units=mini(needed,int(r.delivered_units)+effective_crew*CARRY_UNITS_PER_SHIFT)
+			r.blocker="Collecting stage materials" if int(r.delivered_units)<needed else ""
+			return
+		available_work=maxi(1,floori(float(available_work)/_height_work_factor(d)))
+	elif not _reserve(r,rec,materials):return
 	r.status="building"
 	if r.has("construction_upgrade"):
 		var scaled:int=available_work*(100+int(r.construction_upgrade.speed_pct))+int(r.labor_remainder)
@@ -1962,6 +2214,7 @@ func _work_day(r:Dictionary,day:int)->void:
 	if int(r.stage_labor)==int(stage.labor_hours):
 		if not _consume(r,rec,materials):return
 		r.stage_index=i+1;r.stage_labor=0
+		if r.has("delivered_units"):r.delivered_units=0
 		if r.has("construction_upgrade"):r.labor_remainder=0
 		if int(r.stage_index)==d.stages.size():
 			r.status="complete";r.crew=0;r.condition=MAX_CONDITION
@@ -2229,9 +2482,17 @@ func progress(id:String)->Dictionary:
 		elif i==int(r.stage_index):done+=int(r.stage_labor)
 	var stage_name:="Finished" if int(r.stage_index)>=d.stages.size() else str(d.stages[int(r.stage_index)].name)
 	var shortage:Dictionary={}
-	if r.status in ["planned","building"] and str(r.receipt).is_empty() and int(r.stage_index)<d.stages.size():shortage=_missing(_stage_materials(r,d,int(r.stage_index)))
+	if r.status in ["planned","building"] and str(r.receipt).is_empty() and int(r.stage_index)<d.stages.size():shortage=_local_construction_missing(r,_stage_materials(r,d,int(r.stage_index)))
 	if r.status=="repairing":stage_name="Maintenance";shortage=_missing(d.maintenance) if str(r.receipt).is_empty() else {}
 	var result:={"labor_done":done,"labor_total":total,"stage_name":stage_name,"condition_percent":float(r.condition)/100.0,"blocker":r.blocker,"material_shortage":shortage,"operational":is_operational(id),"status":r.status}
+	var stage_action:="complete"
+	var material_total:=0;var material_done:=0
+	if r.status in ["planned","building"] and int(r.stage_index)<d.stages.size():
+		material_total=_material_units(_stage_materials(r,d,int(r.stage_index)))
+		material_done=int(r.get("delivered_units",material_total if not str(r.receipt).is_empty() else 0))
+		stage_action="collect" if material_done<material_total else "build"
+	elif r.status=="repairing":stage_action="repair"
+	result["material_total"]=material_total;result["material_done"]=material_done;result["material_delivered"]=material_done==material_total;result["stage_action"]=stage_action
 	if r.has("construction_upgrade"):
 		result["construction_upgrade"]=r.construction_upgrade.duplicate(true)
 		if int(r.stage_index)<d.stages.size() and r.status in ["planned","building"]:result["stage_materials"]=_stage_materials(r,d,int(r.stage_index)).duplicate(true)
@@ -2267,6 +2528,7 @@ func snapshot()->Dictionary:
 	if not _work_priorities.is_empty():result["work_priorities"]={"policy":WORK_PRIORITY_POLICY,"entries":_work_priorities.duplicate()}
 	var filters:Dictionary=_basket_storage.filter_snapshot()
 	if not filters.is_empty():result["storage_filters"]=filters
+	if automatic_construction:result["auto_project"]={"policy":AUTO_PROJECT_POLICY,"starter_yard":starter_yard_id,"stocked":starter_stocked.duplicate()}
 	return result
 
 func _expected_receipts(records:Dictionary)->Dictionary:
@@ -2379,6 +2641,13 @@ func _valid_record(r:Dictionary,day:int,serial:int)->bool:
 			if not _whole(ev.resources.get(resource)) or int(ev.resources[resource])!=int(refund[resource]):return false
 		if int(r.cancelled_stage)!=-1 or not str(r.cancelled_receipt_status).is_empty() or bool(r.repair_active) or int(r.repair_labor)!=0 or int(r.crew)!=0 or not str(r.receipt).is_empty():return false
 	var active:=str(r.status) in ["planned","building"]
+	if r.has("delivered_units"):
+		if not _whole(r.delivered_units) or int(r.delivered_units)<0:return false
+		if i<d.stages.size() and (active or r.status=="cancelled"):
+			var required:=_material_units(_stage_materials(r,d,i))
+			if int(r.delivered_units)>required or (int(r.stage_labor)>0 and int(r.delivered_units)!=required):return false
+			if active and str(r.receipt).is_empty() and int(r.delivered_units)>0:return false
+		elif int(r.delivered_units)!=0:return false
 	var completed:=str(r.status) in ["complete","repairing"] or destroyed
 	if not active and not completed and r.status!="cancelled":return false
 	if active or (r.status=="cancelled" and not destroyed):
@@ -2438,10 +2707,20 @@ func restore(data:Dictionary)->bool:
 		if not _whole(data.get(k,null)):return false
 	if int(data.recipe_serial)<0 or int(data.day)<0 or int(data.serial)<0 or int(data.serial)>MAX_INSTANCES or int(data.crew_capacity)<0 or int(data.crew_capacity)>(MAX_CREW if camp_center.is_empty() else MAX_CITY_WORKFORCE if tile_placement_enabled() else MAX_WORKFORCE):return false
 	if not data.get("buildings",null) is Array or data.buildings.size()!=int(data.serial) or not data.get("pending",null) is Dictionary:return false
+	var auto:Variant=data.get("auto_project",{})
+	if not auto is Dictionary:return false
+	if not auto.is_empty():
+		if auto.size()!=3 or auto.get("policy")!=AUTO_PROJECT_POLICY or not auto.get("starter_yard") is String or not auto.get("stocked") is Array or auto.stocked.size()>STARTER_SUPPLY_IDS.size() or not tile_placement_enabled() or camp_center.size()!=2:return false
+		var checked:Array=[]
+		for res in auto.stocked:
+			if res not in STARTER_SUPPLY_IDS or res in checked:return false
+			checked.append(res)
+		if str(auto.starter_yard).is_empty() and not checked.is_empty():return false
 	var records:Dictionary={};var destinations:Dictionary={};var seen_portable:=false
 	var day:=int(data.day);var used_crew:=0;var seen_plans:=false;var seen_adobe:=false;var seen_tiles:=false;var seen_upgrades:=false
 	for r in data.buildings:
-		if not r is Dictionary or not _valid_record(r,day,int(data.serial)) or records.has(r.id):return false
+		if not r is Dictionary or not _valid_record(r,day,int(data.serial)) or records.has(r.id) or (r.has("delivered_units") and auto.is_empty()):return false
+		if r.has("starter_provision_bins") and (r.starter_provision_bins!=true or auto.is_empty() or auto.get("starter_yard")!=r.id or r.definition_id!=Plots.STORAGE_YARD):return false
 		if not predecessor_ids.is_empty() and not predecessor_ids.has(r.definition_id):return false
 		if r.has("material_plan"):
 			if not has_plans:return false
@@ -2453,6 +2732,7 @@ func restore(data:Dictionary)->bool:
 		if Footpath.is_route(str(r.definition_id)) and int(data.schema_version)<SAVE_SCHEMA:return false
 		if not valid_orientation(orientation) or (int(data.schema_version)>=SAVE_SCHEMA and not r.has("orientation_deg")) or (int(data.schema_version)<SAVE_SCHEMA and int(orientation)!=0):return false
 		var copy:Dictionary=r.duplicate(true)
+		if r.has("delivered_units"):copy.delivered_units=int(r.delivered_units)
 		if r.has("construction_upgrade") or r.has("demolition") or r.has("training_completed_day"):
 			if not has_upgrades:return false
 			seen_upgrades=true
@@ -2567,6 +2847,9 @@ func restore(data:Dictionary)->bool:
 			if str(job.get("status","")) in ["running","blocked_output"]:used_crew+=int(job.get("workers",0))
 		if count!=int(data.recipe_serial):return false
 	if used_crew>int(data.crew_capacity):return false
+	if not auto.is_empty() and not str(auto.starter_yard).is_empty():
+		var yard:Dictionary=records.get(auto.starter_yard,{})
+		if yard.is_empty() or yard.definition_id!=Plots.STORAGE_YARD or not yard.has("delivered_units") or yard.get("starter_provision_bins")!=true:return false
 	var restored_priorities:Dictionary={}
 	if data.has("work_priorities"):
 		var saved_priority:Variant=data.work_priorities
@@ -2640,6 +2923,8 @@ func restore(data:Dictionary)->bool:
 	if data.has("storage_filters"):
 		if data.storage_filters=={} or not basket.restore_filters(_stock,records,data.storage_filters):return false
 	_basket_storage=basket
+	automatic_construction=not auto.is_empty();starter_yard_id=str(auto.get("starter_yard",""));starter_stocked=auto.get("stocked",[]).duplicate()
+	_delivery_sources={};_delivery_source_day=-1;_starter_stock_routes={};_starter_stock_route_day=-1
 	_records=records;_work_priorities=restored_priorities;_portable_destinations=destinations;_occupied_cells.clear();_clear_nearest_cache();_occupation_rank=0;_path_layout_revision+=1
 	_named_workday=-1;_named_crew_caps={}
 	for id in _records:_index_occupation(id)

@@ -47,7 +47,7 @@ static func _whole(v:Variant,lo:int,hi:int)->bool:
 
 static func _point(b:Dictionary)->Array:return [float(b.lat),float(b.lon)]
 static func _leg(w,a:Array,b:Array,day:int)->Dictionary:
-	if not w.has_method("virtual_contract") or w.virtual_contract()!="originfall.virtual_square.v2" or not w.valid_location(a[0],a[1]) or not w.valid_location(b[0],b[1]):return {"ok":false,"reason":"Local terrestrial route only"}
+	if not w.has_method("virtual_contract") or w.virtual_contract() not in ["originfall.virtual_square.v2","originfall.virtual_square.v3"] or not w.valid_location(a[0],a[1]) or not w.valid_location(b[0],b[1]):return {"ok":false,"reason":"Local terrestrial route only"}
 	var dist:float=w.distance_m(a[0],a[1],b[0],b[1])
 	if not is_finite(dist) or dist<1.0 or dist>LEG_M:return {"ok":false,"reason":"Each pipe leg must be between 1 and 256 m"}
 	var steps:=ceili(dist/8.0);var points:Array=[]

@@ -266,7 +266,7 @@ static func revision_for_saved_digest(saved_digest:Variant)->int:
 
 
 static func applies(world) -> bool:
-	return world != null and world.has_method("virtual_contract") and world.virtual_contract() in [CONTRACT, "originfall.virtual_square.v2"]
+	return world != null and world.has_method("virtual_contract") and world.virtual_contract() in [CONTRACT, "originfall.virtual_square.v2","originfall.virtual_square.v3"]
 
 static func _failed(reason: String) -> Dictionary:
 	return {"ok":false, "reason":reason}

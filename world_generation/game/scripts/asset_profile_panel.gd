@@ -1,5 +1,6 @@
 class_name OriginFallAssetProfilePanel
 extends PanelContainer
+const PlayerText=preload("res://game/scripts/player_readable_text.gd")
 const UITheme=preload("res://game/ui/workbench_theme.gd")
 const MANAGED_CARE_FIELDS:=["Managed enclosure","Managed life stage","Individual ration priority","Actual reproduction status","Care ledger","Assigned food (game units)","Assigned water (game units)","Assigned food / water","Last allocated pen shift","Production readiness (not a forecast)","Production support","Last matching pen products","Care details"]
 ## Presentation-only; receives immutable inspection snapshots, never takes stock.
@@ -88,7 +89,8 @@ func open_profile(profile:Dictionary,actions:Array=[],dispatcher:Callable=Callab
 	# A real selected citizen has a resident identity distinct from the
 	# reusable visual asset. Keep current.name and the guide reference intact.
 	title_label.text=resident_name if not resident_name.is_empty() else str(profile.get("name","Unknown asset"))
-	title_label.tooltip_text=str(profile.get("name","")) if not resident_name.is_empty() else ""
+	title_label.tooltip_text=""
+	reference_button.visible=resident_name.is_empty()
 	_refresh_icon()
 	body.text=profile_text(profile)
 	body.scroll_to_line(0)
@@ -123,7 +125,11 @@ static func profile_text(profile:Dictionary)->String:
 	if named_resident:
 		_line(lines,"Current movement",observed.get("Follow activity",""))
 		_line(lines,"Career & education",observed.get("Career & education",""))
-		_line(lines,"Appearance archetype",profile.get("name",""))
+		# Residents are people, not catalog models. Only show observed needs,
+		# life information and their actual career/family record.
+		for caption in ["Age (game years)","Life stage","Sex","Relationship","Hunger deficit","Water deficit","Wellbeing","Sanitation illness","Occupational injury"]:
+			_line(lines,caption,observed.get(caption,""))
+		return PlayerText.clean("\n\n".join(lines))
 	# Selected care records are actionable before the long static catalog
 	# descriptions. Do not repeat them at the bottom of the scroll card.
 	for caption in MANAGED_CARE_FIELDS:_line(lines,caption,observed.get(caption,""))
@@ -143,8 +149,8 @@ static func profile_text(profile:Dictionary)->String:
 
 	if not str(profile.get("related_blueprint_id","")).is_empty():
 		var scope:="separate paid plan in this city's content tier" if profile.get("related_blueprint_scope")=="current_city" else "separate developer/V2 paid plan"
-		_line(lines,"Related paid blueprint",str(profile.related_blueprint_id)+" · "+scope+". This historical visual remains reference-only; normal research, materials and construction still apply.")
-	_line(lines,"Research family",profile.get("research_family",""))
+		_line(lines,"Related paid blueprint",str(profile.get("related_blueprint_name","Available related building"))+" · "+scope+". This historical visual remains reference-only; normal research, materials and construction still apply.")
+	_line(lines,"Required research",str(profile.get("research_family","")).replace("_"," ").capitalize())
 	_line(lines,"Reference tile footprint",profile.get("reference_tile_footprint",""))
 	if profile.has("lifecycle"):
 		var l:Dictionary=profile.lifecycle
@@ -175,11 +181,11 @@ static func profile_text(profile:Dictionary)->String:
 		var caption:=str(key)
 		if named_resident and caption in ["Follow activity","Career & education"]:continue
 		if caption in MANAGED_CARE_FIELDS:continue
-		if caption in ["Wildlife sighting eligible","Observed species key","Care priority eligible","Care priority active"]:continue # Action metadata, not player-facing biology.
+		if caption in ["Wildlife sighting eligible","Observed species key","Care priority eligible","Care priority active","Render tier","Presentation"] or caption.ends_with(" ID"):continue # Technical/action metadata, not player-facing biology.
 		if profile.has("plant") and caption in ["Remaining edible units","Remaining wood units","Remaining seed units"]:caption+=" (observed biology, not inventory)"
 		_line(lines,caption,observed[key])
 	if not profile.get("linked_resources",[]).is_empty():
-		lines.append(("Catalog-linked resources (not availability or inventory)" if profile.has("plant") or profile.get("carcass_catalog_only",false) else "Canonical resource stock")+"\n"+", ".join(profile.linked_resources))
+		lines.append(("Catalog-linked resources (not availability or inventory)" if profile.has("plant") or profile.get("carcass_catalog_only",false) else "Canonical resource stock")+"\n"+", ".join(profile.linked_resources.map(func(label):return str(label).get_slice(" (",0))))
 	if not profile.get("used_in",[]).is_empty():
 		lines.append("Used in verified game recipes\n"+", ".join(profile.used_in))
 	var recipes:Array=profile.get("recipes",[])
@@ -187,6 +193,4 @@ static func profile_text(profile:Dictionary)->String:
 		lines.append(("Catalog recipes (actual prerequisites apply)" if profile.has("plant") else "Available catalog recipes")+"\n"+ "\n\n".join(recipes))
 	elif profile.has("resource_id"):
 		lines.append("Recipe\nNo implemented production recipe for this resource yet.")
-	lines.append("Asset ID: "+str(profile.asset_id))
-	if not str(profile.get("instance_id","")).is_empty():lines.append("Instance: "+str(profile.instance_id))
-	return "\n\n".join(lines)
+	return PlayerText.clean("\n\n".join(lines))

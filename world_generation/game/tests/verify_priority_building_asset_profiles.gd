@@ -1,4 +1,5 @@
 extends SceneTree
+const PlayerText=preload("res://game/scripts/player_readable_text.gd")
 const Profiles=preload("res://game/scripts/asset_profiles.gd")
 const Catalog=preload("res://production_catalog.gd")
 const Production=preload("res://production_engine.gd")
@@ -55,7 +56,7 @@ func _run()->void:
 		descriptions[p.description]=true
 		ck(p.profile_visual_nominal_dimensions_m.size()==2 and str(p.profile_visual_manifest).begins_with("assets/qa/priority_") and p.profile_historical_authoring_queue_row.contains(p.name),"Original source row and actual nominal visual dimensions "+id)
 		ck(p.linked_resources.is_empty() and p.recipes.is_empty() and p.used_in.is_empty() and not p.has("resource_id") and p.instance_id=="","No static stock or authority "+id)
-		ck(panel.open_profile(p) and panel.title_label.text==p.name and panel.body.text.contains(p.description) and panel.body.text.contains(p.status) and panel.action_bar.get_child_count()==0,"Actual visible read-only panel wording "+id)
+		ck(panel.open_profile(p) and panel.title_label.text==p.name and panel.body.text.contains(PlayerText.clean(p.description)) and panel.body.text.contains(PlayerText.clean(p.status)) and panel.action_bar.get_child_count()==0,"Actual visible read-only panel wording "+id)
 		if d.is_empty():
 			if V2_ONLY_STATIONS.has(id):
 				ck(rr.map(func(q):return q.id)==V2_ONLY_STATIONS[id] and rr.all(func(q):return RecipeStatus.describe(q,owner).contains("Station unavailable")) and scope=="art_only" and p.gameplay_connection.kind=="reference" and p.find.contains("no current placeable construction definition"),"Exact V2-only metadata remains unavailable in legacy owner "+id)

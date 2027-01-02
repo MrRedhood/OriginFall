@@ -92,13 +92,13 @@ func run()->void:
 	scene.graphics_preferences.profile="high";scene._refresh_virtual_skirt_visibility();ck(counts(scene)==before,"Detail leaves original presentation")
 	for holder in scene.chunks.values():holder.free()
 	scene.chunks.clear()
-	# Test a physical positive boundary for both virtual contracts; exact
+	# Test a physical positive boundary for all three virtual contracts; exact
 	# edge geometry must be retained even when the neighboring world ends.
-	for side in [C.LEGACY_SIDE_M,C.SIDE_M]:
+	for side in [C.LEGACY_SIDE_M,C.SIDE_M,C.PLAY_SIDE_M]:
 		var edge_world:=V.new();ck(edge_world.configure_virtual(20261230,side),"exact world contract configuration")
 		var edge:=edge_world.from_global_meters(side-20.0,side-20.0);edge_world.set_anchor(edge[0],edge[1]);scene.world=edge_world
 		var d:=edge_world.prepare_chunk_data(Vector2i.ZERO,180,false,false)
-		ck(d.partial_edge and d.edge_cols==(8 if side==C.LEGACY_SIDE_M else 12),"exact positive world clipped width")
+		ck(d.partial_edge and d.edge_cols==(8 if side==C.LEGACY_SIDE_M else 4 if side==C.PLAY_SIDE_M else 12),"exact positive world clipped width")
 		var holder:=Node3D.new();root.add_child(holder);scene.chunks[Vector2i.ZERO]=holder;scene._make_virtual_skirts(holder,d)
 		scene.graphics_preferences.profile="low";scene._refresh_virtual_skirt_visibility()
 		ck(holder.get_node("VirtualTerrainSkirt").visible,"partial world boundary retains skirt")

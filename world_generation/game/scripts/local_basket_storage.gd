@@ -26,6 +26,33 @@ const TYPE_CAPACITY:={"BLD-000021":25,"BLD-000023":200,"BLD-000024":500,"BLD-000
 const TYPE_LOT:={"BLD-000021":10,"BLD-000023":50,"BLD-000024":100,"BLD-000027":250,"BLD-000030":500}
 const TYPE_LABEL:={"BLD-000021":"Raised basket cache","BLD-000023":"Clay jar storehouse","BLD-000024":"Raised timber granary","BLD-000027":"Community granary","BLD-000030":"Early trade warehouse"}
 const MAX_ACTIVE_LOTS_PER_SITE:=64
+# The opening crates are finite separate compartments attached to one
+# designated, paid starter yard. Ordinary dry yards retain their exact
+# historic capacity, admissible materials and transport behavior.
+const STARTER_PROVISIONS:=["hazelnut","rainwater"]
+const STARTER_PROVISION_CAPACITY:=1800
+static func starter_bins(definition_id:String,record:Dictionary)->bool:
+	return Plots.is_storage_yard(definition_id) and record.get("starter_provision_bins",false)==true
+static func _dry_capacity(definition_id:String,record:Dictionary)->int:
+	return Plots.storage_capacity(int(record.get("plot_width",0)),int(record.get("plot_depth",0))) if starter_bins(definition_id,record) else capacity_for(definition_id,record)
+static func _dry_units(rows:Dictionary,definition_id:String,record:Dictionary)->int:
+	var total:=0
+	for lot in rows.values():
+		if not starter_bins(definition_id,record) or lot.resource not in STARTER_PROVISIONS:total+=int(lot.units)
+	return total
+static func resource_free(rows:Dictionary,definition_id:String,record:Dictionary,resource:String)->int:
+	if starter_bins(definition_id,record) and resource in STARTER_PROVISIONS:
+		var total:=0
+		for lot in rows.values():
+			if lot.resource==resource:total+=int(lot.units)
+		return STARTER_PROVISION_CAPACITY-total
+	return _dry_capacity(definition_id,record)-_dry_units(rows,definition_id,record)
+static func _compartments_valid(rows:Dictionary,definition_id:String,record:Dictionary)->bool:
+	if _dry_units(rows,definition_id,record)>_dry_capacity(definition_id,record):return false
+	if starter_bins(definition_id,record):
+		for resource in STARTER_PROVISIONS:
+			if resource_free(rows,definition_id,record,resource)<0:return false
+	return true
 const STORAGE_WAREHOUSE_CATEGORIES:=["Stone and earth","River & floodplain","Soils and sediments","Ores","Minerals","Mineral-specific extraction products","Stone-specific construction products","Construction products","Refined metals","Textile products","Fiber crops","Gemstones","Named geological resources"]
 const DRY_CARGO_KEYS:=["dry_firewood","peat_block","dried_dung_fuel","lignite","bituminous_coal","anthracite","oil_shale","coconut_husk","coconut_coir","bamboo_culm","rattan_cane","cork_bark","common_reed","papyrus_stalk","bulrush_stem","sedge_fiber","willow_withy"]
 const DRY_GRAIN_KEYS:=["amaranth_grain_seed","buckwheat_seed","quinoa_seed","wild_rice_aquatic_grain"]
@@ -38,7 +65,7 @@ static func capacity_for(definition_id:String,record:Dictionary={})->int:
 	if StarterMarket.has(definition_id):return StarterMarket.CAPACITY
 	if definition_id==Stores.CELLAR:return Stores.CELLAR_CAPACITY
 	if Stores.aux_has(definition_id):return Stores.aux_capacity(definition_id)
-	if Plots.is_storage_yard(definition_id):return Plots.storage_capacity(int(record.get("plot_width",0)),int(record.get("plot_depth",0)))
+	if Plots.is_storage_yard(definition_id):return Plots.storage_capacity(int(record.get("plot_width",0)),int(record.get("plot_depth",0)))+(2*STARTER_PROVISION_CAPACITY if starter_bins(definition_id,record) else 0)
 	return int(TYPE_CAPACITY.get(definition_id,0)) if TYPE_CAPACITY.has(definition_id) else SpecialStorage.capacity(definition_id) if SpecialStorage.has(definition_id) else HaulAssets.capacity(definition_id) if HaulAssets.has(definition_id) else CivicVariants.storage_capacity(definition_id)
 static func lot_limit_for(definition_id:String,record:Dictionary={})->int:
 	if Grain.has(definition_id):return Grain.LOT if Grain.enabled() else 0
@@ -47,7 +74,7 @@ static func lot_limit_for(definition_id:String,record:Dictionary={})->int:
 	if StarterMarket.has(definition_id):return StarterMarket.LOT
 	if definition_id==Stores.CELLAR:return Stores.CELLAR_LOT
 	if Stores.aux_has(definition_id):return Stores.aux_lot(definition_id)
-	if Plots.is_storage_yard(definition_id):return mini(1000,capacity_for(definition_id,record))
+	if Plots.is_storage_yard(definition_id):return mini(1000,Plots.storage_capacity(int(record.get("plot_width",0)),int(record.get("plot_depth",0))))
 	return int(TYPE_LOT.get(definition_id,0)) if TYPE_LOT.has(definition_id) else SpecialStorage.lot_limit(definition_id) if SpecialStorage.has(definition_id) else HaulAssets.lot_limit(definition_id) if HaulAssets.has(definition_id) else CivicVariants.storage_lot(definition_id)
 static func label_for(definition_id:String)->String:
 	if Grain.has(definition_id):return "Modern Grain Elevator" if Grain.enabled() else ""
@@ -123,6 +150,11 @@ func _eligible(stock,id:String,definition_id:String=TYPE_ID)->bool:
 	if definition_id in ["BLD-000024","BLD-000027"]:return _grain(resource,id)
 	if definition_id=="BLD-000023":return _grain(resource,id) or id in DRY_FOOD_KEYS or id in EXPLICIT_COMPACT
 	return _grain(resource,id) or id in DRY_FOOD_KEYS or id in EXPLICIT_COMPACT or id in DRY_CARGO_KEYS or resource.get("category") in STORAGE_WAREHOUSE_CATEGORIES or (resource.get("category") in ["Tree products","Wild tree products"] and (id.ends_with("_log") or id.ends_with("_wood") or id.ends_with("_branch") or id.ends_with("_bark") or id.ends_with("_rod") or id.ends_with("_rods") or id.ends_with("_twigs") or id.ends_with("_strips") or id.ends_with("_sheets")))
+func _eligible_record(stock,id:String,record:Dictionary)->bool:
+	var definition_id:String=str(record.get("definition_id",""))
+	if starter_bins(definition_id,record) and id in STARTER_PROVISIONS+["oak_leaf"]:return not stock.resource(id).is_empty()
+	return _eligible(stock,id,definition_id)
+
 func _key(id:String,n:int)->String:return PREFIX+id+":"+str(n)
 func _units(rows:Dictionary)->int:
 	var total:=0
@@ -160,8 +192,10 @@ func view(world,stock,record:Dictionary,operational:bool,boundary:bool,lat:float
 		# Bounded current compact resource types; no historical receipt scan.
 		var keys:=owned.keys();keys.sort()
 		for id in keys:
-			if not _eligible(stock,str(id),definition_id) or not filter_allows_incoming(str(record.id),str(id)):continue
-			choices.append({"id":id,"name":stock.resource(id).get("name",id),"available":int(owned[id]),"max_units":mini(lot_limit,mini(capacity-used-incoming,int(owned[id])))})
+			if not _eligible_record(stock,str(id),record) or not filter_allows_incoming(str(record.id),str(id)):continue
+			var free:=resource_free(rows,definition_id,record,str(id))-(0 if starter_bins(definition_id,record) and id in STARTER_PROVISIONS else incoming)
+			if free<=0:continue
+			choices.append({"id":id,"name":stock.resource(id).get("name",id),"available":int(owned[id]),"max_units":mini(lot_limit,mini(free,int(owned[id])))})
 			if choices.size()>=MAX_CHOICES:break
 	# Include configured resources and bounded held/current owned choices,
 	# even when the store has no capacity for further deposits.
@@ -194,10 +228,10 @@ func transfer(world,stock,record:Dictionary,operational:bool,boundary:bool,raw:D
 			var sorted:Array=values.duplicate();sorted.sort();_filters[id]=sorted
 		return {"ok":true,"reason":"Incoming storage filter updated. Existing stored and committed cargo is unchanged."}
 	if raw.get("action")=="cache_deposit":
-		if not raw.get("resource_id") is String or not _eligible(stock,raw.resource_id,definition_id) or not _whole(raw.get("units"),1,lot_limit_for(definition_id,record)) or not _whole(raw.get("serial"),1,MAX_SERIAL) or int(raw.serial)!=serial+1:return _fail("Invalid, stale or unsupported deposit; refresh the cache.")
+		if not raw.get("resource_id") is String or not _eligible_record(stock,raw.resource_id,record) or not _whole(raw.get("units"),1,lot_limit_for(definition_id,record)) or not _whole(raw.get("serial"),1,MAX_SERIAL) or int(raw.serial)!=serial+1:return _fail("Invalid, stale or unsupported deposit; refresh the cache.")
 		if not filter_allows_incoming(id,raw.resource_id):return _fail("Incoming storage filter rejects this resource.")
 		var units:=int(raw.units)
-		if used_free(rows,definition_id,record)-_incoming_units(id)<units or serial+_haul_tokens()>=MAX_SERIAL:return _fail("Storage capacity or reserved cargo slot exceeded.")
+		if resource_free(rows,definition_id,record,str(raw.resource_id))-(0 if starter_bins(definition_id,record) and raw.resource_id in STARTER_PROVISIONS else _incoming_units(id))<units or serial+_haul_tokens()>=MAX_SERIAL:return _fail("Storage capacity or reserved cargo slot exceeded.")
 		if rows.size()+_incoming_count(id)>=MAX_ACTIVE_LOTS_PER_SITE:return _fail("Storage lot limit reached; retrieve or consolidate a lot.")
 		var key:=_key(id,serial+1)
 		var req:Dictionary={raw.resource_id:units}
@@ -250,7 +284,7 @@ func restore(stock,records:Dictionary,day:int,offset:int)->bool:
 		if receipt.get("status") not in ["reserved","released"] or receipt.requirements.size()!=1:return false
 		var resource:String=receipt.requirements.keys()[0]
 		var units=receipt.requirements[resource]
-		if not _eligible(stock,resource,str(record.definition_id)) or not _whole(units,1,lot_limit_for(str(record.definition_id),record)):return false
+		if not _eligible_record(stock,resource,record) or not _whole(units,1,lot_limit_for(str(record.definition_id),record)):return false
 		var hour:=int(receipt.hour)-offset
 		var final_stage:Dictionary=stock.reservation("build:"+id+":stage:"+str(int(record.stage_index)-1))
 		if final_stage.get("status")!="consumed" or int(receipt.hour)<int(final_stage.hour):return false
@@ -259,7 +293,7 @@ func restore(stock,records:Dictionary,day:int,offset:int)->bool:
 		if receipt.status=="reserved":
 			var rows:Dictionary=candidate.get(id,{})
 			rows[key]={"resource":resource,"units":int(units)}
-			if _units(rows)>capacity_for(str(record.definition_id),record) or rows.size()>MAX_ACTIVE_LOTS_PER_SITE:return false
+			if not _compartments_valid(rows,str(record.definition_id),record) or rows.size()>MAX_ACTIVE_LOTS_PER_SITE:return false
 			candidate[id]=rows
 	var previous:=-1
 	for n in range(1,sequence.size()+1):
@@ -328,7 +362,7 @@ func haul_lot(site:String,lot_id:String)->Dictionary:
 
 func haul_destination_available(stock,site:String,definition_id:String,resource:String,units:int,record:Dictionary={})->bool:
 	var rows:Dictionary=active.get(site,{})
-	return haul_endpoint_supported(definition_id) and units>0 and units<=lot_limit_for(definition_id,record) and _eligible(stock,resource,definition_id) and filter_allows_incoming(site,resource) and serial+_haul_tokens()<MAX_SERIAL and _units(rows)+_incoming_units(site)+units<=capacity_for(definition_id,record) and rows.size()+_incoming_count(site)<MAX_ACTIVE_LOTS_PER_SITE
+	return haul_endpoint_supported(definition_id) and units>0 and units<=lot_limit_for(definition_id,record) and _eligible(stock,resource,definition_id) and filter_allows_incoming(site,resource) and serial+_haul_tokens()<MAX_SERIAL and resource_free(rows,definition_id,record,resource)>=_incoming_units(site)+units and rows.size()+_incoming_count(site)<MAX_ACTIVE_LOTS_PER_SITE
 
 func prepare_haul(stock,source:String,lot_id:String,destination:String,destination_type:String,token:String,destination_record:Dictionary={})->bool:
 	if source==destination:return false
@@ -367,7 +401,7 @@ func _finish_cargo(stock,receipt:String,endpoint:String,endpoint_type:String,tok
 	var old:Dictionary=stock.reservation(receipt)
 	if old.get("status")!="reserved" or old.get("requirements")!=requirements:return {}
 	var rows:Dictionary=active.get(endpoint,{})
-	if _units(rows)+_incoming_units(endpoint)>capacity_for(endpoint_type,record) or rows.size()+_incoming_count(endpoint)>MAX_ACTIVE_LOTS_PER_SITE:return {}
+	if _dry_units(rows,endpoint_type,record)+_incoming_units(endpoint)>_dry_capacity(endpoint_type,record) or rows.size()+_incoming_count(endpoint)>MAX_ACTIVE_LOTS_PER_SITE:return {}
 	var delivered:=units-lost
 	var key:=_key(endpoint,serial+1) if delivered>0 else ""
 	if regional:
@@ -400,7 +434,7 @@ func restore_haul_claims(stock,claims:Array,records:Dictionary={})->bool:
 		var destination_claims:Dictionary=incoming.get(row.destination,{});destination_claims[token]=units;incoming[row.destination]=destination_claims;types[row.destination]=row.destination_type
 	if serial+tokens.size()>MAX_SERIAL:return false
 	for site in incoming:
-		var rows:Dictionary=active.get(site,{});var used:=_units(rows)
+		var rows:Dictionary=active.get(site,{});var used:=_dry_units(rows,str(types[site]),records.get(site,{}))
 		for amount in incoming[site].values():used+=int(amount)
-		if used>capacity_for(str(types[site]),records.get(site,{})) or rows.size()+incoming[site].size()>MAX_ACTIVE_LOTS_PER_SITE:return false
+		if used>_dry_capacity(str(types[site]),records.get(site,{})) or rows.size()+incoming[site].size()>MAX_ACTIVE_LOTS_PER_SITE:return false
 	_haul_locks=locks;_haul_incoming=incoming;return true

@@ -19,6 +19,7 @@ var worker:Thread
 var worker_key:=Vector2i(-1,-1)
 var world
 var origin_chunk:=Vector2i.ZERO
+var sky_color:=Color("#a1c3d1")
 var center_sector:=Vector2i(-1,-1)
 var sector_start:=Vector2i.ZERO
 var sector_end:=Vector2i(-1,-1)
@@ -35,6 +36,7 @@ func _ready()->void:
 	image.fill(Color.BLACK)
 	mask=ImageTexture.create_from_image(image)
 	material.set_shader_parameter("detailed_mask",mask)
+	material.set_shader_parameter("sky_color",sky_color)
 	set_process(true)
 
 func configure(w,window_km:int=DEFAULT_WINDOW_KM)->void:
@@ -66,6 +68,7 @@ func update_window(x:float,z:float,new_origin:Vector2i)->void:
 	if world==null:return
 	if origin_chunk!=new_origin:
 		origin_chunk=new_origin
+		_update_sky_bounds()
 		for coord in resident:
 			_position(resident[coord],coord)
 		_mask_signature.clear()
@@ -75,6 +78,7 @@ func update_window(x:float,z:float,new_origin:Vector2i)->void:
 	var side:int=render_window_km*1000/SECTOR_M
 	sector_start=Vector2i(clampi(sector.x-side/2,0,sectors_per_side-side),clampi(sector.y-side/2,0,sectors_per_side-side))
 	sector_end=sector_start+Vector2i(side-1,side-1)
+	_update_sky_bounds()
 	requested.clear()
 	for j in range(sector_start.y,sector_end.y+1):
 		for i in range(sector_start.x,sector_end.x+1):
@@ -92,6 +96,19 @@ func update_window(x:float,z:float,new_origin:Vector2i)->void:
 		var db:=b.distance_squared_to(sector)
 		return da<db if da!=db else a.y<b.y if a.y!=b.y else a.x<b.x)
 
+func set_sky_color(value:Color)->void:
+	if value==sky_color:return
+	sky_color=value
+	material.set_shader_parameter("sky_color",value)
+
+func _update_sky_bounds()->void:
+	# Far stream edge fades into the real weather-tinted sky, never a giant
+	# green plane beyond the finite map. Rebase updates only two uniforms;
+	# sector ownership, heights, collision, and local detailed mesh stay exact.
+	var base:=Vector2(origin_chunk*Coordinates.CHUNK_M)
+	material.set_shader_parameter("coarse_min",Vector2(sector_start*SECTOR_M)-base)
+	material.set_shader_parameter("coarse_max",Vector2((sector_end+Vector2i.ONE)*SECTOR_M)-base)
+
 func _position(holder:Node3D,key:Vector2i)->void:
 	holder.position=Vector3(key.x*SECTOR_M-origin_chunk.x*Coordinates.CHUNK_M,0.0,key.y*SECTOR_M-origin_chunk.y*Coordinates.CHUNK_M)
 
@@ -102,16 +119,17 @@ func set_detail_mask(needed:Array,loaded:Dictionary)->void:
 		minimum.x=mini(minimum.x,key.x);minimum.y=mini(minimum.y,key.y)
 	if needed.is_empty():minimum=Vector2i.ZERO
 	var signature:Array=[minimum]
-	var image:=Image.create(5,5,false,Image.FORMAT_L8)
-	image.fill(Color.BLACK)
 	for key in needed:
 		if not loaded.has(key):continue
 		var at:Vector2i=key-minimum
 		if at.x>=0 and at.y>=0 and at.x<5 and at.y<5:
-			image.set_pixel(at.x,at.y,Color.WHITE)
 			signature.append(at)
 	if signature==_mask_signature:return
 	_mask_signature=signature
+	var image:=Image.create(5,5,false,Image.FORMAT_L8)
+	image.fill(Color.BLACK)
+	for i in range(1,signature.size()):
+		var at:Vector2i=signature[i];image.set_pixel(at.x,at.y,Color.WHITE)
 	mask.update(image)
 	material.set_shader_parameter("fine_min",Vector2(minimum))
 	material.set_shader_parameter("fine_size",Vector2(5,5) if not needed.is_empty() else Vector2.ZERO)
@@ -125,18 +143,15 @@ func _prepare(snapshot,key:Vector2i)->Dictionary:
 	var indices:=PackedInt32Array()
 	var step:=float(SECTOR_M)/GRID
 	for j in range(GRID+1):
+		var gz:=key.y*SECTOR_M+j*step
+		var geo_row:Array=snapshot.from_global_meters(0.0,gz)
+		var canonical_row:Array=snapshot.global_meters(geo_row[0],geo_row[1])
+		var scanline:PackedFloat64Array=snapshot.terrain.channel_row(canonical_row[1])
 		for i in range(GRID+1):
 			var gx:=key.x*SECTOR_M+i*step
-			var gz:=key.y*SECTOR_M+j*step
-			var ll:Array=snapshot.from_global_meters(gx,gz)
-			var value:Dictionary=snapshot.sample(ll[0],ll[1],180)
-			var h:float=value.height
-			var color:Color=value.surface_color
-			if value.water!="none":
-				h=maxf(h,float(value.water_height))
-				color=Color("#477e9b")
-			vertices.append(Vector3(i*step,h,j*step))
-			colors.append(color)
+			var value:Dictionary=snapshot.coarse_render_sample(gx,gz,180,scanline)
+			vertices.append(Vector3(i*step,float(value.height),j*step))
+			colors.append(value.color)
 	for j in range(GRID+1):
 		for i in range(GRID+1):
 			var a:=vertices[j*(GRID+1)+maxi(0,i-1)]

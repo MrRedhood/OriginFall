@@ -29,7 +29,7 @@ func configure(world_seed: int, side_m: int = C.SIDE_M) -> void:
 	rng.seed = seed ^ 197331
 	lake_centers.clear()
 	lake_index.clear()
-	for i in range(36 if side_length_m==C.LEGACY_SIDE_M else 81):
+	for i in range(16 if side_length_m==C.PLAY_SIDE_M else 36 if side_length_m==C.LEGACY_SIDE_M else 81):
 		var center_x := rng.randf_range(25000, side_length_m - 25000)
 		var center_z := rng.randf_range(25000, side_length_m - 25000)
 		var rx := rng.randf_range(1100.0, 7800.0)
@@ -58,10 +58,23 @@ func _configure(noise: FastNoiseLite, wavelength: float, salt: int, octaves: int
 
 func _continental_height(x: float, z: float) -> float:
 	var edge := minf(minf(x, side_length_m - x), minf(z, side_length_m - z))
-	var interior := smoothstep(0.0, 125000.0, edge)
+	var interior := smoothstep(0.0, 125000.0/3.0 if side_length_m==C.PLAY_SIDE_M else 125000.0, edge)
 	return -180.0 + interior * 480.0 + continental.get_noise_2d(x, z) * 580.0 + relief.get_noise_2d(x, z) * 250.0
 
-func sample(x: float, z: float) -> Dictionary:
+# Pure caller-owned per-row geometry; no shared mutable cache across terrain threads.
+# Scanline sampling of the overview computes the five sin-based channel positions
+# once per row, rather than for every pixel. The normal point sampler stays exact.
+func channel_row(z:float)->PackedFloat64Array:
+	var row:=PackedFloat64Array()
+	var channels:=3 if side_length_m==C.LEGACY_SIDE_M else 5
+	for i in range(channels):
+		var channel_center := 170000.0 + 330000.0 * i if side_length_m==C.LEGACY_SIDE_M else (i+0.5)*float(side_length_m)/channels
+		var bank := channel_center + sin(z * 0.000047 + phase + i) * 14500.0 + sin(z * 0.00011 + phase * 0.7 + i * 2.0) * 2500.0
+		var width := 30.0 + 22.0 * (0.5 + 0.5 * sin(z * 0.000032 + i + phase))
+		row.append(bank);row.append(width)
+	return row
+
+func sample(x: float, z: float, scanline:PackedFloat64Array=PackedFloat64Array()) -> Dictionary:
 	# The exact outer edge is a valid geometric boundary vertex. It cannot be
 	# selected as an authoritative position (Coordinates.inside is half-open).
 	var in_area := is_finite(x) and is_finite(z) and x >= 0.0 and z >= 0.0 and x <= side_length_m and z <= side_length_m
@@ -72,7 +85,12 @@ func sample(x: float, z: float) -> Dictionary:
 	var fine := detail.get_noise_2d(x, z)
 	# Preserve navigable valley floor, irregular mountains and small ground relief.
 	var high := maxf(0.0, relief.get_noise_2d(x, z) + 0.20)
-	h += high * high * 2300.0 + terrain_noise * (24.0 + high * 140.0) + fine * 3.0
+	if side_length_m==C.PLAY_SIDE_M:
+		# New V3 uses a smoother rolling settlement valley, while mountains
+		# retain the full regional relief term. Never alter historical terrain.
+		h += high * high * 2300.0 + terrain_noise * (16.0 + high * 120.0) + fine * 1.9
+	else:
+		h += high * high * 2300.0 + terrain_noise * (24.0 + high * 140.0) + fine * 3.0
 	var temp := clampf(29.0 - 36.0 * (1.0 - z / side_length_m) + climate_noise.get_noise_2d(x, z) * 14.0 - maxf(h,0.0) * 0.004, -24.0, 40.0)
 	var wet := clampf(0.48 + moisture.get_noise_2d(x, z) * 0.68, 0.04, 0.96)
 	var water := "none"
@@ -84,9 +102,14 @@ func sample(x: float, z: float) -> Dictionary:
 	# Local rivers are gameplay-scaled, not copies of legacy planet counts.
 	var channels:=3 if side_length_m==C.LEGACY_SIDE_M else 5
 	for i in range(channels):
-		var channel_center := 170000.0 + 330000.0 * i if side_length_m==C.LEGACY_SIDE_M else (i+0.5)*float(side_length_m)/channels
-		var bank := channel_center + sin(z * 0.000047 + phase + i) * 14500.0 + sin(z * 0.00011 + phase * 0.7 + i * 2.0) * 2500.0
-		var width := 30.0 + 22.0 * (0.5 + 0.5 * sin(z * 0.000032 + i + phase))
+		var bank:float
+		var width:float
+		if scanline.size()==channels*2:
+			bank=scanline[i*2];width=scanline[i*2+1]
+		else:
+			var channel_center := 170000.0 + 330000.0 * i if side_length_m==C.LEGACY_SIDE_M else (i+0.5)*float(side_length_m)/channels
+			bank = channel_center + sin(z * 0.000047 + phase + i) * 14500.0 + sin(z * 0.00011 + phase * 0.7 + i * 2.0) * 2500.0
+			width = 30.0 + 22.0 * (0.5 + 0.5 * sin(z * 0.000032 + i + phase))
 		var d := absf(x - bank)
 		river_distance = minf(river_distance, maxf(0.0, d - width))
 		if d < 1600.0:

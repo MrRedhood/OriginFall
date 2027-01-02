@@ -51,7 +51,7 @@ func run()->void:
 	hud.configure_city_research(func():return {},Callable())
 	hud.configure_city_finance(func():return {})
 	hud.configure_city_workforce(func():return {})
-	hud.configure_city_planning(func():clicks.append("plan"))
+	ck(not is_instance_valid(hud._planning_button),"No district planning control in default HUD")
 	hud._refresh_city_stock_detail()
 	var bench=Benchmark.new();root.add_child(bench)
 	for screen in [Vector2i(640,320),Vector2i(1600,720)]:

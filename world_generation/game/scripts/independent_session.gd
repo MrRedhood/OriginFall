@@ -166,11 +166,11 @@ func ledger_capacity_report()->Dictionary:
 func current_era()->String:return camp.era if camp!=null else ERA
 func current_techs()->Array:return research.techs() if research!=null else (camp.skills if camp!=null else TECHS)
 
-func found_camp(lat:float,lon:float,difficulty:String="normal")->bool:
+func found_camp(lat:float,lon:float,difficulty:String="normal",auto_projects:bool=false)->bool:
 	# Current playable V2 worlds get the finite starter reserve exactly once.
 	# Archived geography and explicit development fixtures retain the old
 	# receipt policy. Restore never calls founding and never credits stock.
-	var policy:int=Camp.OPENING_POLICY_CURRENT if world!=null and world.has_method("virtual_contract") and world.virtual_contract()=="originfall.virtual_square.v2" and not _development_fixture else Camp.OPENING_POLICY_LEGACY
+	var policy:int=Camp.OPENING_POLICY_CURRENT if world!=null and world.has_method("virtual_contract") and world.virtual_contract() in ["originfall.virtual_square.v2","originfall.virtual_square.v3"] and not _development_fixture else Camp.OPENING_POLICY_LEGACY
 	var supplies:=Camp.opening_supplies(difficulty,policy)
 	if supplies.is_empty():return false
 	if not ready or camp!=null or district!=null or not synchronized(0) or construction.instance_count()!=0 or production.clock!=0:return false
@@ -206,6 +206,7 @@ func found_camp(lat:float,lon:float,difficulty:String="normal")->bool:
 		if not money.initialize(survival):return false
 		player_trade=MaterialTrade.new(world,production,construction,money,haul,survival)
 		commissioned_power=CommissionedPower.new(world,construction,production);construction.set_power_service(commissioned_power)
+		if auto_projects and not construction.enable_automatic_construction():return false
 	_refresh_age()
 	return true
 
@@ -256,6 +257,7 @@ func configure(w,catalog_override=null)->bool:
 	research=null
 	pasture_trip={};pasture_notice="";area_order={};area_queue=[];area_progress={};_area_daily_shift={};area_report="";search_walks={}
 	clearance_order={};_clearance_daily_shift={};clearance_notice="";_worker_clearance_adapter=null;_clearance_visuals=[]
+	_starter_yard_cursor=0;_starter_yard_day=-1
 	farms=null
 	survival=null
 	safety=null
@@ -284,7 +286,7 @@ func configure(w,catalog_override=null)->bool:
 	definitions=preload("res://game/scripts/river_workplace_catalog.gd").expand(definitions)
 	definitions=preload("res://game/scripts/civic_catalog.gd").expand(definitions)
 	# The V1 planar session opts into append-only exact housing variants.
-	if w.has_method("virtual_contract") and w.virtual_contract() in ["originfall.virtual_square.v1","originfall.virtual_square.v2"]:
+	if w.has_method("virtual_contract") and w.virtual_contract() in ["originfall.virtual_square.v1","originfall.virtual_square.v2","originfall.virtual_square.v3"]:
 		definitions=preload("res://game/scripts/v1_variant_catalog.gd").expand(definitions)
 	if Tiles.enabled(w):definitions=SnackCatalog.expand_specialty(CivicVariants.expand_public_leisure(PortableCatalog.expand(SnackCatalog.expand_meals(MasonryCatalog.expand(SnackCatalog.expand(SurfaceCatalog.expand(PracticalSchool.expand(SpecialStorage.expand_late(HygieneCatalog.expand(Lights.expand(RawWaterCatalog.expand(RecipeVariants.expand(HaulCatalog.expand(CivicVariants.expand_leisure(SpecialStorage.expand(CivicVariants.expand(ExtraHousing.expand(Industry.expand(StorageBuildings.expand(TrainingBuildings.expand(SafetyBuildings.expand(Plots.expand(definitions)))))))))))))))))))))))
 	if Tiles.enabled(w):definitions=Exteriors.expand(definitions)
@@ -327,7 +329,7 @@ func configure(w,catalog_override=null)->bool:
 			farms=CropFarms.new(world,production,construction)
 			if not farms.valid:ready=false
 		quotas=Quota.new(construction,production,TECHS,ERA)
-		if w.has_method("virtual_contract") and w.virtual_contract()=="originfall.virtual_square.v2" and not _development_fixture:
+		if w.has_method("virtual_contract") and w.virtual_contract() in ["originfall.virtual_square.v2","originfall.virtual_square.v3"] and not _development_fixture:
 			research=Research.new();research.bind(construction,catalog,TECHS)
 	return ready
 
@@ -369,8 +371,40 @@ func set_site_async_generation(enabled:bool)->void:
 	_site_async_enabled=enabled
 	if site_clearance!=null:site_clearance.set_async_generation(enabled)
 
+# Opening dry stockyard is an actual auto-placed ordinary paid blueprint.
+# One bounded candidate per settled UI poll; an outstanding asynchronous
+# terrain/vegetation proof is never bypassed. Existing saves without the
+# explicit new-player policy never acquire a new unsolicited site.
+const STARTER_YARD_RINGS:=[12.0,22.0,34.0,48.0]
+const STARTER_YARD_ANGLES:=8
+var _starter_yard_cursor:=0
+var _starter_yard_day:=-1
+func _try_starter_yard()->bool:
+	if camp==null or construction==null or not construction.automatic_construction or not construction.starter_yard_id.is_empty() or site_clearance==null:return false
+	var day:int=construction.current_day()
+	if not synchronized(day) or not site_clearance._at_boundary(day):return false
+	if _starter_yard_cursor>=STARTER_YARD_RINGS.size()*STARTER_YARD_ANGLES:
+		if day==_starter_yard_day:return false
+		_starter_yard_cursor=0
+	_starter_yard_day=day
+	var ring:int=_starter_yard_cursor/STARTER_YARD_ANGLES
+	var angle:float=TAU*float(_starter_yard_cursor%STARTER_YARD_ANGLES)/STARTER_YARD_ANGLES
+	var distance:float=STARTER_YARD_RINGS[ring]
+	var point:Array=world.geodesic(camp.point[0],camp.point[1],cos(angle)*distance,sin(angle)*distance)
+	var side:=7 if camp.difficulty=="easy" else 6
+	var quote:Dictionary=construction.assess(Plots.STORAGE_YARD,float(point[0]),float(point[1]),day,current_techs(),current_era(),0,"standard",side,side)
+	if quote.ok:
+		# Ordinary valid conditional terrain is acceptable for this basic
+		# automated yard. Standing trees and hard site blockers are not.
+		var result:Dictionary=construction.place(Plots.STORAGE_YARD,float(point[0]),float(point[1]),day,current_techs(),true,current_era(),0,"standard",side,side)
+		if result.ok:return construction.mark_starter_yard(str(result.instance.id))
+	if quote.get("reason")=="site_clearance_unavailable" and str(quote.get("vegetation",{}).get("reason","")).begins_with("Preparing exact seeded"):return false
+	_starter_yard_cursor+=1
+	return false
 func poll_site_clearance()->bool:
-	return site_clearance!=null and site_clearance.poll()
+	if site_clearance==null:return false
+	var changed:bool=site_clearance.poll()
+	return _try_starter_yard() or changed
 
 func close_site_clearance()->void:
 	if site_clearance!=null:
@@ -558,6 +592,7 @@ func _research_day(day:int)->void:
 		var held_water:=0
 		for resource in Survival.WATER_IDS:
 			if catalog.has_resource(resource):held_water+=production.available(resource)
+		held_water+=int(construction.accessible_starter_rations().get("rainwater",0))
 		var offers:=32 if water_service!=null and not water_service.basins.is_empty() and held_water<target_water else 0
 		var water_workers:Array=careers.authorize_water(day,offers)
 		if water_service!=null:
@@ -666,6 +701,7 @@ func _research_day(day:int)->void:
 		# payments, not mere facility ownership or a nominal tax setting.
 		var washed:Array=hygiene.washed_ids() if hygiene!=null else []
 		var taxed:Array=money.taxed_ids(day) if money!=null else []
+		construction.release_starter_rations(day,survival)
 		if starter_distribution!=null:
 			var excluded:=occupied.duplicate()
 			excluded.append_array(benefits.keys())
@@ -683,6 +719,15 @@ func _research_day(day:int)->void:
 		context.travellers=travellers
 		var ration:Dictionary=survival.advance_day(day,tax,benefits,washed,taxed,context)
 		if not ration.ok:last_error=str(ration.reason);return
+		if construction.automatic_construction and not construction.starter_yard_id.is_empty():
+			var excluded:=occupied.duplicate()
+			excluded.append_array(benefits.keys())
+			excluded.append_array(travellers)
+			if careers!=null:excluded.append_array(careers.view().actual_shifts.keys())
+			# Run only after the one authoritative ration commit for this
+			# day. Re-entry cannot repeat this optional dry-stock movement.
+			var stored_workers:Array=construction.stock_starter_yard(day,_idle_searchers(day,excluded))
+			occupied.append_array(stored_workers)
 	if starter_distribution!=null and not starter_distribution.assignment(day).is_empty() and starter_distribution.assignment(day) not in occupied:occupied.append(starter_distribution.assignment(day))
 	if survival!=null and construction.crew_capacity()!=survival.workforce_capacity():
 		if not construction.reconcile_city_workforce(survival.workforce_capacity()):last_error="Unable to reconcile surviving workforce";return
@@ -2253,7 +2298,7 @@ func _restore_validated(data:Dictionary)->Dictionary:
 			if virtual_ledger.day!=int(data.ecology.tick)/Ecology.DAY_TICKS:return {}
 			if view.has("city_zoning") and not preload("res://game/scripts/city_zoning_registry.gd").valid_snapshot(world,view.city_zoning,virtual_ledger.day):return {}
 			if view.has("city_journal") or view.has("city_calendar_credit"):
-				if world.virtual_contract()!=coords.CONTRACT:return {}
+				if world.virtual_contract() not in [coords.CONTRACT,coords.PLAY_CONTRACT]:return {}
 				var journal=preload("res://game/scripts/settlement_event_journal.gd")
 				var calendar=preload("res://game/scripts/settlement_calendar.gd")
 				var credit:Variant=view.get("city_calendar_credit")
@@ -2279,7 +2324,7 @@ func _restore_validated(data:Dictionary)->Dictionary:
 		next_construction.assign_camp(next_camp.point)
 		if virtual_ledger!=null:
 			var point:Array=world.global_meters(next_camp.point[0],next_camp.point[1])
-			var region=preload("res://game/scripts/virtual_world_coordinates.gd").region(point[0],point[1])
+			var region=preload("res://game/scripts/virtual_world_coordinates.gd").region(point[0],point[1],world.side_length_m)
 			var actual:Dictionary=virtual_ledger.region_snapshot(region)
 			if int(actual.get("population",-1))<0 or int(actual.population)>1024:return {}
 	var next_power=null
@@ -2301,7 +2346,7 @@ func _restore_validated(data:Dictionary)->Dictionary:
 		for record in next_construction.list_instances(true):
 			var def:Dictionary=next_construction._record_definition(record)
 			var age:=Construction.ERA_ORDER.find(record.construction_era)
-			if age>next_camp.rank or age<Construction.ERA_ORDER.find(Camp.required(def,Construction.ERA_ORDER,world.has_method("virtual_contract") and world.virtual_contract()=="originfall.virtual_square.v2")) or record.created_day<Camp.DAYS[age]:return {}
+			if age>next_camp.rank or age<Construction.ERA_ORDER.find(Camp.required(def,Construction.ERA_ORDER,world.has_method("virtual_contract") and world.virtual_contract() in ["originfall.virtual_square.v2","originfall.virtual_square.v3"])) or record.created_day<Camp.DAYS[age]:return {}
 			if world.distance_m(record.lat,record.lon,next_camp.point[0],next_camp.point[1])<next_construction._radius(def)+1.5:return {}
 	else:
 		for record in next_construction.list_instances(true):
@@ -2358,7 +2403,7 @@ func _restore_validated(data:Dictionary)->Dictionary:
 		if next_construction.crew_capacity()!=expected_crew:return {}
 		if virtual_ledger!=null:
 			var point:Array=world.global_meters(next_camp.point[0],next_camp.point[1])
-			var region=preload("res://game/scripts/virtual_world_coordinates.gd").region(point[0],point[1])
+			var region=preload("res://game/scripts/virtual_world_coordinates.gd").region(point[0],point[1],world.side_length_m)
 			if int(virtual_ledger.region_snapshot(region).get("population",-1))!=expected_population:return {}
 	var next_safety=null
 	if next_survival!=null:
@@ -2556,7 +2601,7 @@ func _restore_validated(data:Dictionary)->Dictionary:
 		next_ecology.hunting_state.last_day=next_construction.current_day()
 		if next_construction.current_day()>0:next_ecology.hunting_state.origin=next_camp.point.duplicate()
 	var next_research=null
-	if world.has_method("virtual_contract") and world.virtual_contract()=="originfall.virtual_square.v2" and not _development_fixture:
+	if world.has_method("virtual_contract") and world.virtual_contract() in ["originfall.virtual_square.v2","originfall.virtual_square.v3"] and not _development_fixture:
 		next_research=Research.new();next_research.bind(next_construction,catalog,TECHS)
 		if next_camp!=null:
 			var historical_skills:Array=next_camp.skills

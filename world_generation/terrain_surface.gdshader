@@ -4,6 +4,7 @@ uniform sampler2D detail_texture : filter_linear_mipmap, repeat_enable;
 uniform int detail_level : hint_range(0, 2) = 1;
 uniform vec2 detail_phase = vec2(0.0);
 uniform bool planar_phase = false;
+uniform bool stylized_valley = false;
 varying vec2 surface_xz;
 varying float slope_factor;
 
@@ -29,7 +30,7 @@ void fragment() {
     float grain = broad.g - 0.5;
     float relief = broad.b - 0.5;
     float near_detail = 1.0 - smoothstep(100.0, 450.0, length(VERTEX));
-    if (detail_level >= 1) {
+    if (detail_level >= 1 && (!stylized_valley || detail_level >= 2)) {
         vec3 close = texture(detail_texture, grain_xz / 8.0).rgb;
         grain = mix(grain, close.g - 0.5, near_detail * 0.85);
         relief = mix(relief, close.b - 0.5, near_detail * 0.7);
@@ -42,11 +43,11 @@ void fragment() {
     // The authoritative surface palette is already snow-tinted. UV2 provides
     // the actual snow/humidity sampled at this vertex, not camera-only weather.
     float rock = smoothstep(0.09, 0.55, slope_factor);
-    float contrast = mix(mix(1.05, 0.65, warm_dry), 0.50, snow);
-    float value = 1.0 + contrast * patch_signal + grain * mix(0.36, 0.19, snow);
+    float contrast = mix(mix(1.05, 0.65, warm_dry), 0.50, snow) * (stylized_valley ? 0.48 : 1.0);
+    float value = 1.0 + contrast * patch_signal + grain * mix(0.36, 0.19, snow) * (stylized_valley ? 0.55 : 1.0);
     // Bare loam/litter among green cover, not a universal green-only noise.
     // Snow keeps the site's pale seasonal palette with subtle drift shading.
-    float exposed = (1.0 - smoothstep(-0.20, 0.10, patch_signal)) * vegetation * 0.38;
+    float exposed = (1.0 - smoothstep(-0.20, 0.10, patch_signal)) * vegetation * (stylized_valley ? 0.17 : 0.38);
     vec3 earth = vec3(base.r * 1.10, base.g * 0.69, base.b * 0.70);
     base = mix(base, earth, exposed);
     base = mix(base, base * vec3(0.90, 0.96, 1.02), snow * (1.0 - smoothstep(-0.22, 0.15, patch_signal)) * 0.33);
@@ -60,7 +61,7 @@ void fragment() {
     METALLIC = 0.0;
     // Very subtle sampled bump, only on balanced and detail. Derivatives use
     // view-space position, avoiding discontinuous normal maps on chunk edges.
-    if (detail_level >= 1) {
+    if (detail_level >= 1 && (!stylized_valley || detail_level >= 2)) {
         vec3 dx = dFdx(VERTEX);
         vec3 dy = dFdy(VERTEX);
         vec3 r1 = cross(dy, NORMAL);

@@ -9,7 +9,7 @@ const CHANCE:=.28
 const REACH_M:=64.0
 
 static func candidate(world,row:int,col:int,lat:float,lon:float,base:Dictionary)->Dictionary:
-	if world==null or not world.has_method("virtual_contract") or world.virtual_contract()!="originfall.virtual_square.v2" or not world.has_method("valid_location") or not world.valid_location(lat,lon):return {}
+	if world==null or not world.has_method("virtual_contract") or world.virtual_contract() not in ["originfall.virtual_square.v2","originfall.virtual_square.v3"] or not world.has_method("valid_location") or not world.valid_location(lat,lon):return {}
 	if base.get("water")!="none" or int(base.get("ocean",0))!=0 or int(base.get("biome",-1))==10:return {}
 	# Dry, rocky volcanic fringe, never water, ice, grassland of arbitrary
 	# composition, mountain ore or sediment deposit. The modeled volcanic

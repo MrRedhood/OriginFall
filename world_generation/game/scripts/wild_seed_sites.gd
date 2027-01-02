@@ -37,7 +37,7 @@ static func stock_for_revision(revision:int)->Array:
 
 
 static func enabled(world)->bool:
-	return world!=null and world.has_method("virtual_contract") and world.virtual_contract()=="originfall.virtual_square.v2" and world.has_method("global_meters") and world.has_method("from_global_meters") and world.has_method("sample_base")
+	return world!=null and world.has_method("virtual_contract") and world.virtual_contract() in ["originfall.virtual_square.v2","originfall.virtual_square.v3"] and world.has_method("global_meters") and world.has_method("from_global_meters") and world.has_method("sample_base")
 
 static func cell_id(world,lat:float,lon:float)->String:
 	if not enabled(world) or not is_finite(lat) or not is_finite(lon):return ""

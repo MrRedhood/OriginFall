@@ -114,7 +114,7 @@ func _row_input(row:Dictionary)->String:return str(_crop(row).get("input",_row_r
 func _row_resource(row:Dictionary)->String:return str(_crop(row).get("resource",RESOURCE))
 func _row_yield(row:Dictionary)->int:return int(_crop(row).get("yield",YIELD_UNITS))
 func _city_seasons()->bool:
-	return world!=null and world.has_method("virtual_contract") and world.virtual_contract()=="originfall.virtual_square.v2"
+	return world!=null and world.has_method("virtual_contract") and world.virtual_contract() in ["originfall.virtual_square.v2","originfall.virtual_square.v3"]
 
 func _seasonal(row:Dictionary)->bool:return row.get("seasonal_policy","")==CITY_SEASON_POLICY
 func _row_asset(row:Dictionary)->String:return str(row.get("asset",ASSET))

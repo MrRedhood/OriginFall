@@ -32,12 +32,37 @@ def receipt(speed=1, identity="123", epoch=1798640000, seconds=15, **overrides):
 
 class Receipts(unittest.TestCase):
     def test_complete_ordered_speed_receipts_and_unknown_memory(self):
-        rows = sum((receipt(speed, str(i)) for i,speed in enumerate((1,8,120),1)), [])
+        rows = sum((receipt(speed, str(i)) for i,speed in enumerate((1,3,5),1)), [])
         data, seen=soak.parse_receipts("\n".join(rows))
-        self.assertEqual([x["speed"] for x in data],[1,8,120])
+        self.assertEqual([x["speed"] for x in data],[1,3,5])
         self.assertEqual(seen,{"1","2","3"})
         self.assertIsNone(data[0]["sampled_peaks"]["reported_vram_bytes"])
         self.assertEqual(data[0]["sampled_peaks"]["active_citizens"],30)
+
+    def test_archived_high_speed_wire_only(self):
+        # Old APK receipts remain readable. These are not current controls.
+        rows=sum((receipt(speed,str(i)) for i,speed in enumerate((1,8,120),1)),[])
+        data,_=soak.parse_receipts("\n".join(rows))
+        self.assertEqual([x["speed"] for x in data],[1,8,120])
+
+    def test_live_host_wire_requires_current_speed_order(self):
+        def wire(speeds):
+            lines=[]
+            for i,speed in enumerate(speeds,1):
+                metric,summary=receipt(speed,str(i),os="Linux",display_backend="headless")
+                prefix,raw=metric.split(soak.METRICS_MARKER,1)
+                metric_record=json.loads(raw)
+                for key in ("fps","draw_calls","submitted_primitives","reported_vram_bytes"):
+                    metric_record["sampled_peaks"][key]=None
+                lines += [prefix+soak.METRICS_MARKER+json.dumps(metric_record,separators=(",",":")),summary]
+            return "\n".join(lines)
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/"wire.log"
+            path.write_text(wire([1,3,5]))
+            verify_host_log(path,"headless")
+            path.write_text(wire([1,8,120]))
+            with self.assertRaisesRegex(RuntimeError,"three exact speed samples"):
+                verify_host_log(path,"headless")
 
     def test_pending_and_invalid_wire(self):
         rows=receipt()
@@ -126,8 +151,8 @@ class FakeADB:
         self.poll_count+=1
         data=[]
         if self.poll_count>=2:data+=receipt(1,"100")
-        if self.poll_count>=3:data+=receipt(8,"200")
-        if self.poll_count>=4:data+=receipt(120,"300")
+        if self.poll_count>=3:data+=receipt(3,"200")
+        if self.poll_count>=4:data+=receipt(5,"300")
         return "\n".join(data)
 
 
@@ -145,12 +170,12 @@ class Collector(unittest.TestCase):
     def test_three_speeds_and_no_mutating_adb_calls(self):
         with tempfile.TemporaryDirectory() as folder:
             adb=FakeADB()
-            args=SimpleNamespace(package="com.originfall.preview",operator_physical=False,speeds=[1,8,120],
+            args=SimpleNamespace(package="com.originfall.preview",operator_physical=False,speeds=[1,3,5],
                                  seconds=15,window=12,timeout=60,poll=2,output=Path(folder)/"report.json")
             with patch.object(soak.time,"sleep"):
                 result=soak.run_collection(args,adb)
             self.assertTrue(result["ok"])
-            self.assertEqual([x["speed"] for x in result["samples"]],[1,8,120])
+            self.assertEqual([x["speed"] for x in result["samples"]],[1,3,5])
             self.assertTrue(all(x["android_os"]["observed_peak_pss_kib"]==600000 for x in result["samples"]))
             self.assertFalse(any("input" in call or "pm" in call or "logcat" in call for call in adb.calls))
             self.assertEqual(json.loads(args.output.read_text())["status"],"complete")
@@ -166,23 +191,23 @@ class Collector(unittest.TestCase):
             def receipts(self,pid,api):
                 self.poll_count+=1
                 rows=receipt(1,"100")
-                if self.poll_count>=2:rows+=receipt(8,"200")
-                if self.poll_count>=3:rows+=receipt(120,"300")
+                if self.poll_count>=2:rows+=receipt(3,"200")
+                if self.poll_count>=3:rows+=receipt(5,"300")
                 return "\n".join(rows)
         with tempfile.TemporaryDirectory() as folder:
-            args=SimpleNamespace(package="com.originfall.telemetryqa",operator_physical=False,speeds=[1,8,120],
+            args=SimpleNamespace(package="com.originfall.telemetryqa",operator_physical=False,speeds=[1,3,5],
                                  seconds=15,window=12,timeout=30,poll=2,include_existing_fixture=True,output=Path(folder)/"qa.json")
             with patch.object(soak.time,"sleep"):
                 actual=soak.run_collection(args,FreshQA())
             self.assertTrue(actual["ok"])
             self.assertEqual(actual["completed_before_collector"],1)
-            self.assertEqual([x["speed"] for x in actual["samples"]],[1,8,120])
+            self.assertEqual([x["speed"] for x in actual["samples"]],[1,3,5])
             with self.assertRaisesRegex(RuntimeError,"Existing fixture observations"):
                 soak.run_collection(SimpleNamespace(**{**vars(args),"package":"com.originfall.preview","output":Path(folder)/"bad.json"}),FreshQA())
 
     def test_app_loss_writes_failed_report(self):
         with tempfile.TemporaryDirectory() as folder:
-            args=SimpleNamespace(package="com.originfall.preview",operator_physical=False,speeds=[1,8,120],
+            args=SimpleNamespace(package="com.originfall.preview",operator_physical=False,speeds=[1,3,5],
                                  seconds=15,window=12,timeout=60,poll=2,output=Path(folder)/"failed.json")
             with self.assertRaisesRegex(RuntimeError,"died or changed"):
                 soak.run_collection(args,FakeADB(die=True))
@@ -192,7 +217,7 @@ class Collector(unittest.TestCase):
 def verify_host_log(path, display):
     text=Path(path).read_text()
     events,_=soak.parse_receipts(text)
-    expected=[1,8,120]
+    expected=[1,3,5]
     if [e["speed"] for e in events]!=expected:
         raise RuntimeError("Host soak must report the three exact speed samples")
     for e in events:

@@ -50,6 +50,9 @@ var _camp_reported:=false
 var _planning_sig:=""
 var _planning_seen_open:=false
 var _planning_sequence:=0
+var _direct_preview_orientation:=-1
+var _direct_preview_site:Array=[]
+var _direct_rotated_site:Array=[]
 var _catalog_state:=""
 var _pending_catalog:=""
 var _catalog_frame:=0
@@ -269,55 +272,92 @@ func _observe_catalog(scene:Node)->void:
 		"swipe":[roundi(start.x),roundi(start.y),roundi(end.x),roundi(end.y)],
 		"roads":_center(catalog.tabs[catalog.GROUPS.find("Roads")]),"close":_center(catalog.close_button)},catalog.matches.map(func(d):return str(d.id)))
 
-# Observational only: Android QA presses the same Plan, pause, tab,
-# inspect and close controls as the player, never injected owner commands.
+# Keep the historical QA marker, but observe the new actual direct-build
+# sequence. No Plan button, hidden test control, placement or stock injection.
 func _observe_planning(scene:Node)->void:
-	if not _camp_reported or scene.build_catalog.is_visible_in_tree():return
-	var panel=_p(scene,"planning_panel")
+	if not _camp_reported:return
 	var hud=_p(scene,"hud_layout")
-	var button=_p(hud,"_planning_button")
 	var pause=_p(hud,"_pause_button")
-	if not panel is Control or not button is Button or not pause is Button:return
-	var state:Dictionary={"state":"closed" if _planning_seen_open else "ready","paused":scene.living.game_speed==0.0,"settled":scene._economy_settled(),"catalog_closed":_catalog_state=="closed"}
-	if panel.is_visible_in_tree():
-		_planning_seen_open=true
-		var close:=panel.find_child("PlanningClose",true,false) as Button
-		var tabs:=panel.find_child("PlanningTabs",true,false) as TabContainer
-		if close==null or tabs==null or close.size.y<=0:return
-		var first:=ScreenGeometry.point(panel,Vector2.ZERO)
-		var last:=ScreenGeometry.point(panel,panel.size)
-		state["state"]="opened"
-		state["close"]=_center(close)
+	var catalog=scene.build_catalog
+	var desk=scene.construction_panel
+	if not pause is Button or not is_instance_valid(catalog) or not is_instance_valid(desk):return
+	var planning=_p(scene,"planning_panel")
+	var removed:bool=not is_instance_valid(_p(hud,"_planning_button")) and (not is_instance_valid(planning) or not planning.is_visible_in_tree())
+	var state:Dictionary={"state":"closed" if _planning_seen_open else "ready","paused":scene.living.game_speed==0.0,"settled":scene._economy_settled(),"catalog_closed":_catalog_state=="closed","planning_removed":removed}
+	if state.paused and state.settled:
+		state["site_count"]=scene.workshop.construction.instance_count(true)
+		state["stock_sha256"]=JSON.stringify(scene.workshop.production.inventory_snapshot(),"",true).sha256_text()
+	if catalog.is_visible_in_tree():
+		# Only advertise a real visible operational fixed-card hit, away from
+		# strip clipping. The browser's ordinary tap handler performs selection.
+		var indices:Array=catalog._active_tiles.keys();indices.sort()
+		var card
+		for i in indices:
+			var tile=catalog._active_tiles[i]
+			var id:String=str(tile.data.id)
+			if tile.data.has("cell") or tile.data.get("playability")!="playable" or tile.data.get("survey_only",false) or catalog.locked.has(id) or preload("res://game/scripts/livestock_plot_catalog.gd").is_plot(id):continue
+			if not catalog.scroll.get_global_rect().has_point(tile.get_global_rect().get_center()):continue
+			card=tile;break
+		if not is_instance_valid(card):return
+		state["state"]="browsing"
+		state["card"]=_center(card);state["definition"]=str(card.data.id)
+	elif desk.is_visible_in_tree() and desk._review_mode:
+		var review=desk._review_card
+		var marker=scene.site_footprint.marker
+		var quote:Dictionary=scene.site_footprint.current
+		if not is_instance_valid(marker) or not marker.is_visible_in_tree() or quote.get("definition_id","")!=desk._current_def or review.current.get("definition_id","")!=desk._current_def:return
+		var rotate:Button=review.rotate_button
+		var close:Button=desk._review_close
+		if rotate.disabled or not rotate.is_visible_in_tree() or not close.is_visible_in_tree():return
+		var orientation:int=quote.orientation_deg
+		var site:Array=[float(quote.lat),float(quote.lon)]
+		if not _planning_seen_open:
+			_planning_seen_open=true;_direct_preview_orientation=orientation;_direct_preview_site=site.duplicate()
+		# Tile-center parity can change when a rectangular footprint rotates.
+		# Establish a separate rotated baseline; only a subsequent terrain
+		# tap that actually changes that center is relocation evidence.
+		if orientation!=_direct_preview_orientation and _direct_rotated_site.is_empty():_direct_rotated_site=site.duplicate()
+		state["state"]="opened" if _direct_rotated_site.is_empty() else ("moved" if site!=_direct_rotated_site else "rotated")
+		state["definition"]=desk._current_def;state["orientation"]=orientation;state["site"]=site
+		state["rotate"]=_center(rotate);state["close"]=_center(close)
+		state["build_label"]=review.plan_button.text
 		state["close_px_height"]=roundi(close.size.y*ScreenGeometry.window_from_local(close).y.length())
+		state["rotate_px_height"]=roundi(rotate.size.y*ScreenGeometry.window_from_local(rotate).y.length())
+		state["preview_visible"]=true
+		var first:=ScreenGeometry.point(desk,Vector2.ZERO);var last:=ScreenGeometry.point(desk,desk.size)
 		state["bounds"]=[roundi(first.x),roundi(first.y),roundi(last.x),roundi(last.y)]
-		var window:Window=panel.get_window()
-		state["window"]=[window.size.x,window.size.y]
-		state["window_origin"]=[window.position.x,window.position.y] if OS.get_name()=="Android" else [0,0]
-		var bar:=tabs.get_tab_bar()
-		if bar.tab_count>1:
-			var tab_rect:=bar.get_tab_rect(1)
-			var point:=ScreenGeometry.point(bar,tab_rect.get_center())
-			state["overlay_tab"]=[roundi(point.x),roundi(point.y)]
-		if tabs.current_tab==1:
-			var refresh:=panel.find_child("PlanningOverlayRefresh",true,false) as Button
-			if refresh==null or not refresh.is_visible_in_tree() or refresh.size.y<=0:return
-			state["state"]="overlay"
-			state["refresh"]=_center(refresh)
-			state["refresh_px_height"]=roundi(refresh.size.y*ScreenGeometry.window_from_local(refresh).y.length())
-			var overlay=_p(scene,"planning_coverage_mesh")
-			if overlay is MeshInstance3D and overlay.is_visible_in_tree():
-				state["state"]="coverage"
-				state["triangles"]=int(overlay.triangles);state["samples"]=int(overlay.samples);state["mode"]=str(overlay.current_mode)
+		var window:Window=desk.get_window()
+		state["window"]=[window.size.x,window.size.y];state["window_origin"]=[window.position.x,window.position.y] if OS.get_name()=="Android" else [0,0]
+		state["move"]=_preview_move_point(scene)
 	else:
-		if not button.is_visible_in_tree() or button.size.y<=0:return
-		state["button"]=_center(button)
-		state["pause"]=_center(pause)
-		var overlay=_p(scene,"planning_coverage_mesh")
-		state["coverage_hidden"]=not is_instance_valid(overlay) or not overlay.is_visible_in_tree()
+		if desk.is_visible_in_tree():return
+		var button:Button=catalog.build_toggle
+		if not is_instance_valid(button) or not button.is_visible_in_tree() or button.size.y<=0:return
+		state["button"]=_center(button);state["pause"]=_center(pause)
+		state["preview_hidden"]=not scene.site_footprint.marker.is_visible_in_tree()
 	var sig:=JSON.stringify(state)
 	if sig==_planning_sig:return
 	_planning_sig=sig;_planning_sequence+=1;state["sequence"]=_planning_sequence
 	print("ORIGINFALL_PLANNING_STATE ",JSON.stringify(state))
+
+func _preview_move_point(scene:Node)->Array[int]:
+	# Read the actual unobstructed world viewport. A slight offset from the
+	# current camera center lets the player's ordinary tap reposition the quote
+	# without jumping far away from the settlement/citizens.
+	var camera:Camera3D=scene.camera
+	var view:Viewport=camera.get_viewport()
+	var visible:=view.get_visible_rect()
+	var transform:Transform2D=view.get_final_transform()
+	var blockers:=_follow_blockers(scene.ui_root)
+	if not blockers.ok:return []
+	for fraction in [Vector2(.42,.45),Vector2(.42,.55),Vector2(.38,.5),Vector2(.47,.4),Vector2(.47,.6)]:
+		var p:Vector2=visible.position+visible.size*Vector2(fraction)
+		if blockers.rects.any(func(r):return r.grow(2.0).has_point(p)):continue
+		if camera.project_ray_normal(p).y>=-.05:continue
+		var screen:Vector2=transform*p
+		if OS.get_name()=="Android":screen+=Vector2(camera.get_window().position)
+		return [roundi(screen.x),roundi(screen.y)]
+	return []
 
 # A one-shot read-only world pick: the same visible mesh bounds/ray test as
 # the player's world inspection. Never dispatch input, inspect profiles,
@@ -408,10 +448,10 @@ func _emit_follow(state:String,data:Dictionary)->void:
 
 func _observe_follow(scene:Node,now:int)->void:
 	if not _follow_probe_enabled or _follow_state in ["closed","error"]:return
-	if not _camp_reported or not _planning_seen_open or scene.map_open or scene.planning_panel.visible or scene.build_catalog.visible:return
+	if not _camp_reported or not _planning_seen_open or scene.map_open or scene.planning_panel.visible or scene.build_catalog.visible or scene.construction_panel.visible:return
 	if scene.living==null or scene.living.game_speed!=0.0 or not scene._economy_settled():return
 	# Do not burden ordinary play: this developer probe only observes the
-	# explicit fixed-seed smoke scenario after the real planning close.
+	# explicit fixed-seed smoke scenario after the real construction preview close.
 	if str(scene.world.world_seed)!="20261227":return
 	var profile=scene.profile_panel
 	var button:Button=scene.follow_button

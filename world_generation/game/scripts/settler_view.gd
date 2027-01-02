@@ -4,6 +4,8 @@ extends Node3D
 const Resolver=preload("res://game/scripts/citizen_appearance_resolver.gd")
 const Presenter=preload("res://game/scripts/citizen_visual_presenter.gd")
 const StatusIcons=preload("res://game/scripts/citizen_status_icons.gd")
+const WorkerProp=preload("res://game/scripts/construction_worker_prop.gd")
+const WORK_PROP_LIMIT:=8
 const LIMIT_M:=160.0
 const V1_CLOSE_ZOOM:=55.0
 const V1_CLOSE_LIMIT:=4
@@ -20,9 +22,9 @@ const V1_RETRY_DELAY_MSEC:=750
 const THERMAL_MARKER_LIMIT:=8
 const THERMAL_MARKER_ZOOM:=130.0
 const THERMAL_MARKER_DISTANCE:=110.0
-const THERMAL_MARKER_PIXEL_SIZE:=.0011
-const THERMAL_MARKER_SCREEN_GAP:=24.0
-const THERMAL_MARKER_SCREEN_SIZE:=15.0
+const THERMAL_MARKER_PIXEL_SIZE:=.00154
+const THERMAL_MARKER_SCREEN_GAP:=29.0
+const THERMAL_MARKER_SCREEN_SIZE:=22.0
 var resolver:=Resolver.new()
 var presenter:=Presenter.new()
 var actors:Dictionary={}
@@ -44,6 +46,16 @@ var _static_retryable:=false
 var _anchor:Array=[]
 var _last_sites:Array=[]
 var _paused:=false
+var _simulation_speed:=1.0
+
+func set_simulation_speed(value:float)->void:
+	var next:=clampf(value,0.0,5.0) if is_finite(value) else 0.0
+	if _simulation_speed==next:return
+	_simulation_speed=next
+	for actor in actors.values():
+		if not is_instance_valid(actor):continue
+		var player:AnimationPlayer=actor.get_node_or_null("CitizenMotion")
+		if player!=null:player.speed_scale=0.0 if _paused else _simulation_speed
 var _arriving:Dictionary={}
 var _entering:Dictionary={}
 var _arrival_world
@@ -62,6 +74,8 @@ var _v1_crowd_count:=0
 var _v1_crowd_triangles:=0
 var _v1_far_label:Label3D
 var _v1_fallback:MultiMeshInstance3D
+var _v1_fallback_mesh:ArrayMesh
+var _tearing_down:=false
 var _v1_fallback_indices:Array=[]
 var _v1_fallback_transforms:Array=[]
 var _v1_desired_individuals:=0
@@ -135,9 +149,13 @@ func follow_sample(entity_id:String)->Dictionary:
 		if _arriving.has(i):activity="Arriving at settlement"
 		elif _travel.has(i):
 			var route:Dictionary=_travel[i]
-			if int(route.leg)>=route.stops.size()-1:activity="Returning from wilderness search"
+			if route.get("kind","")=="construction":activity="Delivering construction supplies"
+			elif int(route.leg)>=route.stops.size()-1:activity="Returning from wilderness search"
 			elif float(route.wait)>0:activity="At search stop"
 			else:activity="Travelling on wilderness search"
+		elif _construction_rows.has(i):
+			var kind:=str(_construction_rows[i].action)
+			activity="Construction work" if kind=="build" else "Repairing building" if kind=="repair" else "Construction supply shift"
 		return {"position":pos,"name":str(recipe.get("display_name",entity_id)),"activity":activity}
 	return {}
 
@@ -152,7 +170,11 @@ func _v1_mesh_key(recipe:Dictionary)->String:
 func _v1_forget_bucket(key:String)->void:
 	if _v1_buckets.has(key):
 		var node:MultiMeshInstance3D=_v1_buckets[key]
-		node.hide();node.queue_free();_v1_buckets.erase(key)
+		node.hide()
+		# Remove retired GPU buckets from the active scene immediately; queue_free
+		# alone leaves a stale visible-count node until the next frame.
+		if not _tearing_down and node.get_parent()==self:remove_child(node)
+		node.queue_free();_v1_buckets.erase(key)
 	_v1_bucket_signatures.erase(key)
 
 func _v1_clear_buckets()->void:
@@ -294,8 +316,26 @@ func _v1_marker(count:int,zoom:float,focus:Vector3)->void:
 
 # One bounded shared mesh only while the genuine tier has not loaded.
 # No live resident is silently dropped or substituted with someone else's art.
-func _v1_make_fallback()->void:
-	if is_instance_valid(_v1_fallback):return
+func _v1_make_fallback(needed:int)->void:
+	if not is_instance_valid(_v1_fallback):
+		_v1_fallback=MultiMeshInstance3D.new();_v1_fallback.name="CitizenLoadingSilhouettes";_v1_fallback.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(_v1_fallback)
+	if _v1_fallback_mesh==null:_v1_build_fallback_mesh()
+	var mm:MultiMesh=_v1_fallback.multimesh
+	if mm==null or mm.instance_count<needed or mm.instance_count>=needed*4:
+		var capacity:=1
+		while capacity<needed:capacity*=2
+		mm=MultiMesh.new();mm.transform_format=MultiMesh.TRANSFORM_3D;mm.mesh=_v1_fallback_mesh
+		mm.instance_count=capacity;mm.visible_instance_count=0
+		_v1_fallback.multimesh=mm
+
+func _v1_release_fallback()->void:
+	if not is_instance_valid(_v1_fallback):return
+	_v1_fallback.hide()
+	if not _tearing_down and _v1_fallback.get_parent()==self:remove_child(_v1_fallback)
+	_v1_fallback.queue_free();_v1_fallback=null
+
+func _v1_build_fallback_mesh()->void:
 	# A simple neutral standing silhouette made of six low-poly boxes.
 	# Geometry is original placeholder art, not a claimed exact GLB.
 	var surface:=SurfaceTool.new();surface.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -308,12 +348,9 @@ func _v1_make_fallback()->void:
 		for face in [[0,1,3,0,3,2],[4,6,7,4,7,5],[0,2,6,0,6,4],[1,5,7,1,7,3],[0,4,5,0,5,1],[2,3,7,2,7,6]]:
 			for corner in face:surface.set_color(box[2]);surface.add_vertex(corners[corner])
 	surface.generate_normals()
-	var mesh:=surface.commit()
+	_v1_fallback_mesh=surface.commit()
 	var material:=StandardMaterial3D.new();material.vertex_color_use_as_albedo=true;material.roughness=.95;material.cull_mode=BaseMaterial3D.CULL_DISABLED
-	mesh.surface_set_material(0,material)
-	_v1_fallback=MultiMeshInstance3D.new();_v1_fallback.name="CitizenLoadingSilhouettes";_v1_fallback.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var mm:=MultiMesh.new();mm.transform_format=MultiMesh.TRANSFORM_3D;mm.mesh=mesh;mm.instance_count=V1_INSTANCE_CAP;mm.visible_instance_count=0
-	_v1_fallback.multimesh=mm;add_child(_v1_fallback);_v1_fallback.hide()
+	_v1_fallback_mesh.surface_set_material(0,material)
 
 func _v1_sync_fallback()->void:
 	var indices:Array=[]
@@ -330,9 +367,9 @@ func _v1_sync_fallback()->void:
 	if indices==_v1_fallback_indices and transforms==_v1_fallback_transforms:return
 	_v1_fallback_indices=indices;_v1_fallback_transforms=transforms
 	if indices.is_empty():
-		if is_instance_valid(_v1_fallback):_v1_fallback.multimesh.visible_instance_count=0;_v1_fallback.hide()
+		_v1_release_fallback()
 		return
-	_v1_make_fallback()
+	_v1_make_fallback(indices.size())
 	var mm:MultiMesh=_v1_fallback.multimesh
 	var bounds:=AABB()
 	for i in transforms.size():
@@ -401,7 +438,7 @@ func _v1_refresh(focus:Vector3,zoom:float,paused:bool,selected_id:String="",qual
 				if not _arriving.has(i):actor.position=target.pos
 				actor.rotation.y=target.angle
 				var player:AnimationPlayer=actor.get_node_or_null("CitizenMotion")
-				if player!=null:player.speed_scale=0.0 if paused else 1.0
+				if player!=null:player.speed_scale=0.0 if paused else _simulation_speed
 			elif _retry_ready(i):_queue.append(i)
 	# Selected individual before other queued appearance loads.
 	if not selected_id.is_empty():
@@ -552,7 +589,7 @@ func _end_arrival()->void:
 		var player:AnimationPlayer=actor.get_node_or_null("CitizenMotion")
 		if player!=null:
 			player.play(str(_arriving[index].idle))
-			player.speed_scale=0.0 if _paused else 1.0
+			player.speed_scale=0.0 if _paused else _simulation_speed
 	_arriving.clear()
 	_entering.clear()
 	_arrival_world=null
@@ -563,6 +600,9 @@ func _end_arrival()->void:
 var _travel:Dictionary={}
 var _motion:Dictionary={}
 var _seen_shift:Dictionary={}
+var _construction_rows:Dictionary={}
+var _work_seen:Dictionary={}
+var _work_props:Dictionary={}
 var _travel_world
 var _sample_cursor:=0
 const SEARCH_SAMPLES_PER_FRAME:=8
@@ -575,7 +615,7 @@ func _travel_clip(i:int,moving:bool)->void:
 	var key:="walk" if moving else "idle"
 	var clip:=str(clips.get(key,clips.get("idle_rest_breathing","")))
 	if not clip.is_empty() and player.current_animation!=clip:player.play(clip,.16)
-	player.speed_scale=0.0 if _paused else 1.0
+	player.speed_scale=0.0 if _paused else _simulation_speed
 
 func _clear_search_walks()->void:
 	for i in _travel:
@@ -655,6 +695,90 @@ func _advance_search_walks(delta:float)->void:
 			actors[i].position=t.pos;actors[i].rotation.y=t.angle
 			_travel_clip(i,true)
 	_sample_cursor=(_sample_cursor+SEARCH_SAMPLES_PER_FRAME)%keys.size()
+
+# Actual named construction shift projection. Previous anonymous count-only
+# worker markers are retained only for the legacy fixture adapter. A live city
+# uses this map, including an empty map if no one performed construction.
+func _valid_work_point(w,point:Variant)->bool:
+	return point is Array and point.size()==2 and (point[0] is float or point[0] is int) and (point[1] is float or point[1] is int) and is_finite(float(point[0])) and is_finite(float(point[1])) and absf(float(point[0]))<=PI/2 and absf(float(point[1]))<=PI and (not w.has_method("valid_location") or w.valid_location(float(point[0]),float(point[1])))
+
+func _work_rows(w,people:Array,assignments:Dictionary,search_orders:Dictionary)->Dictionary:
+	var result:Dictionary={}
+	for i in mini(people.size(),V1_INSTANCE_CAP):
+		var id:=str(people[i].entity_id)
+		if not assignments.has(id):continue
+		var row:Variant=assignments[id]
+		if not row is Dictionary or row.get("action") not in ["collect","build","repair"] or not bool(row.get("site_open",true)) or not _valid_work_point(w,row.get("site")):continue
+		if not (row.get("day") is int or row.get("day") is float) or not is_finite(float(row.day)) or int(row.day)<0:continue
+		if search_orders.has(id) and int(search_orders[id].get("day",-1))>=int(row.day):continue
+		var site:Array=row.site.duplicate()
+		var source:Array=row.source.duplicate() if _valid_work_point(w,row.get("source")) else []
+		var radius:float=clampf(float(row.get("radius",2.2)),1.0,75.0)
+		result[i]={"entity_id":id,"day":int(row.day),"site":site,"source":source,"action":row.action,"radius":radius}
+	return result
+
+func _clear_work_prop(index:int,resume:bool=true)->void:
+	if not _work_props.has(index):return
+	var prop=_work_props[index]
+	_work_props.erase(index)
+	if is_instance_valid(prop):
+		var old_action:String=prop.action
+		prop.detach_pose()
+		if resume and old_action in ["build","repair"] and actors.has(index):
+			var player:=actors[index].get_node_or_null("CitizenMotion") as AnimationPlayer
+			var clips:Dictionary=_motion.get(index,{})
+			var clip:=str(clips.get("idle",clips.get("idle_rest_breathing","")))
+			if player!=null and not clip.is_empty():player.play(clip,.12)
+
+func _advance_construction_props(delta:float)->void:
+	var kept:Dictionary={}
+	var keys:Array=_construction_rows.keys();keys.sort()
+	for i in keys:
+		if kept.size()>=WORK_PROP_LIMIT:break
+		if not actors.has(i):continue
+		var actor:Node3D=actors[i]
+		if not is_instance_valid(actor) or not actor.is_visible_in_tree() or actor.is_queued_for_deletion():continue
+		var row:Dictionary=_construction_rows[i]
+		var action:String=row.action
+		if action=="collect" and (not _travel.has(i) or _travel[i].get("kind","")!="construction"):continue
+		# No fictitious hammer from an interrupted or merely offered worker.
+		if action!="collect" and _travel.has(i):continue
+		if _work_props.has(i) and _work_props[i].action!=action:_clear_work_prop(i)
+		if not _work_props.has(i):
+			var prop:=WorkerProp.new()
+			if not prop.attach(actor,action):prop.free();continue
+			_work_props[i]=prop
+		_work_props[i].pose(0.0 if _paused else delta)
+		kept[i]=true
+	for i in _work_props.keys():
+		if not kept.has(i):_clear_work_prop(i)
+
+func _sync_construction_routes(w,named:Dictionary)->void:
+	# A delivery is a bounded visual rendering of a completed named material
+	# transfer, not a second stock move. No source coordinate => no carried
+	# bundle or invented route. The existing terrain-aware walking code
+	# handles shorelines, slopes, and per-frame sample limits.
+	_construction_rows=named
+	var kept:Dictionary={}
+	for i in named:
+		var row:Dictionary=named[i]
+		var id:String=row.entity_id
+		var signature:Array=[row.day,row.action,row.site,row.source]
+		kept[id]=signature
+		if _work_seen.get(id,[])==signature:continue
+		if row.action!="collect" or row.source.is_empty() or i>=_targets.size():continue
+		var dist:float=w.distance_m(float(row.source[0]),float(row.source[1]),float(row.site[0]),float(row.site[1]))
+		if dist<=.5 or dist>160.0:continue
+		if w.sample(float(row.source[0]),float(row.source[1]),0).get("water","none")!="none":continue
+		if _travel.has(i):continue
+		_travel_world=w
+		var home:Dictionary=_targets[i].duplicate()
+		var source:=_ground(w,row.source)
+		_targets[i]={"pos":source,"angle":home.angle}
+		if actors.has(i):actors[i].position=source
+		var route_goal:Vector3=home.pos
+		_travel[i]={"kind":"construction","home":home,"stops":[route_goal],"leg":0,"wait":float(i%8)*.07,"moving":false,"next":source}
+	_work_seen=kept
 
 # Pooled texture pictograms follow the actual mesh bounds. The bounded
 # refresh projects candidates into screen space; no per-frame text layout.
@@ -763,6 +887,7 @@ func _sync_thermal_indicators(people:Array,focus:Vector3,zoom:float,selected_id:
 		marker.visible=marker.texture!=null
 
 func _retire(index:int)->void:
+	_clear_work_prop(index,false)
 	_release_thermal_marker(index)
 	_motion.erase(index)
 	_arriving.erase(index)
@@ -773,6 +898,8 @@ func _retire(index:int)->void:
 	actors.erase(index)
 
 func reset()->void:
+	for index in _work_props.keys():_clear_work_prop(index,false)
+	_construction_rows.clear();_work_seen.clear()
 	_clear_search_walks()
 	_seen_shift.clear()
 	_end_arrival()
@@ -789,11 +916,12 @@ func reset()->void:
 	_v1_clear_buckets()
 	_v1_fallback_indices.clear();_v1_fallback_transforms.clear()
 	_v1_desired_individuals=0;_v1_desired_crowd=0
-	if is_instance_valid(_v1_fallback):_v1_fallback.multimesh.visible_instance_count=0;_v1_fallback.hide()
+	_v1_release_fallback()
 	if _v1_far_label!=null:_v1_far_label.hide()
 	if fire!=null:fire.hide()
 
 func _exit_tree()->void:
+	_tearing_down=true
 	reset()
 	if not presenter.pending.is_empty():
 		ResourceLoader.load_threaded_get(presenter.pending)
@@ -805,7 +933,7 @@ func _ground(w,point:Array)->Vector3:
 	var xy:Array=w.local_xy(point[0],point[1])
 	return Vector3(xy[0],float(w.sample(point[0],point[1],0).height)-w.anchor_height,xy[1])
 
-func _locate(w,camp,sites:Array,people:Array,working_ids:Array)->void:
+func _locate(w,camp,sites:Array,people:Array,working_ids:Array,named:Variant=null)->void:
 	_anchor=[w.anchor_lat,w.anchor_lon,w.anchor_height]
 	_last_sites=sites
 	fire.position=_ground(w,camp.point)
@@ -813,15 +941,19 @@ func _locate(w,camp,sites:Array,people:Array,working_ids:Array)->void:
 	var work_cursor:=0
 	for i in people.size():
 		var busy:bool=people[i].entity_id in working_ids and work_cursor<sites.size()
-		var home:Array=sites[work_cursor].point if busy else camp.point
+		var home:Array=camp.point
 		var angle:=float(i)*2.39996323
-		var distance:float=sites[work_cursor].radius if busy else 2.6+.16*i
-		if busy:work_cursor+=1
+		var distance:float=2.6+.16*i
+		if named is Dictionary:
+			if named.has(i):home=named[i].site;distance=float(named[i].radius)
+		elif busy:
+			home=sites[work_cursor].point;distance=sites[work_cursor].radius
+			work_cursor+=1
 		var point:Array=w.geodesic(home[0],home[1],cos(angle)*distance,sin(angle)*distance)
 		if w.sample(point[0],point[1],0).water!="none":point=camp.point
 		_targets.append({"pos":_ground(w,point),"angle":angle-PI*.5})
 
-func refresh(w,camp,owner,focus:Vector3,zoom:float,paused:bool,living_override:Variant=null,working_override:Variant=null,search_orders:Dictionary={},render_roster:Dictionary={},selected_id:String="",quality:String="balanced")->void:
+func refresh(w,camp,owner,focus:Vector3,zoom:float,paused:bool,living_override:Variant=null,working_override:Variant=null,search_orders:Dictionary={},render_roster:Dictionary={},selected_id:String="",quality:String="balanced",construction_assignments:Variant=null)->void:
 	if camp==null:
 		if _camp_id!=0:reset()
 		return
@@ -854,12 +986,19 @@ func refresh(w,camp,owner,focus:Vector3,zoom:float,paused:bool,living_override:V
 	_unrendered_residents=unrendered
 	# Only rendered workers can receive a visual target. Construction and
 	# production still use the complete authoritative workforce.
-	var sites:Array=owner.resident_sites(working_ids.size()) if not render_roster.is_empty() else owner.resident_sites()
+	var named:Variant=null
+	var sites:Array=[]
+	if construction_assignments is Dictionary:
+		named=_work_rows(w,people,construction_assignments,search_orders)
+		for index in named:sites.append(named[index])
+	else:sites=owner.resident_sites(working_ids.size()) if not render_roster.is_empty() else owner.resident_sites()
 	if _anchor!=[w.anchor_lat,w.anchor_lon,w.anchor_height] or sites!=_last_sites or working_ids!=_working_ids:
 		_clear_search_walks()
 		_end_arrival();_working_ids=working_ids.duplicate()
-		_locate(w,camp,sites,people,working_ids)
+		_locate(w,camp,sites,people,working_ids,named)
 	_paused=paused
+	if named is Dictionary:_sync_construction_routes(w,named)
+	else:_construction_rows.clear()
 	sync_search_walks(w,people,search_orders)
 	# Explicit pause freezes ordinary animations, but an unfinished cosmetic
 	# introduction has no simulation time/stock authority and must not
@@ -872,8 +1011,10 @@ func refresh(w,camp,owner,focus:Vector3,zoom:float,paused:bool,living_override:V
 	_sync_thermal_indicators(people,focus,zoom,selected_id)
 
 func _process(delta:float)->void:
+	delta*=0.0 if _paused else _simulation_speed
 	_advance_walks(delta)
 	_advance_search_walks(delta)
+	_advance_construction_props(delta)
 	var state:=presenter.poll()
 	if not state.ok and not _queue.is_empty():
 		for i in _queue:
@@ -920,6 +1061,6 @@ func _process(delta:float)->void:
 		if not idle.is_empty():
 			player.play(idle)
 			player.seek(player.current_animation_length*fmod(index*.381966,1.0),true)
-			player.speed_scale=0.0 if _paused else 1.0
+			player.speed_scale=0.0 if _paused else _simulation_speed
 		if result.animation_map.has("idle"):_start_walk(index,actor,result.animation_map)
 	_v1_sync_fallback()

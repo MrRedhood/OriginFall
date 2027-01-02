@@ -22,6 +22,7 @@ const QuotaPanel=preload("res://game/scripts/production_quota_panel.gd")
 const RoutePanel=preload("res://game/scripts/route_strip_panel.gd")
 const PlacementReview=preload("res://game/scripts/placement_review_card.gd")
 const Footpath=preload("res://game/scripts/pedestrian_path_catalog.gd")
+const PlayerText=preload("res://game/scripts/player_readable_text.gd")
 const MaterialPlans=preload("res://game/scripts/construction_material_plans.gd")
 ## Scene-independent player interface. Reads copied snapshots, sends commands to
 ## injected authority/dispatcher; does not own inventory, clock or simulation.
@@ -451,8 +452,8 @@ func _build_ui()->void:
 		if is_instance_valid(catalog):catalog.open())
 	browse.icon=Art.icon("All",Art.PAPER);browse.add_theme_constant_override("icon_max_width",24)
 	_browse=browse;_browse.visible=is_instance_valid(catalog)
-	_heading(col,"Choose a blueprint")
-	_building_search=LineEdit.new();_building_search.placeholder_text="Search name, era or ID";_building_search.custom_minimum_size.y=42;col.add_child(_building_search)
+	_heading(col,"Choose a building")
+	_building_search=LineEdit.new();_building_search.placeholder_text="Search name or era";_building_search.custom_minimum_size.y=42;col.add_child(_building_search)
 	_role_picker=OptionButton.new();_role_picker.custom_minimum_size.y=42;col.add_child(_role_picker)
 	for role in ROLE_NAMES:
 		_role_picker.add_item(ROLE_NAMES[role])
@@ -491,7 +492,7 @@ func _build_ui()->void:
 	_clearance_button.hide();_worker_clearance_button.hide()
 	_condition=CheckBox.new();_condition.text="Accept these site cautions";_condition.custom_minimum_size.y=42;col.add_child(_condition)
 	var placement_actions:=HBoxContainer.new();col.add_child(placement_actions)
-	_place=_button(placement_actions,"Plan blueprint",_place_selected)
+	_place=_button(placement_actions,"Build",_place_selected)
 	UITheme.apply_primary(_place)
 	_preview_action=_button(placement_actions,"Cancel preview",_toggle_site_preview)
 	_review_card=PlacementReview.new();content.add_child(_review_card)
@@ -954,7 +955,11 @@ func refresh()->void:
 				def.era=preload("res://game/scripts/settler_camp.gd").required(def,_authority.ERA_ORDER)
 	_refresh_definitions(false)
 	_instances=_authority.building_choice_rows() if _authority.has_method("building_choice_rows") else _authority.list_instances()
-	var ii:=_fill(_instance_picker,_instances,_current_instance,func(b):return str(b.id)+" • "+str(b.name if b.has("name") else _authority.definition(str(b.definition_id)).name),"No placed buildings")
+	var instance_counts:Dictionary={}
+	var ii:=_fill(_instance_picker,_instances,_current_instance,func(b):
+		var building_name:=str(b.name if b.has("name") else _authority.definition(str(b.definition_id)).name)
+		instance_counts[building_name]=int(instance_counts.get(building_name,0))+1
+		return "%s · %d"%[building_name,instance_counts[building_name]],"No placed buildings")
 	_current_instance=str(_instances[ii].id) if ii>=0 else ""
 	_refresh_site()
 	_refresh_instance()
@@ -1409,7 +1414,7 @@ func _refresh_site_impl()->void:
 	var cautions:PackedStringArray=[]
 	for b in a.get("cautions",[]):cautions.append(str(b))
 	var verdict:="Waiting for world assessment" if visual_status=="pending" else result.capitalize()
-	_site_label.text="%s • %s\nSoil: %s • %d° facing\nDay %d • %.7f° lat / %.7f° lon"%[verdict,a.get("landform",""),a.get("soil","unknown"),_orientation_deg,key.day,rad_to_deg(key.lat),rad_to_deg(key.lon)]
+	_site_label.text="%s • %s\nSoil: %s • %d° facing\nDay %d"%[verdict,a.get("landform",""),a.get("soil","unknown"),_orientation_deg,key.day]
 	var survey_details:String=PlacementReview.survey_detail(a.get("site_survey",{}))
 	if not survey_details.is_empty():_site_label.text+="\n"+survey_details
 	if PracticalSchool.alias_matches(d,_authority):_site_label.text+="\n"+PracticalSchool.alias_description(str(d.id))
@@ -1459,10 +1464,10 @@ func _refresh_site_impl()->void:
 		elif _path_snap.button_pressed:_site_label.text+="\nMove within %.1f m of a neighboring path edge to snap."%Footpath.SNAP_RADIUS_M
 	if bool(key.clock_busy):_site_label.text+="\nWaiting for the current calendar work to finish."
 	if bool(a.get("ok",false)):
-		_site_label.text+="\nPlanning does not reserve materials. Initial crew: %d (available now: %d). Manage in Projects."%[mini(1,int(assessment.crew_available)),int(assessment.crew_available)]
+		_site_label.text+="\nBuild queues the project; materials and labor are required. Initial crew: %d (available now: %d)."%[mini(1,int(assessment.crew_available)),int(assessment.crew_available)]
 		if not a.get("material_shortage",{}).is_empty():_site_label.text+=" First-stage work waits for missing stock."
-	if not blockers.is_empty():_site_label.text+="\nBlocked: "+"; ".join(blockers)
-	if not cautions.is_empty():_site_label.text+="\nCaution: "+"; ".join(cautions)
+	if not blockers.is_empty():_site_label.text+="\nBlocked: "+PlayerText.clean("; ".join(blockers))
+	if not cautions.is_empty():_site_label.text+="\nCaution: "+PlayerText.clean("; ".join(cautions))
 	var vegetation:Dictionary=a.get("vegetation",{})
 	_site_boundary_wait=a.get("reason")=="site_clearance_unavailable" and vegetation.get("reason")=="Wait for authoritative plant state and game calendar"
 	if vegetation.get("status")=="clearance_required":
@@ -1470,7 +1475,7 @@ func _refresh_site_impl()->void:
 		if not _clearance_rows.is_empty():
 			_site_label.text+="\nUncleared vegetation: %d actual standing sources. Selecting/removing one does not place construction."%int(vegetation.obstruction_count)
 			if bool(vegetation.get("truncated",false)):_site_label.text+="\nMore sources remain; reassess after clearing."
-			var i:=_fill(_clearance_picker,_clearance_rows,_selected_clearance,func(r):return str(r.name)+" • "+str(r.asset_id),"No obstruction")
+			var i:=_fill(_clearance_picker,_clearance_rows,_selected_clearance,func(r):return str(r.name)+" • "+str(roundi(float(r.distance_m)))+" m","No obstruction")
 			_clearance_picker.show()
 			_clearance_detail.show()
 			_clearance_button.show()
@@ -1486,7 +1491,7 @@ func _refresh_site_impl()->void:
 		_worker_clearance_button.disabled=bool(key.clock_busy)
 		_worker_clearance_button.show()
 	if not str(ctx.get("clearance_notice","")).is_empty():_site_label.text+="\n"+str(ctx.clearance_notice)
-	_place.text="Plan with caution" if str(a.get("result",""))=="conditional" and bool(a.ok) else "Plan blueprint"
+	_place.text="Build with caution" if str(a.get("result",""))=="conditional" and bool(a.ok) else "Build"
 	_place.disabled=not bool(a.ok) or _authority.pending_work()
 
 
@@ -1624,7 +1629,7 @@ func _refresh_instance()->void:
 		_clear_density_review()
 		_clear_repair_review()
 		_demolish.hide();_demolish_info.hide();_demolition_ticket={}
-		_work_label.text="Place a blueprint to begin.";_set_crew.disabled=true;_cancel.disabled=true;_cancel.hide();_repair.disabled=true;_repair.hide();return
+		_work_label.text="Select a building to begin.";_set_crew.disabled=true;_cancel.disabled=true;_cancel.hide();_repair.disabled=true;_repair.hide();return
 	var b:Dictionary=_authority.get_instance(_current_instance)
 	_refresh_material_queue_review(b)
 	_refresh_material_trade(b)
@@ -1706,7 +1711,7 @@ func _refresh_instance()->void:
 		var connection:Dictionary=p.path_connectivity
 		if not connection.is_empty():
 			_work_label.text+="\nTouching path segments: %d • maintained neighbors: %d\nMaintained connected component: %d segments"%[connection.adjacent.size(),connection.maintained_neighbors.size(),int(connection.operational_component_size)]
-	if not str(p.blocker).is_empty():_work_label.text+="\nBlocked: "+str(p.blocker)
+	if not str(p.blocker).is_empty():_work_label.text+="\nBlocked: "+PlayerText.clean(str(p.blocker))
 	_set_crew.disabled=b.status not in ["planned","building","repairing"] or _authority.pending_work()
 	_cancel.visible=b.status in ["planned","building"];_cancel.disabled=not _cancel.visible or _authority.pending_work()
 	_repair.visible=b.status=="complete";_refresh_repair_control(b)
@@ -1876,7 +1881,7 @@ func _refresh_jobs()->void:
 		if ProductionViewSource.valid_job(exact,_current_job) and exact.row.status in ["running","blocked_output"]:
 			if _jobs.size()>=ProductionViewSource.MAX_JOBS:_jobs.pop_back()
 			_jobs.push_front(exact.row)
-	var i:=_fill(_job_picker,_jobs,_current_job,func(j):return str(j.id)+" • "+str(j.status)+" "+str(j.elapsed_hours)+" h","No production history")
+	var i:=_fill(_job_picker,_jobs,_current_job,func(j):return str(_production.recipe(str(j.recipe_id)).get("name","Production job"))+" • "+str(j.status)+" "+str(j.elapsed_hours)+" h","No production history")
 	_current_job=str(_jobs[i].id) if i>=0 else ""
 	_refresh_job_detail()
 
@@ -1972,7 +1977,7 @@ func _select_clearance(i:int)->void:
 	if i<0 or i>=_clearance_rows.size():return
 	var row:Dictionary=_clearance_rows[i]
 	_selected_clearance=str(row.id)
-	_clearance_detail.text="%s • %s\nID: %s\n%.7f° lat / %.7f° lon • %.1f m from site\n%s • %.1f m tall\n%s"%[str(row.name),str(row.asset_id),str(row.id),rad_to_deg(float(row.latitude)),rad_to_deg(float(row.longitude)),float(row.distance_m),str(row.stage),float(row.height_m),str(row.reason)]
+	_clearance_detail.text="%s • %.1f m from site\n%s • %.1f m tall\n%s"%[str(row.name),float(row.distance_m),str(row.stage),float(row.height_m),str(row.reason)]
 	var c:=_site_context()
 	var snapped_away:=bool(c.get("path_snapped",false)) and float(c.get("snap_distance_m",0))>Footpath.INTERSECTION_EPS_M
 	_clearance_button.disabled=not bool(row.can_attempt_fell) or _authority.pending_work() or snapped_away
@@ -2037,7 +2042,7 @@ func _send(action:Dictionary)->void:
 	if _last_ok and str(action.action) in ["queue_site_clearance","cancel_site_clearance"]:_last_message=str(r.get("reason","Worker clearance updated."))
 	if r.has("instance"):_current_instance=str(r.instance.id)
 	if _last_ok and str(action.action)=="place":
-		_forget_review();_last_message="Blueprint planned • %d crew assigned. Manage work in Projects."%int(r.get("instance",{}).get("crew",0))
+		_forget_review();_last_message="Construction queued • %d crew assigned. Manage work in Projects."%int(r.get("instance",{}).get("crew",0))
 	if r.has("job_id"):_current_job=str(r.job_id)
 	refresh()
 
@@ -2048,7 +2053,7 @@ func _place_selected()->void:
 	if not _review_matches(c):_review_changed();return
 	if not bool(_review_assessment.get("ok",false)):return
 	if _review_assessment.get("result")=="conditional" and not _condition.button_pressed:
-		_last_ok=false;_last_message="Accept the displayed cautions for this site before planning.";refresh();return
+		_last_ok=false;_last_message="Accept the displayed cautions for this site before building.";refresh();return
 	var action:Dictionary={"action":"place","definition_id":_current_def,"lat":float(c.lat),"lon":float(c.lon),"day":int(c.get("day",_authority.current_day())),"techs":c.get("techs",[]),"era":str(c.get("era","Stone Age")),"accept_conditional":_review_assessment.get("result")=="conditional" and _condition.button_pressed,"orientation_deg":_orientation_deg}
 	if _current_material_plan!=MaterialPlans.STANDARD:action["material_plan"]=_current_material_plan
 	if Plots.is_plot(_current_def):action["plot_width"]=_plot_width;action["plot_depth"]=_plot_depth
@@ -2124,7 +2129,7 @@ func _inspect_maintenance_backlog()->void:
 	if not q.get("ok",false):
 		_maintenance_info.text=str(q.get("reason","Condition report unavailable."));_maintenance_picker.clear();return
 	_maintenance_report=q
-	_fill(_maintenance_picker,q.rows,_current_instance,func(row):return "%.1f%% · %s · %s"%[float(row.condition)/100.0,str(row.id),str(row.name)],"No matching worn sites")
+	_fill(_maintenance_picker,q.rows,_current_instance,func(row):return "%.1f%% · %s"%[float(row.condition)/100.0,str(row.name)],"No matching worn sites")
 	_maintenance_pick()
 
 func _maintenance_pick()->void:
@@ -2313,7 +2318,7 @@ func _plan_review()->void:
 	_place_selected()
 	# Only navigate after the original owner returned a real new instance.
 	# No additional placement, labor assignment or stock transaction.
-	if _last_ok and _last_message.begins_with("Blueprint planned") and not _current_instance.is_empty() and _current_instance!=previous:
+	if _last_ok and _last_message.begins_with("Construction queued") and not _current_instance.is_empty() and _current_instance!=previous:
 		_switch_tab(1)
 
 func _sync_review_card()->void:
@@ -2337,12 +2342,12 @@ func _sync_review_card()->void:
 	_review_title.add_theme_color_override("font_color",(Color("#e2f6d9") if status=="Suitable" else Color("#ffe1a7") if status in ["Caution","Blocked"] else Color("#f6f4e5")) if _city_style else (UITheme.TEAL if status=="Suitable" else UITheme.WARNING if status in ["Caution","Blocked"] else UITheme.INK))
 	var site_brief:String=PlacementReview.survey_brief(a.get("site_survey",{})) if status in ["Suitable","Caution","Blocked"] else ""
 	var issues:Array=a.get("blockers",[]) if status=="Blocked" else a.get("cautions",[]) if status=="Caution" else []
-	var site_issue:String=str(issues[0]) if not issues.is_empty() else ""
-	var summary:=str(selected.get("name","Choose blueprint"))+"\n"+(site_brief+"\n" if not site_brief.is_empty() else "")+"%d° · %d material types · %d crew-hours"%[_orientation_deg,_review_total.size(),_review_hours]
+	var site_issue:String=PlayerText.clean(str(issues[0])) if not issues.is_empty() else ""
+	var summary:=str(selected.get("name","Choose building"))+"\n"+(site_brief+"\n" if not site_brief.is_empty() else "")+"%d° · %d material types · %d crew-hours"%[_orientation_deg,_review_total.size(),_review_hours]
 	if not _review_plan_name.is_empty():summary=_review_plan_name+" · "+summary
 	var shortage:Dictionary=a.get("shortage",{})
 	var cautious:=status=="Caution" and not _condition.button_pressed
-	var compact_summary:=str(selected.get("name","Choose blueprint"))+" · %d°\n"%_orientation_deg
+	var compact_summary:=str(selected.get("name","Choose building"))+" · %d°\n"%_orientation_deg
 	if Plots.is_plot(_current_def):
 		summary+="\n%d × %d tiles • hold and drag terrain (%d–%d per side)"%[_plot_width,_plot_depth,Plots.minimum(_current_def),Plots.maximum(_current_def)]
 		compact_summary+="%d × %d tiles · drag (%d–%d)\n"%[_plot_width,_plot_depth,Plots.minimum(_current_def),Plots.maximum(_current_def)]
@@ -2358,10 +2363,10 @@ func _sync_review_card()->void:
 		compact_summary+="Await site assessment."
 	elif status=="Blocked":
 		var blocked:Array=a.get("blockers",[])
-		summary+= "\n"+str(blocked[0] if not blocked.is_empty() else "See Details for the blocked site.")
+		summary+= "\n"+PlayerText.clean(str(blocked[0] if not blocked.is_empty() else "See Details for the blocked site."))
 		compact_summary+="See Details for site blockers."
 	elif cautious:
-		summary+="\nReview caution in Details before planning."
+		summary+="\nReview caution in Details before building."
 		compact_summary+="Accept cautions in Details."
 	elif shortage.is_empty():
 		summary+="\nFirst-stage stock available; planning does not reserve it."
@@ -2375,7 +2380,7 @@ func _sync_review_card()->void:
 	# failure/success feedback in this compact copy instead of obscuring it.
 	if not _last_message.is_empty() and not _last_ok:
 		summary=_last_message+"\n"+summary
-		compact_summary=str(selected.get("name","Choose blueprint"))+"\nReview current site in Details."
+		compact_summary=str(selected.get("name","Choose building"))+"\nReview current site in Details."
 	if not _range_caption.is_empty() and not _preview_cancelled:
 		summary=_range_caption+"\n"+summary
 		compact_summary=_range_caption+"\n"+compact_summary.get_slice("\n",1)
@@ -2384,7 +2389,7 @@ func _sync_review_card()->void:
 		var priced:Dictionary=_authority.placement_definition(_current_def,_plot_width if Plots.is_plot(_current_def) else 0,_plot_depth if Plots.is_plot(_current_def) else 0)
 		bill=Bill.lines(_review_total,_production,{},priced)
 		bill.append("%d crew-hours · materials consumed by stage"%_review_hours)
-	_review_card.show_receipt({"survey_brief":site_brief,"survey_compact":PlacementReview.survey_compact(a.get("site_survey",{})) if not site_brief.is_empty() else "","survey_issue":site_issue,"survey_water_note":PlacementReview.survey_water_note(a.get("site_survey",{})) if not site_brief.is_empty() else "","bill":"\n".join(bill),"name":str(selected.get("name","Choose blueprint")),"status":status,"summary":summary,"compact_summary":compact_summary,"full_detail":_site_label.text,"plan":not _place.disabled and not cautious and not _preview_cancelled,"rotate":not _preview_cancelled and not _current_def.is_empty(),"preview":not _preview_action.disabled,"cancelled":_preview_cancelled,"shortage":shortage.duplicate(),"orientation":_orientation_deg,"definition_id":_current_def,"material_plan":str(a.get("material_plan","standard")),"total_materials":_review_total.duplicate()})
+	_review_card.show_receipt({"survey_brief":site_brief,"survey_compact":PlacementReview.survey_compact(a.get("site_survey",{})) if not site_brief.is_empty() else "","survey_issue":site_issue,"survey_water_note":PlacementReview.survey_water_note(a.get("site_survey",{})) if not site_brief.is_empty() else "","bill":"\n".join(bill),"name":str(selected.get("name","Choose building")),"status":status,"summary":summary,"compact_summary":compact_summary,"full_detail":_site_label.text,"plan":not _place.disabled and not cautious and not _preview_cancelled,"rotate":not _preview_cancelled and not _current_def.is_empty(),"preview":not _preview_action.disabled,"cancelled":_preview_cancelled,"shortage":shortage.duplicate(),"orientation":_orientation_deg,"definition_id":_current_def,"material_plan":str(a.get("material_plan","standard")),"total_materials":_review_total.duplicate()})
 
 
 func _refresh_city_header_title()->void:

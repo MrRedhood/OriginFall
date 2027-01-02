@@ -1,6 +1,6 @@
 # Bounded Android performance and soak observations
 
-Scope: OriginFall's independent 1,500 × 1,500 km virtual world, Godot 4.8
+Scope: OriginFall's current independent 500 × 500 km virtual world (older saved 1,500 km and 1,000 km worlds remain readable), Godot 4.8
 Compatibility renderer. The Benchmark overlay is available after camp
 placement. It is player-controlled, read-only except for the existing
 explicit window selector, and hidden whenever a modal, build placement or
@@ -52,14 +52,14 @@ No player identity, private save content or device serial is logged.
    is not a substitute.
 2. Load a real working settlement with enough food, usable water and
    shelter for accelerated testing; note population, buildings and
-   season. Do not use a fresh unsupported camp for prolonged 120×
+   season. Do not use a fresh unsupported camp for prolonged 5×
    unless testing natural exhaustion explicitly. Save first.
 3. Select Performance (or the desired fixed manual profile), 60 FPS cap,
    disable Auto quality for comparable runs. If comparing Auto, label
    it separately and restart an interrupted sample after profile changes.
 4. Open Benchmark at 12 km. Select 1× in the normal HUD speed control,
    then 60 s and Sample. Pan/zoom across built and natural areas.
-   Repeat at 8× and 120× without changing profile/window **during**
+   Repeat at 3× and 5× without changing profile/window **during**
    each observation. Use 15 s for a quick check or 180 s for prolonged
    behaviour. Verify all three observations complete; game day progress
    is actual and may be budget-limited at high speed.
@@ -83,7 +83,7 @@ For an explicitly connected device, open the debug/player preview and
 keep it foreground. On an ADB host (or authorized local Android ADB
 client), run for a new output path:
 
-    python world_generation/tools/android_soak_telemetry.py --serial DEVICE_SERIAL --window 12 --seconds 60 --speeds 1 8 120 --output phone-soak-12km.json --operator-physical
+    python world_generation/tools/android_soak_telemetry.py --serial DEVICE_SERIAL --window 12 --seconds 60 --speeds 1 3 5 --output phone-soak-12km.json --operator-physical
 
 Use `--operator-physical` only when the operator confirms a real phone;
 the script separately checks emulator indicators/ABI and never
@@ -105,7 +105,9 @@ If collection times out, ends early or receives malformed records, the
 partial report is explicitly failed. The process never claims a 3 GB
 physical device without actual operator-provided evidence.
 
-## Current local evidence
+## Archived 2026-12-31 local evidence
+
+These measured 1×/8×/120× rows are retained exactly from the older build. Do not select these retired rates in the current game; they are not new 500 km or current performance measurements.
 
 [Machine-readable baseline](android_soak_headless_20261231.json):
 exact source 5cf90050e52ab44e26d73dfa2b6a60f0eb43076d, regenerated V1

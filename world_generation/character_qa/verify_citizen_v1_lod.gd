@@ -152,6 +152,17 @@ func _wait_view(view:Node,world,camp,owner,zoom:float,focus:Vector3,count:int,cr
 func _verify_settlers()->void:
 	var view:=SettlerView.new();root.add_child(view)
 	ck(view.enable_v1(),"Virtual-world V1 explicit citizen profile")
+	# Directly exercise the real temporary render allocator before loading art.
+	# Neither this fixture nor the fallback mesh grants a simulation resident.
+	view._v1_make_fallback(1)
+	ck(view._v1_fallback.multimesh.instance_count==1,"One temporary silhouette allocates one GPU slot")
+	view._v1_make_fallback(9)
+	ck(view._v1_fallback.multimesh.instance_count==16,"Nine temporary silhouettes allocate at most sixteen slots")
+	view._v1_make_fallback(2)
+	ck(view._v1_fallback.multimesh.instance_count==2,"Temporary buffer shrinks when occupancy falls")
+	view._v1_release_fallback()
+	ck(view._v1_fallback==null and view.get_node_or_null("CitizenLoadingSilhouettes")==null,"Retired zero-occupancy fallback leaves active scene immediately")
+
 	var world:=FixtureWorld.new();var camp:=FixtureCamp.new();var owner:=FixtureOwner.new()
 	for i in 30:
 		camp.residents.append(_identity("settler-%d"%i,"adult","male" if i<10 else "female"))
@@ -165,6 +176,7 @@ func _verify_settlers()->void:
 	var crowd:Dictionary=view.v1_metrics()
 	ck(crowd.crowd_triangles<=30*150 and crowd.crowd_buckets>0 and crowd.crowd_buckets<30,"Chunked static MultiMesh reduces actor draws")
 	ck(crowd.crowd_meshes<=view.V1_CROWD_CACHE_LIMIT,"Bounded reusable crowd meshes")
+	ck(view._v1_fallback==null and crowd.fallback_instances==0,"Exact settled crowd has no retained fallback GPU buffer")
 	var actual:=0
 	for child in view.get_children():
 		if child is MultiMeshInstance3D:

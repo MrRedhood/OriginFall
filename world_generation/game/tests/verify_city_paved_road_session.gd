@@ -69,8 +69,8 @@ func run()->void:
 		if not need(index>=0,"Research-unlocked exact route now shown in default Roads menu "+def_id):quit(1);return
 		browser._select(index)
 		if not need(not browser.preview.disabled and not browser.research_shortcut.visible,"Actually paid research unlocks preview "+def_id):quit(1);return
-		browser.preview.pressed.emit()
-		if not need(desk._current_def==def_id and desk._review_mode and desk._review_card.current.definition_id==def_id,"Actual route preview enters exact site review "+def_id):quit(1);return
+		browser._activate_card(index)
+		if not need(desk._current_def==def_id and desk._review_mode and desk._review_card.current.definition_id==def_id and desk._review_card.plan_button.text=="Build","Actual direct route card enters exact site review "+def_id):quit(1);return
 		if desk._condition.visible and not desk._condition.disabled:desk._condition.set_pressed(true);desk._sync_review_card()
 		if not need(not desk._review_card.plan_button.disabled,"Exact reviewed site can submit paid route "+def_id):quit(1);return
 		var previous_count:=replies.size()

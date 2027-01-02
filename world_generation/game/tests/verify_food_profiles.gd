@@ -1,4 +1,5 @@
 extends SceneTree
+const PlayerText=preload("res://game/scripts/player_readable_text.gd")
 const C=preload("res://production_catalog.gd")
 const P=preload("res://game/scripts/asset_profiles.gd")
 const ProfilePanel=preload("res://game/scripts/asset_profile_panel.gd")
@@ -10,7 +11,7 @@ func _initialize()->void:
 		var shard=JSON.parse_string(FileAccess.get_file_as_string("res://game/data/asset_profiles/"+group+".json"));assert(shard.records is Dictionary)
 		for key in shard.records:
 			if group=="PRS" and int(str(key).get_slice("-",1))<118:continue
-			var p=profiles.inspect(key);assert(not p.is_empty());var text=ProfilePanel.profile_text(p);assert(text.contains(p.description) and text.contains(p.acquire) and text.contains(key));assert(profiles.cache_count()<=3)
+			var p=profiles.inspect(key);assert(not p.is_empty());var text=ProfilePanel.profile_text(p);assert(text.contains(PlayerText.clean(p.description)) and text.contains(PlayerText.clean(p.acquire)) and not text.contains(key) and p.asset_id==key);assert(profiles.cache_count()<=3)
 			if p.has("resource_id"):
 				assert(catalog.has_resource(p.resource_id));assert(p.linked_resources.size()>=1);linked+=1
 				for rid in p.get("staged_recipe_links",[]):

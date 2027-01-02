@@ -1,4 +1,5 @@
 extends SceneTree
+const PlayerText=preload("res://game/scripts/player_readable_text.gd")
 const Profiles=preload("res://game/scripts/asset_profiles.gd")
 const ProfilePanel=preload("res://game/scripts/asset_profile_panel.gd")
 const Catalog=preload("res://production_catalog.gd")
@@ -22,7 +23,7 @@ func run()->void:
 		var profile:Dictionary=p.inspect(id)
 		ck(profile.get("asset_id")==id and profile.get("source_reference_id")==id,"Exact stable source ID "+id)
 		ck(not profile.has("resource_id") and profile.linked_resources.is_empty() and profile.recipes.is_empty(),"Art not stock or recipe "+id)
-		ck(panel.open_profile(profile) and panel.title_label.text==profile.name and panel.body.text.contains(profile.description) and panel.body.text.contains(profile.find),"Actual reusable detail view "+id)
+		ck(panel.open_profile(profile) and panel.title_label.text==profile.name and panel.body.text.contains(PlayerText.clean(profile.description)) and panel.body.text.contains(PlayerText.clean(profile.find)),"Actual reusable detail view "+id)
 		ck(panel.icon.visible and panel.icon.texture is AtlasTexture and panel.icon.texture.get_width()>0,"Actual asset icon "+id)
 		var tex:AtlasTexture=panel.icon.texture;var img:Image=tex.atlas.get_image().get_region(Rect2i(tex.region));var alpha:=false
 		for y in range(0,img.get_height(),4):

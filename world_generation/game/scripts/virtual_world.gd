@@ -112,14 +112,29 @@ func sample(lat:float,lon:float,day:int=0)->Dictionary:
 	color=color.lerp(Color("#e5edf0"),clampf(float(ch.snow_cover_m)/2.0,0.0,.8)) if water=="none" else Color("#427f9b")
 	var vegetation_pool:Array=profile.flora if Coordinates.inside(point[0],point[1],side_length_m) else []
 	base.merge({"landmass_id":0 if base.ocean>0 else 1,"water_feature":water,"water_depth_m":maxf(0.0,float(base.water_height)-float(base.height)) if water!="none" else 0.0,"temp":ch.temperature_c,"season":ch.season,"climate":ch,"province_id":profile_id,"landform_id":profile_id,"landform":profile.name,"fictional_terrain":profile.fictional,"surface_color":color,"soil_type":profile.soil,"soil_fertility":soil,"soil_moisture":ch.humidity,"salinity":salinity,"travel_cost":maxf(2.2,float(profile.travel_cost)) if water!="none" else float(profile.travel_cost),"hazards":hazards,"vegetation_pool":vegetation_pool},true)
+	if side_length_m==Coordinates.PLAY_SIDE_M:base["virtual_side_m"]=side_length_m
 	return base
+
+# Render-only coarse vertex data. Exactly the same scalar metre adapter,
+# terrain and winter color as the public sample, but don't allocate a full
+# ecology/service/hazard profile for an opaque distant mesh vertex.
+func coarse_render_sample(x:float,z:float,day:int,scanline:PackedFloat64Array)->Dictionary:
+	var ll:=Coordinates.to_geo(x,z,side_length_m)
+	var point:=Coordinates.from_geo(ll[0],ll[1],side_length_m)
+	var base:=terrain.sample(point[0],point[1],scanline)
+	if base.water!="none":
+		return {"height":maxf(float(base.height),float(base.water_height)),"color":Color("#477e9b")}
+	var profile_id:int=23 if float(base.freshwater_distance_m)<100.0 else PROFILE_FOR_BIOME[int(base.biome)]
+	var profile:Dictionary=environment.profiles.get(profile_id,environment.profiles[1])
+	var ch:Dictionary=environment.climate(self,ll[0],ll[1],day,base)
+	return {"height":base.height,"color":Color(profile.color).lerp(Color("#e5edf0"),clampf(float(ch.snow_cover_m)/2.0,0.0,.8))}
 
 func render_snapshot():
 	# Shared immutable seed fields; only anchor data varies. Every threaded
 	# terrain preparation receives its own anchor object.
 	var copy=load("res://game/scripts/virtual_world.gd").new()
 	copy.world_seed=world_seed;copy.reference_mode=false;copy._flora_revision=_flora_revision
-	copy.side_length_m=side_length_m;copy.atlas=atlas;copy.terrain=terrain;copy.features=features;copy.environment=environment
+	copy.side_length_m=side_length_m;copy.fauna_roster_revision=fauna_roster_revision;copy.atlas=atlas;copy.terrain=terrain;copy.features=features;copy.environment=environment
 	copy.origin_chunk=origin_chunk;copy.anchor_lat=anchor_lat;copy.anchor_lon=anchor_lon;copy.anchor_height=0.0
 	return copy
 
@@ -129,7 +144,7 @@ func atlas_hash()->String:
 func environment_hash()->String:
 	var ctx:=HashingContext.new()
 	ctx.start(HashingContext.HASH_SHA256)
-	ctx.update(("%s:%s:%s" % [virtual_contract(),str(world_seed),"terrain1" if side_length_m==Coordinates.LEGACY_SIDE_M else "terrain2"]).to_utf8_buffer())
+	ctx.update(("%s:%s:%s" % [virtual_contract(),str(world_seed),"terrain3" if side_length_m==Coordinates.PLAY_SIDE_M else "terrain1" if side_length_m==Coordinates.LEGACY_SIDE_M else "terrain2"]).to_utf8_buffer())
 	ctx.update(environment.profile_source_bytes)
 	if climate_scenario()!="temperate":ctx.update((":climate-scenario-v1:"+climate_scenario()).to_utf8_buffer())
 	return ctx.finish().hex_encode()
@@ -163,7 +178,7 @@ func natural_instances(chunk:Vector2i,day:int=0,only_floating:bool=false)->Array
 
 func prepare_chunk_data(c:Vector2i,day:int=0,include_water:bool=true,include_natural:bool=true)->Dictionary:
 	# The side is not rounded to 128m. The final positive row/column
-	# are 96m in v2 (64m in v1), clipped without degenerate
+	# are 32m in v3, 96m in v2 (64m in v1), clipped without degenerate
 	# triangles or making the valid final metres inaccessible.
 	var absolute:=origin_chunk+c
 	var width:=mini(CHUNK_M,side_length_m-absolute.x*CHUNK_M)
@@ -249,8 +264,10 @@ func environment_map_image()->Image:
 	var pixels:=PackedByteArray()
 	pixels.resize(SIZE*SIZE*3)
 	for z in range(SIZE):
+		var gz:float=(z+.5)*side_length_m/SIZE
+		var scanline:PackedFloat64Array=terrain.channel_row(gz)
 		for x in range(SIZE):
-			var row:Dictionary=terrain.sample((x+.5)*side_length_m/SIZE,(z+.5)*side_length_m/SIZE)
+			var row:Dictionary=terrain.sample((x+.5)*side_length_m/SIZE,gz,scanline)
 			var color:Color=Color(environment.profiles[PROFILE_FOR_BIOME[int(row.biome)]].color)
 			if row.water!="none":color=Color("#427f9b")
 			var i:=(z*SIZE+x)*3

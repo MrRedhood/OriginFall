@@ -1,4 +1,5 @@
 extends SceneTree
+const PlayerText=preload("res://game/scripts/player_readable_text.gd")
 const P=preload("res://game/scripts/asset_profiles.gd")
 const C=preload("res://production_catalog.gd")
 const E=preload("res://game/scripts/animal_ecology.gd")
@@ -102,7 +103,7 @@ func _run()->void:
 					tested_native.append(id);native_count+=1
 			ck(panel.open_profile(p),"Actual profile panel opens "+id)
 			ck(panel.action_bar.get_child_count()==0,"Static animal profile has no spawn or inventory action "+id)
-			ck(panel.body.text.contains(p.description) and panel.body.text.contains(p.use) and panel.body.text.contains(p.find) and panel.body.text.contains(p.acquire) and panel.body.text.contains(p.status) and panel.body.text.contains(id),"Actual complete visible profile text "+id)
+			ck(panel.body.text.contains(PlayerText.clean(p.description)) and panel.body.text.contains(PlayerText.clean(p.use)) and panel.body.text.contains(PlayerText.clean(p.find)) and panel.body.text.contains(PlayerText.clean(p.acquire)) and panel.body.text.contains(PlayerText.clean(p.status)) and not panel.body.text.contains(id) and panel.current.asset_id==id,"Actual complete visible profile text "+id)
 			ck(profiles.cache_count()<=3,"Bounded group cache "+id)
 			panel.close_profile();all_count+=1
 	# Explicit strict thresholds verified through actual candidate function.
@@ -117,7 +118,7 @@ func _run()->void:
 	for id in ["FAU-000001","JUV-FAU-000009","PAN-000060"]:
 		var observed=ViewSource.animal_observed({"life_stage":"juvenile" if id.begins_with("JUV-") else "adult","action":"rest","age_days":17,"health":900,"represented_count":2 if id=="PAN-000060" else 1})
 		var live=profiles.inspect(id,"QA_INSTANCE",observed)
-		ck(panel.open_profile(live) and panel.body.text.contains("Observed life stage") and panel.body.text.contains("Age (game days)\n17") and panel.body.text.contains("Activity\nrest") and panel.body.text.contains("Instance: QA_INSTANCE"),"Actual observed projection displayed "+id)
+		ck(panel.open_profile(live) and panel.body.text.contains("Observed life stage") and panel.body.text.contains("Age (game days)\n17") and panel.body.text.contains("Activity\nrest") and not panel.body.text.contains("QA_INSTANCE") and panel.current.instance_id=="QA_INSTANCE","Actual observed projection displayed "+id)
 		panel.close_profile()
 		ck(profiles.inspect(id).observed.is_empty(),"Static catalog does not impersonate live observation "+id)
 	ck(all_count==188 and native_count==123 and managed_count==32 and juvenile_count==32 and wildlife_plan_count==120 and husbandry_plan_count==36,"Exact unchanged scope and source reference coverage")

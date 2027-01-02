@@ -203,7 +203,7 @@ func _ready()->void:
 	browser_scroll=ScrollContainer.new();browser_scroll.name="WorldGuideBrowseScroll";browser_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;browser_scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL;browser_scroll.custom_minimum_size.y=56;wrapper.add_child(browser_scroll)
 	var col:=VBoxContainer.new();col.add_theme_constant_override("separation",6);col.size_flags_horizontal=Control.SIZE_EXPAND_FILL;col.size_flags_vertical=Control.SIZE_EXPAND_FILL;browser_scroll.add_child(col);_browser=col
 	mode=OptionButton.new();mode.add_item("Resources");mode.add_item("Recipes");mode.add_item("Assets");mode.custom_minimum_size=Vector2(0,42);col.add_child(mode);mode.item_selected.connect(func(_i):_filter())
-	search=LineEdit.new();search.placeholder_text="Search name or ID";search.tooltip_text="Search resources, recipes, stations or exact IDs";search.max_length=160;search.custom_minimum_size=Vector2(0,40);col.add_child(search)
+	search=LineEdit.new();search.placeholder_text="Search name";search.tooltip_text="Search resources, recipes and stations";search.max_length=160;search.custom_minimum_size=Vector2(0,40);col.add_child(search)
 	timer=Timer.new();timer.one_shot=true;timer.wait_time=.16;add_child(timer);timer.timeout.connect(_filter)
 	search.text_changed.connect(func(_value):timer.start())
 	workflow_row=HBoxContainer.new();col.add_child(workflow_row)
@@ -467,7 +467,7 @@ func _resource_links(supply:Dictionary)->Array[Dictionary]:
 	var rows:Array[Dictionary]=[]
 	var seen:Dictionary={}
 	for route in supply.get("routes",[]):
-		if route.has("asset_id"):_resource_link("asset",str(route.asset_id),"Source: "+str(route.asset_id),seen,rows)
+		if route.has("asset_id"):_resource_link("asset",str(route.asset_id),"Source:",seen,rows)
 		if route.has("building_id"):_resource_link("asset",str(route.building_id),"Facility: "+str(route.building_id),seen,rows)
 		for building_id in route.get("building_ids",[]):_resource_link("asset",str(building_id),"Facility: "+str(building_id),seen,rows)
 	for producer in supply.get("producers",[]).slice(0,12):
@@ -725,8 +725,8 @@ func _live_recipe(recipe:Dictionary,preserve:bool=false)->String:
 			if not supply.get("nearby_discovery",false):lines.append("  No direct Nearby source for this exact stock; open its resource guide for actual routes.")
 	for reason in live.reasons:lines.append("• "+str(reason))
 	for workplace in live.instances:
-		workplaces.append({"id":workplace.id,"label":str(workplace.name)+" • "+str(workplace.id)})
-		lines.append("• %s: %s"%[workplace.id,"Ready to request 1 manual worker" if workplace.ready else "; ".join(workplace.reasons)])
+		workplaces.append({"id":workplace.id,"label":str(workplace.name)+" · "+str(workplaces.size()+1)})
+		lines.append("• %s: %s"%[workplaces.back().label,"Ready to request 1 manual worker" if workplace.ready else "; ".join(workplace.reasons)])
 	_gather_reselect=_sync_recipe_picker(gather_choices,gather_button,shortages,_gather_reselect,preserve)
 	_station_reselect=_sync_recipe_picker(station_choices,station_button,workplaces,_station_reselect,preserve)
 	lines.append("Stock is available inventory, excluding reservations. Open the workplace to submit production. Nearby discovery may not contain a matching harvestable source.")

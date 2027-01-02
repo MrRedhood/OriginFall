@@ -11,7 +11,7 @@ func moving_near(live)->String:
 		var id:String=actor.id
 		if not live.display_tracks.has(id):continue
 		var info:Dictionary=live.presenter.get_entity_visual_state(id)
-		if info.get("near",false) and info.get("resolved","") in RenderMotion.LOCOMOTION and info.get("playback_speed",0.0)==1.0 and live.display_tracks[id].in_motion:return id
+		if info.get("near",false) and info.get("resolved","") in RenderMotion.LOCOMOTION and info.get("playback_speed",0.0)==live.game_speed and live.display_tracks[id].in_motion:return id
 	return ""
 func current_rows(live)->Dictionary:
 	var result:Dictionary={}
@@ -37,7 +37,7 @@ func run()->void:
 	expect(scene.living!=null and scene.living.ready_for_life and scene.living.placed_animals>0 and scene.chunks.size()==25,"Actual seeded preview with imported animals")
 	if failures:scene.queue_free();quit(1);return
 	var live=scene.living
-	live.game_speed=8.0
+	live.game_speed=5.0
 	var selected:=""
 	var move_deadline:=Time.get_ticks_msec()+20000
 	while selected.is_empty() and Time.get_ticks_msec()<move_deadline:
@@ -81,7 +81,7 @@ func run()->void:
 	# advancing authoritative ecology. Existing pending clips must settle.
 	live.set_process(false)
 	var projection:Array=live.actor_snapshots.duplicate(true)
-	live.game_speed=8.0
+	live.game_speed=5.0
 	for i in range(100):live._present(.1)
 	var stationary_count:=0;var settled_rows:=current_rows(live)
 	for id in settled_rows:

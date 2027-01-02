@@ -1,4 +1,5 @@
 extends SceneTree
+const PlayerText=preload("res://game/scripts/player_readable_text.gd")
 const Profiles=preload("res://game/scripts/asset_profiles.gd")
 const Catalog=preload("res://production_catalog.gd")
 const Production=preload("res://production_engine.gd")
@@ -49,7 +50,7 @@ func _run()->void:
 		descriptions[p.description]=true
 		ck(p.name.to_lower().contains(str(p.profile_specialization).to_lower()) and p.use.length()>90 and p.find.length()>65 and p.acquire.length()>80,"Specific use and limitation "+id)
 		ck(p.linked_resources.is_empty() and p.recipes.is_empty() and p.used_in.is_empty() and not p.has("resource_id") and p.instance_id=="","Profile has no stock or instance entitlement "+id)
-		ck(panel.open_profile(p) and panel.title_label.text==p.name and panel.body.text.contains(p.description) and panel.body.text.contains(p.status) and panel.action_bar.get_child_count()==0,"Actual read-only panel content "+id)
+		ck(panel.open_profile(p) and panel.title_label.text==p.name and panel.body.text.contains(PlayerText.clean(p.description)) and panel.body.text.contains(PlayerText.clean(p.status)) and panel.action_bar.get_child_count()==0,"Actual read-only panel content "+id)
 		if not d.is_empty():
 			ck(scope=="construction_only_operation_blocked" and not future.has(id) and not d.operation_blockers.is_empty() and p.profile_operation_blockers==d.operation_blockers and p.use.contains(d.operation_blockers[0]) and p.find.contains(d.era),"Exact blocked existing station "+id)
 			ck(p.find.contains(str(int(d.max_slope_deg))+"°") and p.find.contains(d.site_rule) and p.status.contains("explicitly blocked"),"Current actual site rule "+id)

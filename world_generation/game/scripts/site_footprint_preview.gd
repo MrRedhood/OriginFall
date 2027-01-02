@@ -173,7 +173,11 @@ func _draw_preview(world,quote:Dictionary,day:int,points:PackedVector3Array)->vo
 		grid=_overlay("PlacementGrid",.8)
 		ring=_overlay("ServiceRadius",.8)
 	var tint:Color=COLORS[quote.status]
-	ghost.material_override.albedo_color=Color(tint,.56)
+	# White architectural ghost distinguishes an unplaced design from
+	# completed art. Keep the terrain ribbon/grid status tint and mark
+	# an explicitly prohibited exterior red.
+	var silhouette:=Color("#f3f3e8") if quote.status!="prohibited" else Color("#ff9185")
+	ghost.material_override.albedo_color=Color(silhouette,.48)
 	ghost.position=_at(world,quote.lat,quote.lon,Vector2.ZERO,day)-Vector3.UP*.16
 	ghost.rotation.y=-deg_to_rad(float(quote.orientation_deg))
 	if Plots.is_plot(id) and Plots.valid_size(quote.get("plot_width"),quote.get("plot_depth"),id):

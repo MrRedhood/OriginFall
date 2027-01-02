@@ -22,7 +22,7 @@ or existing workshop/guide/gather/cultivation cards.
   into the same top row, leaving more visible terrain.
 - Advance contains the **existing** +30 day, +91 day and +1 year buttons.
   They use the real calendar scheduler. Automatic clock speeds remain
-  Paused / 1× / 8× / 30× / 120×; manual calendar advancement explicitly
+  Paused / 1× / 2× / 3× / 5×; manual calendar advancement explicitly
   reports its target and is not falsely described as completed.
 - World actions contains the **existing** Save world, Load world, Cut tree
   and New planet actions. The latter stays hidden in menu-managed worlds.

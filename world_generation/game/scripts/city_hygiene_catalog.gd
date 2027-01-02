@@ -39,7 +39,7 @@ static func visit_capacity(id:String,definition:Dictionary)->int:return int(Prev
 ## certification is asserted. Verified dry footprint, weather and finite
 ## separation substitute only as an in-game operating restriction.
 static func latrine_ground_error(world,lat:float,lon:float,day:int,sample:Dictionary={},survey:Dictionary={})->String:
-	if world==null or not world.has_method("virtual_contract") or world.virtual_contract()!="originfall.virtual_square.v2" or not world.valid_location(lat,lon):return "Latrine service requires the current terrestrial city"
+	if world==null or not world.has_method("virtual_contract") or world.virtual_contract() not in ["originfall.virtual_square.v2","originfall.virtual_square.v3"] or not world.valid_location(lat,lon):return "Latrine service requires the current terrestrial city"
 	var terrain:Dictionary=world.sample(lat,lon,day) if sample.is_empty() else sample
 	var footprint:Dictionary=world.assess_site(lat,lon,5.5,day) if survey.is_empty() else survey
 	var moisture:=float(footprint.get("max_moisture",terrain.get("soil_moisture",INF)))

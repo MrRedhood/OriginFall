@@ -15,7 +15,7 @@ const MIN_GRADE_M:=.75
 const MAX_GRADE_M:=9.0
 
 static func enabled(world)->bool:
-	return world!=null and world.has_method("virtual_contract") and world.virtual_contract()=="originfall.virtual_square.v2" and world.has_method("sample_base") and world.has_method("valid_location")
+	return world!=null and world.has_method("virtual_contract") and world.virtual_contract() in ["originfall.virtual_square.v2","originfall.virtual_square.v3"] and world.has_method("sample_base") and world.has_method("valid_location")
 
 static func candidate(world,row:int,col:int,lat:float,lon:float,base:Dictionary)->Dictionary:
 	if not enabled(world) or not world.valid_location(lat,lon):return {}

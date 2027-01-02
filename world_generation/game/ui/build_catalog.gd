@@ -1,5 +1,6 @@
 extends ColorRect
 ## Browse only. The existing workshop owns each quote, review and command.
+const PlayerText=preload("res://game/scripts/player_readable_text.gd")
 const Playability=preload("res://game/scripts/city_playability.gd")
 const Art=preload("res://game/ui/colony_art.gd")
 const WeatherRefuge=preload("res://game/scripts/city_weather_refuge.gd")
@@ -102,6 +103,7 @@ var preview:Button
 var research_shortcut:Button
 var _shortcut_gate:Callable
 var _shortcut_dispatch:Callable
+var _shortcut_name:Callable
 var _shortcut_family:=""
 var side:VBoxContainer
 var title:Label
@@ -272,8 +274,8 @@ func configure(parent:Control,owner:Control)->void:
 		if not workshop.visible:hide())
 	hide()
 
-func configure_research_shortcut(gate:Callable,dispatch:Callable)->void:
-	_shortcut_gate=gate;_shortcut_dispatch=dispatch
+func configure_research_shortcut(gate:Callable,dispatch:Callable,name_provider:Callable=Callable())->void:
+	_shortcut_gate=gate;_shortcut_dispatch=dispatch;_shortcut_name=name_provider
 
 func _reset_research_shortcut()->void:
 	_shortcut_family=""
@@ -393,7 +395,7 @@ func _show_window()->void:
 		tile.position=Vector2(i/rows,i%rows)*stride
 		tile.size=stride-Vector2(7,7)
 		tile.set_pressed_no_signal(selection.get("id","")==d.id)
-		tile.pressed.connect(_select.bind(i))
+		tile.pressed.connect(_activate_card.bind(i))
 		_active_tiles[i]=tile
 
 ## Minimum-footprint, standard-material budget preview only. It never
@@ -517,10 +519,19 @@ func _refresh_access(force:bool=false)->void:
 			elif d.id=="PBL-000045":d.name="Elementary School · Schoolhouse"
 			elif d.id=="BLD-910011":d.name="High School · Academy"
 			var gate:String=str(key[3].get(d.id,""))
-			if not gate.is_empty():reasons.append("Research "+gate)
+			if not gate.is_empty():
+				var research_name:=gate.replace("_"," ").capitalize()
+				var parts:=gate.split("_")
+				if parts.size()==3 and parts[0]=="family" and parts[1].is_valid_int():
+					var rank:=int(parts[1])
+					if rank>=0 and rank<Construction.ERA_ORDER.size():research_name=Construction.ERA_ORDER[rank]+" "+parts[2].capitalize()
+				if _shortcut_name.is_valid():
+					var actual_name:=str(_shortcut_name.call(gate))
+					if not actual_name.is_empty():research_name=actual_name
+				reasons.append("Research "+research_name)
 		if Construction.ERA_ORDER.find(key[1])<Construction.ERA_ORDER.find(age):reasons.append(age)
 		for tech in d.techs:
-			if tech not in key[2]:reasons.append(tech)
+			if tech not in key[2]:reasons.append(str(tech).replace("_"," ").replace("."," ").capitalize())
 		if d.get("playability")==Playability.REFERENCE:
 			d["survey_only"]=false
 			references.append(d)
@@ -588,7 +599,7 @@ func _input(event:InputEvent)->void:
 		var chosen:=_tap_card
 		_finger=-1
 		_tap_card=-1
-		if not _dragged and chosen>=0 and _card_at(pos)==chosen:_select(chosen)
+		if not _dragged and chosen>=0 and _card_at(pos)==chosen:_activate_card(chosen)
 
 func _process(_delta:float)->void:
 	if not visible:return
@@ -698,6 +709,14 @@ func _reveal(index:int,id:String)->void:
 	if start+stride.x>scroll.scroll_horizontal+scroll.size.x or start<scroll.scroll_horizontal:
 		scroll.scroll_horizontal=int(start)
 
+# Deliberate touch/keyboard activation opens the live placement overlay in
+# one step. Automatic selection during search/filter/poll is read-only;
+# dragging the scrolling strip never commits a site.
+func _activate_card(index:int)->void:
+	if not visible or not _valid_owner() or index<0 or index>=matches.size():return
+	_select(index)
+	if not preview.disabled and not locked.has(selection.id) and not bool(selection.get("survey_only",false)) and not selection.has("cell"):_preview()
+
 func _select(index:int,preserve:bool=false)->void:
 	if index<0 or index>=matches.size():return
 	var previous_id:String=str(selection.get("id",""))
@@ -715,13 +734,13 @@ func _select(index:int,preserve:bool=false)->void:
 		workshop.site_preview_changed.emit({})
 		preview.disabled=true
 		preview.text="View only"
-		var details:=PackedStringArray([selection.name,selection.id+" · "+Art.category(selection)])
+		var details:=PackedStringArray([selection.name,Art.category(selection)])
 		if not selection.era.is_empty():details.append(selection.era)
 		if exterior_profiles!=null:
 			var profile:Dictionary=exterior_profiles.definition(selection.id)
 			if not profile.get("description","").is_empty():details.append(profile.description)
 		details.append("Design reference. No construction plan available." if selection.get("reference_card",false) else "Exterior preview. No construction plan available.")
-		var body:="\n".join(details)
+		var body:=PlayerText.clean("\n".join(details))
 		if info.text!=body:
 			var scroll_value:float=info.get_v_scroll_bar().value
 			info.text=body
@@ -754,7 +773,7 @@ func _describe()->void:
 		if not _v1_error.is_empty():rows.append(_v1_error)
 		if not str(d.get("v1_biome","")).is_empty():rows.append("Exterior style · "+str(d.v1_biome))
 		if ExtraHousing.has(str(d.id)):rows.append("Housing style · "+str(d.get("housing_biome","")))
-		if str(d.get("v1_archetype",d.id))!=d.id:rows.append("Shared housing rules · "+str(d.v1_archetype))
+		if str(d.get("v1_archetype",d.id))!=d.id:rows.append("Shared housing rules")
 	var thermal:Dictionary=Thermal.spec(str(d.id))
 	var water_reach:=ManualWater.manual_reach(str(d.id))
 	var market_range:=Art.market_preview_spec(str(d.id))
@@ -861,7 +880,7 @@ func _describe()->void:
 	elif auxiliary_storage:rows.append("\n"+StorageBuildings.aux_notes(d.id))
 	elif SnackCatalog.has(str(d.id)):rows.append("\n"+str(d.notes).replace("living-cost/ration reserves","essential ration reserves"))
 	elif not str(d.get("notes","")).is_empty():rows.append("\n"+str(d.notes))
-	var body:="\n".join(rows)
+	var body:=PlayerText.clean("\n".join(rows))
 	if info.text!=body:
 		var scroll_value:float=info.get_v_scroll_bar().value
 		info.text=body
@@ -883,6 +902,7 @@ func _preview()->void:
 	if not workshop.select_building_definition(id):return
 	hide()
 	if not workshop._review_mode:workshop._toggle_review_mode()
+	else:workshop._refresh_site()
 	preview_requested.emit(id)
 
 func _dismiss()->void:

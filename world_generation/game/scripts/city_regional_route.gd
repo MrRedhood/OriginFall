@@ -15,7 +15,7 @@ const PERISHABLE_DRY:=["dried_fish","smoked_meat","dried_fruit","camp_dried_wild
 const STORABLE_CROPS:=["Grains and crops","Legumes","Nuts and seeds","Crop-specific resources"]
 
 static func enabled(world)->bool:
-	return world!=null and world.has_method("virtual_contract") and world.virtual_contract()==Coordinates.CONTRACT and world.has_method("global_meters") and world.has_method("sample_base") and world.side_length_m==Coordinates.SIDE_M
+	return world!=null and world.has_method("virtual_contract") and world.virtual_contract() in [Coordinates.CONTRACT,Coordinates.PLAY_CONTRACT] and world.has_method("global_meters") and world.has_method("sample_base") and world.side_length_m in [Coordinates.SIDE_M,Coordinates.PLAY_SIDE_M]
 
 static func _region(world,b:Dictionary)->int:
 	if not enabled(world) or b.is_empty() or not world.valid_location(float(b.lat),float(b.lon)):return -1

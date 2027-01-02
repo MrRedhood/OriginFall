@@ -31,19 +31,19 @@ func verified(seed:int,climate:String,preference:String,region:int=-1)->Dictiona
 	var survey:=Preview.new().generate(seed,climate,preference,region)
 	check(survey.ok,"Real legal "+preference+" on "+str(seed)+"/"+climate)
 	if not survey.ok:return {}
-	var world:=Virtual.new();check(world.configure_virtual(seed,Coordinates.SIDE_M,7,Virtual.FLORA_INDUSTRIAL_FIELDS,climate),"Actual generated authority matches exact preview")
+	var world:=Virtual.new();check(world.configure_virtual(seed,Coordinates.PLAY_SIDE_M,7,Virtual.FLORA_INDUSTRIAL_FIELDS,climate),"Actual generated authority matches exact preview")
 	var site:Dictionary=survey.site;var p:=Preview.resolve_site(world,site)
 	check(not p.is_empty() and Camp.site(world,p[0],p[1]).is_empty(),"Exact chosen legal camp")
-	check(Preview.valid_site_payload(site,seed,climate) and Coordinates.from_meters(site.x_m,site.z_m).region_id==site.region_id,"Exact canonical region and seed transfer")
+	check(Preview.valid_site_payload(site,seed,climate) and Coordinates.from_meters(site.x_m,site.z_m,Coordinates.PLAY_SIDE_M).region_id==site.region_id,"Exact canonical region and seed transfer")
 	check(Preview.preference_matches(world.sample(p[0],p[1],0),preference),"Actual chosen biome/terrain, not cosmetic preference")
 	check(survey.overview.get_width()==Preview.OVERVIEW_SIZE and survey.local.get_width()==Preview.LOCAL_SIZE,"Bounded actual map images")
 	if region>=0:check(site.region_id==region,"Actual user-chosen region, never silent fallback")
-	var altered:=site.duplicate(true);altered.region_id=(int(site.region_id)+1)%22500
+	var altered:=site.duplicate(true);altered.region_id=(int(site.region_id)+1)%2500
 	check(Preview.resolve_site(world,altered).is_empty(),"Forged region rejected")
 	return survey
 func run()->void:
 	check(Preview.valid_seed("-9223372036854775808") and Preview.valid_seed("9223372036854775807") and not Preview.valid_seed("0") and not Preview.valid_seed("01") and not Preview.valid_seed(" 19"),"Full exact signed 64bit seed, no invalid forms")
-	check(Preview.region_at(Vector2.ZERO)==0 and Preview.region_at(Vector2(.999,.999))==22499 and Preview.region_at(Vector2(1,1))==-1,"All 22,500 selectable regions and exclusive map edge")
+	check(Preview.region_at(Vector2.ZERO)==0 and Preview.region_at(Vector2(.999,.999))==2499 and Preview.region_at(Vector2(1,1))==-1,"All 2,500 selectable regions and exclusive map edge")
 	var t0:=Time.get_ticks_msec()
 	var seed:=-20270102477
 	for preference in Preview.PREFERENCES:verified(seed,"temperate",preference)
@@ -112,11 +112,11 @@ func run()->void:
 	check(not launch.disabled and chosen.climate=="harsh" and chosen.terrain=="forest","Actual displayed chosen starting site and enabled launch")
 	# Touch the actual global map coordinate corresponding to the selected
 	# region centre (not a fake visual map coordinate).
-	var region:int=chosen.region_id;var rx:=region%150;var rz:=floori(float(region)/150.0)
+	var region:int=chosen.region_id;var rx:=region%50;var rz:=floori(float(region)/50.0)
 	var side:=minf(setup.overview.size.x,setup.overview.size.y)
 	var corner:Vector2=(setup.overview.size-Vector2(side,side))*.5
 	c.menu.scroll.ensure_control_visible(setup.overview);await process_frame;await process_frame
-	var local_touch:=corner+Vector2((float(rx)+.5)/150.0,(float(rz)+.5)/150.0)*side
+	var local_touch:=corner+Vector2((float(rx)+.5)/50.0,(float(rz)+.5)/50.0)*side
 	await click_at(Geometry.point(setup.overview,local_touch))
 	check(await wait_for(func():return setup.ready_to_launch()),"Actual map region touch resurvey completed")
 	if not setup.ready_to_launch():c.free();quit(1);return
@@ -126,13 +126,13 @@ func run()->void:
 	check(await wait_for(func():return is_instance_valid(c.world)),"Actual controller opens requested test scene")
 	if not is_instance_valid(c.world):c.free();quit(1);return
 	check(c.world.entered_configured and c.world.requested_seed==seed and not c.world.restore_requested and c.world.entered_site==chosen and c.world.entered_difficulty=="extreme" and c.world.entered_climate=="harsh","Exact committed seed, site, climate and difficulty captured before _ready")
-	var w:=Virtual.new();check(w.configure_virtual(seed,Coordinates.SIDE_M,7,Virtual.FLORA_INDUSTRIAL_FIELDS,c.world.entered_climate),"Actual generated new world")
+	var w:=Virtual.new();check(w.configure_virtual(seed,Coordinates.PLAY_SIDE_M,7,Virtual.FLORA_INDUSTRIAL_FIELDS,c.world.entered_climate),"Actual generated new world")
 	var p:=Preview.resolve_site(w,c.world.entered_site)
 	check(not p.is_empty() and Preview.preference_matches(w.sample(p[0],p[1],0),"forest"),"Actual approved forest site, exact world/region")
 	var city:=Workshop.new();check(city.configure(w) and city.camp==null,"Preview never grants citizens or settlement stock")
 	check(city.found_camp(p[0],p[1],c.world.entered_difficulty),"Actual camp confirmation using exact requested site")
 	var stock:=Camp.opening_supplies("extreme")
-	check(city.camp.residents.size()==30 and city.camp.residents.filter(func(r):return r.sex=="male").size()==10 and city.production.available("hazelnut")==stock.hazelnut and city.production.available("rainwater")==stock.rainwater and w.side_length_m==1500000,"Actual 30 canonical survivors, finite Extreme food/water and unchanged world")
+	check(city.camp.residents.size()==30 and city.camp.residents.filter(func(r):return r.sex=="male").size()==10 and city.production.available("hazelnut")==stock.hazelnut and city.production.available("rainwater")==stock.rainwater and w.side_length_m==500000,"Actual 30 canonical survivors, finite Extreme food/water and unchanged world")
 	c.world.world_return.emit();await process_frame
 	c.menu.show_play();await process_frame
 	# Restore path must never forward a previous selected preview.
@@ -141,5 +141,5 @@ func run()->void:
 	check(await wait_for(func():return is_instance_valid(c.world)),"Actual restore request opened")
 	if is_instance_valid(c.world):check(c.world.restore_requested and c.world.entered_site.is_empty(),"Restore never overrides saved camp with preview")
 	c.free()
-	print("WORLD_SETUP_PREVIEW_QA checks=",checks," failures=",failures," regions=22500 world_km=1500 local_preview_km=12")
+	print("WORLD_SETUP_PREVIEW_QA checks=",checks," failures=",failures," regions=2500 world_km=500 local_preview_km=12")
 	quit(1 if failures else 0)

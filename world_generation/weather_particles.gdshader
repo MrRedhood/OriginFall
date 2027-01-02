@@ -5,13 +5,15 @@ render_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled, fog_dis
 // Wrap visual particles within a local volume; GPU time affects rendering only.
 uniform vec3 drift = vec3(1.0,-7.0,0.0);
 uniform bool snow = false;
+uniform float simulation_seconds = -1.0;
 uniform float strength : hint_range(0.0,1.0) = 0.5;
 uniform float luminance : hint_range(0.0,1.0) = 0.8;
 varying float particle_alpha;
 
 void vertex() {
     vec3 range = vec3(70.0,40.0,40.0);
-    vec3 origin = fract(INSTANCE_CUSTOM.xyz + TIME * drift / range);
+    float phase_time = simulation_seconds < 0.0 ? TIME : simulation_seconds;
+    vec3 origin = fract(INSTANCE_CUSTOM.xyz + phase_time * drift / range);
     vec3 center = (origin - vec3(0.5,0.5,0.0)) * range - vec3(0.0,0.0,60.0);
     vec2 direction = normalize(drift.xy + vec2(0.0001,-0.0001));
     vec2 across = vec2(-direction.y,direction.x);

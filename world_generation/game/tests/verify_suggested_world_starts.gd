@@ -5,12 +5,12 @@ const Geometry=preload("res://game/scripts/physical_screen_geometry.gd")
 func run()->void:
 	for climate in ["mild","temperate","harsh"]:
 		var w:=V.new()
-		check(w.configure_virtual(Presets.seed_for(climate),C.SIDE_M,7,preload("res://planet_world.gd").FLORA_INDUSTRIAL_FIELDS,climate),"Actual selected seeded climate "+climate)
+		check(w.configure_virtual(Presets.seed_for(climate),C.PLAY_SIDE_M,7,preload("res://planet_world.gd").FLORA_INDUSTRIAL_FIELDS,climate),"Actual selected seeded climate "+climate)
 		var p:=Presets.point(w)
 		check(p.size()==2,"Exact proposed legal point exists "+climate)
 		if p.is_empty():continue
 		var m:Array=w.global_meters(p[0],p[1]);var sample:Dictionary=w.sample(p[0],p[1],0)
-		check(absf(m[0]-Presets.ROWS[climate].x)<.001 and absf(m[1]-Presets.ROWS[climate].z)<.001,"Exact metric coordinates")
+		check(absf(m[0]-Presets.PLAY_ROWS[climate].x)<.001 and absf(m[1]-Presets.PLAY_ROWS[climate].z)<.001,"Exact metric coordinates")
 		check(Camp.site(w,p[0],p[1]).is_empty() and sample.water=="none" and sample.freshwater_distance_m>40 and sample.freshwater_distance_m<80,"Actual dry legal riverbank, freshwater distance under 80m")
 		check(w.sample(p[0],p[1],0).height==w.render_snapshot().sample(p[0],p[1],0).height,"Real site geography remains exact in render owner")
 	var mismatch:=V.new();check(mismatch.configure_virtual(Presets.seed_for("mild"),C.SIDE_M,0,9,"harsh") and Presets.point(mismatch).is_empty(),"No suggested site for different seed-climate pair")

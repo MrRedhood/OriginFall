@@ -266,6 +266,16 @@ func run()->void:
 	check(not cold_deaths.is_empty() and cold_deaths.all(func(e):return e.cause=="cold exposure"),"Sustained actual cold can kill without adequate shelter")
 	check(cold.stock.audit().valid,"Shelter and ration ledgers remain conserved")
 
+	# Reproduce the previously lethal benign heat: +3°C above the old
+	# uncovered adult thermal comfort threshold with all 30 rations paid.
+	var warm:=setup(35.0,{"hazelnut":1200,"spring_water":900})
+	for d in range(1,31):tick(warm,d)
+	check(warm.survival.living_count()==30 and warm.survival.workforce_capacity()==30 and warm.survival.total_water==900 and warm.survival.total_food==900,"Thirty fully rationed adults survive an actual 30-day warm outdoor month; exact finite ration consumption")
+	check(warm.survival.states.values().all(func(st):return int(st.heat)==7 and int(st.thirst)==0 and int(st.hunger)==0),"Mild exposure retains visible hot warning without lethal heat runaway")
+	var actual_thirst_deaths:Array=[]
+	for d in range(31,40):actual_thirst_deaths.append_array(tick(warm,d).deaths)
+	check(not actual_thirst_deaths.is_empty() and actual_thirst_deaths.any(func(e):return e.cause=="dehydration"),"Actual ration exhaustion still causes fatalities; no survival immunity")
+	check(warm.stock.audit().valid,"Warm-month and water-exhaustion receipt conservation")
 	var hot:=setup(55.0,{"hazelnut":1000,"spring_water":1000})
 	var heat_deaths:Array=[]
 	for d in range(1,6):heat_deaths.append_array(tick(hot,d).deaths)

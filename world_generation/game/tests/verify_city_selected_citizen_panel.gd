@@ -50,13 +50,13 @@ func _run()->void:
 	var body:String=sc.profile_panel.body.text
 	ck(body.count("Career & education")==1 and body.contains("Current movement") and body.find("Current movement")<body.find("Career & education") and body.contains("Education attained:"),"Prominent one-copy profile section with separate live movement")
 	var opening_reason:="Study stops after age 30" if int(selected.age_days)+1>=31*365 else "Starter study must begin before adulthood"
-	ck(body.contains("Evidence: completed game day 0") and body.contains("No recorded shift") and body.contains(opening_reason),"Opening adult has no fabricated profession or schooling")
+	ck(body.contains("As of game day 0") and body.contains("No recorded shift") and body.contains(opening_reason),"Opening adult has no fabricated profession or schooling")
 	ck(follow_floor(sc) and Rect2(Vector2.ZERO,sc.ui_root.size).grow(2).encloses(sc.profile_panel.get_global_rect()),"Existing profile and physical follow target fit compact .75 UI")
 	ck(settle_day(sc,1),"Actual ecological/economic/career/education next-day boundary while followed")
 	await frames(20);sc._update_citizen_follow();await frames()
 	ck(sc.followed_citizen_id==citizen.id and sc.profile_panel.visible and sc.profile_panel.title_label.text==selected.display_name,"Day refresh preserves same actual resident follow and profile")
 	text=str(sc.profile_panel.current.observed.get("Career & education",""))
-	ck(text.contains("Evidence: completed game day 1") and not text.contains("Evidence: completed game day 0") and text==str(sc._selected_citizen_career_observed(citizen.id).get("Career & education","")),"Settled-day section replaced, no stale occupation or enrollment evidence")
+	ck(text.contains("As of game day 1") and not text.contains("As of game day 0") and text==str(sc._selected_citizen_career_observed(citizen.id).get("Career & education","")),"Settled-day section replaced, no stale occupation or enrollment evidence")
 	root.size=Vector2i(1600,720);await frames(15)
 	ck(follow_floor(sc) and Rect2(Vector2.ZERO,sc.ui_root.size).grow(2).encloses(sc.profile_panel.get_global_rect()),"Expanded landscape preserves actual section and physical follow target")
 	var pos:Vector2=sc.follow_button.get_global_rect().get_center()

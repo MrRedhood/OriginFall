@@ -720,6 +720,7 @@ func inspect(asset_id:String,instance_id:String="",observed:Dictionary={})->Dict
 	var related:=related_blueprint_id(asset_id,construction_catalog)
 	if not related.is_empty() and p.gameplay_connection.get("kind")=="reference" and p.get("construction_reference_only",false):
 		p["related_blueprint_id"]=related
+		p["related_blueprint_name"]=str(construction_catalog.definition(related).get("name","Related building"))
 		p["related_blueprint_scope"]="current_city" if related in [StarterMarket.ID,MetalWorks.PIT,MetalWorks.BLOOM,Reserve.ID,Glass.ID] else "developer_v2"
 	return p
 

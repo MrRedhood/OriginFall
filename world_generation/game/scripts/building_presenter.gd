@@ -49,7 +49,13 @@ const Footpath = preload("res://game/scripts/pedestrian_path_catalog.gd")
 const Beacon = preload("res://game/scripts/campus_beacon.gd")
 const MAX_VISIBLE:=48
 const MAX_CACHED_PACKS:=3
+const StatusIcons=preload("res://game/scripts/construction_status_icons.gd")
+const Outline=preload("res://game/scripts/construction_outline.gd")
+const SupplyPiles=preload("res://game/scripts/starter_supply_piles.gd")
 const MAX_STATUS_BADGES:=8
+const STATUS_BADGE_SCREEN_WIDTH:=68.0
+const STATUS_BADGE_SCREEN_HEIGHT:=24.3
+const STATUS_BADGE_SCREEN_PADDING:=6.0
 const STATUS_BADGE_DISTANCE_M:=125.0
 const PACK_DIR:="res://game/building_assets/"
 const LocalViewSource=preload("res://game/scripts/building_view_source.gd")
@@ -80,6 +86,9 @@ var _proxy_ghost:StandardMaterial3D
 var _proxy_damage:StandardMaterial3D
 var _proxy_construction:StandardMaterial3D
 var _status_badges:Dictionary={}
+var _status_icons:=StatusIcons.new()
+var _scaffolds:Dictionary={}
+var _scaffold_material:StandardMaterial3D
 var _failed:Dictionary={}
 var _load_queue:Array[String]=[]
 var _active_pack:=""
@@ -489,6 +498,9 @@ func _validated_rows(raw,limit:int,max_distance_m:float)->Dictionary:
 				if alias_plot and not r.crop_visual.is_empty() and str(r.crop_visual.crop) not in FieldAliases.crops(str(r.definition_id)):return {"ok":false}
 				row["crop_visual"]=r.crop_visual.duplicate(true)
 		elif r.has("crop_visual") or r.has("plot_width") or r.has("plot_depth") or r.has("plot_surface"):return {"ok":false}
+		if r.has("storage_groups"):
+			if not Plots.is_storage_yard(str(r.definition_id)) or r.status not in ["complete","repairing"] or not SupplyPiles.valid(r.storage_groups):return {"ok":false}
+			row["storage_groups"]=r.storage_groups.duplicate(true)
 		if r.has("portable_phase"):
 			if not PortableCatalog.has(str(r.definition_id)) or r.status!="complete" or not _valid_number(r.portable_phase) or float(r.portable_phase)!=floorf(float(r.portable_phase)) or int(r.portable_phase) not in [0,1,2]:return {"ok":false}
 			row["portable_phase"]=int(r.portable_phase)
@@ -499,6 +511,12 @@ func _validated_rows(raw,limit:int,max_distance_m:float)->Dictionary:
 			var progress:Variant=r.labor_progress_bp
 			if r.status not in ["planned","building"] or not _valid_number(progress) or float(progress)!=floorf(float(progress)) or progress<0 or progress>10000:return {"ok":false}
 			row["labor_progress_bp"]=int(progress)
+		if r.has("material_progress_bp") or r.has("stage_action"):
+			if r.status not in ["planned","building"] or r.get("stage_action") not in ["collect","build"]:return {"ok":false}
+			var material_bp:Variant=r.get("material_progress_bp",0)
+			if not _valid_number(material_bp) or float(material_bp)!=floorf(float(material_bp)) or material_bp<0 or material_bp>10000:return {"ok":false}
+			row["stage_action"]=r.stage_action
+			row["material_progress_bp"]=int(material_bp)
 		rows.append(row)
 	rows.sort_custom(func(a,b):return a.distance_m<b.distance_m if a.distance_m!=b.distance_m else str(a.id)<str(b.id))
 	return {"ok":true,"rows":rows,"pending_routes":int(pending)}
@@ -512,7 +530,7 @@ func clear_view()->void:
 	_visible_nodes.clear();_batched.clear()
 	_batch_dirty=true;_batch_guard_signature=[];_batch_sync_skipped=false
 	if is_instance_valid(_batcher):_batcher.clear_view()
-	_last.clear();_last_state.clear();_status_badges.clear();_cache.clear();_lru.clear();_load_queue.clear();_failed.clear()
+	_last.clear();_last_state.clear();_status_badges.clear();_scaffolds.clear();_cache.clear();_lru.clear();_load_queue.clear();_failed.clear()
 
 func _collect(n:Node,found:Dictionary,allowed:Dictionary)->void:
 	if n is MeshInstance3D and n.mesh!=null:
@@ -591,8 +609,8 @@ func _role(row:Dictionary,d:Dictionary,distance:float)->String:
 
 func _view_state(row:Dictionary,d:Dictionary)->String:
 	if row.status=="planned":return "blueprint_proxy"
+	if row.status=="building":return "construction_proxy"
 	if bool(d.get("state_mesh_proxy",false)):
-		if row.status=="building":return "construction_proxy"
 		if int(row.condition)<3000:return "damage_proxy"
 	return "authored"
 
@@ -600,19 +618,21 @@ func _apply_state(node:MeshInstance3D,state:String)->void:
 	if state=="blueprint_proxy":
 		if _proxy_ghost==null:
 			_proxy_ghost=StandardMaterial3D.new()
-			_proxy_ghost.albedo_color=Color(0.40,0.75,0.95,0.48)
+			_proxy_ghost.albedo_color=Color(0.96,0.98,0.94,0.40)
 			_proxy_ghost.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
 			_proxy_ghost.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+			_proxy_ghost.cull_mode=BaseMaterial3D.CULL_BACK
 		node.material_override=_proxy_ghost
 	elif state=="construction_proxy":
-		# Existing PBL R2 geometry has vertex colors. The active site is a warm,
-		# translucent proxy, distinguishable from the unstarted blue proposal.
+		# The owner's construction-role frame stays physically the same mesh.
+		# For a proxy-only model, a brighter ivory architectural shell clearly
+		# differs from the final authored color without modifying the source.
 		if _proxy_construction==null:
 			_proxy_construction=StandardMaterial3D.new()
-			_proxy_construction.vertex_color_use_as_albedo=true
-			_proxy_construction.albedo_color=Color(1.0,0.78,0.48,0.82)
+			_proxy_construction.albedo_color=Color(0.98,0.99,0.97,0.75)
 			_proxy_construction.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
-			_proxy_construction.roughness=0.88
+			_proxy_construction.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+			_proxy_construction.cull_mode=BaseMaterial3D.CULL_BACK
 		node.material_override=_proxy_construction
 	elif state=="damage_proxy":
 		if _proxy_damage==null:
@@ -631,33 +651,117 @@ func _badge_text(row:Dictionary)->String:
 	if int(row.condition)<3000:return "Damaged · %d%% condition"%floori(float(row.condition)/100.0)
 	return ""
 
+func _badge_progress(row:Dictionary)->Dictionary:
+	if row.status in ["planned","building"]:
+		var phase:=str(row.get("stage_action","collect" if row.status=="planned" else "build"))
+		var bp:=int(row.get("material_progress_bp",0)) if phase=="collect" else int(row.get("labor_progress_bp",0))
+		return {"phase":phase,"progress_bp":bp}
+	if row.status=="repairing":return {"phase":"repair","progress_bp":int(row.condition)}
+	if int(row.condition)<3000:return {"phase":"damage","progress_bp":int(row.condition)}
+	return {}
+
+func _show_scaffold(key:String,node:MeshInstance3D)->void:
+	var source_id:=node.mesh.get_instance_id() if node.mesh!=null else 0
+	if _scaffolds.has(key):
+		var prior:Dictionary=_scaffolds[key]
+		if int(prior.source)==source_id:return
+		_remove_scaffold(key)
+	# Avoid retrying an over-budget or unsupported source every update.
+	var lines:=Outline.mesh(node.mesh)
+	_scaffolds[key]={"source":source_id,"node":null}
+	if lines==null:return
+	if _scaffold_material==null:
+		_scaffold_material=StandardMaterial3D.new()
+		_scaffold_material.albedo_color=Color(1.0,1.0,.96)
+		_scaffold_material.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+		_scaffold_material.no_depth_test=false
+	var scaffold:=MeshInstance3D.new();scaffold.name="ArchitecturalOutline"
+	scaffold.mesh=lines;scaffold.material_override=_scaffold_material
+	scaffold.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# Lift just above source edges to avoid z-fighting at grazing camera angle.
+	scaffold.position.y=.006
+	node.add_child(scaffold);_scaffolds[key].node=scaffold
+
+func _remove_scaffold(key:String)->void:
+	if not _scaffolds.has(key):return
+	var scaffold=_scaffolds[key].node
+	if is_instance_valid(scaffold):scaffold.hide();scaffold.queue_free()
+	_scaffolds.erase(key)
+
 func _update_status_badges(rows:Array)->void:
+	# Fixed physical dimensions and screen-space packing prevent old huge
+	# floating labels and clutter when many sites are close together.
+	var viewport:=get_viewport()
+	var camera:=viewport.get_camera_3d() if viewport!=null else null
+	var screen:Rect2=viewport.get_visible_rect() if viewport!=null else Rect2()
+	var pixel_size:=.0011
+	if camera!=null:
+		var span:float=screen.size.y if camera.keep_aspect==Camera3D.KEEP_HEIGHT else screen.size.x
+		if span>0.0:
+			var unit:float=2.0*tan(deg_to_rad(camera.fov)*.5) if camera.projection==Camera3D.PROJECTION_PERSPECTIVE else camera.size
+			pixel_size=STATUS_BADGE_SCREEN_WIDTH*unit/(span*float(StatusIcons.WIDTH))
 	var kept:Dictionary={}
+	var used:Array[Rect2]=[]
+	var wire_kept:Dictionary={}
 	for row in rows:
 		if kept.size()>=MAX_STATUS_BADGES or row.distance_m>STATUS_BADGE_DISTANCE_M:break
 		var key:String=row.id
 		if not _visible_nodes.has(key):continue
-		var text:=_badge_text(row)
-		if text.is_empty():continue
+		var info:=_badge_progress(row)
+		if info.is_empty():continue
 		var node:MeshInstance3D=_visible_nodes[key]
-		var badge:Label3D
+		var box:=node.get_aabb()
+		var position:=Vector3(box.get_center().x,box.end.y+.8,box.get_center().z)
+		if camera!=null:
+			var global_pos:=node.to_global(position)
+			if camera.is_position_behind(global_pos):continue
+			var pixel:=camera.unproject_position(global_pos)
+			var size:=Vector2(STATUS_BADGE_SCREEN_WIDTH,STATUS_BADGE_SCREEN_HEIGHT)
+			var occupied:=Rect2(pixel-size*.5,size).grow(STATUS_BADGE_SCREEN_PADDING*.5)
+			if not screen.encloses(occupied) or used.any(func(other):return other.intersects(occupied)):continue
+			used.append(occupied)
+		var badge:Sprite3D
 		if _status_badges.has(key) and is_instance_valid(_status_badges[key]):badge=_status_badges[key]
 		else:
-			badge=Label3D.new();badge.name="WorkStatus";badge.billboard=BaseMaterial3D.BILLBOARD_ENABLED
-			badge.fixed_size=true;badge.font_size=28;badge.pixel_size=0.0017;badge.outline_size=7
-			badge.outline_modulate=Color(0.055,0.075,0.085,0.95)
+			badge=Sprite3D.new();badge.name="WorkStatus";badge.billboard=BaseMaterial3D.BILLBOARD_ENABLED
+			badge.fixed_size=true;badge.no_depth_test=false;badge.shaded=false
+			badge.alpha_cut=SpriteBase3D.ALPHA_CUT_DISCARD
 			badge.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			node.add_child(badge);_status_badges[key]=badge
-		if badge.text!=text:badge.text=text
-		var tint:=Color("#8ed9fa") if row.status=="planned" else Color("#ffd082") if row.status=="building" or row.status=="repairing" else Color("#ff9987")
-		if badge.modulate!=tint:badge.modulate=tint
-		var b:=node.get_aabb()
-		badge.position=Vector3(b.get_center().x,b.end.y+0.8,b.get_center().z)
+		if badge.get_meta("phase","")!=info.phase or int(badge.get_meta("progress_bp",-1))!=info.progress_bp:
+			badge.texture=_status_icons.texture(info.phase,info.progress_bp)
+			badge.set_meta("phase",info.phase)
+			badge.set_meta("progress_bp",info.progress_bp)
+		badge.set_meta("diagnostic_text",_badge_text(row))
+		badge.position=position
+		badge.pixel_size=pixel_size
+		badge.visible=badge.texture!=null
 		kept[key]=true
+		if row.status in ["planned","building"]:
+			_show_scaffold(key,node)
+			wire_kept[key]=true
+	for key in _scaffolds.keys():
+		if not wire_kept.has(key):_remove_scaffold(key)
 	for key in _status_badges.keys():
 		if not kept.has(key):
 			if is_instance_valid(_status_badges[key]):_status_badges[key].hide();_status_badges[key].queue_free()
 			_status_badges.erase(key)
+
+func _refresh_yard_piles(node:MeshInstance3D,row:Dictionary)->void:
+	var piles:=node.get_node_or_null("StarterSupplyPiles") as MeshInstance3D
+	var groups:Array=row.get("storage_groups",[])
+	if groups.is_empty() or not Plots.is_storage_yard(str(row.definition_id)) or row.distance_m>STATUS_BADGE_DISTANCE_M:
+		if piles!=null:piles.hide();node.remove_child(piles);piles.queue_free()
+		return
+	if piles!=null and not piles.is_queued_for_deletion() and piles.get_meta("groups",[])==groups:return
+	if piles!=null and piles.is_queued_for_deletion():piles=null
+	var mesh:=SupplyPiles.mesh(groups,int(row.plot_width),int(row.plot_depth))
+	if mesh==null:return
+	if piles==null:
+		piles=MeshInstance3D.new();piles.name="StarterSupplyPiles"
+		piles.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		node.add_child(piles)
+	piles.mesh=mesh;piles.set_meta("groups",groups.duplicate(true));piles.show()
 
 func _render_footpath(row:Dictionary,pos:Vector3,yaw:float,state:String)->bool:
 	var key:=str(row.id)
@@ -690,6 +794,7 @@ func _drop_individual(key:String)->void:
 		_visible_nodes[key].queue_free()
 		_visible_nodes.erase(key)
 	if _status_badges.has(key):_status_badges.erase(key)
+	_remove_scaffold(key)
 
 func _store_batch(key:String,mesh:Mesh,asset_id:String,pack:String,definition_id:String,pos:Vector3,yaw:float,state:String)->void:
 	var old:Dictionary=_batched.get(key,{})
@@ -810,6 +915,7 @@ func refresh(lat:float,lon:float,max_distance_m:float=420.0)->Dictionary:
 			if mesh==null:unresolved+=1;continue
 			_individual(key,mesh,row.definition_id,pos,yaw,state,row)
 			_visible_nodes[key].set_meta("plot_signature",signature);_visible_nodes[key].cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			if Plots.is_storage_yard(str(row.definition_id)):_refresh_yard_piles(_visible_nodes[key],row)
 			_last[key]=str(row.definition_id)+"_plot";_last_state[key]=state
 			continue
 		if (Exteriors.has(str(row.definition_id)) and not d.get("authored_winnowing_yard",false) and not d.get("authored_root_cellar",false) and not d.get("authored_notice_board",false) and not d.get("authored_material_trade",false) and not d.get("authored_timber_raw_tank",false) and not d.get("authored_aux_supply",false) and not d.get("authored_tailor",false)) or SafetyBuildings.has(str(row.definition_id)) or TrainingBuildings.has(str(row.definition_id)) or StorageBuildings.has(str(row.definition_id)) or Industry.has(str(row.definition_id)) or ExtraHousing.has(str(row.definition_id)) or CivicVariants.has(str(row.definition_id)) or SpecialStorage.has(str(row.definition_id)) or HaulCatalog.has(str(row.definition_id)) or RecipeVariants.has(str(row.definition_id)) or RawWaterCatalog.has(str(row.definition_id)) or HygieneCatalog.has(str(row.definition_id)) or PracticalSchool.has(str(row.definition_id)) or SurfaceCatalog.has(str(row.definition_id)) or SnackCatalog.has(str(row.definition_id)) or MasonryCatalog.has(str(row.definition_id)) or PortableCatalog.has(str(row.definition_id)):
@@ -865,7 +971,7 @@ func view_snapshot()->Dictionary:
 		meshes[key]={"mesh":str(_last[key]),"visual_state":str(_last_state[key]),"position":[r.pos.x,r.pos.y,r.pos.z],"surface_count":r.mesh.get_surface_count(),"orientation_deg":posmod(roundi(-rad_to_deg(r.yaw)),360)}
 	var badges:Dictionary={}
 	for key in _status_badges:
-		if is_instance_valid(_status_badges[key]):badges[key]=_status_badges[key].text
+		if is_instance_valid(_status_badges[key]):badges[key]=str(_status_badges[key].get_meta("diagnostic_text",""))
 	return {"meshes":meshes,"status_badges":badges,"cached_packs":_cache.size(),"pending_packs":_pending_count(),"failed_packs":_failed.duplicate(true)}
 
 ## Scene picking reads only rendered geometry and stable projection identities.

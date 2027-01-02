@@ -11,7 +11,7 @@ const MIN_FRESHWATER_DISTANCE_M:=128.0
 const CHANCE:=0.36
 const DETAILS:={PEBBLE:"Nearby: distinct rounded beach pebble stock of a verified dry marine shore, never river pebble or general cobble.",DRIFTWOOD:"Nearby: distinct detached woody debris of a verified dry marine shore, not river driftwood or a harvested living tree."}
 static func enabled(world)->bool:
- return world!=null and world.has_method("virtual_contract") and world.virtual_contract()=="originfall.virtual_square.v2" and world.has_method("sample_base") and world.has_method("valid_location")
+ return world!=null and world.has_method("virtual_contract") and world.virtual_contract() in ["originfall.virtual_square.v2","originfall.virtual_square.v3"] and world.has_method("sample_base") and world.has_method("valid_location")
 static func shore_access(world,lat:float,lon:float,reach:float=COAST_REACH_M)->bool:
  if not enabled(world) or not world.valid_location(lat,lon):return false
  var origin:Dictionary=world.sample_base(lat,lon,180)

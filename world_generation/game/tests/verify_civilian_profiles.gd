@@ -1,4 +1,5 @@
 extends SceneTree
+const PlayerText=preload("res://game/scripts/player_readable_text.gd")
 const C=preload("res://production_catalog.gd")
 const P=preload("res://game/scripts/asset_profiles.gd")
 const ProfilePanel=preload("res://game/scripts/asset_profile_panel.gd")
@@ -12,7 +13,7 @@ func _initialize()->void:
 			var number=int(str(key).get_slice("-",1))
 			if group=="WEA" and number==22:continue
 			if group=="PMC" and number>=96 and number<=135:continue
-			var p=profiles.inspect(key);assert(not p.is_empty());var text=ProfilePanel.profile_text(p);assert(text.contains(p.description) and text.contains(p.acquire) and text.contains(key));assert(p.description!=p.name+" — "+str(p.category).to_lower()+".")
+			var p=profiles.inspect(key);assert(not p.is_empty());var text=ProfilePanel.profile_text(p);assert(text.contains(PlayerText.clean(p.description)) and text.contains(PlayerText.clean(p.acquire)) and not text.contains(key) and p.asset_id==key);assert(p.description!=p.name+" — "+str(p.category).to_lower()+".")
 			if p.has("resource_id"):
 				var rid:String=p.resource_id
 				if group not in ["WEA","PMC"] or not catalog.has_resource(rid) or p.linked_resources!=[catalog.resource_name(rid)+" ("+rid+")"] or p.staged_recipe_links!=["prepare_"+rid] or not catalog.recipe("prepare_"+rid).outputs.has(rid) or p.recipes!=profiles.recipe_lines(rid) or p.recipes.is_empty():

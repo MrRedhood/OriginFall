@@ -69,12 +69,13 @@ func _run()->void:
 	for seed in [20261227,1234567]:
 		var label:="ref" if seed==20261227 else "random"
 		timings[label+"_start_block_us"]=_launch_new(menu,seed)
-		await menu.await_world_instance()
+		ck(await menu.await_world_instance(),"Actual async new world instance: "+label)
+		if menu.world==null:quit(1);return
 		_assert_unmaterialized(menu,label)
 		ck(await _wait_world(menu,seed,label+"_ready_ms"),label+" actual chunks/life/workshop ready")
 		if menu.world==null or menu.world.worker!=null or menu.world.workshop==null:quit(1);return
 		var w=menu.world
-		ck(w.world is Virtual and not w.world.reference_mode and w.world.atlas_hash()==Virtual.atlas_identity(seed),label+" exact new virtual geography, including same numeric reference seed")
+		ck(w.world is Virtual and not w.world.reference_mode and w.world.side_length_m==Coordinates.PLAY_SIDE_M and w.world.virtual_contract()==Coordinates.PLAY_CONTRACT and w.world.atlas_hash()==Virtual.atlas_identity(seed,Coordinates.PLAY_SIDE_M),label+" exact new virtual geography, including same numeric reference seed")
 		ck(w.virtual_horizon.requested.size()==36 and w.virtual_horizon.render_window_km==12 and w.virtual_horizon.resident.size()==36,label+" actual 12km coarse window plus 25 detail chunks")
 		var expected_flora:int=World.FLORA_INDUSTRIAL_FIELDS
 		ck(w.world.flora_revision()==expected_flora,label+" actual new-world selected explicit flora revision before life")
@@ -89,7 +90,7 @@ func _run()->void:
 		# did not alter any seed content. Legacy sphere parity remains covered
 		# by verify_prepared_world_map and real recovery UI fixtures.
 		var expected=Virtual.new()
-		var expected_ok:bool=expected.configure_virtual(seed,1500000,7,expected_flora)
+		var expected_ok:bool=expected.configure_virtual(seed,Coordinates.PLAY_SIDE_M,7,expected_flora)
 		ck(expected_ok and expected.atlas_hash()==atlas_hash and expected.environment_hash()==env_hash,label+" deterministic virtual geography parity")
 		var image_hash:=HashingContext.new()
 		image_hash.start(HashingContext.HASH_SHA256);image_hash.update(expected.environment_map_image().get_data())
@@ -99,10 +100,11 @@ func _run()->void:
 		var saved:Dictionary=Session._read_verified_payload(menu.storage.save_path(seed))
 		ck(saved.code=="payload" and saved.data.schema==Session.SUPPLEMENTAL_SCHEMA and World.saved_flora_revision(saved.data,seed)==expected_flora,label+" combined world schema and pinned flora metadata")
 		if saved.code=="payload":
-			ck(not Coordinates.to_meters(saved.data.view.virtual_position).is_empty() and saved.data.view.virtual_region_state.seed==str(seed),label+" actual canonical world tuple and sparse regional checkpoint")
+			ck(not Coordinates.to_meters(saved.data.view.virtual_position,Coordinates.PLAY_SIDE_M).is_empty() and saved.data.view.virtual_region_state.seed==str(seed) and saved.data.view.virtual_region_state.schema==3 and saved.data.view.virtual_region_state.region_count==Coordinates.PLAY_REGION_COUNT,label+" actual canonical world tuple and sparse regional checkpoint")
 		await _return_home(menu)
 		_load_saved(menu,seed)
-		await menu.await_world_instance()
+		ck(await menu.await_world_instance(),"Actual async saved world instance: "+label)
+		if menu.world==null:quit(1);return
 		_assert_unmaterialized(menu,label+"_reload")
 		ck(await _wait_world(menu,seed,label+"_reload_ready_ms"),label+" reload real chosen seed")
 		if menu.world==null or menu.world.workshop==null:quit(1);return
@@ -111,7 +113,7 @@ func _run()->void:
 		var end:=Time.get_ticks_msec()+30000
 		while reload.workshop_save!="" and Time.get_ticks_msec()<end:await create_timer(.1).timeout
 		ck(reload.workshop.camp!=null and reload.workshop.camp.residents.size()==30,label+" restored settlement")
-		ck(reload.world is Virtual and reload.world.atlas_hash()==atlas_hash and reload.world.environment_hash()==env_hash,label+" restore preserves exact virtual seed geography")
+		ck(reload.world is Virtual and reload.world.side_length_m==Coordinates.PLAY_SIDE_M and reload.virtual_regions.region_count==Coordinates.PLAY_REGION_COUNT and reload.world.atlas_hash()==atlas_hash and reload.world.environment_hash()==env_hash,label+" restore preserves exact virtual seed geography")
 		ck(reload.world.flora_revision()==expected_flora,label+" startup restore selects saved flora revision before life/geometry")
 		ck(reload.living.message=="World restored" or reload.workshop.save_status.get("restore_generation")=="current",label+" actual combined saved world restored")
 		await _return_home(menu)

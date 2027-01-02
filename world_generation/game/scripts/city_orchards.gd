@@ -60,7 +60,7 @@ var _weather_cache:Dictionary={}
 
 func _init(w,p,c)->void:
  world=w;stock=p;owner=c
- valid=w!=null and p!=null and c!=null and w.has_method("virtual_contract") and w.virtual_contract()=="originfall.virtual_square.v2" and w.has_method("flora_revision") and int(w.flora_revision())>=REVISION and p.catalog.valid
+ valid=w!=null and p!=null and c!=null and w.has_method("virtual_contract") and w.virtual_contract() in ["originfall.virtual_square.v2","originfall.virtual_square.v3"] and w.has_method("flora_revision") and int(w.flora_revision())>=REVISION and p.catalog.valid
  if not valid:return
  species=for_revision(int(w.flora_revision()))
  var profiles:Variant=JSON.parse_string(FileAccess.get_file_as_string("res://data/plant_ecology_profiles.json"))

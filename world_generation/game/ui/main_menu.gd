@@ -16,6 +16,8 @@ const NativeSession=preload("res://game/scripts/originai_canonical_session.gd")
 const Storage = preload("res://game/ui/menu_storage.gd")
 const GraphicsPanel = preload("res://game/scripts/preview_quality_panel.gd")
 const UI = preload("res://game/ui/workbench_theme.gd")
+const SeasonalBackdrop=preload("res://game/ui/seasonal_menu_backdrop.gd")
+const CITY_ART_PATH="res://game/ui/loading_city.webp"
 const INK := UI.INK
 const MUTED := UI.MUTED
 const TEAL := UI.TEAL
@@ -49,6 +51,11 @@ var _saved_section:VBoxContainer
 var _play_jump:Button
 var _setup_panel
 var _setup_request:Dictionary={}
+var _city_art:TextureRect
+var _city_art_scheduled:=false
+var _seasonal_backdrop
+var _city_scrim:TextureRect
+var _home_wordmark:Label
 const GOLD:=Color("#d8bb85")
 const BASE_TOUCH:=60.0
 
@@ -64,18 +71,29 @@ func _apply_theme() -> void:
 
 func _build() -> void:
 	_apply_theme()
-	# Original restrained forest-to-slate gradient; no external game art.
-	var backdrop:=TextureRect.new()
-	var gradient:=Gradient.new()
-	gradient.colors=PackedColorArray([Color("#3b3427"),Color("#211f18"),Color("#353c2c")])
-	gradient.offsets=PackedFloat32Array([0.0,0.56,1.0])
-	var texture:=GradientTexture2D.new()
-	texture.gradient=gradient;texture.width=64;texture.height=64
-	texture.fill_from=Vector2(0.05,0.05);texture.fill_to=Vector2(0.95,0.95)
-	backdrop.texture=texture;backdrop.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
-	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	backdrop.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	add_child(backdrop)
+	# The original game-asset loading render is also the full-bleed menu
+	# backdrop. One cached image, no live 3D render, new bitmap or network.
+	var base:=ColorRect.new()
+	base.color=Color("#253e3c")
+	base.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	base.mouse_filter=Control.MOUSE_FILTER_IGNORE;add_child(base)
+	_city_art=TextureRect.new();_city_art.name="CityMenuArt"
+	_city_art.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+	_city_art.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	_city_art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_city_art.mouse_filter=Control.MOUSE_FILTER_IGNORE;add_child(_city_art)
+	# Art is loaded on the main thread after the first menu frame. Bootstrap
+	# already requests this exact file, so normal entry can reuse the cache.
+	_request_city_art()
+	_seasonal_backdrop=SeasonalBackdrop.new();_seasonal_backdrop.name="MenuSeason"
+	_seasonal_backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(_seasonal_backdrop)
+	_city_scrim=TextureRect.new();_city_scrim.name="ReadableMenuScrim"
+	_city_scrim.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+	_city_scrim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_city_scrim.mouse_filter=Control.MOUSE_FILTER_IGNORE;add_child(_city_scrim)
+	# Pause all ornaments whenever the menu is hidden behind an active world.
+	visibility_changed.connect(_refresh_backdrop)
 	_margin=MarginContainer.new()
 	_margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_margin)
@@ -104,6 +122,41 @@ func _build() -> void:
 	_built=true
 	_adapt_layout()
 
+func _request_city_art()->void:
+	if _city_art_scheduled or _city_art.texture!=null:return
+	_city_art_scheduled=true
+	_load_city_art.call_deferred()
+
+func _load_city_art()->void:
+	if not is_inside_tree():return
+	await get_tree().process_frame
+	_city_art_scheduled=false
+	if not is_inside_tree() or not is_visible_in_tree():return
+	if ResourceLoader.exists(CITY_ART_PATH):
+		_city_art.texture=ResourceLoader.load(CITY_ART_PATH,"Texture2D") as Texture2D
+
+func _refresh_backdrop()->void:
+	if not is_instance_valid(_seasonal_backdrop):return
+	var is_home:=page==Page.HOME and is_visible_in_tree()
+	_seasonal_backdrop.visible=is_home
+	if not is_visible_in_tree():
+		# Release the decoded backdrop while the city is running on mobile.
+		_city_art.texture=null;_city_scrim.texture=null
+		return
+	_request_city_art()
+	if is_home:
+		_city_art.modulate=_seasonal_backdrop.scene_tint()
+	else:
+		_city_art.modulate=Color.WHITE
+	# Darken only upper title/lower edge on Home; other pages retain the
+	# high-contrast original controls with a uniform scrim behind them.
+	var gradient:=Gradient.new()
+	gradient.offsets=PackedFloat32Array([0.0,0.24,0.7,1.0])
+	gradient.colors=PackedColorArray([Color(0.035,0.075,0.075,0.84),Color(0.035,0.075,0.075,0.18),Color(0.035,0.075,0.075,0.08),Color(0.035,0.075,0.075,0.45)]) if is_home else PackedColorArray([Color(0.035,0.075,0.075,0.88),Color(0.035,0.075,0.075,0.83),Color(0.035,0.075,0.075,0.83),Color(0.035,0.075,0.075,0.88)])
+	var texture:=GradientTexture2D.new();texture.gradient=gradient;texture.width=8;texture.height=64
+	texture.fill_from=Vector2(0,0);texture.fill_to=Vector2(0,1)
+	_city_scrim.texture=texture
+
 func _queue_layout()->void:
 	if _layout_pending:return
 	_layout_pending=true
@@ -125,6 +178,10 @@ func _adapt_layout()->void:
 	# promotional text. Large landscape keeps the hero at the left.
 	if is_instance_valid(_home_flow) and is_instance_valid(_home_hero) and is_instance_valid(_home_actions):
 		_home_flow.move_child(_home_actions if _home_flow.vertical else _home_hero,0)
+		_home_hero.visible=not _home_flow.vertical
+		_home_actions.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		if is_instance_valid(_home_wordmark):
+			_home_wordmark.add_theme_font_size_override("font_size",roundi(clampf(usable*0.067,30,58)*float(settings.menu_scale)))
 	for control in find_children("*","BaseButton",true,false):
 		if control is Button:
 			control.custom_minimum_size.y=maxf(control.custom_minimum_size.y,_touch_height())
@@ -168,12 +225,13 @@ func _clear_container(container:Container)->void:
 func _clear() -> void:
 	_setup_panel=null;_setup_request.clear()
 	_responsive_rows.clear()
-	_home_flow=null;_home_hero=null;_home_actions=null
+	_home_flow=null;_home_hero=null;_home_actions=null;_home_wordmark=null
 	_saved_heading=null;_saved_section=null;_play_jump=null
 	_clear_container(body);_clear_container(_nav);_clear_container(_footer)
 	_nav.hide();_footer.hide()
 	scroll.scroll_vertical=0
 	status=null;seed_editor=null;start_button=null;difficulty_picker=null;climate_picker=null;opening_hint=null
+	_refresh_backdrop()
 
 func _flow(parent:Container,threshold:float=780.0)->BoxContainer:
 	var row:=BoxContainer.new()
@@ -255,29 +313,46 @@ func show_home() -> void:
 	if not _built:return
 	page=Page.HOME
 	_clear()
+	_seasonal_backdrop.choose_season();_refresh_backdrop()
+	# Keep the title fixed above the fold and visibly over the landscape.
+	# No opaque hero card blocks the city art.
+	_nav.show()
+	var title_column:=VBoxContainer.new()
+	title_column.add_theme_constant_override("separation",0)
+	title_column.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	_nav.add_child(title_column)
+	_home_wordmark=_label("ORIGINFALL",54,Color("#f8f5df"))
+	_home_wordmark.name="GameWordmark"
+	_home_wordmark.add_theme_color_override("font_shadow_color",Color(0.08,0.18,0.17,0.92))
+	_home_wordmark.add_theme_constant_override("shadow_offset_x",2)
+	_home_wordmark.add_theme_constant_override("shadow_offset_y",3)
+	title_column.add_child(_home_wordmark)
+	var tagline:=_label("Every world begins somewhere.",18,Color("#f2e8c5"))
+	tagline.add_theme_color_override("font_shadow_color",Color(0.08,0.18,0.17,0.9))
+	tagline.add_theme_constant_override("shadow_offset_y",2)
+	title_column.add_child(tagline)
 	var row:=_flow(body,720.0);row.size_flags_vertical=Control.SIZE_EXPAND_FILL;_home_flow=row
-	var hero:=_card(row,true);_home_hero=hero.get_parent()
-	_tag(hero,"WORLD STRATEGY")
-	var emblem:=TextureRect.new()
-	emblem.texture=preload("res://game/ui/preview_icon.svg")
-	emblem.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
-	emblem.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	emblem.custom_minimum_size=Vector2(0,88)
-	emblem.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	hero.add_child(emblem)
-	hero.add_child(_label("ORIGINFALL",46))
-	hero.add_child(_label("Every world begins somewhere.",24,GOLD))
-	hero.add_child(_label("Explore one seamless 1,500 × 1,500 km world, gather resources and develop a settlement over game time.",17,MUTED))
-	var divider:=HSeparator.new();hero.add_child(divider)
-	_tag(hero,"OFFLINE PLAY  •  PROCEDURAL WORLD  •  MOBILE")
+	# A transparent stretch spacer reserves the scenic view at left on wide
+	# layouts. Compact screens put the three actions before any ornament.
+	_home_hero=PanelContainer.new();_home_hero.name="ScenicMenuSpace"
+	_home_hero.add_theme_stylebox_override("panel",StyleBoxEmpty.new())
+	_home_hero.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	_home_hero.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	_home_hero.size_flags_stretch_ratio=2.0
+	row.add_child(_home_hero)
 	var actions:=_card(row);_home_actions=actions.get_parent()
-	_tag(actions,"MAIN MENU",TEAL)
-	actions.add_child(_label("Choose your journey",26))
-	actions.add_child(_label("Open a new or saved world, or prepare the game for your device.",15,MUTED))
-	actions.add_child(_button("Play",show_play,"PlayButton"))
-	actions.add_child(_button("Settings",show_settings,"SettingsButton"))
-	actions.add_child(_button("Exit",_ask_exit,"ExitButton"))
-	body.add_child(_label("DEVELOPMENT BUILD  •  Local saves stay on this device.",13,MUTED))
+	_home_actions.name="MainMenuActions"
+	_home_actions.size_flags_vertical=Control.SIZE_SHRINK_CENTER
+	_home_actions.add_theme_stylebox_override("panel",UI.box(Color(0.95,0.95,0.86,0.92),Color("#95b2a5"),16,15,14))
+	const ACTION_INK=Color("#254647")
+	actions.add_child(_label("Welcome",22,ACTION_INK))
+	for action in [["Play",show_play,"PlayButton"],["Settings",show_settings,"SettingsButton"],["Exit",_ask_exit,"ExitButton"]]:
+		var b:=_button(action[0],action[1],action[2])
+		for key in ["font_color","font_hover_color","font_pressed_color","font_focus_color","font_hover_pressed_color"]:b.add_theme_color_override(key,ACTION_INK)
+		var normal:=Color("#bad9cb") if action[2]=="PlayButton" else Color("#e3ecdc")
+		b.add_theme_stylebox_override("normal",UI.box(normal,Color("#88a99c"),11,10,9))
+		for key in ["hover","pressed","hover_pressed"]:b.add_theme_stylebox_override(key,UI.box(Color("#afd1bf"),Color("#6f9f90"),11,10,9))
+		actions.add_child(b)
 	_adapt_layout()
 
 func _jump_worlds_saves()->void:
@@ -493,7 +568,7 @@ func _select_suggested_seed()->void:
 	if status!=null:status.text="Suggested riverbank seed selected. Start at the suggested camp or choose any legal site."
 
 func _refresh_opening_hint()->void:
-	if opening_hint!=null:opening_hint.text="1,500 × 1,500 km · 30 settlers. "+Camp.difficulty_summary(requested_difficulty())+" "+ClimateScenarios.climate_summary(requested_climate())+"."
+	if opening_hint!=null:opening_hint.text="500 × 500 km · 30 settlers. "+Camp.difficulty_summary(requested_difficulty())+" "+ClimateScenarios.climate_summary(requested_climate())+"."
 
 func _validate_seed(text_value: String) -> void:
 	var valid := text_value.is_empty() or (storage.canonical_seed(text_value) and text_value != "0")

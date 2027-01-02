@@ -1,4 +1,5 @@
 extends SceneTree
+const PlayerText=preload("res://game/scripts/player_readable_text.gd")
 const Catalog=preload("res://production_catalog.gd")
 const Profiles=preload("res://game/scripts/asset_profiles.gd")
 const ProfilePanel=preload("res://game/scripts/asset_profile_panel.gd")
@@ -24,7 +25,7 @@ func run()->void:
 		ck(profile.asset_id==aid and profile.resource_id==resource_id and profile.source_reference_id==resource_id,"exact resource mapping "+aid)
 		ck(data.has_resource(resource_id) and profile.linked_resources.size()==1 and profile.linked_resources[0].ends_with("("+resource_id+")"),"only canonical exact resource link")
 		ck(not data.recipes_using(resource_id).is_empty() or not data.recipes_for_output(resource_id).is_empty(),"exact existing recipe support")
-		ck(panel.open_profile(profile) and panel.title_label.text==profile.name and panel.body.text.contains(profile.description) and panel.body.text.contains(profile.find),"actual profile panel")
+		ck(panel.open_profile(profile) and panel.title_label.text==profile.name and panel.body.text.contains(PlayerText.clean(profile.description)) and panel.body.text.contains(PlayerText.clean(profile.find)),"actual profile panel")
 		ck(panel.action_bar.get_child_count()==0,"no spawn or stock/grant action")
 		var icon=v.resource_icon(resource_id) as AtlasTexture
 		ck(icon!=null and icon.get_size()==Vector2(128,128) and v.resource_visual(resource_id).asset_id==aid,"exact resource icon")
@@ -37,7 +38,7 @@ func run()->void:
 				if img.get_pixel(x,y).a>.5:nonempty=true
 		ck(nonempty,"actual icon pixels")
 		distinct[str(img.get_data().hex_encode().sha256_text())]=true
-		ck(guide.find_asset_reference(aid)==1 and guide.select_reference(aid) and guide.icon.visible and guide.detail.text.contains(profile.description),"actual asset guide")
+		ck(guide.find_asset_reference(aid)==1 and guide.select_reference(aid) and guide.icon.visible and guide.detail.text.contains(PlayerText.clean(profile.description)),"actual asset guide")
 		ck(guide.find_reference(resource_id)>0 and guide.select_reference(resource_id) and guide.icon.visible,"actual resource guide")
 		profile.name="tampered copy";ck(p.definition(aid).name==panel.title_label.text,"copy-only profile")
 		ck(p.cache_count()<=3 and v.order.size()<=2,"bounded caches")

@@ -78,7 +78,7 @@ func run()->void:
 	ck(panel.select_building_definition(TYPE),"stable building chosen")
 	var before:Dictionary=owner.snapshot();var before_stock:Dictionary=stock.snapshot()
 	ck(quote.status=="conditional" and panel._site_label.text.contains("seasonal wind") and panel._site_label.text.contains("Total work"),"authoritative caution and real work/material label")
-	ck(panel._site_label.text.contains("Planning does not reserve materials") and panel._site_label.text.contains("Initial crew: 1") and panel._site_label.text.contains("First-stage work waits"),"shortage is scheduling feedback, not false site prohibition")
+	ck(panel._site_label.text.contains("Build queues the project") and panel._site_label.text.contains("Initial crew: 1") and panel._site_label.text.contains("First-stage work waits"),"shortage is scheduling feedback, not false site prohibition")
 	var surveyed:Dictionary=panel._review_assessment.site_survey
 	ck(surveyed.slope_deg==2.0 and surveyed.slope_limit_deg==12.0 and is_equal_approx(float(surveyed.area_m2),6.82) and surveyed.tile_count==null and surveyed.freshwater_distance_m==100.0 and surveyed.ground_moisture_index==0.4 and surveyed.elevation_m==12.0 and surveyed.surface_water_crossing==false,"Exact actual legacy site footprint/slope/freshwater/moisture/elevation survey")
 	ck(panel._site_label.text.contains("Freshwater estimate: 100.0 m") and panel._site_label.text.contains("Ground moisture index: 40%") and panel._site_label.text.contains("Site rule: drained ground") and panel._site_label.text.contains("not access or potable supply"),"Honest readable survey detail")
@@ -156,7 +156,7 @@ func run()->void:
 	ck(calls.size()==1 and owner.list_instances().size()==1 and stock.snapshot()==before_stock,"single actual planned record and zero reservation/debit")
 	if owner.list_instances().is_empty():quit(1);return
 	var b:Dictionary=owner.list_instances()[0]
-	ck(b.status=="planned" and b.lon==ctx.lon and b.orientation_deg==90 and b.crew==1 and quote.status=="prohibited" and panel._site_label.text.contains("overlaps "+b.id),"stable reviewed position/rotation, overlap immediately reported")
+	ck(b.status=="planned" and b.lon==ctx.lon and b.orientation_deg==90 and b.crew==1 and quote.status=="prohibited" and panel._site_label.text.contains("overlaps existing project") and not panel._site_label.text.contains(b.id),"stable reviewed position/rotation, overlap immediately reported")
 	ck(panel._project_progress.value==0 and panel._work_label.text.contains("Remaining construction"),"real zero project progress and crew-hours")
 	var totals:Dictionary={}
 	for st in def.stages:

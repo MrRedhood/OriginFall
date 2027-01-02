@@ -793,6 +793,17 @@ func _thermal_positions(ids:Array,sheltered:Dictionary,context:Dictionary,known_
 
 func _severity(value:float)->int:return clampi(ceili(value/5.0),1,15)
 
+# A mild sustained discomfort (e.g. 33°C outdoors with drinking water)
+# produces a real marker and reduced wellbeing, not inevitable death in
+# under three weeks. Serious temperature excursions or deprivation still
+# accumulate the existing variable lethal exposure. Preserve historical
+# states/receipts: only this completed day's recovery/exposure is changed.
+func _thermal_exposure(previous:int,excess:float,supported:bool)->int:
+	if excess<=0.0:return maxi(0,previous-2)
+	if supported and excess<=5.0:
+		return mini(7,previous+1)
+	return mini(100,previous+_severity(excess))
+
 func _death_row(id:String)->Dictionary:
 	var st:Dictionary=states[id]
 	var resident:Dictionary=_people[id]
@@ -1100,8 +1111,8 @@ func advance_day(day:int,tax_percent:int=0,civic_benefits:Dictionary={},washed_i
 		var heat_limit:= (38.0 if adult else 36.0) if inside else (32.0 if adult else 30.0)
 		st.hunger=maxi(0,int(st.hunger)-2) if fed else mini(100,int(st.hunger)+1)
 		st.thirst=maxi(0,int(st.thirst)-2) if hydrated else mini(100,int(st.thirst)+ (2 if local_temp>heat_limit+8 else 1))
-		st.cold=mini(100,int(st.cold)+_severity(cold_limit-local_temp)) if local_temp<cold_limit else maxi(0,int(st.cold)-2)
-		st.heat=mini(100,int(st.heat)+_severity(local_temp-heat_limit)) if local_temp>heat_limit else maxi(0,int(st.heat)-2)
+		st.cold=_thermal_exposure(int(st.cold),cold_limit-local_temp,fed)
+		st.heat=_thermal_exposure(int(st.heat),local_temp-heat_limit,hydrated)
 		# Sanitation exposure is explicitly tied to today's consumed source,
 		# actual absence of daily wash service and already-ill residents.
 		# The seven-day threshold prevents any single risky ration from
@@ -1117,7 +1128,7 @@ func advance_day(day:int,tax_percent:int=0,civic_benefits:Dictionary={},washed_i
 			if _crisis_roll(id,day,"illness")<susceptibility:
 				st.illness_days=3+_crisis_roll(id,day,"duration")%5
 				st.sanitation_exposure=0
-		var distress:=int(not fed)*3+int(not hydrated)*5+int(local_temp<cold_limit or local_temp>heat_limit)*4+int(int(st.illness_days)>0)*2+int(_injuries.get(id,{}).get("severity",0))
+		var distress:=int(not fed)*3+int(not hydrated)*5+(4 if local_temp<cold_limit-5.0 or local_temp>heat_limit+5.0 else int(local_temp<cold_limit or local_temp>heat_limit))+int(int(st.illness_days)>0)*2+int(_injuries.get(id,{}).get("severity",0))
 		st.wellbeing=_daily_wellbeing(int(st.wellbeing),distress,tax_percent if adult else 0)
 		# A care visit is a small comfort effect, never a cure. Even the
 		# largest visit cannot offset the minimum actual deprivation loss.

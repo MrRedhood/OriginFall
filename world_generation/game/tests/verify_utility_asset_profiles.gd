@@ -1,4 +1,5 @@
 extends SceneTree
+const PlayerText=preload("res://game/scripts/player_readable_text.gd")
 const Profiles=preload("res://game/scripts/asset_profiles.gd")
 const Catalog=preload("res://production_catalog.gd")
 const PanelView=preload("res://game/scripts/asset_profile_panel.gd")
@@ -42,7 +43,7 @@ func _run()->void:
 				check(c.has_resource(rid) and row.linked_resources==[c.resource_name(rid)+" ("+rid+")"] and row.staged_recipe_links==["prepare_"+rid] and c.recipe("prepare_"+rid).outputs.has(rid) and row.recipes==p.recipe_lines(rid) and not row.recipes.is_empty(),"Exact household stock and output "+id)
 			else:check(not row.has("resource_id") and row.linked_resources.is_empty() and row.recipes.is_empty() and row.used_in.is_empty(),"No new inventory or recipe links "+id)
 			check(panel.open_profile(row),"Actual profile panel opens "+id)
-			check(panel.body.text.contains(row.description) and panel.body.text.contains(row.use) and panel.body.text.contains(row.find) and panel.body.text.contains(row.acquire) and panel.body.text.contains(row.status) and panel.body.text.contains(id),"All source-specific panel text "+id)
+			check(panel.body.text.contains(PlayerText.clean(row.description)) and panel.body.text.contains(PlayerText.clean(row.use)) and panel.body.text.contains(PlayerText.clean(row.find)) and panel.body.text.contains(PlayerText.clean(row.acquire)) and panel.body.text.contains(PlayerText.clean(row.status)) and not panel.body.text.contains(id) and panel.current.asset_id==id,"All source-specific panel text "+id)
 			check(p.cache_count()<=3,"Profile cache bounded "+id)
 			panel.close_profile()
 			group_count+=1;changed+=1

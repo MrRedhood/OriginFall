@@ -181,7 +181,7 @@ def tap(pos):
         raise RuntimeError("Invalid screen-coordinate probe")
     shell("input","tap",pos[0],pos[1])
 
-VIRTUAL_CONTRACT = "originfall.virtual_square.v2"
+VIRTUAL_CONTRACT = "originfall.virtual_square.v3"
 
 STARTUP_LOG_MAX_BYTES = 950
 STARTUP_MARKER = "ORIGINFALL_PREVIEW_PROBE_RESULT "
@@ -211,9 +211,9 @@ def reconstruct_startup_report(primary, diagnostic):
 
 def valid_virtual_window(state):
     bounds=state.get("coarse_bounds_m")
-    return (state.get("world_contract")==VIRTUAL_CONTRACT and state.get("world_size_km")==[1500,1500]
+    return (state.get("world_contract")==VIRTUAL_CONTRACT and state.get("world_size_km")==[500,500]
             and state.get("render_window_km")==12 and state.get("coarse_loaded")==36 and state.get("coarse_requested")==36
-            and isinstance(bounds,list) and len(bounds)==4 and all(type(v) in (int,float) and 0<=v<=1500000 for v in bounds)
+            and isinstance(bounds,list) and len(bounds)==4 and all(type(v) in (int,float) and 0<=v<=500000 for v in bounds)
             and bounds[2]-bounds[0]==12000 and bounds[3]-bounds[1]==12000
             and all(v%2000==0 for v in bounds))
 
@@ -299,35 +299,45 @@ def verify_build_catalog(process,out,camp):
     return {"opened":opened,"scrolled":moved,"roads":roads}
 
 def verify_city_planning(process,out):
+    # Historical function/marker retained for the CI contract; actual UX is
+    # now direct build. This proof taps only real visible controls.
     marker="ORIGINFALL_PLANNING_STATE "
     def observe(state,seq=0,predicate=lambda _r:True):
         return find_marker(process,marker,time.monotonic()+35,lambda r:r.get("state")==state and r.get("sequence",0)>seq and predicate(r))
     ready=observe("ready",predicate=lambda r:r.get("catalog_closed") is True)
+    if not ready.get("planning_removed"):raise RuntimeError("District planning still exposed")
     if not ready.get("paused"):
         tap(ready["pause"])
         ready=observe("ready",ready["sequence"],lambda r:r.get("paused") is True and r.get("settled") is True)
     elif not ready.get("settled"):
         ready=observe("ready",ready["sequence"],lambda r:r.get("paused") is True and r.get("settled") is True)
     tap(ready["button"])
-    opened=observe("opened",ready["sequence"])
+    browsing=observe("browsing",ready["sequence"])
+    tap(browsing["card"])
+    opened=observe("opened",browsing["sequence"])
     bounds=opened.get("bounds",[]);window=opened.get("window",[]);origin=opened.get("window_origin",[])
     if (len(bounds)!=4 or len(window)!=2 or len(origin)!=2 or not (origin[0]-2<=bounds[0]<bounds[2]<=origin[0]+window[0]+2 and origin[1]-2<=bounds[1]<bounds[3]<=origin[1]+window[1]+2)
-            or opened.get("close_px_height",0)<47 or "overlay_tab" not in opened):
-        raise RuntimeError(f"Planning panel unsafe or undersized on actual Android: {opened}")
-    screenshot(out/"district_planning.png")
-    tap(opened["overlay_tab"])
-    overlay=observe("overlay",opened["sequence"])
-    if overlay.get("refresh_px_height",0)<47:
-        raise RuntimeError(f"Coverage inspection target too small: {overlay}")
-    tap(overlay["refresh"])
-    coverage=observe("coverage",overlay["sequence"])
-    if coverage.get("mode")!="water" or coverage.get("triangles")!=324 or coverage.get("samples")!=181:
-        raise RuntimeError(f"Real bounded terrain coverage missing: {coverage}")
-    screenshot(out/"district_coverage.png")
-    tap(coverage["close"])
-    closed=observe("closed",coverage["sequence"])
-    if closed.get("coverage_hidden") is not True:raise RuntimeError("Closing planning left the world overlay active")
-    return {"opened":opened,"overlay":overlay,"coverage":coverage,"closed":closed}
+            or opened.get("close_px_height",0)<47 or opened.get("rotate_px_height",0)<47
+            or opened.get("build_label")!="Build" or opened.get("preview_visible") is not True or opened.get("definition")!=browsing.get("definition")):
+        raise RuntimeError(f"Direct construction preview unsafe or did not open from one card tap: {opened}")
+    screenshot(out/"direct_build_preview.png")
+    tap(opened["rotate"])
+    rotated=observe("rotated",opened["sequence"])
+    if rotated.get("orientation")!=(opened["orientation"]+90)%360 or rotated.get("definition")!=opened["definition"]:
+        raise RuntimeError(f"Actual rotate did not update exact preview: {rotated}")
+    if not rotated.get("move"):raise RuntimeError("No actual unobstructed map point to move preview")
+    tap(rotated["move"])
+    moved=observe("moved",rotated["sequence"])
+    if moved.get("site")==rotated.get("site") or moved.get("definition")!=opened["definition"] or moved.get("orientation")!=rotated["orientation"]:
+        raise RuntimeError(f"Actual terrain tap did not reposition exact preview: {moved}")
+    screenshot(out/"direct_build_moved.png")
+    tap(moved["close"])
+    closed=observe("closed",moved["sequence"])
+    if closed.get("preview_hidden") is not True:raise RuntimeError("Closing construction left the preview active")
+    for row in (browsing,opened,rotated,moved,closed):
+        if row.get("site_count")!=ready.get("site_count") or row.get("stock_sha256")!=ready.get("stock_sha256"):
+            raise RuntimeError(f"Preview changed construction or owned stock without Build confirmation: {row}")
+    return {"opened":opened,"rotated":rotated,"moved":moved,"closed":closed}
 
 FOLLOW_MARKER = "ORIGINFALL_FOLLOW_STATE "
 FOLLOW_LOG_MAX_BYTES = 950
@@ -428,7 +438,7 @@ def follow_markers(lines):
     return records
 
 def verify_citizen_follow(process,out):
-    # Planning already paused the actual city and closed the overlay. Tap
+    # Direct-build inspection already paused the actual city and closed the preview. Tap
     # the world pixel from exact rendered mesh/ray evidence, never a hidden
     # QA control or a direct call to the selection/follow method.
     def observe(state,seq=0):
@@ -808,7 +818,7 @@ def main():
         if report.get("ok") is not True or report.get("actual_menu") is not True or report.get("world_seed")!="20261227" or report.get("os")!="Android" or report.get("renderer")!="gl_compatibility":
             raise RuntimeError(f"Unexpected Android preview probe result: {report}")
         window=report.get("virtual_window",{})
-        if report.get("world_contract")!=VIRTUAL_CONTRACT or report.get("world_size_km")!=[1500,1500] or not valid_virtual_window({"world_contract":report.get("world_contract"),"world_size_km":report.get("world_size_km"),**window}) or window.get("coarse_pending")!=0:
+        if report.get("world_contract")!=VIRTUAL_CONTRACT or report.get("world_size_km")!=[500,500] or not valid_virtual_window({"world_contract":report.get("world_contract"),"world_size_km":report.get("world_size_km"),**window}) or window.get("coarse_pending")!=0:
             raise RuntimeError(f"New Game did not enter the exact finite 12km virtual window: {report}")
         if report.get("content_tier")=="v1" and report.get("v1_citizen_registry_ready") is not True:
             raise RuntimeError("V1 optimized citizen registry unavailable")
@@ -824,7 +834,7 @@ def main():
         mem=shell("dumpsys","meminfo",APP,timeout=60)
         (a.output/"meminfo.txt").write_text(mem)
         pss_match=re.search(r"TOTAL PSS:\s*(\d+)",mem) or re.search(r"^\s*TOTAL\s+(\d+)",mem,re.M)
-        context.update({"ok":True,"status":"runtime_verified","pid":int(current_pid),"probe":report,"total_pss_kib":int(pss_match.group(1)) if pss_match else None,"apk_sha256":static["sha256"],"test_path":"actual APK install + launcher + adb touch Play + seed input + Start New + Place campfire + 30 visible settlers + district planning and water coverage touch + actual citizen tap/follow/stop + 1500 km square virtual map","measurement_scope":"Emulator process/PSS only; no physical ARM device or sustained physical FPS inferred","visual_world_band":visual})
+        context.update({"ok":True,"status":"runtime_verified","pid":int(current_pid),"probe":report,"total_pss_kib":int(pss_match.group(1)) if pss_match else None,"apk_sha256":static["sha256"],"test_path":"actual APK install + launcher + adb touch Play + seed input + Start New + Place campfire + 30 visible settlers + one-tap direct build preview, rotate and reposition touch + actual citizen tap/follow/stop + 500 km square virtual map","measurement_scope":"Emulator process/PSS only; no physical ARM device or sustained physical FPS inferred","visual_world_band":visual})
         logs=logs_for_pid(current_pid)
         if visual["exact_black_fraction"]>0.20:
             context["startup_verified"]=True

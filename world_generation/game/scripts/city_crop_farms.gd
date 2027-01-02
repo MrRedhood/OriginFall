@@ -168,7 +168,7 @@ var _soil_cache:Dictionary={} # bounded deterministic survey results; never pers
 
 func _init(w,p,c)->void:
 	world=w;stock=p;owner=c
-	valid=world!=null and stock!=null and owner!=null and world.has_method("virtual_contract") and world.virtual_contract()=="originfall.virtual_square.v2" and stock.catalog.valid
+	valid=world!=null and stock!=null and owner!=null and world.has_method("virtual_contract") and world.virtual_contract() in ["originfall.virtual_square.v2","originfall.virtual_square.v3"] and stock.catalog.valid
 	if valid:
 		clock=owner.current_day()
 		if not stock.catalog.has_resource(STRAW_RESOURCE):valid=false

@@ -614,7 +614,7 @@ func _apply_visual_clock(state: Dictionary, snapshot: Dictionary) -> void:
     var moving: bool = bool(snapshot.get("visual_in_motion",true))
     var player := state["animation"] as AnimationPlayer
     var frozen: bool = paused or (state["resolved"] in RenderMotion.LOCOMOTION and not moving)
-    var speed: float = 0.0 if frozen or player==null else 1.0
+    var speed: float = 0.0 if frozen or player==null else clampf(float(snapshot.get("visual_speed",1.0)),0.0,5.0)
     if player!=null and player.speed_scale!=speed:
         player.speed_scale=speed
     state["visual_paused"]=paused

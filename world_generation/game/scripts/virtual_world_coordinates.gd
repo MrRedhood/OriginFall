@@ -1,8 +1,12 @@
 extends RefCounted
-## Authoritative scalar metres over a finite, non-wrapping 1,500 km square; legacy 1,000 km saves retain their descriptor.
+## Finite non-wrapping 500 km player world; both historic 1,500 and 1,000 km descriptors retain their exact ownership.
+## SIDE_M/CONTRACT remain the historical V2 defaults for explicit recovery fixtures.
 ## Public storage tuples use absolute integer chunk indices; only local render
 ## transforms are Vector3/float32. Compatibility angle pairs are an adapter for
 ## the independent construction/ecology save codecs, not spherical geography.
+const PLAY_SIDE_M: int = 500000
+const PLAY_REGION_COUNT: int = 50
+const PLAY_CONTRACT: String = "originfall.virtual_square.v3"
 const SIDE_M: int = 1500000
 const LEGACY_SIDE_M: int = 1000000
 const REGION_M: int = 10000
@@ -15,13 +19,13 @@ const CONTRACT: String = "originfall.virtual_square.v2"
 const LEGACY_CONTRACT: String = "originfall.virtual_square.v1"
 
 static func supported_side(side_m: int) -> bool:
-	return side_m == SIDE_M or side_m == LEGACY_SIDE_M
+	return side_m in [PLAY_SIDE_M,SIDE_M,LEGACY_SIDE_M]
 
 static func contract_for(side_m: int) -> String:
-	return CONTRACT if side_m == SIDE_M else LEGACY_CONTRACT if side_m == LEGACY_SIDE_M else ""
+	return PLAY_CONTRACT if side_m==PLAY_SIDE_M else CONTRACT if side_m==SIDE_M else LEGACY_CONTRACT if side_m==LEGACY_SIDE_M else ""
 
 static func supported_contract(value: String) -> bool:
-	return value in [CONTRACT, LEGACY_CONTRACT]
+	return value in [PLAY_CONTRACT,CONTRACT,LEGACY_CONTRACT]
 
 static func inside(x: float, z: float, side_m: int = SIDE_M) -> bool:
 	return supported_side(side_m) and is_finite(x) and is_finite(z) and x >= 0.0 and z >= 0.0 and x < side_m and z < side_m

@@ -1,5 +1,5 @@
 extends RefCounted
-## Bounded CPU-only survey of the actual seeded 1,500 km virtual authority.
+## Bounded CPU-only survey of the actual seeded 500 km virtual authority.
 ## Never changes terrain, opens saves, reserves land or spawns residents.
 ## Landscape filters select a legal proposed starting point, not a new map type.
 const Virtual=preload("res://game/scripts/virtual_world.gd")
@@ -33,7 +33,7 @@ static func valid_seed(value:String)->bool:
 static func _whole(value:Variant,low:int,high:int)->bool:
 	return (value is int or value is float) and is_finite(float(value)) and floorf(float(value))==float(value) and float(value)>=low and float(value)<=high
 
-static func valid_region(value:Variant)->bool:return _whole(value,0,Coord.REGION_COUNT*Coord.REGION_COUNT-1)
+static func valid_region(value:Variant)->bool:return _whole(value,0,Coord.PLAY_REGION_COUNT*Coord.PLAY_REGION_COUNT-1)
 
 static func preference_matches(row:Dictionary,preference:String)->bool:
 	if row.get("water")!="none":return false
@@ -48,24 +48,24 @@ static func preference_matches(row:Dictionary,preference:String)->bool:
 	return false
 
 static func valid_site_payload(site:Variant,seed:int,climate:String)->bool:
-	if not site is Dictionary or site.size()!=7 or site.get("schema")!=1 or not site.get("seed") is String or site.seed!=str(seed) or seed==0 or not Climate.valid_climate(climate) or site.get("climate")!=climate or not valid_preference(site.get("terrain")):return false
-	if not valid_region(site.get("region_id")) or not _whole(site.get("x_m"),0,Coord.SIDE_M-1) or not _whole(site.get("z_m"),0,Coord.SIDE_M-1):return false
-	var address:=Coord.from_meters(float(site.x_m),float(site.z_m))
+	if not site is Dictionary or site.size()!=8 or site.get("schema")!=2 or site.get("world_km")!=500 or not site.get("seed") is String or site.seed!=str(seed) or seed==0 or not Climate.valid_climate(climate) or site.get("climate")!=climate or not valid_preference(site.get("terrain")):return false
+	if not valid_region(site.get("region_id")) or not _whole(site.get("x_m"),0,Coord.PLAY_SIDE_M-1) or not _whole(site.get("z_m"),0,Coord.PLAY_SIDE_M-1):return false
+	var address:=Coord.from_meters(float(site.x_m),float(site.z_m),Coord.PLAY_SIDE_M)
 	return not address.is_empty() and int(address.region_id)==int(site.region_id)
 
 static func resolve_site(world,site:Variant)->Array:
-	if world==null or not world.has_method("climate_scenario") or world.side_length_m!=Coord.SIDE_M or not valid_site_payload(site,world.world_seed,world.climate_scenario()):return []
+	if world==null or not world.has_method("climate_scenario") or world.side_length_m!=Coord.PLAY_SIDE_M or not valid_site_payload(site,world.world_seed,world.climate_scenario()):return []
 	var p:Array=world.from_global_meters(float(site.x_m),float(site.z_m))
 	if p.size()!=2 or not world.valid_location(p[0],p[1]) or not preference_matches(world.sample(p[0],p[1],0),str(site.terrain)) or not Camp.site(world,p[0],p[1]).is_empty():return []
 	return p
 
 static func region_at(uv:Vector2)->int:
 	if not uv.is_finite() or uv.x<0 or uv.y<0 or uv.x>=1 or uv.y>=1:return -1
-	return clampi(floori(uv.y*Coord.REGION_COUNT),0,Coord.REGION_COUNT-1)*Coord.REGION_COUNT+clampi(floori(uv.x*Coord.REGION_COUNT),0,Coord.REGION_COUNT-1)
+	return clampi(floori(uv.y*Coord.PLAY_REGION_COUNT),0,Coord.PLAY_REGION_COUNT-1)*Coord.PLAY_REGION_COUNT+clampi(floori(uv.x*Coord.PLAY_REGION_COUNT),0,Coord.PLAY_REGION_COUNT-1)
 
 static func _bounds(region:int)->Rect2i:
-	if region<0:return Rect2i(0,0,Coord.SIDE_M,Coord.SIDE_M)
-	return Rect2i((region%Coord.REGION_COUNT)*Coord.REGION_M,floori(float(region)/Coord.REGION_COUNT)*Coord.REGION_M,Coord.REGION_M,Coord.REGION_M)
+	if region<0:return Rect2i(0,0,Coord.PLAY_SIDE_M,Coord.PLAY_SIDE_M)
+	return Rect2i((region%Coord.PLAY_REGION_COUNT)*Coord.REGION_M,floori(float(region)/Coord.PLAY_REGION_COUNT)*Coord.REGION_M,Coord.REGION_M,Coord.REGION_M)
 
 static func _color(world,row:Dictionary)->Color:
 	if row.get("water")!="none":return Color("#427f9b")
@@ -154,10 +154,11 @@ func _raster(world,bounds:Rect2i,size:int,preference:String,candidates:Array,col
 	var pixels:=PackedByteArray();pixels.resize(size*size*3)
 	for z in size:
 		if cancelled():return null
+		var gz:=bounds.position.y+floori((float(z)+.5)*bounds.size.y/size)
+		var scanline:PackedFloat64Array=world.terrain.channel_row(gz)
 		for x in size:
 			var gx:=bounds.position.x+floori((float(x)+.5)*bounds.size.x/size)
-			var gz:=bounds.position.y+floori((float(z)+.5)*bounds.size.y/size)
-			var row:Dictionary=world.terrain.sample(gx,gz)
+			var row:Dictionary=world.terrain.sample(gx,gz,scanline)
 			var c:=_color(world,row);var at:=(z*size+x)*3
 			pixels[at]=roundi(c.r*255.0);pixels[at+1]=roundi(c.g*255.0);pixels[at+2]=roundi(c.b*255.0)
 			if collect:
@@ -168,7 +169,7 @@ func _raster(world,bounds:Rect2i,size:int,preference:String,candidates:Array,col
 func generate(seed:int,climate:String,preference:String,region:int=-1)->Dictionary:
 	if seed==0 or not Climate.valid_climate(climate) or not valid_preference(preference) or (region!=-1 and not valid_region(region)):return {"ok":false,"reason":"Invalid seed, climate, landscape or region."}
 	var world:=Virtual.new()
-	if not world.configure_virtual(seed,Coord.SIDE_M,7,Virtual.FLORA_INDUSTRIAL_FIELDS,climate):return {"ok":false,"reason":"Seeded terrain could not be prepared."}
+	if not world.configure_virtual(seed,Coord.PLAY_SIDE_M,7,Virtual.FLORA_INDUSTRIAL_FIELDS,climate):return {"ok":false,"reason":"Seeded terrain could not be prepared."}
 	var start_ms:=Time.get_ticks_msec()
 	var candidates:Array=[]
 	var global_image:=_raster(world,_bounds(-1),OVERVIEW_SIZE,preference,candidates,region<0)
@@ -191,16 +192,16 @@ func generate(seed:int,climate:String,preference:String,region:int=-1)->Dictiona
 	if at.x<0:
 		if region>=0:
 			var b:=_bounds(region)
-			var origin:=Vector2i(clampi(b.get_center().x-SITE_SIDE_M/2,0,Coord.SIDE_M-SITE_SIDE_M),clampi(b.get_center().y-SITE_SIDE_M/2,0,Coord.SIDE_M-SITE_SIDE_M))
+			var origin:=Vector2i(clampi(b.get_center().x-SITE_SIDE_M/2,0,Coord.PLAY_SIDE_M-SITE_SIDE_M),clampi(b.get_center().y-SITE_SIDE_M/2,0,Coord.PLAY_SIDE_M-SITE_SIDE_M))
 			result["local"]=_raster(world,Rect2i(origin,Vector2i(SITE_SIDE_M,SITE_SIDE_M)),LOCAL_SIZE,preference,[],false)
 		result["elapsed_ms"]=Time.get_ticks_msec()-start_ms
 		return result
-	var address:=Coord.from_meters(at.x,at.y)
-	var site:Dictionary={"schema":1,"seed":str(seed),"climate":climate,"terrain":preference,"region_id":int(address.region_id),"x_m":at.x,"z_m":at.y}
+	var address:=Coord.from_meters(at.x,at.y,Coord.PLAY_SIDE_M)
+	var site:Dictionary={"schema":2,"world_km":500,"seed":str(seed),"climate":climate,"terrain":preference,"region_id":int(address.region_id),"x_m":at.x,"z_m":at.y}
 	var p:=resolve_site(world,site)
 	if p.is_empty():return result
 	var sample:Dictionary=world.sample(p[0],p[1],0)
-	var origin:=Vector2i(clampi(at.x-SITE_SIDE_M/2,0,Coord.SIDE_M-SITE_SIDE_M),clampi(at.y-SITE_SIDE_M/2,0,Coord.SIDE_M-SITE_SIDE_M))
+	var origin:=Vector2i(clampi(at.x-SITE_SIDE_M/2,0,Coord.PLAY_SIDE_M-SITE_SIDE_M),clampi(at.y-SITE_SIDE_M/2,0,Coord.PLAY_SIDE_M-SITE_SIDE_M))
 	var local_bounds:=Rect2i(origin,Vector2i(SITE_SIDE_M,SITE_SIDE_M))
 	var image:=_raster(world,local_bounds,LOCAL_SIZE,preference,[],false)
 	if image==null or cancelled():return {"ok":false,"cancelled":true}

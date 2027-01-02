@@ -264,10 +264,11 @@ func _v2_flora_eligible(sample:Dictionary,latitude:float,rules:Array)->Array[int
 	# Exact V2 climate envelope: compatibility latitude is local metres,
 	# not a real spherical latitude. Annual minimum includes actual seasonal
 	# amplitude and the existing maximum ±3C weather perturbation.
-	var z:=V2_HALF_M-latitude*V2_COMPAT_RADIUS
-	if not is_finite(z) or z<0.0 or z>=2.0*V2_HALF_M:return allowed
+	var half:=float(sample.get("virtual_side_m",2.0*V2_HALF_M))*.5
+	var z:=half-latitude*V2_COMPAT_RADIUS
+	if not is_finite(z) or z<0.0 or z>=2.0*half:return allowed
 	var t:=float(ch.annual_temperature_c);var wet:=float(sample.moisture);var h:=float(sample.height);var fertility:=float(sample.soil_fertility)
-	var winter:=t-(5.0+15.0*(1.0-z/(2.0*V2_HALF_M)))-3.0
+	var winter:=t-(5.0+15.0*(1.0-z/(2.0*half)))-3.0
 	if wet<0 or wet>1 or h<0 or fertility<0 or fertility>1:return allowed
 	for r in rules:
 		if int(sample.get("landform_id",-1)) not in r[1] or int(sample.get("biome",-1)) not in r[2] or str(sample.get("soil_type","")) not in r[3]:continue

@@ -57,7 +57,7 @@ def main():
         # fresh test-only app has already begun preparing the fixture.
         serial=smoke.adb("get-serialno").strip()
         telemetry.require(serial.startswith("emulator-"),"Unexpected disposable emulator serial")
-        collected=telemetry.run_collection(SimpleNamespace(package=PACKAGE,operator_physical=False,speeds=[1,8,120],
+        collected=telemetry.run_collection(SimpleNamespace(package=PACKAGE,operator_physical=False,speeds=[1,3,5],
                            seconds=15,window=12,timeout=240,poll=2,include_existing_fixture=True,output=args.output/"soak.json"),telemetry.ADB(serial))
         deadline=time.monotonic()+15
         marker=None
