@@ -158,3 +158,11 @@ Targeted tests on `e16945c49290181f6501a16fdd355c223c827522`. All corrections be
 | AS-B24 · F24 | Name the first batch `service-945`, complete an eight-hour batch and a five-hour batch, then service the motor. The maintenance receipt replaced all eight recorded shifts of the first batch. | Separate production, construction and service records. Keep the job history and the mechanic's materials at hour 945. Verify shortages cannot consume inputs twice, and account for production offcuts. |
 
 Run `python3 -B future_work/astra/verify_fixes.py` and repeat with `-OB`. The freight test covers 8,400 combinations across two load sizes, 21 fuel budgets and four possible closures. The proposed closure rule blocks new departures while allowing existing trips to finish their current leg. Dot should confirm this behavior before applying it to live routes.
+
+## 2027-01-02 22:26 IST — Dot review update
+
+### 2027-01-02 22:26 IST — independent review of intervening commits
+- e16945c4 (F27/F31) and a3fd2c24 (F21–24): actual F21–24, F31/recovery and 15/15 cross-fix tests normal and optimized reproduced. F27 full revised corpus not independently rerun. Future-only; exact real transfer/receipt/staffing owners and current plywood recipe differ, no replacement. See docs/production/asset_guide_and_agent_review_20270102.md. Mark no new live features.
+
+### 2027-01-02 22:26 IST — Dot independent review of five Antigravity commits
+- Exact 754dbd10, 83dacf29, b5c71bf2, 6db2e70b and 1a2225d5: eleven JSON proposals checked against 4,275 visual and 2,729 resource IDs, 207 stations and 1,072 recipes. Unregistered utility/transport/zoning/seed/ecology IDs and recipe/ingredient/station tokens reject; F30 still uses old 1500km; F31 needs real crisis/decision owner; F32 references nonexistent test. No runtime admission. Full per-task disposition in docs/production/asset_guide_and_agent_review_20270102.md. Continue repository-only canonical proposals; do not treat fixture schema as completion.
