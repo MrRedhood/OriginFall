@@ -400,6 +400,19 @@ def main():
     for index,(name,title,voices,melody,beat,style) in enumerate(TRACKS):
         if (args.initial_title or args.edm_preview) and index!=0:continue
         if args.only and args.only!=name:continue
+        if index==0 and not (args.initial_title or args.edm_preview):
+            # Aman selected option C; preserve the exact game-ready master,
+            # independently reproducible by theme_candidates/compose_five_titles.py.
+            source=ROOT/"verification/audio/theme_candidates/C_Under_an_Unwritten_Sky.ogg"
+            data=source.read_bytes()
+            if hashlib.sha256(data).hexdigest()!="38d07845378532fd466d632359974ce42a61798beda441e42357f5ec55221f8c":
+                raise SystemExit("Selected original score master differs from its verified digest")
+            out=actual_dir/(name+".ogg")
+            out.parent.mkdir(parents=True,exist_ok=True);out.write_bytes(data)
+            raw=subprocess.check_output(["ffmpeg","-v","error","-i",str(out),"-f","f32le","-ar",str(SR),"-ac","2","-"])
+            pcm=np.frombuffer(raw,dtype="<f4").reshape(-1,2)
+            receipt.append(stat(name,pcm,out))
+            continue
         RNG=np.random.default_rng(20270102+index*911)
         SECONDS=60 if index==0 and args.edm_preview else len(voices)*4*beat
         N=round(SR*SECONDS)

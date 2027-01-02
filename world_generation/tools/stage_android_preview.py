@@ -362,7 +362,7 @@ def developer_card_paths(project, content_tier="legacy"):
     return result
 
 ORIGINAL_AUDIO = {
-    "game/audio/originfall_theme.ogg": ("d73e9a18662afbee4c941670f81e51ecd5e642e00f1ce5f4d17cc5b2f420ce05", 294988),
+    "game/audio/originfall_theme.ogg": ("38d07845378532fd466d632359974ce42a61798beda441e42357f5ec55221f8c", 311518),
     "game/audio/hearth_and_horizon.ogg": ("fd02026126cdce9b071c8e878b9c0e8e995ed0e99313cd22d3c20b12f66a1a3e", 453189),
     "game/audio/riverwork.ogg": ("1cda58b0f547344e49fbbb9fa2364ddce3194c05e3dabaa0bd490bfe16a9dac4", 518813),
     "game/audio/fields_at_dusk.ogg": ("8e6b8d587efdf270f6696d21d0e2f991927831b24597fd1af8a3f1dd1d8d21f9", 361352),

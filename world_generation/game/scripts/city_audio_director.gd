@@ -5,7 +5,9 @@ const Storage=preload("res://game/ui/menu_storage.gd")
 const MUSIC_BUS:=&"OriginFallMusic"
 const SFX_BUS:=&"OriginFallSFX"
 const MENU_THEME:="res://game/audio/originfall_theme.ogg"
-const MENU_LABEL:="OriginFall Theme"
+const MENU_LABEL:="Under an Unwritten Sky"
+# Match the former title loudness (-19.2 LUFS); chosen score is -15.7 LUFS.
+const MENU_TRIM_DB:=-3.5
 const TRACKS:=[ "res://game/audio/hearth_and_horizon.ogg", "res://game/audio/riverwork.ogg", "res://game/audio/fields_at_dusk.ogg", "res://game/audio/distant_skylines.ogg" ]
 const LABELS:=["Hearth and Horizon","Riverwork","Fields at Dusk","Distant Skylines"]
 const BIRDS:="res://game/audio/ambient_birds.ogg"
@@ -250,7 +252,7 @@ func _process(_delta:float)->void:
 		var length:=_music.stream.get_length()
 		_music_gain=move_toward(_music_gain,1.0,seconds/FADE_SECONDS)
 		var factor:=_music_gain if _mode=="menu" else minf(_music_gain,clampf((length-point)/FADE_SECONDS,0.0,1.0))
-		_music.volume_db=linear_to_db(maxf(factor,.0001))
+		_music.volume_db=linear_to_db(maxf(factor,.0001))+(MENU_TRIM_DB if _mode=="menu" else 0.0)
 	if _sfx_allowed():
 		if not _last_context.is_empty() and _world!=null:
 			var visible_world:Variant=_world.get_ref()

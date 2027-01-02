@@ -5,10 +5,10 @@ external music, recordings, samples, voice models, or third-party asset
 libraries were used. The complete composition and timbre synthesis source is
 `tools/compose_originfall_music.py`. Original menu signature motif and
 four distinct game compositions use deliberately different harmonic routes,
-melodic phrasing, timing and timbres. The active menu title is the first mellow original preview, provisional until Aman chooses from five later original auditions; the later EDM audition is archived, not exported. Gameplay uses warm oscillator-based felt/plucked
+melodic phrasing, timing and timbres. Aman chose option C, Under an Unwritten Sky, on 2 January 2027. Its exact original Ogg master is active; the old mellow and EDM auditions remain archived, not exported. Gameplay uses warm oscillator-based felt/plucked
 instruments give way to a restrained evolving horizon sheen.
 
-- **Menu:** OriginFall Theme (54 seconds; provisional original acoustic-like title) loops and returns every time the
+- **Menu:** Under an Unwritten Sky (55.26316 seconds; airy piano/synth score in five-beat meter) loops and returns every time the
   actual menu opens again.
 - **Game:** Hearth and Horizon (80s), Riverwork (64s), Fields at Dusk (72s),
   Distant Skylines (64s) play in a rotating sequence, never the menu theme.
@@ -28,8 +28,8 @@ SFX voices (birds, crowd, one weather selector, one actual work pulse). Each
 player max_polyphony=1. Only needed compressed streams loaded, previous
 music released, intrinsic SFX gain caps leave conservative headroom even with both user channels at 100%, no native libraries, runtime synthesis, network or large
 uncompressed audio buffers. Android staging explicitly checks every source
-file by SHA-256 and size and caps all audio at 3 MiB. Final size **2,168,074
-bytes** (2.07 MiB). The default independent gains are music 55%, ambient 65%,
+file by SHA-256 and size and caps all audio at 3 MiB. Final size **2,184,604
+bytes** (2.08 MiB). The default independent gains are music 55%, ambient 65%,
 and master 75%. Master/Music/Ambient each have independent volume and mute.
 Preferences apply only on save; legacy schemas 1 and 2 migrate to schema 3
 without losing prior master/text/graphics choices. Application pause stops or
@@ -48,7 +48,7 @@ physical phone speaker audition or measured Android RAM/FPS.
 
 | Asset | Duration (s) | Bytes | Integrated LUFS | True/sample peak dBFS | Decoded seam step | SHA-256 |
 |---|---:|---:|---:|---:|---:|---|
-| originfall_theme | 54.00 | 294,988 | -19.2 | -7.00 | 0.006592 | d73e9a18662afbee4c941670f81e51ecd5e642e00f1ce5f4d17cc5b2f420ce05 |
+| originfall_theme | 55.26316 | 311,518 | -15.7 | -2.04 | 0.0000851 | 38d07845378532fd466d632359974ce42a61798beda441e42357f5ec55221f8c |
 | hearth_and_horizon | 80.00 | 453,189 | -19.5 | -8.00 | 0.005642 | fd02026126cdce9b071c8e878b9c0e8e995ed0e99313cd22d3c20b12f66a1a3e |
 | riverwork | 64.00 | 518,813 | -19.6 | -9.00 | 0.002646 | 1cda58b0f547344e49fbbb9fa2364ddce3194c05e3dabaa0bd490bfe16a9dac4 |
 | fields_at_dusk | 72.00 | 361,352 | -20.1 | -8.80 | 0.002622 | 8e6b8d587efdf270f6696d21d0e2f991927831b24597fd1af8a3f1dd1d8d21f9 |
@@ -63,7 +63,7 @@ physical phone speaker audition or measured Android RAM/FPS.
 
 Development dependencies only: Python 3, NumPy, FFmpeg with libvorbis.
 `python tools/compose_originfall_music.py --check --only originfall_theme`
-reproduces exact title bytes in a temporary directory. The whole album can
+validates the exact selected master bytes in a temporary directory. The selected score can be independently rerendered by `verification/audio/theme_candidates/compose_five_titles.py`; the checked-in master is not transcoded. The menu player applies -3.5 dB trim to match the former title loudness, without changing the audio file or any user volume preference. The whole album can
 be rebuilt with `--output-dir DIRECTORY` or checked with `--check`.
 The initial title preview v1 (54.000s, 294,988 bytes, SHA-256 d73e9a18662afbee4c941670f81e51ecd5e642e00f1ce5f4d17cc5b2f420ce05) is retained outside the active runtime in `verification/audio/originfall_theme_preview_v1.ogg`. Reproduce it with `--initial-title --check --output-dir verification/audio`. Deterministic seeds, fixed stereo sample rate, bitexact encoder/muxer and
 explicit serial offset avoid nondeterministic Ogg framing; exact codec
@@ -76,6 +76,6 @@ volume/mute, hidden/background/resume, actual local context boundary,
 no duplicate work sound, and fixed five-player limit. Existing menu
 settings migration and graphics behavior also tested.
 
-Focused results: CITY_AUDIO_QA 40/40; main menu and actual world bridge regressions passed; PREMIUM MOBILE MENU 522/522 across five viewport sizes and three accessibility scales, including actual physical music mute control. Static allowlisted staging validated for both legacy and compact V1. Final revised title decoded seam 0.001291 (ordinary adjacent p99 0.025965), zero clipping and −5.5 dBFS true peak.
+Focused results: CITY_AUDIO_QA 40/40; main menu and actual world bridge regressions passed; PREMIUM MOBILE MENU 522/522 across five viewport sizes and three accessibility scales, including actual physical music mute control. Static allowlisted staging validated for both legacy and compact V1. Selected original score decoded seam 0.0000851 (maximum adjacent step 0.178378), zero clipping and −2.0 dBFS true peak before menu trim.
 
-The rejected EDM title audition is retained at `verification/audio/originfall_theme_preview_edm.ogg` (60s; SHA-256 5fc9b6e590757959453f32405979ec0fb648719ceda5537bf416d4609fd604fd), reproducible with `--edm-preview --check --output-dir verification/audio`. Only the original 54-second theme is active pending the user choice.
+The rejected EDM title audition is retained at `verification/audio/originfall_theme_preview_edm.ogg` (60s; SHA-256 5fc9b6e590757959453f32405979ec0fb648719ceda5537bf416d4609fd604fd), reproducible with `--edm-preview --check --output-dir verification/audio`. The 54-second theme remains preserved as the original preview; only the selected 55.26316-second theme is active.

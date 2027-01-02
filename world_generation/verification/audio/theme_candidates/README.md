@@ -1,5 +1,5 @@
 # OriginFall — five new title theme alternatives
-These are five original instrumental options, not revisions of the old mellow or soft-EDM title. The existing game's soundtracks have not been changed. They are preview candidates until Aman selects one.
+These are five original instrumental options, not revisions of the old mellow or soft-EDM title. Aman selected C (Under an Unwritten Sky) on 2 January 2027. Its exact Ogg master is copied to game/audio/originfall_theme.ogg; the other alternatives remain previews. The four gameplay tracks and all ambient sounds are unchanged.
 
 | Option | Original title | Style | Duration | Character |
 |---|---|---|---:|---|

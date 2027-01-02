@@ -21,16 +21,20 @@ func _run()->void:
 		var song:=ResourceLoader.load(path,"AudioStreamOggVorbis",ResourceLoader.CACHE_MODE_IGNORE) as AudioStreamOggVorbis
 		check(song!=null and song.get_length()>0.9,"Actual built-in imported Vorbis "+path)
 		if path==Director.MENU_THEME or path in Director.TRACKS:
-			var seconds:float=54.0 if path==Director.MENU_THEME else [80.0,64.0,72.0,64.0][Director.TRACKS.find(path)]
+			var seconds:float=55.26315625 if path==Director.MENU_THEME else [80.0,64.0,72.0,64.0][Director.TRACKS.find(path)]
 			check(song!=null and is_equal_approx(song.get_length(),seconds),"Actual exact compact score duration "+path)
 	var d:=Director.new()
 	d.set_preferences(settings);root.add_child(d)
 	await process_frame
-	check(d.audio_snapshot().mode=="menu" and d.audio_snapshot().track=="OriginFall Theme" and d.audio_snapshot().music_playing and d._music.stream.loop and is_equal_approx(d._music.stream.get_length(),54.0),"Separate actual looping provisional original menu theme")
+	check(d.audio_snapshot().mode=="menu" and d.audio_snapshot().track=="Under an Unwritten Sky" and d.audio_snapshot().music_playing and d._music.stream.loop and is_equal_approx(d._music.stream.get_length(),55.26315625),"Separate actual looping Aman-selected original menu theme")
 	check(d.audio_snapshot().players==5 and d.audio_snapshot().simultaneous==1 and d._music.max_polyphony==1,"Exactly one music voice and bounded five allocated players")
+	d._music_gain=1.0;d._process(0.0)
+	check(is_equal_approx(d._music.volume_db,-3.5),"Selected menu score is loudness-matched without modifying the master or preferences")
 	var context:=ContextStub.new();root.add_child(context)
 	d.set_world(context)
 	check(d.audio_snapshot().mode=="game" and d.audio_snapshot().track=="Hearth and Horizon" and d.audio_snapshot().music_playing and not d._music.stream.loop,"Switch to distinct simulation score without overlap")
+	d._music_gain=1.0;d._process(0.0)
+	check(is_zero_approx(d._music.volume_db),"Gameplay music does not inherit menu loudness trim")
 	for label in ["Riverwork","Fields at Dusk","Distant Skylines","Hearth and Horizon"]:
 		d._music.finished.emit()
 		check(d.audio_snapshot().track==label and d.audio_snapshot().simultaneous==1,"Actual sequential playlist transition "+label)
@@ -70,7 +74,7 @@ func _run()->void:
 	check(d.audio_snapshot().simultaneous==0 and AudioServer.is_bus_mute(AudioServer.get_bus_index("Master")),"Master mute independently silences every channel")
 	settings.master_muted=false;d.set_preferences(settings)
 	d.set_world(null)
-	check(d.audio_snapshot().track=="OriginFall Theme" and d.audio_snapshot().simultaneous==1 and d._music.stream.loop,"Returning menu restores separate main theme")
+	check(d.audio_snapshot().track=="Under an Unwritten Sky" and d.audio_snapshot().simultaneous==1 and d._music.stream.loop,"Returning menu restores separate main theme")
 	# Real shutdown must release the active backend decoder, not just the
 	# scene's stream property. Hold only weak playback refs to prove release.
 	var active:=d._music.get_stream_playback()
@@ -92,7 +96,7 @@ func _run()->void:
 	check(is_instance_valid(c.audio_director),"Actual startup eventually initializes single director")
 	if not is_instance_valid(c.audio_director):c.free();quit(1);return
 	var instance_id:int=c.audio_director.get_instance_id()
-	check(c.audio_director.audio_snapshot().track=="OriginFall Theme","Actual main scene starts menu theme")
+	check(c.audio_director.audio_snapshot().track=="Under an Unwritten Sky","Actual main scene starts menu theme")
 	c.menu.start_requested.emit(582,false)
 	for i in 600:
 		if is_instance_valid(c.world):break
@@ -104,7 +108,7 @@ func _run()->void:
 	for i in 600:
 		await process_frame
 		if c.world==null:break
-	check(c.audio_director.get_instance_id()==instance_id and c.audio_director.audio_snapshot().track=="OriginFall Theme" and c.audio_director.audio_snapshot().simultaneous==1,"Actual return bridge uses same player and theme")
+	check(c.audio_director.get_instance_id()==instance_id and c.audio_director.audio_snapshot().track=="Under an Unwritten Sky" and c.audio_director.audio_snapshot().simultaneous==1,"Actual return bridge uses same player and theme")
 	# Exercise the actual menu Exit signal (not a synthetic direct quit).
 	c.menu.exit_requested.emit()
 	check(c._exiting and c.audio_director._closing and c.audio_director.audio_snapshot().simultaneous==0 and not c.audio_director.audio_snapshot().music_loaded,"Actual confirmed menu Exit stops and detaches audio before process shutdown")
