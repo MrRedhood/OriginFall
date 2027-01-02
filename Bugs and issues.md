@@ -48,6 +48,7 @@ This file catalogs findings from static code analysis, asset inventory audits (`
 - Added post-V1 catalog role worksheets (`AG-F01`) and raw resource acquisition-gap worksheets (`AG-F20`) under `future_work/antigravity/ag_f01_f20/`.
 - Added biome/era visual variant mappings (`AG-F02`) and source-grounded ore/mineral cohort depletion proposals (`AG-F21`) under `future_work/antigravity/ag_f02_f21/`.
 - Added utility asset requirements and existing IDs (`AG-F03`) and future seed plant/climate/harvest data proposals (`AG-F22`) under `future_work/antigravity/ag_f03_f22/`.
+- Added transportation asset requirements by era and footprint (`AG-F04`) and species ecology data with habitats and natural products (`AG-F23`) under `future_work/antigravity/ag_f04_f23/`.
 
 ---
 

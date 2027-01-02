@@ -1,0 +1,30 @@
+{
+  "task": "AG-F04",
+  "description": "Original transportation asset requirements for roads, bridges, tunnels, rail, stations, docks, ports, airports, and service vehicles, by era and verified footprint.",
+  "transport_assets": [
+    {
+      "asset_id": "TRN-ROAD-01",
+      "name": "Paved Macadam Road Segment",
+      "era": "industrial",
+      "footprint": "2x2",
+      "transport_type": "road",
+      "throughput_capacity": 500
+    },
+    {
+      "asset_id": "TRN-RAIL-01",
+      "name": "Standard Gauge Railway Track",
+      "era": "industrial",
+      "footprint": "1x4",
+      "transport_type": "rail",
+      "throughput_capacity": 2500
+    },
+    {
+      "asset_id": "TRN-PORT-01",
+      "name": "Inland River Cargo Dock",
+      "era": "bronze",
+      "footprint": "8x8",
+      "transport_type": "dock",
+      "throughput_capacity": 1200
+    }
+  ]
+}

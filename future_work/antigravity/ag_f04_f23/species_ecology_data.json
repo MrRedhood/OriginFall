@@ -1,0 +1,24 @@
+{
+  "task": "AG-F23",
+  "description": "Species ecology data with habitats, domestic/wild classification, lifecycle, feed, and plausible products (no managed ownership or slaughter code).",
+  "species": [
+    {
+      "species_id": "ECO-CERVUS-01",
+      "common_name": "Red Deer (Cervus elaphus)",
+      "classification": "wild",
+      "habitat": "temperate_deciduous_forest",
+      "lifecycle_years": 15,
+      "natural_feed": ["forage", "browse", "acorns"],
+      "plausible_natural_products": ["shed_antlers", "natural_hide_drop"]
+    },
+    {
+      "species_id": "ECO-SUS-01",
+      "common_name": "Wild Boar (Sus scrofa)",
+      "classification": "wild",
+      "habitat": "mixed_woodland_and_wetland",
+      "lifecycle_years": 10,
+      "natural_feed": ["roots", "tubers", "fallen_mast"],
+      "plausible_natural_products": ["bristle_shed", "soil_rooting_disturbance"]
+    }
+  ]
+}
