@@ -2,6 +2,7 @@ class_name OriginFallBuildingViewSource
 extends RefCounted
 ## Local implementation of the version-1 read-only building view protocol.
 ## This is a projection, not a second simulation or resource ledger.
+const OriginalShelters=preload("res://game/scripts/authored_livestock_shelters.gd")
 const AuthoredOverlays=preload("res://game/scripts/authored_building_overlays.gd")
 const API_VERSION:=1
 const Plots=preload("res://game/scripts/livestock_plot_catalog.gd")
@@ -151,6 +152,12 @@ func visual_catalog()->Dictionary:
 		# using the very same asset identity and exact checked dimensions.
 		if AuthoredOverlays.rows().has(str(d.id)) and owner.has_method("definition") and AuthoredOverlays.matches_owner(owner.definition(str(d.id))) and not Plots.is_plot(str(d.id)) and not Plots.PenAliases.has(str(d.id)) and not FieldAliases.has(str(d.id)) and not PortableCatalog.has(str(d.id)) and not SpecialStorage.is_open_stockpile(str(d.id)):
 			entry["exact_authored_overlay"]=true
+		# A standalone authored shelter is only enabled for the exact local
+		# managed pen or adjustable poultry plot owner, not native/alien rows.
+		if OriginalShelters.has(str(d.id)) and owner.has_method("definition"):
+			var canonical:Dictionary=owner.definition(str(d.id))
+			if (str(d.id)==OriginalShelters.PIGEON and Plots.PenAliases.supported(canonical,owner)) or (str(d.id)==OriginalShelters.COOP and canonical.get("role")=="livestock" and canonical.get("procedural_plot",false)==true and canonical.get("site_width_m")==10.0 and canonical.get("site_depth_m")==10.0):
+				entry["exact_authored_shelter"]=true
 		defs.append(entry)
 	return {"ok":true,"version":API_VERSION,"world_seed":str(world.world_seed),"definitions":defs}
 

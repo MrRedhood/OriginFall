@@ -2,6 +2,7 @@ class_name OriginFallBuildingPresenter
 extends Node3D
 ## Render-only view of immutable construction snapshots. No inventory or clock writes.
 ## Load existing allowlisted packs lazily; instantiate only a chosen mesh, never a whole scene.
+const OriginalShelters=preload("res://game/scripts/authored_livestock_shelters.gd")
 const AuthoredOverlays=preload("res://game/scripts/authored_building_overlays.gd")
 const V1Variants=preload("res://game/scripts/v1_variant_catalog.gd")
 const EarlyWorkplaces=preload("res://game/scripts/early_workplace_catalog.gd")
@@ -194,11 +195,15 @@ func bind_source(source)->bool:
 	var allowed:Dictionary={}
 	var aux_supply:Dictionary={}
 	var overlays:Array[String]=[]
+	var shelter_overlays:Array[String]=[]
 	if raw.definitions.is_empty() or raw.definitions.size()>4096:return false
 	for d in raw.definitions:
 		if not d is Dictionary or not d.get("id") is String or not d.get("pack_file") is String or not d.get("mesh_roles") is Dictionary or not d.get("state_mesh_proxy") is bool:return false
 		var id:String=d.id
 		if (not id.begins_with("BLD-") and not id.begins_with("PBL-") and not Lights.has(id) and not Exteriors.has(id)) or id.length()!=10 or not id.substr(4).is_valid_int() or definitions.has(id):return false
+		if d.get("exact_authored_shelter",false):
+			if not source is LocalViewSource or not OriginalShelters.has(id) or not str(d.pack_file).is_empty():return false
+			shelter_overlays.append(id)
 		if d.get("exact_authored_overlay",false):
 			if not source is LocalViewSource or not AuthoredOverlays.rows().has(id):return false
 			overlays.append(id)
@@ -473,6 +478,21 @@ func bind_source(source)->bool:
 			allowed[pack][name]=true
 		_overlay_rows[pack][id]=spec
 		definitions[id]={"id":id,"pack_file":pack,"mesh_roles":AuthoredOverlays.role_map(spec),"state_mesh_proxy":not spec.roles.has("damaged"),"authored_overlay":true}
+	# These are interior-to-enclosure standalone source shelter surfaces.
+	# Their enclosing paid plot never inherits the fixed source footprint.
+	for id in shelter_overlays:
+		var pack:=OriginalShelters.PACK
+		var spec:Dictionary=OriginalShelters.ROWS[id]
+		if not definitions.has(id) or not str(definitions[id].get("pack_file","")).is_empty():return false
+		if not allowed.has(pack):allowed[pack]={}
+		if not _overlay_optional.has(pack):_overlay_optional[pack]={}
+		if not _overlay_rows.has(pack):_overlay_rows[pack]={}
+		for role in spec.roles:
+			var name:=id+"_"+str(role)
+			if allowed[pack].has(name):return false
+			allowed[pack][name]=true;_overlay_optional[pack][name]=true
+		_overlay_rows[pack][id]=spec
+		definitions[id]["authored_shelter"]=true
 	_source=source;_world_seed=seed;_visual_defs=definitions;_allowed=allowed
 	return true
 
@@ -935,6 +955,21 @@ func batch_metrics()->Dictionary:
 func batch_refresh_diagnostics()->Dictionary:
 	return {"submissions":_batch_submissions,"unchanged_skips":_batch_skips}
 
+func _shelter_mesh(id:String,role:String)->Mesh:
+	if not _visual_defs.get(id,{}).get("authored_shelter",false) or _overlay_rejected.has(id):return null
+	var pack:=OriginalShelters.PACK
+	if not _cache.has(pack):_queue(pack);return null
+	_touch(pack)
+	return _cache[pack].get(id+"_"+role)
+
+## Dynamic footprint preview uses the exact same composed asset as completion.
+## No generic central substitute is claimed while source is unavailable.
+func plot_preview_mesh(id:String,w:int,d:int)->Mesh:
+	if not _visual_defs.get(id,{}).get("authored_shelter",false):return Plots.mesh(id,w,d)
+	var source_mesh:=_shelter_mesh(id,"R0")
+	if source_mesh==null:return null
+	return Plots.mesh(id,w,d,[],source_mesh,true)
+
 func refresh(lat:float,lon:float,max_distance_m:float=420.0)->Dictionary:
 	if _source==null or not is_finite(lat) or not is_finite(lon) or absf(lat)>PI/2 or absf(lon)>PI or not is_finite(max_distance_m):return {"ok":false}
 	max_distance_m=clampf(max_distance_m,1,2000)
@@ -971,16 +1006,33 @@ func refresh(lat:float,lon:float,max_distance_m:float=420.0)->Dictionary:
 		if Plots.is_plot(str(row.definition_id)) or ((FieldAliases.has(str(row.definition_id)) or Plots.PenAliases.has(str(row.definition_id))) and row.has("plot_width")):
 			var signature:=[row.definition_id,row.plot_width,row.plot_depth,row.plot_surface,row.get("crop_visual",{})]
 			var mesh:Mesh=null
-			if _visible_nodes.has(key) and _visible_nodes[key].get_meta("plot_signature",[])==signature:mesh=_visible_nodes[key].mesh
-			else:
+			var authored:bool=d.get("authored_shelter",false)
+			var source_mesh:Mesh=null
+			var shelter_role:=""
+			if authored:
+				shelter_role="R0" if float(row.distance_m)<near_distance_m else "R1" if float(row.distance_m)<medium_distance_m else "R2"
+				# Keep the already-composed exact mesh after ordinary LRU eviction.
+				# A changed role or terrain signature must load the approved source.
+				var complete_signature:=signature+[shelter_role]
+				if _visible_nodes.has(key) and _visible_nodes[key].get_meta("plot_signature",[])==complete_signature and not _overlay_rejected.has(str(row.definition_id)):
+					signature=complete_signature
+					mesh=_visible_nodes[key].mesh
+				else:
+					source_mesh=_shelter_mesh(str(row.definition_id),shelter_role)
+					if source_mesh==null:
+						unresolved+=1
+						signature.append("source_pending")
+					else:signature=complete_signature
+			if mesh==null and _visible_nodes.has(key) and _visible_nodes[key].get_meta("plot_signature",[])==signature:mesh=_visible_nodes[key].mesh
+			if mesh==null:
 				var plot_model:=FieldAliases.render_plot(str(row.definition_id)) if FieldAliases.has(str(row.definition_id)) else str(row.definition_id)
-				var base:=Plots.mesh(plot_model,row.plot_width,row.plot_depth,row.plot_surface)
+				var base:=Plots.mesh(plot_model,row.plot_width,row.plot_depth,row.plot_surface,source_mesh,authored)
 				mesh=CropVisuals.decorate(base,row.plot_width,row.plot_depth,row.plot_surface,row.get("crop_visual",{})) if base!=null else null
 			if mesh==null:unresolved+=1;continue
 			_individual(key,mesh,row.definition_id,pos,yaw,state,row)
 			_visible_nodes[key].set_meta("plot_signature",signature);_visible_nodes[key].cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			if Plots.is_storage_yard(str(row.definition_id)):_refresh_yard_piles(_visible_nodes[key],row)
-			_last[key]=str(row.definition_id)+"_plot";_last_state[key]=state
+			_last[key]=str(row.definition_id)+"_plot"+("_"+str(signature.back()) if authored else "");_last_state[key]=state
 			continue
 		if not d.get("authored_overlay",false) and ((Exteriors.has(str(row.definition_id)) and not d.get("authored_winnowing_yard",false) and not d.get("authored_root_cellar",false) and not d.get("authored_notice_board",false) and not d.get("authored_material_trade",false) and not d.get("authored_timber_raw_tank",false) and not d.get("authored_aux_supply",false) and not d.get("authored_tailor",false)) or SafetyBuildings.has(str(row.definition_id)) or TrainingBuildings.has(str(row.definition_id)) or StorageBuildings.has(str(row.definition_id)) or Industry.has(str(row.definition_id)) or ExtraHousing.has(str(row.definition_id)) or CivicVariants.has(str(row.definition_id)) or SpecialStorage.has(str(row.definition_id)) or HaulCatalog.has(str(row.definition_id)) or RecipeVariants.has(str(row.definition_id)) or RawWaterCatalog.has(str(row.definition_id)) or HygieneCatalog.has(str(row.definition_id)) or PracticalSchool.has(str(row.definition_id)) or SurfaceCatalog.has(str(row.definition_id)) or SnackCatalog.has(str(row.definition_id)) or MasonryCatalog.has(str(row.definition_id)) or PortableCatalog.has(str(row.definition_id))):
 			var mesh:=ExteriorArt.mesh(str(row.definition_id)) if Exteriors.has(str(row.definition_id)) else SafetyBuildings.mesh(str(row.definition_id)) if SafetyBuildings.has(str(row.definition_id)) else TrainingBuildings.mesh(str(row.definition_id)) if TrainingBuildings.has(str(row.definition_id)) else StorageBuildings.mesh(str(row.definition_id)) if StorageBuildings.has(str(row.definition_id)) else Industry.mesh(str(row.definition_id)) if Industry.has(str(row.definition_id)) else ExtraHousing.mesh(str(row.definition_id)) if ExtraHousing.has(str(row.definition_id)) else CivicVariants.mesh(str(row.definition_id)) if CivicVariants.has(str(row.definition_id)) else SpecialStorage.mesh(str(row.definition_id)) if SpecialStorage.has(str(row.definition_id)) else HaulCatalog.mesh(str(row.definition_id)) if HaulCatalog.has(str(row.definition_id)) else RecipeVariants.mesh(str(row.definition_id)) if RecipeVariants.has(str(row.definition_id)) else RawWaterCatalog.mesh(str(row.definition_id)) if RawWaterCatalog.has(str(row.definition_id)) else HygieneCatalog.mesh(str(row.definition_id)) if HygieneCatalog.has(str(row.definition_id)) else PracticalSchool.mesh(str(row.definition_id)) if PracticalSchool.has(str(row.definition_id)) else SurfaceCatalog.mesh(str(row.definition_id)) if SurfaceCatalog.has(str(row.definition_id)) else SnackCatalog.mesh(str(row.definition_id)) if SnackCatalog.has(str(row.definition_id)) else MasonryCatalog.mesh(str(row.definition_id)) if MasonryCatalog.has(str(row.definition_id)) else PortableCatalog.mesh(str(row.definition_id))
@@ -1080,10 +1132,10 @@ func preview_mesh(id:String)->Mesh:
 		var original_pack:String=selected.pack_file
 		if not _cache.has(original_pack):_queue(original_pack);return null
 		return _cache[original_pack].get(id+"_"+str(selected.mesh_roles.near))
-	if Plots.is_plot(id):return Plots.mesh(id,Plots.minimum(id),Plots.minimum(id))
-	if Plots.PenAliases.matches(_visual_defs[id]):
+	if Plots.is_plot(id):return plot_preview_mesh(id,Plots.minimum(id),Plots.minimum(id))
+	if _visual_defs[id].get("authored_shelter",false) and Plots.PenAliases.has(id) or Plots.PenAliases.matches(_visual_defs[id]):
 		var dims:=Plots.PenAliases.dimensions(id)
-		return Plots.mesh(id,dims.x,dims.y)
+		return plot_preview_mesh(id,dims.x,dims.y)
 	if FieldAliases.matches(_visual_defs[id]):
 		var dims:=FieldAliases.dimensions(id)
 		return Plots.mesh(FieldAliases.render_plot(id),dims.x,dims.y)

@@ -372,6 +372,7 @@ ORIGINAL_AUDIO = {
     "game/audio/ambient_rain.ogg": ("6ec29439fce9ee21b0ffb37840adf0f7c49a0df924b3b706109120e3d6375e49", 77048),
     "game/audio/ambient_wind.ogg": ("1531cc89a3ec7d99e99ea84e0c77ca70d88a45fd8062f202a0c9d4a5cafb007d", 51096),
     "game/audio/ambient_work.ogg": ("99f9ef66e959f858b7271671e9e2839818c3f12335b39c7cb05e88060b2785ad", 11783),
+    "game/audio/ambient_water.ogg": ("50eb06800375221a606c5226d9eff380aef1b80001f380e0f41334dd0bb037f1", 110188),
 }
 
 def original_audio_paths(project):

@@ -241,6 +241,16 @@ var _power_confirm:Button
 var _power_retire:Button
 var _power_ticket:Dictionary={}
 var _power_site:=""
+var _sewer_box:VBoxContainer
+var _sewer_info:Label
+var _sewer_review:Button
+var _sewer_confirm:Button
+var _sewer_close_review:Button
+var _sewer_close_confirm:Button
+var _sewer_site:=""
+var _sewer_ticket:Dictionary={}
+var _sewer_close_day:=-1
+
 var _trade_view_provider:Callable
 var _trade_quote_provider:Callable
 var _notice_provider:Callable
@@ -312,6 +322,7 @@ func bind(authority,production,context_provider:Callable,command_dispatch:Callab
 		_stop_survey()
 		_reset_plot();_forget_review();_preview_cancelled=false;_explicit_preview_id="";_snap_cache_key=[];_snap_cache={}
 		if _route_strip_panel!=null:_route_strip_panel.clear(false)
+		_clear_sewer()
 		_material_definition="";_current_material_plan=MaterialPlans.STANDARD
 		_supply_id=""
 		_density_quote_provider=Callable();_clear_density_review();_livestock_keeper_provider=Callable();_clear_maintenance_ui();_notice_provider=Callable();_clear_notice();_clear_material_trade()
@@ -342,6 +353,7 @@ func _guard_binding()->bool:
 	return false
 
 func _reject_binding()->bool:
+	_clear_sewer()
 	_stop_survey()
 	_supply_id="";_supply_rows=[]
 	if is_instance_valid(_supply_box):
@@ -532,6 +544,15 @@ func _build_ui()->void:
 	_power_review=_button(_power_box,"Review local feeder",_review_power);_power_review.name="ReviewPowerFeeder";_power_review.custom_minimum_size.y=48
 	_power_confirm=_button(_power_box,"Confirm paid feeder",_confirm_power);_power_confirm.name="ConfirmPowerFeeder";_power_confirm.custom_minimum_size.y=48;_power_confirm.hide()
 	_power_retire=_button(_power_box,"Retire permanently (no refund)",_retire_power);_power_retire.name="RetirePowerFeeder";_power_retire.custom_minimum_size.y=48;_power_retire.hide()
+	_sewer_box=VBoxContainer.new();col.add_child(_sewer_box);_sewer_box.hide()
+	_heading(_sewer_box,"Wastewater service")
+	_sewer_info=Label.new();_sewer_info.name="WastewaterServiceInfo";_sewer_info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;_sewer_box.add_child(_sewer_info)
+	_sewer_review=_button(_sewer_box,"Review local pipe route",_review_sewer);_sewer_review.name="ReviewSewerRoute"
+	_sewer_confirm=_button(_sewer_box,"Install paid pipe route",_confirm_sewer);_sewer_confirm.name="ConfirmSewerRoute";_sewer_confirm.hide()
+	_sewer_close_review=_button(_sewer_box,"Review permanent closure",_review_sewer_close);_sewer_close_review.name="ReviewSewerClosure";_sewer_close_review.hide()
+	_sewer_close_confirm=_button(_sewer_box,"Close intake permanently",_confirm_sewer_close);_sewer_close_confirm.name="ConfirmSewerClosure";_sewer_close_confirm.hide()
+	for control in [_sewer_review,_sewer_confirm,_sewer_close_review,_sewer_close_confirm]:control.custom_minimum_size.y=48
+
 	_notice_button=_button(col,"Read public notice board",_read_notice_board);_notice_button.name="ReadPublicNoticeBoard";_notice_button.custom_minimum_size.y=48;_notice_button.hide()
 	_notice_info=_info(col,24);_notice_info.name="PublicNoticeReport";_notice_info.hide()
 	_livestock_breeding_box=VBoxContainer.new();col.add_child(_livestock_breeding_box);_livestock_breeding_box.hide()
@@ -754,6 +775,10 @@ func set_mobile_touch_style(height:float,font:int)->void:
 	if _light_toggle!=null:_light_toggle.custom_minimum_size.y=height;_light_toggle.add_theme_font_size_override("font_size",font)
 	if _light_retire!=null:_light_retire.custom_minimum_size.y=height;_light_retire.add_theme_font_size_override("font_size",font)
 	if _haul_button!=null:_haul_button.custom_minimum_size.y=height;_haul_button.add_theme_font_size_override("font_size",font)
+	if _sewer_review!=null:
+		for control in [_sewer_review,_sewer_confirm,_sewer_close_review,_sewer_close_confirm]:
+			control.custom_minimum_size.y=maxf(height,48.0);control.add_theme_font_size_override("font_size",font)
+
 	if _route_strip_panel!=null:_route_strip_panel.set_mobile_touch_style(height,font)
 
 func bind_density_redevelopment(provider:Callable)->void:
@@ -814,6 +839,71 @@ func _confirm_power()->void:
 func _retire_power()->void:
 	if not _guard_binding() or _power_retire.disabled or _power_site!=_current_instance:return
 	_send({"action":"retire_power","hub":_power_site,"day":_authority.current_day()})
+# This service remains on the actual building inspector, independent of
+# district planning and Direct Build. Status is cheap; route terrain is
+# surveyed only after the explicit Review action.
+func _clear_sewer()->void:
+	_sewer_site="";_sewer_ticket={};_sewer_close_day=-1
+	if is_instance_valid(_sewer_box):_sewer_box.hide()
+func _sewer_quote_text(q:Dictionary)->String:
+	var msg:=str(q.get("reason","Route unavailable."))
+	if q.has("pipe_units"):
+		msg+="\nBathhouse → Sewer lift → Wastewater yard · %.0f m\nCeramic pipes: %d required · %d available · %d missing."%[q.distance_m,q.pipe_units,q.available,q.missing]
+	return msg
+func _refresh_sewer(row:Dictionary)->void:
+	if not is_instance_valid(_sewer_box):return
+	if not _authority.has_method("wastewater_status"):_clear_sewer();return
+	var id:=str(row.get("id",""))
+	var status:Dictionary=_authority.wastewater_status(id)
+	if status.is_empty():_clear_sewer();return
+	if id!=_sewer_site:_clear_sewer();_sewer_site=id
+	_sewer_box.show()
+	var current:int=_authority.current_day()
+	if int(_sewer_ticket.get("day",-1))!=current:_sewer_ticket={}
+	if _sewer_close_day!=current:_sewer_close_day=-1
+	_sewer_review.visible=not status.installed and status.is_lift
+	_sewer_review.disabled=_authority.pending_work() or not _authority.structurally_ready(id)
+	_sewer_confirm.visible=_sewer_review.visible and not _sewer_ticket.is_empty()
+	_sewer_confirm.disabled=not bool(_sewer_ticket.get("ok",false))
+	_sewer_close_review.visible=bool(status.can_close)
+	_sewer_close_confirm.visible=_sewer_close_review.visible and _sewer_close_day==current
+	_sewer_close_confirm.disabled=not bool(status.can_close)
+	if not status.installed:
+		_sewer_info.text=_sewer_quote_text(_sewer_ticket) if not _sewer_ticket.is_empty() else "Complete the three researched sanitation sites. Review and install one paid local route at the sewer lift."
+		return
+	_sewer_ticket={}
+	if not status.linked:
+		_sewer_info.text="The settlement's one lifetime pipe route belongs to other facilities."
+		return
+	var b:Dictionary=status.buffers;var capacity:Dictionary=status.capacities
+	_sewer_info.text="%s · Lift %d/%d · Raw %d/%d · Treated %d/%d"%[status.state,b.lift,capacity.lift,b.yard,capacity.yard,b.finished,capacity.finished]
+	var last:Dictionary=status.last
+	if not last.is_empty():
+		_sewer_info.text+="\nDay %d · Captured %d · Uncaptured %d · Treated %d · Outflow %d"%[last.day,last.captured,last.uncaptured,last.treated,last.outflow]
+	_sewer_info.text+="\nWastewater accounting only; no drinking water or health bonus."
+	if status.state=="Draining":_sewer_info.text+="\nIntake closed; remaining wastewater drains when the route is available."
+	elif status.state=="Retired":_sewer_info.text+="\nFully drained. Installed pipes are not refunded."
+	elif _sewer_close_day==current:_sewer_info.text+="\nClose intake permanently? New inflow stops; retained wastewater must drain first. No pipe refund."
+func _review_sewer()->void:
+	if not _guard_binding() or not _sewer_review.visible or _sewer_review.disabled or _sewer_site!=_current_instance:return
+	var ctx:=_ctx()
+	_sewer_ticket=_authority.wastewater_quote(_sewer_site,_authority.current_day(),ctx.get("techs",[]))
+	_sewer_info.text=_sewer_quote_text(_sewer_ticket)
+	_sewer_confirm.visible=_sewer_ticket.has("token")
+	_sewer_confirm.disabled=not bool(_sewer_ticket.get("ok",false))
+func _confirm_sewer()->void:
+	if not _guard_binding() or not _sewer_confirm.visible or _sewer_confirm.disabled or _sewer_site!=_current_instance or not bool(_sewer_ticket.get("ok",false)):return
+	var q:=_sewer_ticket.duplicate(true);_sewer_ticket={}
+	_send({"action":"install_sewer_reviewed","source":q.source,"lift":q.lift,"yard":q.yard,"day":q.day,"token":q.token})
+func _review_sewer_close()->void:
+	if not _guard_binding() or not _sewer_close_review.visible or _sewer_site!=_current_instance:return
+	_sewer_close_day=_authority.current_day()
+	_refresh_sewer(_authority.get_instance(_sewer_site))
+func _confirm_sewer_close()->void:
+	if not _guard_binding() or not _sewer_close_confirm.visible or _sewer_close_confirm.disabled or _sewer_site!=_current_instance or _sewer_close_day!=_authority.current_day():return
+	var day:=_sewer_close_day;_sewer_close_day=-1
+	_send({"action":"close_sewer_intake","lift":_sewer_site,"day":day})
+
 func bind_material_trade(view_provider:Callable,quote_provider:Callable,barter_quote_provider:Callable=Callable())->void:
 	_trade_view_provider=view_provider;_trade_quote_provider=quote_provider
 	if is_instance_valid(_trade_desk):_trade_desk.configure(view_provider,quote_provider,_send,barter_quote_provider)
@@ -1648,6 +1738,7 @@ func _refresh_instance()->void:
 		_clear_notice()
 		if is_instance_valid(_trade_desk):_trade_desk.clear()
 		_clear_power()
+		_clear_sewer()
 		_livestock_draft_instance="";_livestock_current_target=-1;_livestock_current_priority=-1;_livestock_keeper_pen="";_livestock_keeper_current="";_livestock_collection_pen=""
 		_clear_density_review()
 		_clear_repair_review()
@@ -1657,6 +1748,7 @@ func _refresh_instance()->void:
 	_refresh_material_queue_review(b)
 	_refresh_material_trade(b)
 	_refresh_power(b)
+	_refresh_sewer(b)
 	_refresh_notice_controls(b)
 	var p:Dictionary=_authority.progress(_current_instance)
 	_crew.max_value=_authority.crew_capacity()
@@ -2057,6 +2149,9 @@ func _send(action:Dictionary)->void:
 	if _last_ok and str(action.action) in ["set_livestock_breeding_target","set_livestock_supply_priority","set_livestock_welfare_triage","set_livestock_protect_staples","set_livestock_preferred_keeper","set_livestock_collection_limit"]:_last_message=str(r.get("reason","Livestock policy updated."))
 	if _last_ok and str(action.action) in ["set_recipe_workers","transfer_project_worker","set_work_priority","set_automatic_work"]:_last_message=str(r.get("reason","Requested crew updated."))
 	if _last_ok and str(action.action) in ["commission_power","retire_power"]:_last_message=str(r.get("reason","Feeder updated."))
+	if _last_ok and str(action.action)=="install_sewer_reviewed":_last_message="Paid route installed. Used %d ceramic pipes."%int(r.get("pipe_units",0))
+	if _last_ok and str(action.action)=="close_sewer_intake":_last_message=str(r.get("reason","Intake closed."))
+
 	if _last_ok and str(action.action) in ["confirm_material_trade","confirm_material_barter"]:_last_message=str(r.get("reason","Actual material trade accepted."))
 	if _last_ok and str(action.action) in ["cache_deposit","cache_retrieve","cache_filter"]:_last_message=str(r.get("reason","Storage transfer accepted."))
 	if str(action.action)=="plan_route_strip":_last_message=str(r.get("reason","Route placement rejected"))

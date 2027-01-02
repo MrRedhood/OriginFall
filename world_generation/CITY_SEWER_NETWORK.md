@@ -1,13 +1,58 @@
-# Local wastewater network prototype (not yet a player service)
+# Local wastewater service
 
-`game/scripts/city_sewer_network.gd` implements a deliberately bounded, single-route independent owner. It is **not** wired into the ordinary settlement command/clock/save authority. The existing sewer-lift station `PBL-000179` and wastewater/sludge yard `PBL-000180` remain reference-only construction designs. Existing authored files and catalog semantics are unchanged. The bathhouse is the implemented `BLD-007016`; village latrine pits remain finite and are not emptied or drained by this prototype.
+The independent V2/V3 sewer owner is wired into ordinary research, construction,
+command, calendar and save authority. Existing bathhouse, sewer lift station
+and wastewater/sludge yard are the exact supported endpoint types.
+This is a single-route settlement service, not a full distributed utility grid.
 
-- `planning_view(session, point, day)` is a read-only on-demand readiness provider for a selected site. It inspects at most eight nearby actual records per exact required facility, checks completed/structurally ready sites, reports actual free ceramic-pipe stock and validates a route of two bounded legs (1–256 m each), sampled against actual dry-world terrain at <=8 m intervals. This is game routing geometry, not sanitation-engineering guidance. A route quote does not construct pipes, assign labor, or produce water.
-- `install` consumes actual canonical `ceramic_pipe` stock through the existing inventory reservation/consumption transaction: one abstract stock unit per <=4 m route segment. A second install is rejected. The test uses a finite development fixture credit; it does not claim ordinary player acquisition of this material or activation of these service buildings.
-- After install, exactly one consecutive settled game day can advance at a time. Actual named bathhouse wash visits and the exact existing consumed hygiene-water receipt are required; latrine/herbal services do not contribute. No duplicate charge of water occurs. Each actual selected bathhouse wash can contribute two abstract accounting units. A busy, invalid or inaccessible route cannot admit new inflow or empty existing buffers.
-- Lift raw buffer cap 16; yard raw buffer cap 24; handled buffer cap 12. Transfer <=8, simulated treatment <=6 and abstract outflow <=4 units/day. Uncaptured units are reported, not converted into goods or silently flushed through the network. Exact opening + captured = closing + handled outflow is conserved. The outflow is an accounting sink only: no potable-water, fertilizer, sludge, environmental or health benefit is credited. Electric power, staff dispatch, contamination, physical sewer plots, and operational activation remain unimplemented.
-- Owner history is bounded at 2,048 days and pauses at the limit. Its own detached JSON restore verifies exact canonical pipe receipt, exact route lengths, conservation, bounded balances, and existing hygiene receipts. Historical hygiene only records aggregate wash counts, so old per-site input can be checked against the funded aggregate upper bound, not reconstructed per-person visits. Latest input is verified against actual per-site visit IDs. Cross-owner ordinary-session save integration is deliberately absent until stronger historical per-site provenance/worker/power handling is implemented.
+## Player workflow
 
-## Focused host verification
+Complete and maintain the three researched buildings. Select the sewer lift in
+the ordinary building inspector (no district planning mode is needed), and
+choose **Review local pipe route**. The lift is fixed; bounded nearest
+candidate search chooses a reachable completed bathhouse and wastewater yard
+on suitable dry terrain, with each leg at most 256 m. The review gives actual
+ceramic pipe units required, available and missing. Confirm only when funded.
+Review itself never changes stock. New confirmation binds all three exact
+endpoints, the completed calendar day, the bill and current inventory revision;
+a stale or forged review is rejected without debit. The original command path
+remains compatible with existing scripts and saved histories.
 
-`verify_city_sewer_network.gd` constructs actual existing designs in a deterministic 1,500 km V2 world under an isolated development fixture. It exercises real construction, paid pipe reservation, actual named hygiene-funded wash visits, finite storage/treatment/outflow, invalid route/duplicate protection, no stock creation, detached planning/player view, restoration and tamper rejection. No Android performance claim or operational-building count change is made.
+All three connected endpoints show actual daily capture, uncaptured flow,
+treatment, accounting outflow and finite lift/raw/treated buffers in their
+inspector. The selected connected lift also offers a separate review and
+confirmation to close intake permanently. No further wastewater enters after
+closure; remaining wastewater drains when both route legs and endpoints are
+ready. Only when completely drained and retired may those actual paid
+endpoints be demolished by normal construction rules. Installed pipe units
+are never recovered or duplicated. This route cannot be installed twice.
+
+## Scope and receipts
+
+- Two bounded route legs (1–256 m each) are checked against actual terrestrial
+  terrain at <=8 m intervals. One ceramic pipe stock unit per <=4 m route
+  segment is consumed once using an existing ordinary inventory reservation.
+  This is abstract game routing, not sanitation-engineering guidance.
+- Only actual named bathhouse wash visits and the exact consumed hygiene-water
+  receipt contribute wastewater. Each wash at the selected bathhouse
+  contributes two abstract accounting units. Latrine and herbal services do
+  not contribute. No duplicate water charge occurs.
+- Lift cap 16, yard raw cap 24, treated cap 12. Transfer <=8, treatment <=6 and
+  outflow <=4 units/day. The opening + captured = closing + outflow balance
+  is conserved. Uncaptured units are reported. No potable water, fertilizer,
+  sludge stock, pollution cleanup, health bonus or engineering certification is
+  credited. Electric pump consumption and staffed treatment work are not yet
+  simulated.
+- History keeps at most 2,048 dense days. At that limit intake closes; bounded
+  positive tail records allow retained mass to drain. Older paused states
+  retain their actual history and are not retroactively credited with drainage.
+  Ordinary session restore validates the paid route, exact current per-site
+  hygiene receipts, bounded balances, flow arithmetic and endpoint demolition
+  chronology. UI quotes are transient and add no save fields.
+
+The lower network owner test verify_city_sewer_network.gd and ordinary session
+fixture verify_city_sewer_connected_session.gd include actual selected-building
+review, funded install, closure, retained mass drainage, save/replay, history
+tampering and authorized retirement demolition. The explicitly identified
+finite developer fixture credits are not present in shipped gameplay.
+No physical Android performance claim.

@@ -135,6 +135,7 @@ var grid:MeshInstance3D
 var ring:MeshInstance3D
 var footprint_fill:MeshInstance3D
 var _requested:=""
+var _requested_plot_size:=Vector2i.ZERO
 var _until_ms:=0
 const Art=preload("res://game/ui/colony_art.gd")
 const Thermal=preload("res://game/scripts/city_thermal_service.gd")
@@ -152,7 +153,7 @@ func _overlay(label:String,alpha:float)->MeshInstance3D:
 	return node
 
 func _hide_preview()->void:
-	set_process(false);_requested=""
+	set_process(false);_requested="";_requested_plot_size=Vector2i.ZERO
 	if is_instance_valid(ghost):
 		ghost.mesh=null;ghost.hide();ring.hide();grid.hide()
 	if is_instance_valid(footprint_fill):footprint_fill.mesh=null;footprint_fill.hide()
@@ -160,7 +161,7 @@ func _hide_preview()->void:
 func _process(_delta:float)->void:
 	if _requested.is_empty() or not is_instance_valid(presenter) or Time.get_ticks_msec()>_until_ms:
 		set_process(false);return
-	var mesh:Mesh=presenter.preview_mesh(_requested)
+	var mesh:Mesh=presenter.plot_preview_mesh(_requested,_requested_plot_size.x,_requested_plot_size.y) if _requested_plot_size!=Vector2i.ZERO else presenter.preview_mesh(_requested)
 	if mesh!=null:
 		ghost.mesh=mesh;ghost.show();set_process(false)
 
@@ -197,7 +198,11 @@ func _draw_preview(world,quote:Dictionary,day:int,points:PackedVector3Array)->vo
 	footprint_fill.material_override.albedo_color=Color(tint,.22)
 	footprint_fill.show()
 	if Plots.is_plot(id) and Plots.valid_size(quote.get("plot_width"),quote.get("plot_depth"),id):
-		if not bool(quote.get("dragging",false)):ghost.mesh=Plots.mesh(id,int(quote.plot_width),int(quote.plot_depth));ghost.show()
+		if not bool(quote.get("dragging",false)):
+			_requested_plot_size=Vector2i(int(quote.plot_width),int(quote.plot_depth))
+			var mesh:Mesh=presenter.plot_preview_mesh(id,_requested_plot_size.x,_requested_plot_size.y)
+			if mesh!=null:ghost.mesh=mesh;ghost.show()
+			else:_requested=id;_until_ms=Time.get_ticks_msec()+10000;set_process(true)
 	elif Art.SURVEY_MESH.has(id):
 		ghost.mesh=Art.SURVEY_MESH[id];ghost.show()
 	else:

@@ -1723,6 +1723,13 @@ func command(raw:Dictionary,expected_day:int)->Dictionary:
 		return result
 	if raw.get("action")=="set_origincoin_tax":
 		return {"ok":false,"reason":"Taxation is retired. OriginCoin is earned by selling actual traded goods."}
+	if raw.get("action") in ["install_sewer_reviewed","close_sewer_intake"]:
+		if sewer==null or not synchronized(expected_day) or (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):return {"ok":false,"reason":"Wait for settled city services."}
+		if raw.action=="install_sewer_reviewed":
+			if not sewer.eligible(research,expected_day):return {"ok":false,"reason":"Select three researched sanitation sites."}
+			return sewer.install_reviewed(raw,expected_day,current_techs())
+		if raw.size()!=4 or not raw.get("lift") is String or not _whole(raw.get("day"),expected_day,expected_day) or sewer.route.get("lift")!=raw.lift:return {"ok":false,"reason":"Select the connected sewer lift and current day."}
+		return sewer.close_intake(expected_day)
 	if raw.get("action") in ["install_sewer","disconnect_sewer"]:
 		if sewer==null or (_site_read_guard.is_valid() and not _site_read_guard.call()):return {"ok":false,"reason":"Wait for settled city services."}
 		if raw.action=="disconnect_sewer" and raw.size()==2:return sewer.close_intake(expected_day)

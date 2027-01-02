@@ -14,6 +14,7 @@ const BIRDS:="res://game/audio/ambient_birds.ogg"
 const CROWD:="res://game/audio/ambient_crowd.ogg"
 const RAIN:="res://game/audio/ambient_rain.ogg"
 const WIND:="res://game/audio/ambient_wind.ogg"
+const WATER:="res://game/audio/ambient_water.ogg"
 const WORK:="res://game/audio/ambient_work.ogg"
 const CONTEXT_INTERVAL_MS:=1200
 const FADE_SECONDS:=1.4
@@ -218,7 +219,12 @@ func _update_context(now:int)->void:
 	_set_ambient("birds",BIRDS,float(sample.get("birds",0.0)))
 	_set_ambient("crowd",CROWD,float(sample.get("crowd",0.0)))
 	var weather:String=str(sample.get("weather",""))
-	_set_ambient("weather",RAIN if weather=="rain" else WIND if weather=="wind" else "",float(sample.get("weather_volume",0.0)) if weather in ["rain","wind"] else 0.0)
+	# Calm local water reuses the exact weather slot; rain/wind always
+	# take precedence. No simultaneous water/weather decoder.
+	if weather in ["rain","wind"]:
+		_set_ambient("weather",RAIN if weather=="rain" else WIND,float(sample.get("weather_volume",0.0)))
+	else:
+		_set_ambient("weather",WATER,float(sample.get("water_volume",0.0)))
 	var work:Dictionary=sample.get("work",{}) if sample.get("work") is Dictionary else {}
 	var progressed:=false
 	for id in work:

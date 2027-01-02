@@ -4,6 +4,7 @@ extends RefCounted
 ## The existing strategy proxy/gallery displays the original reserved site.
 ## The shared production owner remains responsible for escrow, worker
 ## assignment, work time, receipts and outputs.
+const PlantPrep=preload("res://game/scripts/city_manual_plant_prep_variants.gd")
 const OreConcentrate=preload("res://game/scripts/city_ore_concentrate_methods.gd")
 const EarlyCraft=preload("res://game/scripts/city_early_hide_food_workshops.gd")
 const WoodVariants=preload("res://game/scripts/city_manual_wood_variants.gd")
@@ -59,10 +60,10 @@ const SPECS:={
 	"vinegar_stock_rice":{"id":"vinegar_stock_rice","workstation":"BLD-000077","era":"Neolithic","tech":"food.ferment","inputs":{"rice":10.0,"spring_water":2.0},"outputs":{"rice_vinegar":8.0},"loss_units":4.0,"min_hours":48.0,"labor_hours":4.0,"max_workers":2.0},
 	"vinegar_stock_wild_apple":{"id":"vinegar_stock_wild_apple","workstation":"BLD-000077","era":"Neolithic","tech":"food.ferment","inputs":{"spring_water":2.0,"wild_apple":10.0},"outputs":{"apple_cider_vinegar":8.0},"loss_units":4.0,"min_hours":48.0,"labor_hours":4.0,"max_workers":2.0}
 }
-static func _row(id:String)->Array:return EarlyCraft.ROWS[id] if EarlyCraft.ROWS.has(id) else ROWS.get(id,IndustrialVariants.ROWS.get(id,FoodVariants.ROWS.get(id,Metallurgy.ALIASES.get(id,FoodProcessing.ROWS.get(id,TextileRecovery.ROWS.get(id,TextileVariants.ROWS.get(id,FeedVariants.ROWS.get(id,MasonryMetal.ROWS.get(id,WoodVariants.ROWS.get(id,AdvancedMasonry.ROWS.get(id,[])))))))))))
-static func _spec(id:String)->Dictionary:return EarlyCraft.SPECS[id] if EarlyCraft.SPECS.has(id) else SPECS.get(id,IndustrialVariants.SPECS.get(id,FoodVariants.SPECS.get(id,Metallurgy.SPECS.get(id,FoodProcessing.SPECS.get(id,TextileRecovery.SPECS.get(id,TextileVariants.SPECS.get(id,FeedVariants.SPECS.get(id,MasonryMetal.SPECS.get(id,WoodVariants.SPECS.get(id,AdvancedMasonry.SPECS.get(id,OreConcentrate.SPECS.get(id,{}))))))))))))
-static func has(id:String)->bool:return EarlyCraft.ROWS.has(id) or ROWS.has(id) or IndustrialVariants.ROWS.has(id) or FoodVariants.ROWS.has(id) or Metallurgy.ALIASES.has(id) or FoodProcessing.ROWS.has(id) or TextileRecovery.ROWS.has(id) or TextileVariants.ROWS.has(id) or FeedVariants.ROWS.has(id) or MasonryMetal.ROWS.has(id) or WoodVariants.ROWS.has(id) or AdvancedMasonry.ROWS.has(id)
-static func ids()->Array:return EarlyCraft.ROWS.keys()+ROWS.keys()+IndustrialVariants.ROWS.keys()+FoodVariants.ROWS.keys()+Metallurgy.ALIASES.keys()+FoodProcessing.ROWS.keys()+TextileRecovery.ROWS.keys()+TextileVariants.ROWS.keys()+FeedVariants.ROWS.keys()+MasonryMetal.ROWS.keys()+WoodVariants.ROWS.keys()+AdvancedMasonry.ROWS.keys()
+static func _row(id:String)->Array:return PlantPrep.ROWS[id] if PlantPrep.ROWS.has(id) else EarlyCraft.ROWS[id] if EarlyCraft.ROWS.has(id) else ROWS.get(id,IndustrialVariants.ROWS.get(id,FoodVariants.ROWS.get(id,Metallurgy.ALIASES.get(id,FoodProcessing.ROWS.get(id,TextileRecovery.ROWS.get(id,TextileVariants.ROWS.get(id,FeedVariants.ROWS.get(id,MasonryMetal.ROWS.get(id,WoodVariants.ROWS.get(id,AdvancedMasonry.ROWS.get(id,[])))))))))))
+static func _spec(id:String)->Dictionary:return PlantPrep.SPECS[id] if PlantPrep.SPECS.has(id) else EarlyCraft.SPECS[id] if EarlyCraft.SPECS.has(id) else SPECS.get(id,IndustrialVariants.SPECS.get(id,FoodVariants.SPECS.get(id,Metallurgy.SPECS.get(id,FoodProcessing.SPECS.get(id,TextileRecovery.SPECS.get(id,TextileVariants.SPECS.get(id,FeedVariants.SPECS.get(id,MasonryMetal.SPECS.get(id,WoodVariants.SPECS.get(id,AdvancedMasonry.SPECS.get(id,OreConcentrate.SPECS.get(id,{}))))))))))))
+static func has(id:String)->bool:return PlantPrep.ROWS.has(id) or EarlyCraft.ROWS.has(id) or ROWS.has(id) or IndustrialVariants.ROWS.has(id) or FoodVariants.ROWS.has(id) or Metallurgy.ALIASES.has(id) or FoodProcessing.ROWS.has(id) or TextileRecovery.ROWS.has(id) or TextileVariants.ROWS.has(id) or FeedVariants.ROWS.has(id) or MasonryMetal.ROWS.has(id) or WoodVariants.ROWS.has(id) or AdvancedMasonry.ROWS.has(id)
+static func ids()->Array:return PlantPrep.ROWS.keys()+EarlyCraft.ROWS.keys()+ROWS.keys()+IndustrialVariants.ROWS.keys()+FoodVariants.ROWS.keys()+Metallurgy.ALIASES.keys()+FoodProcessing.ROWS.keys()+TextileRecovery.ROWS.keys()+TextileVariants.ROWS.keys()+FeedVariants.ROWS.keys()+MasonryMetal.ROWS.keys()+WoodVariants.ROWS.keys()+AdvancedMasonry.ROWS.keys()
 static func matches(d:Dictionary)->bool:
 	var id:=str(d.get("id",""))
 	if not has(id):return false

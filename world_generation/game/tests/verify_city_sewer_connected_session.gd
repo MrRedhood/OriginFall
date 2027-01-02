@@ -7,6 +7,7 @@ extends "res://game/tests/verify_finite_metal_import_modern.gd"
 const Ecology=preload("res://game/scripts/animal_ecology.gd")
 const Plants=preload("res://plant_ecology.gd")
 const Network=preload("res://game/scripts/city_sewer_network.gd")
+const SewerBuildPanel=preload("res://game/scripts/construction_panel.gd")
 const Salvage=preload("res://game/scripts/city_construction_upgrades.gd")
 const HygieneOwner=preload("res://game/scripts/city_hygiene_care.gd")
 const Coords=preload("res://game/scripts/virtual_world_coordinates.gd")
@@ -178,10 +179,32 @@ func run()->void:
 	print("SEWER_QUOTE ",q)
 	if not need(q.ok and s.sewer.eligible(s.research,day),"Real paid route quote and research eligibility"):quit(1);return
 	if not need(s.command({"api":1,"action":"set_preventive_wash_priority","enabled":true},day).ok,"Real preventive wash priority enabled before unprotected water rations"):quit(1);return
-	var command={"api":1,"action":"install_sewer","source":ids[0],"lift":ids[1],"yard":ids[2]}
-	if not need(not s.command(command,day).ok and s.sewer.snapshot().is_empty(),"Missing pipe stock fails without mutation"):quit(1);return
-	if not need(s.production.credit_external(Network.PIPE,int(q.pipe_units)+1,"fixture:sewer-connected:pipe") and s.command(command,day).ok and s.production.available(Network.PIPE)==1,"Actual command buys no invented goods, consumes exact pipe bill"):quit(1);return
-	if not need(not s.command(command,day).ok and not s.command({"api":1,"action":"demolish","instance_id":ids[1]},day).ok,"Duplicate and connected demolition blocked"):quit(1);return
+	var legacy_command={"api":1,"action":"install_sewer","source":ids[0],"lift":ids[1],"yard":ids[2]}
+	var panel:=SewerBuildPanel.new();root.add_child(panel);panel.size=Vector2(640,320)
+	if not need(panel.bind(s.construction,s.production,func():return s.context(camp[0],camp[1]),func(raw):return s.command(raw,day)),"Actual direct facility inspector binds live session"):panel.queue_free();quit(1);return
+	panel._switch_tab(1);panel.show()
+	if not need(panel.select_building_instance(ids[1]) and panel._sewer_box.visible and panel._sewer_review.visible and panel._sewer_review.custom_minimum_size.y>=48,"Selected live lift has normal mobile review controls"):panel.queue_free();quit(1);return
+	panel._sewer_review.pressed.emit()
+	if not need(panel._sewer_confirm.visible and panel._sewer_confirm.disabled and panel._sewer_info.text.contains("missing") and not s.command(legacy_command,day).ok and s.sewer.snapshot().is_empty(),"Missing pipe stock shown, no command or mutation"):panel.queue_free();quit(1);return
+	if not need(s.production.credit_external(Network.PIPE,int(q.pipe_units)+1,"fixture:sewer-connected:pipe"),"Finite fixture pipes"):panel.queue_free();quit(1);return
+	panel._sewer_review.pressed.emit()
+	var review:Dictionary=panel._sewer_ticket.duplicate(true)
+	if not need(review.ok and review.source==ids[0] and review.lift==ids[1] and review.yard==ids[2] and int(review.pipe_units)==int(q.pipe_units) and not panel._sewer_confirm.disabled,"Exact nearest reachable named route and funded canonical bill"):panel.queue_free();quit(1);return
+	var command={"api":1,"action":"install_sewer_reviewed","source":review.source,"lift":review.lift,"yard":review.yard,"day":review.day,"token":review.token}
+	var before:=checkpoint()
+	var forged:=command.duplicate();forged.token="0".repeat(64)
+	check(not s.command(forged,day).ok and checkpoint()==before,"Forged review token rejected atomically")
+	forged=command.duplicate();forged.day=day-1
+	check(not s.command(forged,day).ok and checkpoint()==before,"Stale review day rejected atomically")
+	forged=command.duplicate();forged.yard=ids[0]
+	check(not s.command(forged,day).ok and checkpoint()==before,"Wrong selected endpoint rejected atomically")
+	if not need(s.production.credit_external(Network.PIPE,1,"fixture:sewer-connected:stale-review") and not s.command(command,day).ok,"Same-day inventory revision rejects stale quote"):panel.queue_free();quit(1);return
+	panel._sewer_review.pressed.emit()
+	check(panel._sewer_info.text.contains("Ceramic pipes") and not panel._sewer_info.text.contains("BUILD-") and not panel._sewer_confirm.disabled,"Readable exact funded bill, no internal instance IDs")
+	panel._sewer_confirm.pressed.emit()
+	if not need(s.sewer.view().installed and s.production.available(Network.PIPE)==2 and panel._sewer_info.text.contains("Connected") and panel._sewer_close_review.visible,"Actual direct UI install consumes exact paid bill once"):panel.queue_free();quit(1);return
+	panel.queue_free()
+	if not need(not s.command(command,day).ok and not s.command(legacy_command,day).ok and not s.command({"api":1,"action":"demolish","instance_id":ids[1]},day).ok,"Duplicate and connected demolition blocked"):quit(1);return
 	check(not s.construction.demolition_quote(ids[1],s.current_techs()).ok and not s.construction.demolish(ids[1],s.current_techs()).ok,"Lower construction authority also refuses active connected endpoint")
 	if not need(step_with_ecology(80) and s.sewer.history.size()==5 and s.sewer.last_day==day,"Real session dispatcher advances actual connected route for five days"):quit(1);return
 	var total:=0;var outflow:=0
@@ -213,13 +236,31 @@ func run()->void:
 	if not need(s.load_snapshot(bad).is_empty() and checkpoint()==saved,"Forged historical bathhouse ID cannot match paid receipt"):quit(1);return
 	bad=saved.duplicate(true);bad.erase("wastewater")
 	if not need(s.load_snapshot(bad).is_empty() and checkpoint()==saved,"Missing owner with actual pipe receipt rejected"):quit(1);return
-	if not need(s.command({"api":1,"action":"disconnect_sewer"},day).ok,"Actual reviewed disconnect command"):quit(1);return
+	var close_panel:=SewerBuildPanel.new();root.add_child(close_panel);close_panel.size=Vector2(640,320)
+	if not need(close_panel.bind(s.construction,s.production,func():return s.context(camp[0],camp[1]),func(raw):return s.command(raw,day)),"Restored actual direct service panel binds fresh authorities"):close_panel.queue_free();quit(1);return
+	close_panel._switch_tab(1);close_panel.show()
+	if not need(close_panel.select_building_instance(ids[0]) and close_panel._sewer_box.visible and close_panel._sewer_info.text.contains("Captured") and not close_panel._sewer_close_review.visible,"Bathhouse shows actual captured/treated status, cannot close another endpoint"):close_panel.queue_free();quit(1);return
+	check(not s.command({"api":1,"action":"close_sewer_intake","lift":ids[0],"day":day},day).ok and checkpoint()==saved,"Wrong selected closure endpoint rejected")
+	if not need(close_panel.select_building_instance(ids[1]) and close_panel._sewer_close_review.visible and not close_panel._sewer_close_confirm.visible,"Only actual linked lift can review closure"):close_panel.queue_free();quit(1);return
+	close_panel._sewer_close_review.pressed.emit()
+	check(close_panel._sewer_close_confirm.visible and s.sewer.drain_day<0,"Closure review itself changes nothing")
+	check(close_panel.select_building_instance(ids[2]) and not close_panel._sewer_close_confirm.visible and close_panel._sewer_info.text.contains("Treated"),"Changing selected endpoint clears confirmation")
+	check(close_panel.select_building_instance(ids[1]) and not close_panel._sewer_close_confirm.visible,"Returning to lift needs fresh closure review")
+	close_panel._sewer_close_review.pressed.emit();close_panel._sewer_close_confirm.pressed.emit()
+	if not need(s.sewer.drain_day==day and close_panel._sewer_info.text.contains("Draining") and not close_panel._sewer_close_confirm.visible,"Actual reviewed permanent closure, retained mass visible"):close_panel.queue_free();quit(1);return
+	close_panel.queue_free()
 	check(s.sewer.buffers!=[0,0,0] and not s.construction.demolition_quote(ids[0],s.current_techs()).ok and not s.command({"api":1,"action":"demolish","instance_id":ids[0]},day).ok,"No demolition during actual retained-mass drain")
 	if not need(step_with_ecology(92) and s.sewer.retired() and s.sewer.buffers==[0,0,0],"Normal session calendar continues until complete retained-mass drain"):quit(1);return
 	var retired:=checkpoint();restored=s.load_snapshot(retired)
 	if not need(not restored.is_empty() and s.sewer.retired(),"Retired full session save stays retired"):quit(1);return
 	e=restored.ecology
 	check(checkpoint()==retired and s.production.audit().valid,"Retired restore exact and inventory conserved")
+	var retired_panel:=SewerBuildPanel.new();root.add_child(retired_panel);retired_panel.size=Vector2(640,320)
+	if not need(retired_panel.bind(s.construction,s.production,func():return s.context(camp[0],camp[1]),func(raw):return s.command(raw,day)),"Retired service binds actual inspector"):retired_panel.queue_free();quit(1);return
+	retired_panel._switch_tab(1);retired_panel.show()
+	check(retired_panel.select_building_instance(ids[1]) and retired_panel._sewer_info.text.contains("Retired") and not retired_panel._sewer_review.visible and not retired_panel._sewer_close_confirm.visible,"Retired service cannot be reinstalled or reclosed")
+	retired_panel.queue_free()
+
 	if not _retired_demolition_test(ids):quit(1);return
 	s.close_site_clearance()
 	print("CITY_SEWER_CONNECTED_SESSION_QA checks=",checks," failures=",failures," day=",day," captured=",total," predrain_outflow=",outflow," pipe_units=",q.pipe_units)

@@ -9,7 +9,7 @@ const FeedVariants=preload("res://game/scripts/city_manual_feed_variants.gd")
 const TextileVariants=preload("res://game/scripts/city_manual_textile_variants.gd")
 const FoodVariants=preload("res://game/scripts/city_manual_food_variants.gd")
 const IndustrialVariants=preload("res://game/scripts/city_manual_industrial_variants.gd")
-func variant_ids()->Array:return Variants.ids().filter(func(id):return not Variants.EarlyCraft.ROWS.has(id) and not IndustrialVariants.ROWS.has(id) and not FoodVariants.ROWS.has(id) and not FoodProcessing.ROWS.has(id) and not TextileRecovery.ROWS.has(id) and not TextileVariants.ROWS.has(id) and not FeedVariants.ROWS.has(id) and not Variants.MasonryMetal.ROWS.has(id) and not Variants.WoodVariants.ROWS.has(id) and not Variants.AdvancedMasonry.ROWS.has(id) and not Variants.Metallurgy.ALIASES.has(id))
+func variant_ids()->Array:return Variants.ids().filter(func(id):return not Variants.PlantPrep.ROWS.has(id) and not Variants.EarlyCraft.ROWS.has(id) and not IndustrialVariants.ROWS.has(id) and not FoodVariants.ROWS.has(id) and not FoodProcessing.ROWS.has(id) and not TextileRecovery.ROWS.has(id) and not TextileVariants.ROWS.has(id) and not FeedVariants.ROWS.has(id) and not Variants.MasonryMetal.ROWS.has(id) and not Variants.WoodVariants.ROWS.has(id) and not Variants.AdvancedMasonry.ROWS.has(id) and not Variants.Metallurgy.ALIASES.has(id))
 func legacy_test_id(ids:Array)->String:return "BLD-000141"
 func result_marker()->String:return "MANUAL_WORKSHOP_VARIANTS_QA"
 func build_workers()->int:return 2

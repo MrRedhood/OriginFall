@@ -362,6 +362,21 @@ def ambience(kind:str,seconds:float)->np.ndarray:
                     form=np.exp(-((hz-(320+voice*45))/240)**2)+.32*np.exp(-((hz-(900+voice*61))/330)**2)
                     voice_tone+=form*np.sin(h*phase+.19*h*voice)/h
                 x+=(.63*np.fft.irfft(spec*w,n)+.20*voice_tone)*syll/8
+        elif kind=="water":
+            # Original circular stream/shore wash. Wide, soft water-rush
+            # spectrum plus independent irregular burbles; no sampled
+            # water, tonal melody or third-party material. FFT filtering
+            # and cyclic event envelopes make both edges contiguous.
+            wash=(f/(f+180))*np.exp(-f/1850)
+            x=.65*np.fft.irfft(fft*wash,n)
+            swell=.76+.12*np.sin(2*np.pi*t/seconds+.43*ch)+.07*np.sin(6*np.pi*t/seconds+.17*ch)
+            x*=swell
+            burble=np.fft.irfft(np.fft.rfft(RNG.standard_normal(n))*(np.exp(-((f-940)/500)**2)+.28*np.exp(-((f-2250)/920)**2)),n)
+            envelope=np.zeros(n,np.float64)
+            for at,duration,level in zip(RNG.uniform(0,seconds,54),RNG.uniform(.035,.19,54),RNG.uniform(.17,.66,54)):
+                count=max(2,round(duration*SR));indices=(round(at*SR)+np.arange(count))%n
+                envelope[indices]+=level*np.sin(np.linspace(0,np.pi,count))**2
+            x+=burble*envelope
         elif kind=="birds":
             x=np.zeros_like(t)
             # Sparse chirps, different glides/durations, no musical pattern.
@@ -381,7 +396,7 @@ def ambience(kind:str,seconds:float)->np.ndarray:
     out-=out.mean(axis=0)
     if kind=="work":out*=env(t,.015,.12)[:,None]
     rms=max(1e-9,math.sqrt(float(np.mean(out**2))))
-    target=-28 if kind in ["rain","wind","crowd"] else -32 if kind=="birds" else -27
+    target=-28 if kind in ["rain","wind","crowd"] else -32 if kind in ["birds","water"] else -27
     gain=min(10**(target/20)/rms,10**(-8/20)/max(1e-9,float(np.abs(out).max())))
     return (out*gain).astype("<f4")
 
@@ -392,7 +407,7 @@ def main():
     p.add_argument("--check",action="store_true",help="Regenerate selected files into temporary output and compare exact encoded bytes")
     p.add_argument("--initial-title",action="store_true",help="Regenerate the archived first title preview")
     p.add_argument("--edm-preview",action="store_true",help="Regenerate the archived EDM audition (not active runtime)")
-    p.add_argument("--only",choices=[name for name,*_ in TRACKS]+["ambient_birds","ambient_crowd","ambient_rain","ambient_wind","ambient_work"])
+    p.add_argument("--only",choices=[name for name,*_ in TRACKS]+["ambient_birds","ambient_crowd","ambient_rain","ambient_wind","ambient_work","ambient_water"])
     args=p.parse_args()
     receipt=[]
     temporary=tempfile.TemporaryDirectory(prefix="originfall-score-check-") if args.check else None
@@ -421,7 +436,7 @@ def main():
         if args.edm_preview:name="originfall_theme_preview_edm"
         out=actual_dir/(name+".ogg");encode(pcm,out,title)
         receipt.append(stat(name,pcm,out))
-    for index,(name,seconds) in enumerate([("birds",12),("crowd",8),("rain",8),("wind",8),("work",1.25)]):
+    for index,(name,seconds) in enumerate([("birds",12),("crowd",8),("rain",8),("wind",8),("work",1.25),("water",12)]):
         if args.initial_title or args.edm_preview:continue
         if args.only and args.only!="ambient_"+name:continue
         RNG=np.random.default_rng(20270110+index*41)

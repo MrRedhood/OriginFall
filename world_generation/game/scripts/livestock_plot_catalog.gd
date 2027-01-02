@@ -1,4 +1,5 @@
 extends RefCounted
+const OriginalShelters=preload("res://game/scripts/authored_livestock_shelters.gd")
 const PenAliases=preload("res://game/scripts/city_livestock_housing_aliases.gd")
 ## Existing archived asset identities, now buildable procedural plot
 ## exterior variants. Dimensions, materials and labor derive from a bounded
@@ -88,7 +89,7 @@ static func valid_surface(value:Variant,w:int,d:int)->bool:
 	for height in value:
 		if not (height is int or height is float) or not is_finite(float(height)) or absf(float(height))>1000:return false
 	return true
-static func mesh(id:String,w:int,d:int,heights:Array=[])->ArrayMesh:
+static func mesh(id:String,w:int,d:int,heights:Array=[],authored_shelter:Mesh=null,suppress_generic:bool=false)->ArrayMesh:
 	if PenAliases.has(id):
 		if not valid_livestock_size(w,d,id):return null
 	elif not is_plot(id) or not valid_size(w,d,id):return null
@@ -106,7 +107,9 @@ static func mesh(id:String,w:int,d:int,heights:Array=[])->ArrayMesh:
 			_quad(st,a+Vector3.UP*height,b+Vector3.UP*height,b+Vector3.UP*(height+.14),a+Vector3.UP*(height+.14))
 		var q:=a+((b-a).normalized()*.18)
 		_quad(st,a,q,q+Vector3.UP*1.4,a+Vector3.UP*1.4)
-	if has_shelter(id):
+	if authored_shelter!=null and (not OriginalShelters.valid_any(id,authored_shelter) or not has_shelter(id)):
+		return null
+	if has_shelter(id) and authored_shelter==null and not suppress_generic:
 		var bx:=minf(x*.65,8.0);var bz:=minf(z*.55,10.0)
 		var base:=[Vector3(-bx,0,-bz),Vector3(bx,0,-bz),Vector3(bx,0,bz),Vector3(-bx,0,bz)]
 		for i in 4:_quad(st,base[i],base[(i+1)%4],base[(i+1)%4]+Vector3.UP*3,base[i]+Vector3.UP*3)
@@ -114,7 +117,15 @@ static func mesh(id:String,w:int,d:int,heights:Array=[])->ArrayMesh:
 		_quad(st,Vector3(0,4.5,-bz),Vector3(bx,3,-bz),Vector3(bx,3,bz),Vector3(0,4.5,bz))
 	st.generate_normals()
 	var mat:=StandardMaterial3D.new();mat.albedo_color=Color("#785b76" if id=="PBL-000204" else "#9f6748" if id==BARN else "#97774c");mat.cull_mode=BaseMaterial3D.CULL_DISABLED;mat.roughness=1.0
-	st.set_material(mat);return st.commit()
+	st.set_material(mat)
+	var merged:=st.commit()
+	if authored_shelter!=null:
+		# Standalone source shelter is already at exact local origin. Retain
+		# all imported vertex/normal/UV/index arrays and source materials.
+		for surface in authored_shelter.get_surface_count():
+			merged.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,authored_shelter.surface_get_arrays(surface))
+			merged.surface_set_material(merged.get_surface_count()-1,authored_shelter.surface_get_material(surface))
+	return merged
 static func _yard_mesh(w:int,d:int,heights:Array)->ArrayMesh:
 	if not heights.is_empty() and not valid_surface(heights,w,d):return null
 	var points:=perimeter_points(w,d)

@@ -80,7 +80,12 @@ func run()->void:
 	var presenter:=FieldPresenter.new();root.add_child(presenter)
 	check(presenter.bind(w,s.construction),"Actual enclosure renderer binding")
 	for id in ids:
-		check(presenter.preview_mesh(id)!=null,"Bounded procedural pen preview "+id)
+		var visual:Mesh=presenter.preview_mesh(id)
+		var until:=Time.get_ticks_msec()+10000
+		while visual==null and Time.get_ticks_msec()<until:
+			await process_frame
+			visual=presenter.preview_mesh(id)
+		check(visual!=null,"Bounded actual pen preview "+id)
 	var seen:=false
 	var r:Dictionary=s.construction.get_instance(pigeon)
 	for attempt in 16:

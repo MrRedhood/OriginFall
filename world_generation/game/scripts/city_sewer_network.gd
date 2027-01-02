@@ -1,5 +1,5 @@
 extends RefCounted
-## Bounded independent city wastewater-network prototype. No potable-water,
+## Bounded independent city wastewater-network owner. No potable-water,
 ## sludge inventory, health, or environmental benefit is credited. Existing
 ## bathhouse supply and visit receipts retain their original authority.
 const Hygiene=preload("res://game/scripts/city_hygiene_catalog.gd")
@@ -72,8 +72,8 @@ static func quote(w,c,source:String,lift:String,yard:String,day:int)->Dictionary
 	if not b.ok:return b
 	return {"ok":true,"source":source,"lift":lift,"yard":yard,"pipe_units":int(a.pipe_units)+int(b.pipe_units),"distance_m":float(a.length_m)+float(b.length_m),"legs":[a.points,b.points],"scope":"Local route proposal; no claim of physical engineering or installed pipes"}
 
-# Read-only planning UI: references remain references until the owner is
-# fully connected to gameplay/save dispatch. Nearest rows are tightly bounded.
+# Historical read-only planning survey, retained for older tools. Direct
+# facility review is separate; nearest rows are tightly bounded.
 static func planning_view(session,point:Array,day:int)->Dictionary:
 	if session==null or session.world==null or session.construction==null or point.size()!=2:return {}
 	var c=session.construction;var nearest:Dictionary={};var ids:Array=[]
@@ -85,6 +85,54 @@ static func planning_view(session,point:Array,day:int)->Dictionary:
 		ids.append(selected);nearest[type]={"nearby":rows.size(),"completed":not selected.is_empty(),"instance_id":selected}
 	var q:=quote(session.world,c,ids[0],ids[1],ids[2],day) if ids.all(func(id):return not id.is_empty()) else {"ok":false,"reason":"Completed local service endpoints not all present"}
 	return {"scope":"Wastewater route survey","nearby":nearest,"route":q,"pipe_stock":session.production.available(PIPE) if session.production!=null else 0,"lift_capacity":LIFT_CAP,"yard_capacity":YARD_CAP,"finished_capacity":FINISHED_CAP,"daily_transfer":TRANSFER,"daily_treatment":TREAT,"daily_outflow":OUTFLOW,"available_stock_credit":0}
+
+# Direct facility review. Do not quote every frame or search the whole city.
+# The selected lift is always the route midpoint. Consider at most eight
+# nearest candidates of each exact type; test their actual terrain legs.
+func quote_for_lift(lift:String,day:int,techs:Array)->Dictionary:
+	if not _boundary(day) or not route.is_empty():return {"ok":false,"reason":"One lifetime route, at a completed city day."}
+	if not owner.tile_placement_enabled() or not owner.research_active():return {"ok":false,"reason":"Requires researched city sanitation."}
+	for id in TYPES:
+		var family:String=owner.research_family(id)
+		if family.is_empty() or "research."+family not in techs:return {"ok":false,"reason":"Research the bathhouse, sewer lift and wastewater yard first."}
+		for tech in owner.definition(id).techs:
+			if tech not in techs:return {"ok":false,"reason":"Research all required sanitation methods first."}
+	var middle:Dictionary=owner.get_instance(lift)
+	if middle.get("definition_id")!=LIFT or not owner.structurally_ready(lift):return {"ok":false,"reason":"Select a completed, maintained sewer lift station."}
+	var endpoints:Array=[]
+	for type in [Hygiene.BATH,YARD]:
+		var chosen:=""
+		for b in owner.building_view_nearest(middle.lat,middle.lon,LEG_M,8,[type]):
+			if owner.structurally_ready(str(b.id)) and _leg(world,_point(middle),_point(b),day).ok:
+				chosen=str(b.id);break
+		if chosen.is_empty():return {"ok":false,"reason":"Complete a bathhouse and wastewater yard within 256 m, on suitable dry routes."}
+		endpoints.append(chosen)
+	var q:=quote(world,owner,endpoints[0],lift,endpoints[1],day)
+	if not q.ok:return q
+	var available:int=stock.available(PIPE)
+	q["day"]=day;q["available"]=available;q["missing"]=maxi(0,int(q.pipe_units)-available)
+	q["ok"]=q.missing==0
+	q["reason"]="Review the one-time ceramic pipe bill. Closing intake is permanent; pipes are not refunded." if q.ok else "Insufficient available ceramic pipes."
+	q["token"]=JSON.stringify([q.source,q.lift,q.yard,day,int(q.pipe_units),stock.economy_revision()],"",true,true).sha256_text()
+	return q
+
+func install_reviewed(raw:Dictionary,day:int,techs:Array)->Dictionary:
+	if raw.size()!=7 or raw.get("api")!=1 or raw.get("action")!="install_sewer_reviewed" or not raw.get("source") is String or not raw.get("lift") is String or not raw.get("yard") is String or not raw.get("token") is String or not _whole(raw.get("day"),day,day):return {"ok":false,"reason":"Invalid or stale wastewater review."}
+	var q:=quote_for_lift(raw.lift,day,techs)
+	if not q.ok:return q
+	if q.source!=raw.source or q.yard!=raw.yard or q.token!=raw.token:return {"ok":false,"reason":"Route or inventory changed; review the actual bill again."}
+	return install(q.source,q.lift,q.yard,day)
+
+func view_for_site(site:String)->Dictionary:
+	if owner==null or not owner.tile_placement_enabled():return {}
+	var type:String=owner.get_instance(site).get("definition_id","")
+	if type not in TYPES:return {}
+	var out:=view()
+	out["linked"]=not route.is_empty() and site in [route.source,route.lift,route.yard]
+	out["is_lift"]=type==LIFT
+	out["state"]="Available" if route.is_empty() else ("Retired" if retired() else "Draining" if drain_day>=0 else "Connected")
+	out["can_close"]=out.linked and out.is_lift and drain_day<0 and _boundary(owner.current_day()) and settled(owner.current_day())
+	return out
 
 func _boundary(day:int)->bool:
 	return owner!=null and stock!=null and owner.current_day()==day and not owner.pending_work() and stock.clock==day*24 and not stock.is_tick_pending()

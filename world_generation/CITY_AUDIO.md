@@ -17,19 +17,19 @@ instruments give way to a restrained evolving horizon sheen.
   Riverwork includes a 35 ms cosine micro-taper at its codec edge.
 - **Ambient/SFX:** synthetic forest/wildlife chirps on actual daylight woodland
   or nearby visible wild-flyer context; wordless, indistinct synthetic crowd
-  murmur only near multiple visible residents; actual camera-local rain/wind;
+  murmur only near multiple visible residents; actual camera-local rain/wind; a soft original water wash only when the actual camera-local shoreline sample and already-published local water mesh both attest proximity within 72 m; frozen water, distant shore and hidden geometry remain silent; rain/wind take precedence;
   short wooden/stony construction pulse only when cumulative nearby visible
   paid construction labor actually increases. No claim of an individual
   citizen speaking, bird calling, or nonexistent job. No ambient on the
   wide map, hidden scene, background app or disconnected menu.
 
 One controller-owned AudioStreamPlayer for music and at most four contextual
-SFX voices (birds, crowd, one weather selector, one actual work pulse). Each
+SFX voices (birds, crowd, one shared rain/wind/water selector, one actual work pulse). Each
 player max_polyphony=1. Only needed compressed streams loaded, previous
 music released, intrinsic SFX gain caps leave conservative headroom even with both user channels at 100%, no native libraries, runtime synthesis, network or large
 uncompressed audio buffers. Android staging explicitly checks every source
-file by SHA-256 and size and caps all audio at 3 MiB. Final size **2,184,604
-bytes** (2.08 MiB). The default independent gains are music 55%, ambient 65%,
+file by SHA-256 and size and caps all audio at 3 MiB. Final size **2,294,792
+bytes** (2.19 MiB). The default independent gains are music 55%, ambient 65%,
 and master 75%. Master/Music/Ambient each have independent volume and mute.
 Preferences apply only on save; legacy schemas 1 and 2 migrate to schema 3
 without losing prior master/text/graphics choices. Application pause stops or
@@ -58,6 +58,9 @@ physical phone speaker audition or measured Android RAM/FPS.
 | ambient_rain | 8.00 | 77,048 | — | -13.31 | 0.041025 | 6ec29439fce9ee21b0ffb37840adf0f7c49a0df924b3b706109120e3d6375e49 |
 | ambient_wind | 8.00 | 51,096 | — | -14.87 | 0.010899 | 1531cc89a3ec7d99e99ea84e0c77ca70d88a45fd8062f202a0c9d4a5cafb007d |
 | ambient_work | 1.25 | 11,783 | — | -8.03 | 0.000000 | 99f9ef66e959f858b7271671e9e2839818c3f12335b39c7cb05e88060b2785ad |
+| ambient_water | 12.00 | 110,188 | -28.3 | -13.18 | 0.015831 | 50eb06800375221a606c5226d9eff380aef1b80001f380e0f41334dd0bb037f1 |
+
+The original circular water wash decodes to exactly 384,000 stereo frames with no clipped samples; its last-to-first step (0.015831) is below the ordinary adjacent-sample 99th percentile (0.020408), with no exceptional discontinuity. The generator checks exact bytes via `--check --only ambient_water`. It adds no player or runtime synthesis.
 
 ## Reproducibility
 
@@ -73,9 +76,9 @@ and verified stage are authoritative.
 QA: `tests/test_city_audio_director.gd` tests actual imported tracks, one
 player through menu→world→menu, sequential game playlist, independent
 volume/mute, hidden/background/resume, actual local context boundary,
-no duplicate work sound, and fixed five-player limit. Existing menu
+no duplicate work sound, and fixed five-player limit. The actual 500 km seeded bank and published river mesh verify near/far, missing/hidden geometry and frozen water; the same weather slot switches between water and rain without overlap, mutes and returns to menu. Existing menu
 settings migration and graphics behavior also tested.
 
-Focused results: CITY_AUDIO_QA 40/40; main menu and actual world bridge regressions passed; PREMIUM MOBILE MENU 522/522 across five viewport sizes and three accessibility scales, including actual physical music mute control. Static allowlisted staging validated for both legacy and compact V1. Selected original score decoded seam 0.0000851 (maximum adjacent step 0.178378), zero clipping and −2.0 dBFS true peak before menu trim.
+Focused water-enabled compact-stage result: CITY_AUDIO_QA 64/64 (Godot 4.8 headless, zero runtime errors; 5 music tracks and 5-player cap). Earlier baseline: CITY_AUDIO_QA 40/40; main menu and actual world bridge regressions passed; PREMIUM MOBILE MENU 522/522 across five viewport sizes and three accessibility scales, including actual physical music mute control. Static allowlisted staging validated for both legacy and compact V1. Selected original score decoded seam 0.0000851 (maximum adjacent step 0.178378), zero clipping and −2.0 dBFS true peak before menu trim.
 
 The rejected EDM title audition is retained at `verification/audio/originfall_theme_preview_edm.ogg` (60s; SHA-256 5fc9b6e590757959453f32405979ec0fb648719ceda5537bf416d4609fd604fd), reproducible with `--edm-preview --check --output-dir verification/audio`. The 54-second theme remains preserved as the original preview; only the selected 55.26316-second theme is active.

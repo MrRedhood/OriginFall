@@ -333,7 +333,7 @@ func definition(asset_id:String)->Dictionary:
 		result["description"]="Original archived exterior identity; historical compact paid %d × %d m strategy preview, with actual selected manual recipes."%[int(actual.site_width_m),int(actual.site_depth_m)]
 		result["use"]=ManualWorkshops.notes(asset_id)
 		result["find"]="Complete the original drained reservation; supply exact owned inputs, the existing recipe method and available named craftsman shifts."
-		result["acquire"]="Original research family "+ManualWorkshops.gate(asset_id)+", paid stages with owned materials and labor, then the independently researched selected recipe."
+		result["acquire"]="Purchase the original research family, pay construction stages with owned materials and labor, then research the selected recipe independently."
 		result["status"]="Actual finite named-worker workshop; original authored geometry remains archived, paid historical construction unchanged."
 	if not result.is_empty() and Tailor.has(asset_id) and is_instance_valid(construction_catalog) and construction_catalog.tile_placement_enabled() and Tailor.matches(construction_catalog.definition(asset_id)):
 		result["profile_construction_scope"]="staged_construction"

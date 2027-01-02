@@ -18,6 +18,7 @@ signal world_saved(seed:int,game_day:int)
 const Graphics=preload("res://game/scripts/preview_quality_profiles.gd")
 const AutoGraphics=preload("res://game/scripts/auto_graphics_quality.gd")
 const TerrainPresentation=preload("res://game/scripts/terrain_presentation.gd")
+const LocalWaterAudio=preload("res://game/scripts/local_water_audio.gd")
 const NaturalPackMeshIndex=preload("res://game/scripts/natural_pack_mesh_index.gd")
 var graphics_requested:Dictionary=Graphics.default_preferences()
 var graphics_preferences:Dictionary=graphics_requested.duplicate(true)
@@ -1092,7 +1093,8 @@ func local_audio_context()->Dictionary:
 			var p:Dictionary=workshop.construction.progress(str(row.id))
 			if not p.is_empty() and p.get("status","") in ["planned","building","complete"]:
 				work[str(row.id)]=int(p.get("labor_done",0))
-	return {"ready":true,"birds":birds,"crowd":crowd,"weather":weather,"weather_volume":weather_volume,"work":work,"paused":_startup_calendar_held or _world_settings_open or living.game_speed<=0.0}
+	var water_volume:=LocalWaterAudio.volume(_audio_surface,to_global(target),chunks) if weather.is_empty() else 0.0
+	return {"ready":true,"birds":birds,"crowd":crowd,"weather":weather,"weather_volume":weather_volume,"water_volume":water_volume,"work":work,"paused":_startup_calendar_held or _world_settings_open or living.game_speed<=0.0}
 
 func _update_camera(sampled_surface:Dictionary={})->void:
 	if _is_virtual_world() and living!=null and living.has_method("set_virtual_view_zoom"):living.set_virtual_view_zoom(zoom)
@@ -1102,7 +1104,7 @@ func _update_camera(sampled_surface:Dictionary={})->void:
 	camera.position=target+Vector3(0,zoom*0.8,zoom*0.78)
 	camera.look_at(target,Vector3.UP)
 	var f:=world.local_sample(target.x,target.z,day) if sampled_surface.is_empty() else sampled_surface
-	_audio_surface={"biome":f.get("biome",-1),"forest_id":f.get("forest_id",0),"climate":f.get("climate",{}).duplicate()}
+	_audio_surface={"biome":f.get("biome",-1),"forest_id":f.get("forest_id",0),"climate":f.get("climate",{}).duplicate(),"water":f.get("water",""),"freshwater_distance_m":f.get("freshwater_distance_m",INF),"coast_distance_m":f.get("coast_distance_m",INF)}
 	_city_temperature="%.1f"%float(f.temp)
 	var title:String=World.BIOMES[f.biome]
 	if f.ocean>0:title=world.features.oceans[f.ocean-1].name

@@ -146,7 +146,23 @@ func automatic_useful_crew(r:Dictionary)->int:
 			if str(r.receipt).is_empty() and _construction_supply_plan(r,req).is_empty():return 0
 			return mini(MAX_CREW,ceili(float(remaining)/CARRY_UNITS_PER_SHIFT))
 	var remaining_hours:=int(d.stages[i].labor_hours)-int(r.stage_labor)
-	return mini(MAX_CREW,ceili(float(remaining_hours)*_height_work_factor(d)/HOURS_PER_DAY))
+	# Once material escrow is complete, request the smallest number of
+	# actual eight-hour shifts that can finish this stage under its accepted
+	# height and research rate. Remainder belongs to the stage, never each
+	# worker. The owner uses these same integer operations when paying labor.
+	if remaining_hours<=0:return 0
+	var height:=_height_work_factor(d)
+	var pct:=int(r.get("construction_upgrade",{}).get("speed_pct",0))
+	var remainder:=int(r.get("labor_remainder",0))
+	for crew in range(1,MAX_CREW):
+		if _scaled_labor(_height_adjusted_labor(crew*HOURS_PER_DAY,height),pct,remainder)/100>=remaining_hours:return crew
+	return MAX_CREW
+
+static func _height_adjusted_labor(hours:int,height:float)->int:
+	return maxi(1,floori(float(hours)/height))
+
+static func _scaled_labor(hours:int,speed_pct:int,remainder:int)->int:
+	return hours*(100+speed_pct)+remainder
 static var _measured_building_heights:Dictionary={}
 static var _height_loaded:=false
 func _height_work_factor(d:Dictionary)->float:
@@ -439,25 +455,6 @@ func starter_delivery_assignments(day:int)->Dictionary:
 ## Selected local read-only projection of exact held custody. Do not use
 ## incoming reservations, global free stock, queued shipments or output
 ## projections. Closed stores intentionally expose no world piles.
-## A bounded projection of currently owned storage lots, not a second
-## stock authority. Active cache rows are created only after subtracting
-## communal inventory; retrieval/construction/cargo removes them in the
-## same synchronous transaction. Other production/work escrow is excluded.
-func storage_owned_stock_snapshot()->Dictionary:
-	var totals:Dictionary={}
-	var seen:Dictionary={}
-	if _stock==null:return totals
-	for site in _basket_storage.active:
-		for lot_id in _basket_storage.active[site]:
-			if seen.has(lot_id):continue
-			seen[lot_id]=true
-			var lot:Dictionary=_basket_storage.active[site][lot_id]
-			var resource:=str(lot.resource);var units:=int(lot.units)
-			var receipt:Dictionary=_stock.reservation(str(lot_id))
-			if units<=0 or receipt.get("status")!="reserved" or receipt.get("requirements")!={resource:units}:continue
-			totals[resource]=int(totals.get(resource,0))+units
-	return totals
-
 func open_storage_groups(id:String)->Array:
 	var groups:Array=[]
 	if id.is_empty() or not _records.has(id):return groups
@@ -566,6 +563,13 @@ func set_wastewater_service(provider)->bool:
 	_wastewater_service=weakref(provider)
 	return true
 func _wastewater_provider():return _wastewater_service.get_ref() if _wastewater_service!=null else null
+func wastewater_status(site:String)->Dictionary:
+	var sewer=_wastewater_provider()
+	return sewer.view_for_site(site) if sewer!=null else {}
+func wastewater_quote(lift:String,day:int,techs:Array)->Dictionary:
+	var sewer=_wastewater_provider()
+	return sewer.quote_for_lift(lift,day,techs) if sewer!=null else {}
+
 var _calendar_enabled:=false
 var _calendar_offset:=0
 var _site_clearance_required:=false
@@ -2380,7 +2384,7 @@ func _work_day(r:Dictionary,day:int)->void:
 			else:_collect_partial_stage(r,rec,materials,day,effective_crew)
 			return
 		if not _reserved(rec,materials,"reserved"):r.blocker="Delivered stage receipt invalid";return
-		available_work=maxi(1,floori(float(available_work)/_height_work_factor(d)))
+		available_work=_height_adjusted_labor(available_work,_height_work_factor(d))
 	elif r.has("delivered_units"):
 		var needed:=_material_units(materials)
 		if _delivery_source_day!=day:_delivery_sources.clear();_delivery_source_day=day
@@ -2392,11 +2396,11 @@ func _work_day(r:Dictionary,day:int)->void:
 			r.delivered_units=mini(needed,int(r.delivered_units)+effective_crew*CARRY_UNITS_PER_SHIFT)
 			r.blocker="Collecting stage materials" if int(r.delivered_units)<needed else ""
 			return
-		available_work=maxi(1,floori(float(available_work)/_height_work_factor(d)))
+		available_work=_height_adjusted_labor(available_work,_height_work_factor(d))
 	elif not _reserve(r,rec,materials):return
 	r.status="building"
 	if r.has("construction_upgrade"):
-		var scaled:int=available_work*(100+int(r.construction_upgrade.speed_pct))+int(r.labor_remainder)
+		var scaled:int=_scaled_labor(available_work,int(r.construction_upgrade.speed_pct),int(r.labor_remainder))
 		available_work=scaled/100
 		r.labor_remainder=scaled%100
 	r.stage_labor=mini(int(stage.labor_hours),int(r.stage_labor)+available_work)
