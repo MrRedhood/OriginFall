@@ -25,7 +25,7 @@ static func player_speed(value:float)->float:
 static func live_credit(day:int,previous:float,elapsed:float,speed:float)->float:
 	var prior:=maxf(0.0,previous) if is_finite(previous) else 0.0
 	var delta:=maxf(0.0,elapsed) if is_finite(elapsed) else 0.0
-	return minf(2.0*day_seconds(day),prior+delta*player_speed(speed))
+	return minf(day_seconds(day)+day_seconds(day+1),prior+delta*player_speed(speed))
 const SEASONS:=["Spring","Summer","Rainy / Autumn","Winter"]
 const SOW:={"PLT-000027":[0,2],"PLT-000008":[0,1],"PLT-000005":[0,1],"PLT-000042":[0,1],"PLT-000061":[0,1],"PLT-000007":[0,2]}
 const HARVEST:={"PLT-000027":[2],"PLT-000008":[1],"PLT-000005":[1,2],"PLT-000042":[0,1],"PLT-000061":[0,1,2],"PLT-000007":[1,2]}

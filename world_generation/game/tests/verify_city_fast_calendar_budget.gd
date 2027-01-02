@@ -47,6 +47,9 @@ func run()->void:
 		ck(is_equal_approx(Calendar.live_credit(7,0.0,(due+.02)/rate,rate),due+.02),"Ordinary frame residual conserved "+str(rate))
 	ck(Calendar.live_credit(7,1.25,180.0,0.0)==1.25,"Pause never accrues calendar credit")
 	ck(Calendar.live_credit(7,0.0,3600.0,5.0)==2.0*Calendar.day_seconds(7),"Bounded live catch-up debt after a long frame")
+	for day in range(365):
+		var two_days:=Calendar.day_seconds(day)+Calendar.day_seconds(day+1)
+		ck(is_equal_approx(Calendar.live_credit(day,0.0,3600.0,5.0),two_days),"Exact due and next-day debt at calendar day "+str(day))
 	scene.game_speed=3.0
 	scene._notification(Node.NOTIFICATION_APPLICATION_PAUSED)
 	ck(scene.effective_speed()==0.0 and scene.game_speed==3.0,"Background suspends actual clock without replacing user speed")
