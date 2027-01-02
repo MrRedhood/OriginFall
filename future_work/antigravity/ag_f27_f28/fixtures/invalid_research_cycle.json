@@ -1,0 +1,28 @@
+{
+  "nodes": {
+    "RES-001": {
+      "id": "RES-001",
+      "name": "Node A",
+      "era": "neolithic",
+      "cost": 3,
+      "prerequisites": ["RES-003"],
+      "unlocks": ["A"]
+    },
+    "RES-002": {
+      "id": "RES-002",
+      "name": "Node B",
+      "era": "neolithic",
+      "cost": 3,
+      "prerequisites": ["RES-001"],
+      "unlocks": ["B"]
+    },
+    "RES-003": {
+      "id": "RES-003",
+      "name": "Node C",
+      "era": "neolithic",
+      "cost": 3,
+      "prerequisites": ["RES-002"],
+      "unlocks": ["C"]
+    }
+  }
+}

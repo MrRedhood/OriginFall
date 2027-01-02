@@ -1,0 +1,12 @@
+{
+  "leaf_sources": ["raw_wood", "raw_stone"],
+  "workstations": ["sawmill", "masonry_bench"],
+  "recipes": {
+    "REC-001": {
+      "id": "REC-001",
+      "station": "sawmill",
+      "inputs": {"raw_wood": 2},
+      "outputs": {"wooden_board": 4}
+    }
+  }
+}

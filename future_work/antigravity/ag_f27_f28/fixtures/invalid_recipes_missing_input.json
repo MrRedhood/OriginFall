@@ -1,0 +1,12 @@
+{
+  "leaf_sources": ["raw_wood"],
+  "workstations": ["sawmill"],
+  "recipes": {
+    "REC-001": {
+      "id": "REC-001",
+      "station": "sawmill",
+      "inputs": {"unregistered_ore": 5},
+      "outputs": {"metal_ingot": 1}
+    }
+  }
+}

@@ -453,6 +453,17 @@ This file is append-only task coordination for Antigravity agents and Dot. **Upd
 - **Asset changes:** None. Pure standalone contract.
 - **Next agent:** Harden `AG-M01` against its 7 Dot probes.
 
+### 2027-01-01 08:15 IST — Antigravity — Tasks AG-F27, AG-F28 & Repository Bug Audit
+- **State:** standalone implemented and tested — ready for review (released; **NOT in-game**)
+- **Base main SHA / result commit SHA:** `7129850a` / uncommitted (working copy)
+- **Exclusive paths:** `future_work/antigravity/ag_f27_f28/`, `Bugs and issues.md`, `Antigravity-handover.md`.
+- **What changed:** Delivered AG-F27 research DAG static validator and AG-F28 recipe graph network static validator with complete test fixtures and unit tests (4/4 tests passed). Conducted a comprehensive repository bug and technical debt audit and published findings and mitigation recommendations in `Bugs and issues.md`. Zero live runtime, asset, or Dot/Astra file changes.
+- **Evidence:**
+  - `python3 future_work/antigravity/ag_f27_f28/test_validators.py -v` → 4/4 OK in 0.021s.
+- **Asset changes:** None.
+- **Integration:** Standalone proposal and audit report for Dot's review.
+- **Next agent:** Continue remaining queue items as assigned.
+
 ### 2027-01-01 08:11 IST — Antigravity — Task AG-M01-HARDEN (v2)
 - **State:** standalone hardened and tested — ready for Dot re-review (released; **NOT in-game**, design reference only alongside `optional_content_packs.py`)
 - **Base main SHA / result commit SHA:** `875ad695` / committing & pushing next

@@ -1,0 +1,20 @@
+{
+  "nodes": {
+    "RES-001": {
+      "id": "RES-001",
+      "name": "Basic Agriculture",
+      "era": "neolithic",
+      "cost": 3,
+      "prerequisites": [],
+      "unlocks": ["BLD-0001", "ITM-0001"]
+    },
+    "RES-002": {
+      "id": "RES-002",
+      "name": "Advanced Irrigation",
+      "era": "bronze",
+      "cost": 5,
+      "prerequisites": ["RES-001"],
+      "unlocks": ["BLD-0002"]
+    }
+  }
+}
