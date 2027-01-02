@@ -8,6 +8,7 @@ const ScreenGeometry=preload("res://game/scripts/physical_screen_geometry.gd")
 ## Standalone main menu. Saved-world UI is metadata-only, not a simulation loader.
 signal start_requested(seed: int, load_existing: bool)
 signal preferences_saved(settings: Dictionary)
+signal world_settings_closed
 signal exit_requested
 signal native_requested
 signal native_mapped_requested
@@ -38,6 +39,7 @@ var difficulty_picker:OptionButton
 var climate_picker:OptionButton
 var opening_hint:Label
 var pending_settings: Dictionary
+var _world_settings:=false
 var last_graphics_application: Dictionary = {}
 var _built := false
 var _margin:MarginContainer
@@ -139,7 +141,7 @@ func _load_city_art()->void:
 	if not is_inside_tree():return
 	await get_tree().process_frame
 	_city_art_scheduled=false
-	if not is_inside_tree() or not is_visible_in_tree():return
+	if not is_inside_tree() or not is_visible_in_tree() or _world_settings:return
 	if ResourceLoader.exists(CITY_ART_PATH):
 		_city_art.texture=ResourceLoader.load(CITY_ART_PATH,"Texture2D") as Texture2D
 
@@ -148,7 +150,7 @@ func _refresh_backdrop()->void:
 	var is_home:=page==Page.HOME and is_visible_in_tree()
 	_seasonal_backdrop.visible=is_home
 	if is_instance_valid(_scenic_display):_scenic_display.set_active(is_home,_seasonal_backdrop.season_index)
-	if not is_visible_in_tree():
+	if not is_visible_in_tree() or _world_settings:
 		# Release the decoded backdrop while the city is running on mobile.
 		_city_art.texture=null;_city_scrim.texture=null
 		return
@@ -295,7 +297,7 @@ func _tag(parent:Container,text_value:String,color:Color=GOLD)->void:
 
 func _page_header(kicker:String,title:String,subtitle:String,to_worlds:bool=false)->void:
 	_nav.show()
-	var back:=_button("‹  Back",show_play if to_worlds else show_home,"BackButton")
+	var back:=_button("‹  Back to game" if _world_settings else "‹  Back",_request_world_settings_close if _world_settings else show_play if to_worlds else show_home,"BackButton")
 	back.size_flags_horizontal=Control.SIZE_SHRINK_BEGIN
 	back.custom_minimum_size.x=100
 	_nav.add_child(back)
@@ -650,11 +652,32 @@ func _load_world(seed: int) -> void:
 		return
 	start_requested.emit(seed, true)
 
+# Reuse the same settings controls and persisted storage; no duplicate
+# game menu, backdrop resources, music director or world scene.
+func show_world_settings()->void:
+	_world_settings=true
+	show_settings()
+	show()
+
+func hide_world_settings()->void:
+	if not _world_settings:return
+	hide()
+	_world_settings=false
+	pending_settings={}
+	_clear()
+
+func _request_world_settings_close()->void:
+	if _world_settings:world_settings_closed.emit()
+
+func _unhandled_key_input(event:InputEvent)->void:
+	if _world_settings and is_visible_in_tree() and event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled();_request_world_settings_close()
+
 func show_settings() -> void:
 	page = Page.SETTINGS
 	_clear()
 	pending_settings = settings.duplicate(true)
-	_page_header("DEVICE PREFERENCES","Make it yours","Settings apply only when saved. Choose a graphics balance appropriate for your device.")
+	_page_header("SETTLEMENT PAUSED" if _world_settings else "DEVICE PREFERENCES","Settings" if _world_settings else "Make it yours","Your settlement stays open. Save to apply preferences; Back discards unsaved changes." if _world_settings else "Settings apply only when saved. Choose a graphics balance appropriate for your device.")
 	var columns:=_flow(body,830.0)
 	var basics:=VBoxContainer.new()
 	basics.size_flags_horizontal=Control.SIZE_EXPAND_FILL;basics.add_theme_constant_override("separation",12);columns.add_child(basics)
@@ -731,8 +754,8 @@ func _commit_settings() -> void:
 		return
 	settings = pending_settings.duplicate(true)
 	storage.apply_audio(settings)
-	preferences_saved.emit(settings.duplicate(true))
 	last_graphics_application = storage.apply_graphics(settings, get_viewport())
+	preferences_saved.emit(settings.duplicate(true))
 	_apply_theme()
 	show_settings()
 	status.add_theme_color_override("font_color",TEAL)
@@ -740,6 +763,7 @@ func _commit_settings() -> void:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST and _built and is_visible_in_tree():
-		if page == Page.HOME:_ask_exit()
+		if _world_settings:_request_world_settings_close()
+		elif page == Page.HOME:_ask_exit()
 		elif page==Page.SETUP:show_play()
 		else:show_home()

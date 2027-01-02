@@ -116,6 +116,7 @@ var _city_menu_panel:PanelContainer
 var _city_menu_grid:GridContainer
 var _city_menu_tiles:Dictionary={}
 var _city_menu_exit:Button
+var _settings_opener:Callable
 var _virtual_benchmark_button:Button
 var _virtual_benchmark_opener:Callable
 var _stat_skin_height:=-1.0
@@ -1443,6 +1444,12 @@ func _make_city_date()->void:
 	_city_date_text.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;_city_date_text.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	_city_date_text.add_theme_color_override("font_color",CITY_INK);_city_date.add_child(_city_date_text)
 
+func configure_city_settings(opener:Callable)->void:
+	_settings_opener=opener
+
+func _open_city_settings()->void:
+	if _settings_opener.is_valid():_settings_opener.call()
+
 func _make_city_menu()->void:
 	_city_menu_toggle=_new_button("Settlement menu","Menu","menu","SettlementMenu",_toggle_city_menu)
 	_city_button(_city_menu_toggle,_icon("menu"))
@@ -1455,7 +1462,7 @@ func _make_city_menu()->void:
 	heading.add_theme_color_override("font_color",CITY_INK);column.add_child(heading)
 	_city_menu_grid=GridContainer.new();_city_menu_grid.columns=3
 	_city_menu_grid.add_theme_constant_override("h_separation",5);_city_menu_grid.add_theme_constant_override("v_separation",5);column.add_child(_city_menu_grid)
-	for row in [["City details","People",_open_details],["Needs","Services",_open_needs],["Technology","Research",_open_research],["Workers","People",_open_workforce],["Trade","Finance",_open_finance],["Guide","Guide",func():_actions[2].pressed.emit()],["Map","Landscape",func():_map_button.pressed.emit()],["Calendar","Research",_open_calendar],["Save / restore","Stores",_open_world],["Main menu","Homes",func():_menu.pressed.emit()]]:
+	for row in [["City details","People",_open_details],["Needs","Services",_open_needs],["Technology","Research",_open_research],["Workers","People",_open_workforce],["Trade","Finance",_open_finance],["Guide","Guide",func():_actions[2].pressed.emit()],["Map","Landscape",func():_map_button.pressed.emit()],["Calendar","Research",_open_calendar],["Save / restore","Stores",_open_world],["Settings","Craft",_open_city_settings],["Main menu","Homes",func():_menu.pressed.emit()]]:
 		var b:=Button.new();b.text=row[0];b.name="SettlementAction"+str(row[0]).replace(" ","").replace("/","")
 		b.tooltip_text=row[0];b.icon=Art.icon(row[1]);b.icon_alignment=HORIZONTAL_ALIGNMENT_LEFT
 		b.clip_text=true;b.size_flags_horizontal=Control.SIZE_EXPAND_FILL
@@ -1479,11 +1486,12 @@ func _toggle_city_menu()->void:
 	if _city_menu_panel.visible:_hide_city_menu();return
 	close_details_if_open()
 	for name in _city_menu_tiles:
-		var visible_now:bool=not _choosing_camp or name in ["Map","Main menu"]
+		var visible_now:bool=not _choosing_camp or name in ["Map","Main menu","Settings"]
 		if name=="Technology":visible_now=visible_now and is_instance_valid(_research_dialog)
 		elif name=="Trade":visible_now=visible_now and is_instance_valid(_finance_dialog)
 		elif name=="Workers":visible_now=visible_now and is_instance_valid(_workforce_dialog)
 		elif name=="Needs":visible_now=visible_now and is_instance_valid(_needs_dialog)
+		elif name=="Settings":visible_now=visible_now and _settings_opener.is_valid()
 		elif name=="Main menu":visible_now=visible_now and is_instance_valid(_menu)
 		_city_menu_tiles[name].visible=visible_now
 	_root.move_child(_city_menu_panel,-1);_city_menu_panel.show();_queue_layout()

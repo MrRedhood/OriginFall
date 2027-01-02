@@ -121,6 +121,7 @@ CORE = {
     "game/tests/verify_city_stock_refresh_cache.gd": ("CITY_STOCK_REFRESH_CACHE_QA ", 180),
     "game/tests/verify_city_fast_calendar_budget.gd": ("CITY_FAST_CALENDAR_BUDGET_QA ", 60),
     "game/tests/verify_city_visual_theme.gd": ("CITY_VISUAL_THEME_QA ", 600),
+    "game/tests/verify_live_world_settings.gd": ("LIVE_WORLD_SETTINGS_QA ", 420),
     "game/tests/verify_founding_flag.gd": ("FOUNDING_FLAG_QA ", 60),
     "game/tests/verify_young_harvest_research.gd": ("YOUNG_HARVEST_RESEARCH_QA ", 420),
     "game/tests/verify_automatic_construction_queue.gd": ("AUTOMATIC_CONSTRUCTION_QUEUE_QA ", 600),

@@ -13,6 +13,7 @@ const PlanningCoverageMesh=preload("res://game/scripts/city_planning_coverage_me
 const HaulPresenter=preload("res://game/scripts/city_haul_presenter.gd")
 const GeographyObserved=preload("res://game/scripts/geography_observed.gd")
 signal world_return
+signal world_settings_requested
 signal world_saved(seed:int,game_day:int)
 const Graphics=preload("res://game/scripts/preview_quality_profiles.gd")
 const AutoGraphics=preload("res://game/scripts/auto_graphics_quality.gd")
@@ -527,12 +528,42 @@ var _startup_worker_phase:="Preparing terrain"
 var _startup_error:=""
 var _startup_restore_requested:=false
 var _startup_calendar_held:=false
+var _world_settings_open:=false
+var _settings_input_flags:=Vector2i.ZERO
+var _settings_ui_visible:=false
+
+func begin_world_settings()->bool:
+	if _world_settings_open or _startup_calendar_held or not menu_managed or not is_instance_valid(living) or not living.ready_for_life or worker!=null or living.focus_job!=null or not is_instance_valid(ui_root):return false
+	_world_settings_open=true
+	# Real calendar gate, not a new speed option. The selected speed and
+	# accumulated game-time credit are not overwritten, including pause.
+	living.startup_calendar_held=true
+	if is_instance_valid(settler_view):settler_view.set_simulation_speed(0.0)
+	_settings_input_flags=Vector2i(int(is_processing_input()),int(is_processing_unhandled_input()))
+	set_process_input(false);set_process_unhandled_input(false)
+	if _plot_pointer!=-2:_cancel_stale_plot_drag(_plot_pointer)
+	_area_pointer=-2 # Release a stale drag without enqueueing its draft area.
+	_camera_gestures.reset(true)
+	if is_instance_valid(map):map.cancel_contacts()
+	if hud_layout!=null:hud_layout.interrupt_observation()
+	auto_graphics.reset_observation()
+	_settings_ui_visible=ui_root.visible;ui_root.hide()
+	return true
+
+func end_world_settings()->void:
+	if not _world_settings_open:return
+	_world_settings_open=false
+	if is_instance_valid(living):living.startup_calendar_held=_startup_calendar_held
+	set_process_input(bool(_settings_input_flags.x));set_process_unhandled_input(bool(_settings_input_flags.y))
+	if is_instance_valid(ui_root):ui_root.visible=_settings_ui_visible
+	auto_graphics.reset_observation()
+	if hud_layout!=null:hud_layout._queue_layout()
 
 func set_startup_calendar_held(active:bool)->void:
 	# Called only by the actual world-entry controller; not a persistent
 	# player setting, never changes the selected simulation speed or credit.
 	_startup_calendar_held=active
-	if is_instance_valid(living):living.startup_calendar_held=active
+	if is_instance_valid(living):living.startup_calendar_held=active or _world_settings_open
 
 var _startup_restore_handled:=false
 var _startup_begin_ms:=0
@@ -761,6 +792,7 @@ func _ready()->void:
 	atlas_panel=AtlasPanel.new();root.add_child(atlas_panel);atlas_panel.locate_requested.connect(_atlas_locate);atlas_panel.atlas_closed.connect(func():map_open=false;map.visible=false;map.reset_browser())
 	hud_layout=HUDLayout.new()
 	hud_layout.configure(root,label,life_label,workshop_status,[globe,seasons,new_button,cut,save_life,restore_life,days,year],[workshop_button,guide,nearby,cultivate],menu_button,clock_bar,map,local_clock_label)
+	if menu_managed:hud_layout.configure_city_settings(func():world_settings_requested.emit())
 	hud_layout.configure_time(func():
 		if living==null:return {}
 		var completed_day:int=int(living.ecology.tick)/21600 if living.ecology!=null else 0
@@ -1059,7 +1091,7 @@ func local_audio_context()->Dictionary:
 			var p:Dictionary=workshop.construction.progress(str(row.id))
 			if not p.is_empty() and p.get("status","") in ["planned","building","complete"]:
 				work[str(row.id)]=int(p.get("labor_done",0))
-	return {"ready":true,"birds":birds,"crowd":crowd,"weather":weather,"weather_volume":weather_volume,"work":work,"paused":_startup_calendar_held or living.game_speed<=0.0}
+	return {"ready":true,"birds":birds,"crowd":crowd,"weather":weather,"weather_volume":weather_volume,"work":work,"paused":_startup_calendar_held or _world_settings_open or living.game_speed<=0.0}
 
 func _update_camera(sampled_surface:Dictionary={})->void:
 	if _is_virtual_world() and living!=null and living.has_method("set_virtual_view_zoom"):living.set_virtual_view_zoom(zoom)
@@ -1156,6 +1188,7 @@ func _refresh_readout_labels(now_ms:int,force:bool=false)->void:
 		if workshop_status.text!=text:workshop_status.text=text
 
 func _process(_delta:float)->void:
+	if _world_settings_open:return
 	_refresh_virtual_benchmark_visibility()
 	if auto_graphics.enabled():_observe_auto_quality(Time.get_ticks_usec(),_auto_quality_eligible())
 	_refresh_readout_labels(Time.get_ticks_msec())
@@ -3277,6 +3310,7 @@ func _notification(what:int)->void:
 	if what in [NOTIFICATION_WM_WINDOW_FOCUS_IN,NOTIFICATION_APPLICATION_FOCUS_IN,NOTIFICATION_APPLICATION_RESUMED]:
 		_graphics_focused=true;auto_graphics.reset_observation()
 	if what==NOTIFICATION_WM_GO_BACK_REQUEST and menu_managed:
+		if _world_settings_open:return
 		if is_instance_valid(build_catalog) and build_catalog.visible:
 			build_catalog._dismiss();return
 		if hud_layout!=null and hud_layout.close_details_if_open():return

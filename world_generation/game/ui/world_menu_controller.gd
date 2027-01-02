@@ -22,6 +22,8 @@ var _injected_scene:PackedScene
 	get:return _injected_scene if _injected_scene!=null else load(WORLD_PATH) as PackedScene
 	set(value):_injected_scene=value
 var menu:Control
+var _menu_canvas:CanvasLayer
+var _settings_world:WeakRef
 var world:Node
 var storage:=Storage.new()
 var _world_seed:int
@@ -62,12 +64,16 @@ func _start_audio()->void:
 func _show_menu()->void:
 	menu=MenuScene.instantiate()
 	menu.storage=storage
-	add_child(menu)
+	# Above the world's HUD, and below the existing loading layer (100).
+	_menu_canvas=CanvasLayer.new();_menu_canvas.name="OriginFallMenuLayer";_menu_canvas.layer=90;add_child(_menu_canvas)
+	_menu_canvas.add_child(menu)
 	menu.start_requested.connect(_start_world)
 	menu.exit_requested.connect(_exit_requested)
 	menu.native_requested.connect(_start_native_world)
 	menu.native_mapped_requested.connect(_start_mapped_native_world)
 	menu.native_seeded_requested.connect(_start_seeded_native_world)
+	menu.world_settings_closed.connect(_close_world_settings,CONNECT_DEFERRED)
+	menu.preferences_saved.connect(_apply_live_world_preferences)
 
 func _start_world(seed:int,restore:bool)->void:
 	if _exiting or world!=null or not _pending.is_empty():return
@@ -210,6 +216,7 @@ func _enter_world(scene:PackedScene)->void:
 	storage.apply_graphics(menu.settings,get_viewport())
 	if requested.has_method("set_graphics_preferences"):requested.call("set_graphics_preferences",request.graphics)
 	requested.connect(return_signal,_return_to_menu)
+	if requested.has_signal("world_settings_requested"):requested.connect("world_settings_requested",_open_world_settings)
 	if is_instance_valid(_loading) and requested.has_method("startup_loading_snapshot") and requested.has_method("set_startup_calendar_held"):
 		# Before _ready creates the real living-world node. Native and
 		# injected scenes without this interface retain their own lifecycles.
@@ -266,12 +273,31 @@ func await_world_instance(timeout_ms:int=120000)->bool:
 		await get_tree().process_frame
 	return world!=null
 
+func _open_world_settings()->void:
+	if _settings_world!=null or not is_instance_valid(world) or not _pending.is_empty() or is_loading_world() or not world.has_method("begin_world_settings"):return
+	if not bool(world.call("begin_world_settings")):return
+	_settings_world=weakref(world)
+	menu.show_world_settings()
+
+func _close_world_settings()->void:
+	if _settings_world==null:return
+	var owner=_settings_world.get_ref()
+	_settings_world=null
+	menu.hide_world_settings()
+	if is_instance_valid(owner) and owner==world and owner.has_method("end_world_settings"):owner.call("end_world_settings")
+
+func _apply_live_world_preferences(settings:Dictionary)->void:
+	if _settings_world==null:return
+	var owner=_settings_world.get_ref()
+	if is_instance_valid(owner) and owner==world and owner.has_method("set_graphics_preferences"):owner.call("set_graphics_preferences",storage.graphics_preferences(settings))
+
 func _record_saved_world(seed:int,game_day:int)->void:
 	if seed==_world_seed and not storage.save_metadata(seed,game_day):
 		push_warning("World files saved; menu metadata could not be recorded")
 
 func _return_to_menu()->void:
 	if world==null:return
+	_close_world_settings()
 	var returning:=world;world=null
 	if is_instance_valid(audio_director):audio_director.set_world(null)
 	returning.queue_free()
@@ -279,7 +305,7 @@ func _return_to_menu()->void:
 	if is_instance_valid(_loading):_loading.hide_progress()
 	set_process(false)
 	storage.apply_graphics(menu.settings,get_viewport())
-	menu.show();menu.show_home()
+	menu.show_home();menu.show()
 
 func _exit_requested()->void:
 	if _exiting or world!=null or not _pending.is_empty():return
