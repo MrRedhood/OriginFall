@@ -3,6 +3,7 @@ const Catalog=preload("res://production_catalog.gd")
 const Profiles=preload("res://game/scripts/asset_profiles.gd")
 const Visuals=preload("res://game/scripts/resource_visuals.gd")
 const ProfilePanel=preload("res://game/scripts/asset_profile_panel.gd")
+const PlayerText=preload("res://game/scripts/player_readable_text.gd")
 var checks:=0
 var failures:=0
 func ck(c:bool,msg:String)->void:
@@ -23,7 +24,7 @@ func run()->void:
 		ck(profile.linked_resources.size()==1 and profile.linked_resources[0].ends_with("("+rid+")"),"One exact linked existing resource")
 		ck(profile.get("visual_alias_resources",[]).is_empty() and profile.recipes.is_empty(),"No unrelated stock alias or invented recipe")
 		var text=ProfilePanel.profile_text(profile)
-		ck(text.contains(aid) and text.contains(profile.description) and text.contains(profile.acquire),"Actual player-visible description and source/acquisition")
+		ck(not text.contains(aid) and profile.asset_id==aid and text.contains(PlayerText.clean(profile.description)) and text.contains(PlayerText.clean(profile.find)) and text.contains(PlayerText.clean(profile.acquire)),"Actual readable player-visible description, source/acquisition and internal identities")
 		ck(panel.open_profile(profile) and panel.title_label.text==profile.name and panel.body.text==text,"Actual profile panel title/body, not only static text")
 		ck(panel.icon.texture!=null and panel.icon.texture.get_size()==Vector2(128,128) and panel.action_bar.get_child_count()==0,"Exact checked icon in actual profile panel; no artificial gather action")
 		panel.close_profile()

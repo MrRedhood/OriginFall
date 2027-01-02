@@ -37,9 +37,12 @@ Dot owns the 06:00 IST Jan 2 stable, direct universal Android APK. These new ass
 - [ ] AG-F27 Develop static research DAG validator: cycles, unknown IDs, unreachable prerequisites, duplicate unlocks, wrong era and cost tests; fixtures in your folder only.
 - [ ] AG-F28 Build static recipe graph validator with exact canonical IDs, known producers, leaf sources, cycles, actual station mapping and explicit unresolved leaves; prove it rejects missing inputs.
 - [ ] AG-F29 Assemble future storage/logistics data: weight and capacity per good, perishability, temperature requirements, compatible filters and proposed realistic transport mode.
-- [ ] AG-F30 Prepare biome/season/difficulty scenario content manifests, 1,500×1,500 km reference coverage, no world-generation mutation.
+- [ ] AG-F30 Prepare biome/season/difficulty scenario content manifests, 500×500 km new-world reference coverage (legacy map saves preserved), no world-generation mutation.
 - [ ] AG-F31 Prepare original narrative settlement event/decision table and non-combat crisis/recovery events with costs, risks and bounded choices; no copied text or unimplemented runtime claims.
 - [ ] AG-F32 Create a source-based future feature/asset traceability index, exact IDs, required authority, acceptance tests and blocker reports; prioritize genuine closure over counts.
 
 ## Handover and acceptance
 Append ID, exact inspected baseline SHA, independent path, changed file list, exact static test command/results, data provenance, missing engine/cloud tests, and next task to Antigravity-handover.md after every implementation. ✅ means static/proposal completion ONLY, never live gameplay or verified rendering. Preserve earlier history and old queue archive. Dot tests Blender/Godot after morning delivery. Do not submit modifications outside your future folder and your handover, even if a current bug is discovered; report it to Dot.
+
+## Dot independent review, 2027-01-02
+AG-F01/F20/F27/F28 remain open: see Antigravity-handover.md for exact failed acceptance and canonical-schema corrections. Focus on genuine existing IDs and verified finite dependencies; no new placeholders or runtime edits.

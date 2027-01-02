@@ -123,6 +123,13 @@ func run()->void:
 	if not planar_loaded:controller.free();quit(1);return
 	ck(planar.session.chunk(0,0).terrain==1,"ordinary native origin Plains remains")
 	ck(not planar.session.load_local_checkpoint(path.path_join("native"),receipt.digest,receipt.allowed).ok,"ordinary active session cannot switch to mapped mode")
+	planar._request_exit()
+	ck(planar._leave_dialog.visible,"Actual planar menu return confirmation")
+	planar._leave_dialog.confirmed.emit()
+	await process_frame;await process_frame
+	ck(controller.world==null and controller.menu.visible and not is_instance_valid(planar),"Actual planar scene retired before controller teardown")
+	ck(await controller.audio_director.drain_shutdown(),"Actual mapped fixture releases detached audio decoder")
+	ck(controller.audio_director.shutdown_drained() and controller.audio_director.audio_snapshot().simultaneous==0,"No retained playable audio owner")
 	controller.free();await process_frame;await process_frame
 	print("NATIVE_MAPPED_PREVIEW checks=",checks," failures=",failures," initial_verify_ms=",validation_ms," cell=",cell)
 	quit(1 if failures else 0)

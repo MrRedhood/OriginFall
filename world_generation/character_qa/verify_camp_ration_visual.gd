@@ -2,6 +2,7 @@ extends SceneTree
 const Catalog=preload("res://production_catalog.gd")
 const Profiles=preload("res://game/scripts/asset_profiles.gd")
 const ProfilePanel=preload("res://game/scripts/asset_profile_panel.gd")
+const PlayerText=preload("res://game/scripts/player_readable_text.gd")
 const Visuals=preload("res://game/scripts/resource_visuals.gd")
 var checks:=0
 var failures:=0
@@ -43,7 +44,7 @@ func run()->void:
  ck(v.resource_id==resource_id and v.name==manifest.name and v.linked_resources.size()==1 and v.linked_resources[0].ends_with("("+resource_id+")"),"exact primary profile, no aliases")
  ck(v.get("visual_alias_resources",[]).is_empty() and v.recipes.size()==9 and v.staged_recipe_links.size()==9 and v.find.contains("BLD-000130"),"one ration profile and nine exact routes at two real stations")
  for r in recipes:ck(v.recipes.any(func(line):return str(line).contains(r.name)),"real recipe presentation")
- var txt= ProfilePanel.profile_text(v);ck(txt.contains(v.description) and txt.contains(v.use) and txt.contains(v.acquire) and txt.contains(aid),"player tap profile fields")
+ var txt= ProfilePanel.profile_text(v);ck(txt.contains(PlayerText.clean(v.description)) and txt.contains(PlayerText.clean(v.use)) and txt.contains(PlayerText.clean(v.acquire)) and not txt.contains(aid) and v.asset_id==aid,"player tap profile fields with exact primary identity internal")
  var seen:=false
  for row in profiles.reference_rows():
   if row[0]==aid:seen=row[1]==manifest.name

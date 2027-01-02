@@ -1,6 +1,7 @@
 extends "res://game/tests/verify_city_life_history_panel.gd"
 const ActualCampStart=preload("res://tests/fixtures/confirm_camp.gd")
 const Yard=preload("res://game/scripts/livestock_plot_catalog.gd")
+const Baskets=preload("res://game/scripts/local_basket_storage.gd")
 const STORE_SEED:int=-2026123191
 func run()->void:
 	Input.use_accumulated_input=false
@@ -48,12 +49,50 @@ func run()->void:
 		if not settle_day(scene,day):check(false,"Actual day");quit(1);return
 		if ids.all(func(id):return s.construction.is_operational(id)):break
 	check(ids.all(func(id):return s.construction.is_operational(id)),"All starter yards completed with real labor")
+	# New player-menu camps establish a paid automatic opening yard.
+	# Wait for its ordinary work and finite starter stock delivery, not a
+	# fixture deposit/grant or a disabled construction policy.
+	var starter_id:String=s.construction.starter_yard_id
+	check(not starter_id.is_empty() and starter_id not in ids,"Actual automatic opening yard is separate from 13 paid player yards")
+	if starter_id.is_empty():quit(1);return
+	for next_day in range(day+1,day+5):
+		if s.construction.is_operational(starter_id) and not s.construction.starter_storage_groups().is_empty():break
+		day=next_day
+		if not settle_day(scene,day):check(false,"Actual starter delivery day");quit(1);return
+	var starter:Dictionary=s.construction.get_instance(starter_id)
+	var source:Dictionary=s.construction.local_cache_view(starter_id,starter.lat,starter.lon,day)
+	check(s.construction.is_operational(starter_id) and source.used>0 and Baskets.starter_bins(starter.definition_id,starter),"Actual paid opening yard owns finite starter stock in its separate provision compartments")
+	if source.is_empty():quit(1);return
 	var first:Dictionary=s.construction.get_instance(ids[0])
+	# If automatic carriers have already stored all branches, retrieve an
+	# actual owned whole lot using the normal owner, never credit new stock.
 	var qty:int=s.production.available("oak_branch")
-	var moved:Dictionary=s.command_local_cache({"api":1,"action":"cache_deposit","instance_id":first.id,"resource_id":"oak_branch","units":5,"serial":1},first.lat,first.lon,day)
-	check(moved.ok and s.production.available("oak_branch")==qty-5,"Actual starter stocks deposited, not granted")
+	var retrieved:=0
+	if qty<5:
+		for lot in source.lots:
+			if lot.resource!="oak_branch" or not lot.can_retrieve:continue
+			var out:Dictionary=s.command_local_cache({"api":1,"action":"cache_retrieve","instance_id":starter_id,"lot_id":lot.id},starter.lat,starter.lon,day)
+			if out.ok:retrieved+=int(out.units)
+			if qty+retrieved>=5:break
+		check(retrieved>0 and s.production.available("oak_branch")==qty+retrieved,"Actual opening lot retrieval conserves available and owned stock")
+	qty=s.production.available("oak_branch")
+	var before:Dictionary=s.construction.local_cache_view(first.id,first.lat,first.lon,day)
+	var moved:Dictionary=s.command_local_cache({"api":1,"action":"cache_deposit","instance_id":first.id,"resource_id":"oak_branch","units":5,"serial":before.next_serial},first.lat,first.lon,day)
+	var after:Dictionary=s.construction.local_cache_view(first.id,first.lat,first.lon,day)
+	check(moved.ok and s.production.available("oak_branch")==qty-5 and after.used==before.used+5 and after.lots.any(func(lot):return lot.id==moved.receipt and lot.resource=="oak_branch" and lot.units==5),"Actual starter stocks deposited through current exact quote, not granted")
+	# Independently audit each exact paid store and its real local custody.
+	var every_id:Array[String]=ids.duplicate();every_id.append(starter_id);every_id.sort()
+	var held:=0;var incoming:=0;var lots:=0
+	var capacity:int=13*16+Yard.storage_capacity(starter.plot_width,starter.plot_depth)+2*Baskets.STARTER_PROVISION_CAPACITY
+	for id in every_id:
+		var row:Dictionary=s.construction.get_instance(id)
+		var view:Dictionary=s.construction.local_cache_view(id,row.lat,row.lon,day)
+		check(view.ready and view.capacity==Baskets.capacity_for(row.definition_id,row),"Local paid store custody and capacity "+id)
+		held+=int(view.used);incoming+=int(view.incoming);lots+=view.lots.size()
+	var free:int=capacity-held-incoming
+	check(s.production.audit().valid,"Actual starter and additional storage receipt ledger remains conserved")
 	var actual:Dictionary=scene._city_storage_view("","after")
-	check(not actual.is_empty() and actual.totals.sites==13 and actual.totals.capacity==208 and actual.totals.held==5 and actual.totals.free==203 and actual.rows.size()==12 and actual.has_next,"Actual paginated nearby storage across full real city")
+	check(not actual.is_empty() and actual.totals.sites==14 and actual.totals.operational==14 and actual.totals.capacity==capacity and actual.totals.held==held and actual.totals.free==free and actual.totals.lots==lots and actual.totals.incoming_slots==incoming and actual.rows.size()==12 and actual.rows.map(func(row):return row.id)==every_id.slice(0,12) and actual.has_next,"Actual paginated nearby storage across full real city, including automatic opening bins")
 	if actual.is_empty() or actual.rows.size()!=12:quit(1);return
 	var hud=scene.hud_layout
 	var provider:Callable=hud._stores_provider
@@ -73,7 +112,7 @@ func run()->void:
 		check(toggle.visible and toggle.size.x*tf.x.length()>=47.5 and toggle.size.y*tf.y.length()>=47.5,"Storage toggle physical 48px")
 		await click_physical(toggle)
 		check(hud._stores_mode and not hud._stock_search.visible and not hud._stock_empty.visible and not hud._stores_next.disabled,"Physical open exact storage page")
-		check(hud._stock_detail.text.contains("13 sites") and hud._stock_detail.text.contains("5 held / 208") and hud._stock_detail.text.contains("Queued: 0 jobs") and hud._stock_detail.text.contains("In transit: 0 jobs"),"Actual held/free and separate empty cargo categories")
+		check(hud._stock_detail.text.contains("14 sites") and hud._stock_detail.text.contains("%d held / %d capacity"%[held,capacity]) and hud._stock_detail.text.contains("Queued: 0 jobs") and hud._stock_detail.text.contains("In transit: 0 jobs"),"Actual held/free and separate empty cargo categories")
 		for control in [hud._stores_next,hud._stores_prev]:
 			var transform:=Geometry.window_from_local(control)
 			check(control.size.y*transform.y.length()>=47.5 and control.size.x*transform.x.length()>=47.5,"Page touch targets stay accessible")
@@ -82,7 +121,7 @@ func run()->void:
 		for i in 20:hud._refresh_city_stock_detail()
 		check(calls.n==count,"No ordinary repeated stock polling rescan within refresh budget")
 		await click_physical(hud._stores_next)
-		check(hud._stores_page.rows.size()==1 and hud._stores_page.rows[0].id==ids[-1] and not hud._stores_prev.disabled and hud._stores_next.disabled,"Actual physical next storage page")
+		check(hud._stores_page.rows.size()==2 and hud._stores_page.rows.map(func(row):return row.id)==every_id.slice(12) and not hud._stores_prev.disabled and hud._stores_next.disabled,"Actual physical next storage page")
 		await click_physical(hud._stores_prev)
 		check(hud._stores_page.rows==actual.rows and not hud._stores_next.disabled,"Actual reverse page identical")
 		await click_physical(toggle)
@@ -93,5 +132,5 @@ func run()->void:
 		check(calls.n==count,"Hidden storage report never queries owner")
 	check(s.production.snapshot()==stock_before and s.construction.snapshot()==construction_before,"Read-only UI leaves stock and city unchanged")
 	controller.queue_free();await process_frame
-	print("CITY_STORAGE_OVERVIEW_PANEL_QA checks=%d failures=%d actual_sites=%d"%[checks,failures,ids.size()])
+	print("CITY_STORAGE_OVERVIEW_PANEL_QA checks=%d failures=%d actual_sites=%d actual_held=%d actual_capacity=%d"%[checks,failures,every_id.size(),held,capacity])
 	quit(1 if failures else 0)
