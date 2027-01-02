@@ -1,0 +1,30 @@
+{
+  "task": "AG-F02",
+  "description": "Mapping family/biome/era visual variants to functional archetypes, including architectural distinctions and original provenance.",
+  "variants": [
+    {
+      "archetype_id": "ARC-HOUSING-LOW",
+      "biome": "temperate_woodland",
+      "era": "neolithic",
+      "visual_variant_id": "VIS-HOUSE-NEO-WOOD",
+      "architectural_features": ["timber_post_beam", "thatched_roof", "wattle_daub_walls"],
+      "provenance_id": "BLD-000001"
+    },
+    {
+      "archetype_id": "ARC-HOUSING-LOW",
+      "biome": "arid_desert",
+      "era": "bronze",
+      "visual_variant_id": "VIS-HOUSE-BRZ-ADOBE",
+      "architectural_features": ["mud_brick_masonry", "flat_timber_roof", "shaded_courtyard"],
+      "provenance_id": "BLD-000012"
+    },
+    {
+      "archetype_id": "ARC-INDUSTRIAL-SMELT",
+      "biome": "montane_rocky",
+      "era": "iron",
+      "visual_variant_id": "VIS-SMELT-IRN-STONE",
+      "architectural_features": ["coursed_rubble_stone", "clay_lined_stack", "ventilation_louvers"],
+      "provenance_id": "BLD-000105"
+    }
+  ]
+}

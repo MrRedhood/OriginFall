@@ -1,0 +1,22 @@
+{
+  "task": "AG-F21",
+  "description": "Source-grounded ore/mineral cohorts, finite depletion models, byproducts, and rescue-independent locality.",
+  "cohorts": [
+    {
+      "cohort_id": "COH-COPPER-OXIDE",
+      "primary_resource": "malachite_ore",
+      "associated_byproducts": ["quartz_gangue", "limonite_powder"],
+      "depletion_model": "exponential_decay_with_depth",
+      "finite_reserves_per_node": 50000,
+      "locality_requirement": "igneous_contact_metamorphic_zone"
+    },
+    {
+      "cohort_id": "COH-IRON-BANDED",
+      "primary_resource": "banded_iron_formation",
+      "associated_byproducts": ["jasper_nodules", "hematite_fines"],
+      "depletion_model": "linear_tonnage_depletion",
+      "finite_reserves_per_node": 250000,
+      "locality_requirement": "precambrian_shield_outcrop"
+    }
+  ]
+}

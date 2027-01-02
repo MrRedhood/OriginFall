@@ -573,6 +573,16 @@ This file is append-only task coordination for Antigravity agents and Dot. **Upd
 ### 2027-01-01 23:08 IST — Aman replaced the entire active queue
 Previous queue retired intact in docs/production/agent_task_archive/Antigravity_pre_20270101_2308.md. Historic evidence remains unchanged. NEW AG-F01–AG-F32 future repository-only work, isolated under future_work/antigravity/. No cloud computer, Blender or Godot; no modification of the 06:00 IST APK sources, assets, runtime, CI, export or tests. No prior task carries over as an active assignment. Dot continues morning-build work independently; see Antigravity.md for exact new task scope.
 
+### 2027-01-01 08:30 IST — Antigravity — Tasks AG-F02 & AG-F21
+- **State:** standalone proposal complete — ready for review (released; **NOT in-game**)
+- **Base main SHA / result commit SHA:** `ed3e69a3` / uncommitted (working copy)
+- **Exclusive paths:** `future_work/antigravity/ag_f02_f21/`, `Antigravity-handover.md`.
+- **What changed:** Prepared structured data-only proposals for AG-F02 (Biome/era visual variant mapping connecting architectural archetypes to biomes/eras/provenance) and AG-F21 (Source-grounded ore/mineral cohorts detailing primary resources, associated byproducts, finite depletion models, and locality requirements). Zero live runtime, asset, or Dot/Astra file changes.
+- **Evidence:** Validated JSON schema structure and file presence.
+- **Asset changes:** None (data proposals only).
+- **Integration:** Standalone proposals for Dot's review.
+- **Next agent:** Continue remaining queue items as assigned.
+
 ### 2027-01-02 08:38 IST — Dot independent review (main 039f57d6 and e38b0a0b)
 - AG-F27/F28: supplied isolated fixtures passed 4/4. Independent negative probes exposed 15 defects (13 invalid/unproven inputs accepted, 2 exceptions). F27 accepts empty research, boolean/out-of-range costs, unknown era/unlocks, incorrect prerequisite ordering, and recursively fails on 2,000 nodes; expected surrogate fields do not match the actual research schema. F28 accepts empty, unknown station, source-less cycles and free output, invalid fractional/boolean values; actual 1,072-entry recipe list causes AttributeError. **Not a live integration or acceptable CI gate.** Keep tasks open. Rework against canonical field shapes, IDs, resource/workstation and research registries, strict integers, explicit producer/source closure, iterative topology, malformed input handling and negative tests. Do not execute generated .pyc files.
 - AG-F01: latest worksheet contains 3 invented BLD-POSTV1-* IDs, not actual remaining plan IDs. AG-F20: all 3 proposed resource IDs absent from the 2,729-row canonical resource table. Canonical candidates include bauxite, native_sulfur_crystal/native_sulfur_ore and rubber_tree_latex/rubber_latex, but must verify exact species/mineral, method, gate and finite receipt; no automatic alias. Across 14 dependency IDs only copper_wire, sulfuric_acid and structural_steel_beam are exact resource IDs (other entries require exact typed registry mapping). Proposals remain unaccepted. Replace invented IDs with actual compiler backlog and fully witnessed dependencies, preserving existing live owners. Compact build 023439c9 has 1,379 playable / 989 reference-only plans; developer 1,387 / 988. Prioritize genuine finite source/role gaps, not filler.
