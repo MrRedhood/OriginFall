@@ -8,12 +8,18 @@ import tempfile
 import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
-from verify_android_preview_apk import verify_native_tree, verify_size_budget
+from verify_android_preview_apk import verify_native_tree, verify_size_budget, verify_application_label
 import smoke_android_preview as smoke
 import test_android_soak_stage as stage
 import prepare_android_soak_stage as prepare
 
 class UniversalAPKTests(unittest.TestCase):
+    def test_installed_app_label_exact(self):
+        self.assertEqual(verify_application_label("package: name='com.originfall.preview'\napplication-label:'OriginFall'\n"),"OriginFall")
+        for label in ["OriginFall Preview", "OriginFall Test", "", "OriginFall Planet"]:
+            with self.assertRaisesRegex(RuntimeError,"Unexpected launcher application label"):
+                verify_application_label("application-label:'"+label+"'\n")
+        with self.assertRaises(RuntimeError): verify_application_label("native-code:'x86'")
     def test_exact_abi_set_and_each_real_godot_library(self):
         abis=['x86_64','arm64-v8a','armeabi-v7a','x86']
         libs=[f'lib/{abi}/libgodot_android.so' for abi in abis]
@@ -68,7 +74,7 @@ class UniversalAPKTests(unittest.TestCase):
     def test_four_preset_qa_isolation(self):
         with tempfile.TemporaryDirectory() as folder:
             root=Path(folder);source,repo=stage.StageSafety().fixture(root);out=root/'qa'
-            preset=source/'export_presets.cfg';preset.write_text(preset.read_text()+'name="OriginFall Preview Universal"\npackage/unique_name="com.originfall.preview"\npackage/name="OriginFall Preview"\n')
+            preset=source/'export_presets.cfg';preset.write_text(preset.read_text()+'name="OriginFall Preview Universal"\npackage/unique_name="com.originfall.preview"\npackage/name="OriginFall"\n')
             before=preset.read_bytes();prepare.prepare(source,out,repo)
             self.assertEqual(preset.read_bytes(),before)
             self.assertEqual((out/'export_presets.cfg').read_text().count('package/unique_name="com.originfall.telemetryqa"'),4)

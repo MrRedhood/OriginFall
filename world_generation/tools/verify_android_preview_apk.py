@@ -62,6 +62,12 @@ def verify_size_budget(abi, apk_bytes, infos):
         need(row["equivalent_unpacked_bytes"]<=MAX_UNPACKED_BYTES,f"Equivalent {arch} APK exceeds original 700 MiB unpacked cap")
     return unpacked,per_abi
 
+def verify_application_label(badging):
+    labels=re.findall(r"(?m)^application-label:'([^']*)'$",badging)
+    need(labels==["OriginFall"],f"Unexpected launcher application label {labels}")
+    return labels[0]
+
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--apk", type=Path, required=True)
@@ -79,6 +85,7 @@ def main():
     signed=run(root/"apksigner","verify","--min-sdk-version","24","--verbose","--print-certs",apk)
     aligned=run(root/"zipalign","-c","-P","16","4",apk)
     need(f"package: name='{a.application_id}'" in badging,"Unexpected application package ID")
+    app_label=verify_application_label(badging)
     need("sdkVersion:'24'" in badging and "targetSdkVersion:'36'" in badging,"Android min/target SDK mismatch")
     need("uses-gl-es: '0x30000'" in badging,"GLES3 feature requirement mismatch")
     abis=re.findall(r"'([^']+)'",next((x for x in badging.splitlines() if x.startswith("native-code:")),""))
@@ -154,7 +161,7 @@ def main():
                     launcher_name=m.group(1);break
     need(launcher_name is not None,"No exported MAIN/LAUNCHER activity or alias in actual APK")
     need("org.godotengine.rendering.method" in manifest_xml and "gl_compatibility" in manifest_xml,"Godot Compatibility metadata missing")
-    report={"schema":1,"ok":True,"apk":apk.name,"sha256":h.hexdigest(),"bytes":apk.stat().st_size,"unpacked_bytes":unpacked,"zip_file_count":len(names),"native_abi":a.abi,"native_abis":sorted(expected_abis(a.abi)),"native_libraries":native,"native_size_budget":per_abi,"full_package_limit_bytes":MAX_UNIVERSAL_APK_BYTES if a.abi in {"universal","native-integrated"} else MAX_APK_BYTES,"full_unpacked_limit_bytes":MAX_UNIVERSAL_UNPACKED_BYTES if a.abi in {"universal","native-integrated"} else MAX_UNPACKED_BYTES,"min_sdk":24,"target_sdk":36,"gles_required":"3.0","application_id":a.application_id,"launcher_activity":launcher_name,"raw_runtime_files":len(raw_data),"checked_asset_pack_paths":len(manifest["asset_packs"]),"verified_icon_atlas_paths":len(manifest.get("icon_atlases",[])),"signature_verification":signed,"zipalign_verification":aligned,"permissions":permissions,"verified_etc2_textures":verified_texture_count,"source_commit":manifest.get("source_commit"),"content_tier":manifest.get("content_tier","legacy"),"runtime_execution":"not verified by static APK inspection"}
+    report={"schema":1,"ok":True,"apk":apk.name,"sha256":h.hexdigest(),"bytes":apk.stat().st_size,"unpacked_bytes":unpacked,"zip_file_count":len(names),"native_abi":a.abi,"native_abis":sorted(expected_abis(a.abi)),"native_libraries":native,"native_size_budget":per_abi,"full_package_limit_bytes":MAX_UNIVERSAL_APK_BYTES if a.abi in {"universal","native-integrated"} else MAX_APK_BYTES,"full_unpacked_limit_bytes":MAX_UNIVERSAL_UNPACKED_BYTES if a.abi in {"universal","native-integrated"} else MAX_UNPACKED_BYTES,"min_sdk":24,"target_sdk":36,"gles_required":"3.0","application_id":a.application_id,"application_label":app_label,"launcher_activity":launcher_name,"raw_runtime_files":len(raw_data),"checked_asset_pack_paths":len(manifest["asset_packs"]),"verified_icon_atlas_paths":len(manifest.get("icon_atlases",[])),"signature_verification":signed,"zipalign_verification":aligned,"permissions":permissions,"verified_etc2_textures":verified_texture_count,"source_commit":manifest.get("source_commit"),"content_tier":manifest.get("content_tier","legacy"),"runtime_execution":"not verified by static APK inspection"}
     a.report.parent.mkdir(parents=True,exist_ok=True)
     a.report.write_text(json.dumps(report,indent=2),encoding="utf-8")
     print("ANDROID_APK_STATIC_OK",a.abi,report["bytes"],report["sha256"])

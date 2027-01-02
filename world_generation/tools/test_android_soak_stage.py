@@ -11,7 +11,7 @@ class StageSafety(unittest.TestCase):
     def fixture(self, root):
         source=root/"normal";source.mkdir()
         (source/"project.godot").write_text('[application]\nconfig/v1_content_tier="v1"\nrun/main_scene="res://game/ui/world_menu_controller.tscn"\n[originfall]\nvirtual_world/render_window_km=12\n')
-        (source/"export_presets.cfg").write_text('name="OriginFall Preview x86_64"\n'+('package/unique_name="com.originfall.preview"\npackage/name="OriginFall Preview"\n'*3))
+        (source/"export_presets.cfg").write_text('name="OriginFall Preview x86_64"\n'+('package/unique_name="com.originfall.preview"\npackage/name="OriginFall"\n'*3))
         (source/"actual.glb").write_bytes(b"sample unchanged bytes")
         repo=root/"repo"
         tools=repo/"world_generation/tools";tools.mkdir(parents=True)

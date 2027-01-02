@@ -45,7 +45,7 @@ def prepare(source, output, repo):
     expected_count=4 if 'name="OriginFall Preview Universal"' in preset else 3
     preset = replace_exact(preset, 'package/unique_name="com.originfall.preview"',
                            f'package/unique_name="{QA_PACKAGE}"', count=expected_count)
-    preset = replace_exact(preset, 'package/name="OriginFall Preview"', 'package/name="OriginFall Telemetry QA"', count=expected_count)
+    preset = replace_exact(preset, 'package/name="OriginFall"', 'package/name="OriginFall Telemetry QA"', count=expected_count)
     preset = replace_exact(preset, 'name="OriginFall Preview x86_64"', f'name="{QA_PRESET}"')
     harness=(repo/"world_generation/tools/virtual_benchmark_soak_harness.gd").read_text()
     harness=replace_exact(harness, 'res://tests/fixtures/confirm_camp.gd', 'res://qa_soak/confirm_camp.gd')
