@@ -75,7 +75,7 @@ func _compact_trade_preview(day:int,job:String,before:Dictionary)->bool:
 	panel.show();panel._switch_tab(1)
 	if not _require(panel.select_building_instance(target_id) and panel._trade_desk.visible,"Actual selected terminal trade card in mobile building panel"):panel.queue_free();return false
 	var desk=panel._trade_desk
-	if not _require(_select(desk._resource,CARGO) and desk._info.text.contains(job+" (released)") and desk._info.text.contains("24 released"),"Actual 640×320 terminal visible delivered cargo status"):panel.queue_free();return false
+	if not _require(_select(desk._resource,CARGO) and desk._info.text.contains("Delivery #%d (released)"%int(job.get_slice("-",1))) and not desk._info.text.contains(job) and desk._info.text.contains("24 released"),"Actual 640×320 terminal visible delivered cargo status"):panel.queue_free();return false
 	for control in [desk.max_button,desk.quote_button,desk.confirm_button]:
 		for i in 6:await process_frame
 		panel._tab_scroll.ensure_control_visible(control)
@@ -151,13 +151,13 @@ func run()->void:
 	var desk:=Desk.new();root.add_child(desk)
 	desk.configure(func(site):return session.material_trade_view(site,target_site.lat,target_site.lon,day),func(site,kind,res,units):return session.material_trade_quote(site,kind,res,units,target_site.lat,target_site.lon,day),func(cmd):return session.command_material_trade(cmd,target_site.lat,target_site.lon,day))
 	desk.refresh(target_id)
-	check(desk._info.text.contains("24 released") and desk._info.text.contains(job+" (released)"),"Actual terminal desk explains exact released delivery ID and custody")
+	check(desk._info.text.contains("24 released") and desk._info.text.contains("Delivery #%d (released)"%int(job.get_slice("-",1))) and not desk._info.text.contains(job),"Actual terminal desk explains exact released human-readable delivery number and custody")
 	check(desk.visible and not desk.quote_button.disabled and desk.quote_button.custom_minimum_size.y>=48 and desk.confirm_button.custom_minimum_size.y>=48 and _select(desk._resource,CARGO),"Actual touch-sized terminal trade desk")
 	desk._keep.value=session.production.available(CARGO)-23
 	desk.max_button.pressed.emit()
 	check(desk.confirm_button.disabled and equal_value(prior,session.snapshot(ecology)),"Max cannot split a whole delivered lot to fit protected stock")
 	desk._keep.value=0;desk.max_button.pressed.emit()
-	if not _require(not desk.confirm_button.disabled and desk._quote.units==24 and int(desk._units.value)==24 and desk._quote.arrival==job and desk._quote_label.text.contains(job) and desk._quote_label.text.contains("24 delivered, 0 lost (released)") and equal_value(prior,session.snapshot(ecology)),"Actual terminal Max reviews exact whole delivery identity without any transfer"):quit(1);return
+	if not _require(not desk.confirm_button.disabled and desk._quote.units==24 and int(desk._units.value)==24 and desk._quote.arrival==job and desk._quote_label.text.contains("Regional delivery #%d"%int(job.get_slice("-",1))) and not desk._quote_label.text.contains(job) and desk._quote_label.text.contains("24 delivered, 0 lost (released)") and equal_value(prior,session.snapshot(ecology)),"Actual terminal Max reviews exact whole delivery identity without any transfer"):quit(1);return
 	desk.confirm_button.pressed.emit()
 	var rid:=Trade.receipt("sale",1,target_id,job)
 	if not _require(session.money.public_balance==48 and session.money.treasury==11952 and session.production.available(CARGO)==owned and session.production.reservation(rid).requirements=={CARGO:24},"Explicit actual delivery lot sale credits 48 and consumes real units exactly"):quit(1);return

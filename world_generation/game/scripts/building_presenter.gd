@@ -753,7 +753,13 @@ func _refresh_yard_piles(node:MeshInstance3D,row:Dictionary)->void:
 	if groups.is_empty() or not Plots.is_storage_yard(str(row.definition_id)) or row.distance_m>STATUS_BADGE_DISTANCE_M:
 		if piles!=null:piles.hide();node.remove_child(piles);piles.queue_free()
 		return
-	if piles!=null and not piles.is_queued_for_deletion() and piles.get_meta("groups",[])==groups:return
+	# Daily ration units can change without changing the symbolic pile
+	# shape. Update exact group metadata without reallocating mesh buffers
+	# until an actual resource/group level changes.
+	var signature:Array=[int(row.plot_width),int(row.plot_depth),SupplyPiles.signature(groups)]
+	if piles!=null and not piles.is_queued_for_deletion() and piles.get_meta("visual_signature",[])==signature:
+		if piles.get_meta("groups",[])!=groups:piles.set_meta("groups",groups.duplicate(true))
+		return
 	if piles!=null and piles.is_queued_for_deletion():piles=null
 	var mesh:=SupplyPiles.mesh(groups,int(row.plot_width),int(row.plot_depth))
 	if mesh==null:return
@@ -761,7 +767,7 @@ func _refresh_yard_piles(node:MeshInstance3D,row:Dictionary)->void:
 		piles=MeshInstance3D.new();piles.name="StarterSupplyPiles"
 		piles.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		node.add_child(piles)
-	piles.mesh=mesh;piles.set_meta("groups",groups.duplicate(true));piles.show()
+	piles.mesh=mesh;piles.set_meta("visual_signature",signature);piles.set_meta("groups",groups.duplicate(true));piles.show()
 
 func _render_footpath(row:Dictionary,pos:Vector3,yaw:float,state:String)->bool:
 	var key:=str(row.id)

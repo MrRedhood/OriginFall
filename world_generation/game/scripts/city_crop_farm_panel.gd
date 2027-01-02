@@ -2,6 +2,15 @@ extends VBoxContainer
 ## Embedded, scroll-parent-friendly field controls. The sole command payload
 ## is an existing field identity and crop ID; no caller-supplied seed amount,
 ## dimensions, weather, labor or day. Actual authority rechecks every option.
+const DeskStyle=preload("res://game/ui/compact_management_ui.gd")
+const UITheme=preload("res://game/ui/workbench_theme.gd")
+const Geometry=preload("res://game/scripts/physical_screen_geometry.gd")
+var _cycle_meter_row:HBoxContainer
+var _sow_meter:Dictionary={}
+var _growth_meter:Dictionary={}
+var _harvest_meter:Dictionary={}
+var _planting_meter:Dictionary={}
+var _touch_floor:=0.0
 var provider:Callable
 var dispatch:Callable
 var field_choices:OptionButton
@@ -41,17 +50,23 @@ func _label(text_value:String)->Label:
 	add_child(label);return label
 func _picker()->OptionButton:
 	var picker:=OptionButton.new();picker.custom_minimum_size.y=44;picker.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	picker.fit_to_longest_item=false;add_child(picker);return picker
+	DeskStyle.picker(picker);add_child(picker);return picker
 func _build_ui()->void:
 	size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	add_theme_constant_override("separation",6)
-	var heading:=_label("Crop farms • fields and harvests");heading.add_theme_font_size_override("font_size",18)
-	_label("Build a researched farm, drag its footprint, then finish construction. Use owned seeds or other planting stock; free citizens work over game days. Crops grow only in suitable seasons and weather.")
-	field_choices=_picker();field_choices.item_selected.connect(_select_field)
-	details=_label("")
-	crop_choices=_picker();crop_choices.item_selected.connect(_select_crop)
-	crop_details=_label("")
-	fertilizer=OptionButton.new();fertilizer.name="FieldFertilizer";fertilizer.custom_minimum_size.y=48;fertilizer.fit_to_longest_item=false;add_child(fertilizer)
+	theme=UITheme.create_city();add_theme_constant_override("separation",5)
+	DeskStyle.band(self,"Fields & harvests","Food")
+	_label("Build and prepare the field first. Owned seeds, willing workers, suitable weather and harvest season are required.")
+	field_choices=_picker();field_choices.name="FarmField";field_choices.item_selected.connect(_select_field)
+	details=DeskStyle.details(self)
+	_cycle_meter_row=HBoxContainer.new();_cycle_meter_row.add_theme_constant_override("separation",6);add_child(_cycle_meter_row)
+	_sow_meter=DeskStyle.meter(_cycle_meter_row,"Sowing")
+	_growth_meter=DeskStyle.meter(_cycle_meter_row,"Growth")
+	_harvest_meter=DeskStyle.meter(_cycle_meter_row,"Harvest")
+	_cycle_meter_row.hide()
+	crop_choices=_picker();crop_choices.name="FarmCrop";crop_choices.item_selected.connect(_select_crop)
+	crop_details=DeskStyle.details(self)
+	_planting_meter=DeskStyle.meter(self,"Owned seeds");_planting_meter.box.hide()
+	fertilizer=OptionButton.new();fertilizer.name="FieldFertilizer";fertilizer.custom_minimum_size.y=48;DeskStyle.picker(fertilizer);add_child(fertilizer)
 	fertilizer.item_selected.connect(_show_dose)
 	sow_button=Button.new();sow_button.custom_minimum_size.y=44;sow_button.text="Order sowing";sow_button.pressed.connect(func():_act({"api":1,"action":"farm_sow","instance_id":selected_field,"crop_id":selected_crop}));add_child(sow_button)
 	selected_sow_button=Button.new();selected_sow_button.name="FarmSelectedSeedSow";selected_sow_button.custom_minimum_size.y=48;selected_sow_button.hide()
@@ -66,7 +81,7 @@ func _build_ui()->void:
 	early_button=Button.new();early_button.name="FarmEmergencyHarvest";early_button.custom_minimum_size.y=48;early_button.text="Emergency cut (reduced yield)";early_button.pressed.connect(func():_act({"api":1,"action":"farm_harvest_early","instance_id":selected_field}));add_child(early_button)
 	auto_harvest_button=Button.new();auto_harvest_button.custom_minimum_size.y=48;auto_harvest_button.toggle_mode=true
 	auto_harvest_button.toggled.connect(func(enabled):_act({"api":1,"action":"farm_auto_harvest","instance_id":selected_field,"enabled":enabled}));add_child(auto_harvest_button)
-	_label("Auto-sowing • chosen crop and retained seeds")
+	DeskStyle.band(self,"Auto-sowing & retained seeds","Plants")
 	seed_reserve=SpinBox.new();seed_reserve.name="AutoSowSeedReserve";seed_reserve.min_value=0;seed_reserve.max_value=1000000000;seed_reserve.step=1;seed_reserve.prefix="Keep ";seed_reserve.custom_minimum_size.y=48;seed_reserve.size_flags_horizontal=Control.SIZE_EXPAND_FILL;add_child(seed_reserve)
 	_label("Optional rotation crop • same seed floor per crop")
 	rotation_picker=_picker();rotation_picker.name="FarmRotationCrop";rotation_picker.custom_minimum_size.y=48;rotation_picker.clip_text=true
@@ -75,8 +90,24 @@ func _build_ui()->void:
 	auto_sow_button.pressed.connect(_save_auto_sow);add_child(auto_sow_button)
 	stop_auto_sow_button=Button.new();stop_auto_sow_button.name="FarmStopAutoSow";stop_auto_sow_button.custom_minimum_size.y=48;stop_auto_sow_button.text="Stop future sowing"
 	stop_auto_sow_button.pressed.connect(func():_act({"api":1,"action":"farm_auto_sow","instance_id":selected_field,"enabled":false}));add_child(stop_auto_sow_button)
-	auto_sow_details=_label("")
+	auto_sow_details=DeskStyle.details(self)
 	result_label=_label("")
+	for button in [sow_button,selected_sow_button,survey_sow_button,harvest_button,auto_sow_button]:DeskStyle.primary(button)
+	get_viewport().size_changed.connect(_physical_touch)
+	_physical_touch()
+
+func _physical_touch()->void:
+	if not is_instance_valid(sow_button) or not is_inside_tree():return
+	var scale:=Geometry.window_from_local(self).y.length()
+	if not is_finite(scale) or scale<=0.0:return
+	var height:=maxf(48.0,ceilf(48.0/scale))
+	if is_equal_approx(height,_touch_floor):return
+	_touch_floor=height
+	for control in [field_choices,crop_choices,fertilizer,sow_button,selected_sow_button,soil_button,survey_sow_button,harvest_button,early_button,auto_harvest_button,seed_reserve,rotation_picker,auto_sow_button,stop_auto_sow_button]:
+		control.custom_minimum_size.y=height
+		if control is OptionButton:
+			control.get_popup().add_theme_constant_override("v_separation",maxi(8,ceili(height-control.get_theme_font("font").get_height(control.get_theme_font_size("font_size")))))
+
 func refresh()->void:
 	if field_choices==null:return
 	var state:Dictionary=provider.call() if provider.is_valid() else {}
@@ -93,11 +124,12 @@ func refresh()->void:
 		if not plan.is_empty():
 			flag="Check storage" if plan.awaiting_stock else "Too late" if plan.too_late else "%dd left"%plan.days_left
 			flag+=" · "
-		field_choices.add_item("%s%s • %d×%d • %s"%[flag,str(row.name),int(row.width),int(row.depth),str(row.id)])
+		field_choices.add_item("%s%s · %d×%d"%[flag,DeskStyle.named_reference(str(row.name),str(row.id)),int(row.width),int(row.depth)])
 		if row.id==selected_field:index=i
 	field_choices.select(index);_select_field(index)
 func _select_field(index:int)->void:
 	crop_choices.clear();crops=[]
+	_cycle_meter_row.hide()
 	if index<0 or index>=fields.size():
 		selected_field="";soil_button.disabled=true;survey_sow_button.hide();early_button.disabled=true;early_button.hide();details.text="No field selected. Open Build → Food and choose a general, paddy or specialist farm.";crop_choices.add_item("No available crop");crop_choices.disabled=true;_select_crop(-1);harvest_button.disabled=true;auto_harvest_button.disabled=true;auto_harvest_button.set_pressed_no_signal(false);auto_harvest_button.text="Auto-harvest: OFF";auto_sow_button.disabled=true;stop_auto_sow_button.disabled=true;seed_reserve.editable=false;rotation_picker.disabled=true;auto_sow_details.text="";return
 	var field:Dictionary=fields[index];selected_field=str(field.id);soil_button.disabled=not panel_ready
@@ -127,6 +159,9 @@ func _select_field(index:int)->void:
 	var soil:Dictionary=field.get("survey",{})
 	if not soil.is_empty():details.text+="\nSurvey (16m cells): %d/%d fertile tiles · %d%% average fertility. Bonus doubles only those tiles."%[int(soil.fertile_tiles),int(field.area),int(soil.average_percent)]
 	if not cycle.is_empty():
+		_cycle_meter_row.show()
+		for meter in [[_sow_meter,"Sowing",float(cycle.sow_progress)],[_growth_meter,"Growth",float(cycle.growth_progress)],[_harvest_meter,"Harvest",float(cycle.harvest_progress)]]:
+			DeskStyle.set_fraction(meter[0],"%s %d%%"%[meter[1],floori(100.0*meter[2])],meter[2],1.0)
 		if cycle.get("early_harvest",false):details.text+="\nEarly cut, frozen at %d%% growth. Expected %d %s; remaining growth forfeited."%[floori(100.0*float(cycle.growth_progress)),int(cycle.harvest_units),str(cycle.output_name)]
 		elif not early.is_empty():
 			details.text+="\nEmergency cut now: %d %s at %d%% growth; lower yield is irreversible."%[int(early.units),str(cycle.output_name),int(early.ripeness_percent)]
@@ -180,15 +215,18 @@ func _show_dose(index:int)->void:
 
 func _select_crop(index:int)->void:
 	fertilizer.clear();fertilizer.hide();survey_sow_button.hide();survey_sow_button.disabled=true;selected_sow_button.hide();selected_sow_button.disabled=true
+	_planting_meter.box.hide()
 	if index<0 or index>=crops.size():
 		selected_crop="";sow_button.disabled=true;auto_sow_button.disabled=true;seed_reserve.editable=false;rotation_picker.disabled=true;crop_details.text="";return
 	var crop:Dictionary=crops[index];selected_crop=str(crop.id)
 	crop_details.text="%d owned %s units committed • %d suitable growth days\nSow: %s · Harvest: %s\nExpected raw harvest: %d %s"%[int(crop.seed_units),str(crop.get("input_name","planting stock")),int(crop.growth_days),str(crop.sow_seasons),str(crop.harvest_seasons),int(crop.harvest_units),str(crop.output_name)]
 	crop_details.text+="\nOwned planting stock: %d; missing: %d"%[int(crop.get("seed_stock",0)),maxi(0,int(crop.seed_units)-int(crop.get("seed_stock",0)))]
+	var owned:=int(crop.get("seed_stock",0));var required:=int(crop.seed_units)
+	DeskStyle.set_fraction(_planting_meter,"Owned planting stock · %d available / %d required"%[owned,required],owned,required,required>0)
 	if int(crop.get("seed_saving_pct",0))>0:crop_details.text+="\nResearched seed method: up to %d%% saving; %d units saved on this field."%[int(crop.seed_saving_pct),int(crop.seed_saved_units)]
 	if crop.has("straw_base_units"):crop_details.text+="\nPotential wheat straw: %d game units; actual harvest depends on weather, work and stock space."%int(crop.straw_base_units)
 	var reason:=str(crop.get("reason",""))
-	if not reason.is_empty():crop_details.text+="\n"+reason
+	if not reason.is_empty():crop_details.text+="\n"+DeskStyle.readable_log(reason)
 	sow_button.text="Order sowing • %d units"%int(crop.seed_units)
 	sow_button.disabled=not panel_ready or not bool(crop.get("sow_ready",false))
 	if int(crop.get("selected_seed_stock",0))>0:
@@ -239,5 +277,6 @@ func _act(cmd:Dictionary)->void:
 	if cmd.action=="farm_auto_harvest" and auto_harvest_button.disabled:return
 	if cmd.action=="farm_auto_sow" and (auto_sow_button.disabled if bool(cmd.enabled) else stop_auto_sow_button.disabled):return
 	var result:Variant=dispatch.call(cmd)
-	result_label.text=str(result.get("reason","Field action returned no result")) if result is Dictionary else "Field action unavailable"
+	result_label.text=DeskStyle.readable_log(str(result.get("reason","Field action returned no result"))) if result is Dictionary else "Field action unavailable"
+	result_label.add_theme_color_override("font_color",UITheme.CITY_GOOD if result is Dictionary and result.get("ok",false) else UITheme.CITY_WARN)
 	refresh()

@@ -754,6 +754,14 @@ func run()->void:
 			var target_day:int=reopened._current_game_day()+6
 			reopened.living.request_days(6)
 			check(await wait_for(func():return reopened._current_game_day()>=target_day and reopened._economy_settled(),90000),"Six real calendar days processed with school construction and research")
+			# Separate real material-delivery and hammer shifts may take longer
+			# than the historic one-day material reservation. Allow a bounded
+			# additional work window without granting materials or research.
+			for extra_work_day in 6:
+				if reopened.workshop.construction.is_operational(id) and int(reopened.workshop.research.tier_work.starter)>0:break
+				var next_day:int=reopened._current_game_day()+1
+				reopened.living.request_days(1)
+				if not await wait_for(func():return reopened._current_game_day()>=next_day and reopened._economy_settled(),30000):break
 			check(reopened.workshop.construction.is_operational(id) and reopened.workshop.research.points()==0 and int(reopened.workshop.research.tier_work.starter)>0,"Only completed operational starter school advances the 35-year clock")
 			var rp:int=reopened.workshop.research.points()
 			var result:Dictionary=reopened._city_research_buy("medicine_novice")
@@ -776,6 +784,8 @@ func run()->void:
 			# ration horizon plus the historical 14-day shortage challenge.
 			# No fixture deletion/reservation or invented mortality.
 			var reserve:Dictionary=reopened.workshop.survival.ration_reserve_view()
+			var accessible:Dictionary=reopened.workshop.construction.accessible_starter_rations()
+			reserve.food+=int(accessible.get("hazelnut",0));reserve.water+=int(accessible.get("rainwater",0))
 			var live_count:int=int(reserve.population)
 			check(live_count==30 and reserve.food>=0 and reserve.water>=0,"Actual remaining Standard food/water and thirty named citizens before crisis")
 			var remaining_days:int=ceili(float(maxi(int(reserve.food),int(reserve.water)))/maxi(1,live_count))

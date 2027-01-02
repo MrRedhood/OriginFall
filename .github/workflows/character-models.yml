@@ -45,6 +45,7 @@ on:
       - 'world_generation/game/data/v1_citizen_geometry_overlay.json'
       - 'world_generation/game/scripts/citizen_*'
       - 'world_generation/game/scripts/settler_view.gd'
+      - 'world_generation/game/scripts/construction_worker_prop.gd'
       - 'world_generation/game/scripts/originai_citizen_page_adapter.gd'
       - 'world_generation/character_qa/verify_citizen*.gd'
       - 'world_generation/character_qa/verify_practical_garment_presenter.gd'
@@ -263,7 +264,7 @@ jobs:
           grep -E '^AG_A07_CITIZEN_LOD status=pass active=26 registered=78 measured=78 verified=78 unknown=0 over_budget=0( |$)' "$RUNNER_TEMP/model-reports/ag-a07.log"
           project="$RUNNER_TEMP/v1-character-validation"
           mkdir -p "$project/game/scripts" "$project/game/data" "$project/character_qa"
-          cp world_generation/game/scripts/{citizen_appearance_resolver,citizen_visual_presenter,citizen_render_budget,settler_view}.gd "$project/game/scripts/"
+          cp world_generation/game/scripts/{citizen_appearance_resolver,citizen_visual_presenter,citizen_render_budget,citizen_status_icons,construction_worker_prop,settler_view}.gd "$project/game/scripts/"
           cp "$geometry/world_generation/game/data/citizen_visual_registry_v1.json" "$project/game/data/"
           cp world_generation/character_qa/verify_citizen_v1_lod.gd "$project/character_qa/"
           cp "$MODEL_PROJECT/project.godot" "$project/project.godot"

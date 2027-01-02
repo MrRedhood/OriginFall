@@ -35,6 +35,7 @@ func run()->void:
 	root.add_child(panel);panel.bind(provider,quote,dispatch);panel.open_panel();panel.set_mobile_touch_style(50,15)
 	check(panel.visible and panel.panel_ready and panel.assemble_button.custom_minimum_size.y>=48,"Actual touch panel available")
 	check(panel.type_picker.item_count==2 and panel.depot_picker.item_count==1 and panel.depot_picker.get_selected_metadata()==src,"Only two implemented carriers and real loading depot")
+	check(not panel.depot_picker.get_item_text(panel.depot_picker.selected).contains(str(src)),"Exact endpoint metadata retained; no raw site ID in visible choice")
 	check(panel.carrier_picker.disabled and panel.request_button.disabled and panel.cancel_job_button.disabled,"No owned carrier or cargo implies no action")
 	panel.type_picker.select(1);panel.type_picker.item_selected.emit(1)
 	check(panel.assemble_button.disabled and "Requires Neolithic" in panel.assembly_details.text,"Actual era-locked hand barrow not falsely unlocked")
@@ -95,6 +96,7 @@ func run()->void:
 	for i in panel.job_picker.item_count:
 		if panel.job_picker.get_item_metadata(i)=="HAUL-00000002":panel.job_picker.select(i);panel.job_picker.item_selected.emit(i);break
 	check("Delivered" in panel.job_details.text and panel.progress.value==100 and owner.local_cache_view(dst,0,0,owner.current_day()).used==12,"Three actual shifts deliver exact lot; UI shows resolved delivery")
+	check(panel.job_picker.get_selected_metadata()=="HAUL-00000002" and "Delivery #2" in panel.job_details.text and not "HAUL-00000002" in panel.job_details.text,"Human-readable delivery ordinal still selects exact recorded cargo identity")
 	check(stock.audit().valid,"Final ledger audit after actual paid UI flow")
 	panel.close_button.pressed.emit()
 	check(not panel.visible,"Touch close hides independent panel")

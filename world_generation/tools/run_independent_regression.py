@@ -121,6 +121,8 @@ CORE = {
     "game/tests/verify_city_fast_calendar_budget.gd": ("CITY_FAST_CALENDAR_BUDGET_QA ", 60),
     "game/tests/verify_city_speed_connected.gd": ("ORIGINFALL_CONNECTED_SPEED_QA ", 180),
     "game/tests/verify_automatic_construction_session.gd": ("AUTOMATIC_CONSTRUCTION_QA ", 240),
+    "game/tests/verify_partial_construction_delivery_session.gd": ("PARTIAL_CONSTRUCTION_DELIVERY_QA ", 240),
+    "game/tests/verify_starter_yard_clearance_session.gd": ("STARTER_YARD_CLEARANCE_QA ", 240),
     "game/tests/verify_citizen_render_projection.gd": ("CITIZEN_RENDER_PROJECTION_QA ", 180),
     'game/tests/verify_asset_connections.gd': ('ASSET_CONNECTIONS_QA ', 360),
     'game/tests/verify_citizen_hunting.gd': ('CITIZEN_HUNTING_QA ', 360),

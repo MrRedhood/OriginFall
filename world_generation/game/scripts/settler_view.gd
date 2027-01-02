@@ -6,6 +6,8 @@ const Presenter=preload("res://game/scripts/citizen_visual_presenter.gd")
 const StatusIcons=preload("res://game/scripts/citizen_status_icons.gd")
 const WorkerProp=preload("res://game/scripts/construction_worker_prop.gd")
 const WORK_PROP_LIMIT:=8
+const MAX_WORK_SOURCE_LEGS:=24
+const WORK_CARRY_LIMIT:=24
 const LIMIT_M:=160.0
 const V1_CLOSE_ZOOM:=55.0
 const V1_CLOSE_LIMIT:=4
@@ -96,7 +98,7 @@ func enable_v1()->bool:
 func v1_metrics()->Dictionary:
 	var budget:Dictionary=presenter.active_budget(true)
 	var allocated:Dictionary=presenter.active_budget()
-	return {"v1_enabled":_v1_enabled,"individual_actors":budget.actors,"individual_close":budget.close,"individual_triangles":budget.triangles,"individual_allocated_actors":allocated.actors,"individual_allocated_close":allocated.close,"individual_allocated_triangles":allocated.triangles,"crowd_instances":_v1_crowd_count,"crowd_triangles":_v1_crowd_triangles,"crowd_buckets":_v1_buckets.size(),"crowd_meshes":_v1_meshes.size(),"fallback_instances":_v1_fallback_indices.size(),"fallback_triangles":_v1_fallback_indices.size()*72,"desired_individuals":_v1_desired_individuals,"desired_crowd":_v1_desired_crowd,"visible_total":int(budget.actors)+_v1_crowd_count+_v1_fallback_indices.size()}
+	return {"work_prop_count":_work_props.size(),"work_prop_triangles":_work_props.size()*24,"v1_enabled":_v1_enabled,"individual_actors":budget.actors,"individual_close":budget.close,"individual_triangles":budget.triangles,"individual_allocated_actors":allocated.actors,"individual_allocated_close":allocated.close,"individual_allocated_triangles":allocated.triangles,"crowd_instances":_v1_crowd_count,"crowd_triangles":_v1_crowd_triangles,"crowd_buckets":_v1_buckets.size(),"crowd_meshes":_v1_meshes.size(),"fallback_instances":_v1_fallback_indices.size(),"fallback_triangles":_v1_fallback_indices.size()*72,"desired_individuals":_v1_desired_individuals,"desired_crowd":_v1_desired_crowd,"visible_total":int(budget.actors)+_v1_crowd_count+_v1_fallback_indices.size()}
 
 ## Inspect only currently rendered individuals or actual visible crowd
 ## instances. This is presentation metadata; no new resident or action.
@@ -149,7 +151,7 @@ func follow_sample(entity_id:String)->Dictionary:
 		if _arriving.has(i):activity="Arriving at settlement"
 		elif _travel.has(i):
 			var route:Dictionary=_travel[i]
-			if route.get("kind","")=="construction":activity="Delivering construction supplies"
+			if route.get("kind","")=="construction":activity="Delivering construction supplies" if not _current_work_payload(i).is_empty() else "Collecting construction supplies"
 			elif int(route.leg)>=route.stops.size()-1:activity="Returning from wilderness search"
 			elif float(route.wait)>0:activity="At search stop"
 			else:activity="Travelling on wilderness search"
@@ -388,15 +390,27 @@ func _defer_retry(index:int,load_error:bool=false)->void:
 		if int(_load_failures[index])>=3:_failed[index]=true;return
 	_retry_at[index]=Time.get_ticks_msec()+V1_RETRY_DELAY_MSEC
 
-func _v1_refresh(focus:Vector3,zoom:float,paused:bool,selected_id:String="",quality:String="balanced")->void:
+func _ranked_actor_candidates(focus:Vector3,zoom:float,selected_id:String,quality:String)->Array:
 	var near:Array=[]
 	for i in mini(_targets.size(),V1_INSTANCE_CAP):
 		var d:float=_targets[i].pos.distance_to(focus)
-		if zoom<=215.0 and d<=LIMIT_M:
-			near.append({"index":i,"distance":d,"selected":str(_recipes[i].get("entity_id",""))==selected_id})
-	# Selection survives R2->R1/R0 promotion; stable near ordering keeps
-	# the low profile bounded to twelve actual animated rigs.
-	near.sort_custom(func(a,b):return a.selected if a.selected!=b.selected else a.distance<b.distance if a.distance!=b.distance else a.index<b.index)
+		if zoom>215.0 or d>LIMIT_M:continue
+		# Keep real nearby named work visible in Performance mode. Without
+		# this guard the 12 nearest idle residents can hide a single actual
+		# delivery even when the material carrier is moving in the same view.
+		# An unproved or already completed shift is never promoted.
+		var work:=false
+		if quality=="low" and zoom<=130.0 and d<=80.0 and _construction_rows.has(i):
+			var action:String=_construction_rows[i].action
+			work=action in ["build","repair"] or (action=="collect" and _travel.has(i) and _travel[i].get("kind","")=="construction")
+		near.append({"index":i,"distance":d,"selected":str(_recipes[i].get("entity_id",""))==selected_id,"work":work})
+	# The player's selected citizen always wins; work promotion does not
+	# expand the fixed animated/close budgets or alter any actual owner.
+	near.sort_custom(func(a,b):return a.selected if a.selected!=b.selected else a.work if a.work!=b.work else a.distance<b.distance if a.distance!=b.distance else a.index<b.index)
+	return near
+
+func _v1_refresh(focus:Vector3,zoom:float,paused:bool,selected_id:String="",quality:String="balanced")->void:
+	var near:=_ranked_actor_candidates(focus,zoom,selected_id,quality)
 	var individual:Dictionary={}
 	var close:Dictionary={}
 	var max_animated:=V1_PERFORMANCE_ANIMATED_LIMIT if quality=="low" else V1_INSTANCE_CAP
@@ -665,7 +679,7 @@ func _advance_search_walks(delta:float)->void:
 			var direction:=Vector3(goal.x-pos.x,0,goal.z-pos.z)
 			if direction.length()<.05:
 				route.leg+=1
-				route.wait=1.3
+				route.wait=float(route.get("stop_wait",1.3))
 				route.moving=false
 				_travel_clip(i,false)
 				if route.leg>=route.stops.size():
@@ -690,7 +704,7 @@ func _advance_search_walks(delta:float)->void:
 			route.next=dest
 			route.moving=true
 			t.angle=atan2(step.x,step.z)
-		t.pos=pos.move_toward(route.next,delta*1.45)
+		t.pos=pos.move_toward(route.next,delta*float(route.get("speed",1.45)))
 		if actors.has(i):
 			actors[i].position=t.pos;actors[i].rotation.y=t.angle
 			_travel_clip(i,true)
@@ -701,6 +715,29 @@ func _advance_search_walks(delta:float)->void:
 # uses this map, including an empty map if no one performed construction.
 func _valid_work_point(w,point:Variant)->bool:
 	return point is Array and point.size()==2 and (point[0] is float or point[0] is int) and (point[1] is float or point[1] is int) and is_finite(float(point[0])) and is_finite(float(point[1])) and absf(float(point[0]))<=PI/2 and absf(float(point[1]))<=PI and (not w.has_method("valid_location") or w.valid_location(float(point[0]),float(point[1])))
+
+# A material shift may receive several actual custody-source resource
+# rows. Group rows from the same exact coordinate/site so mixed cargo does
+# not invent extra trips, retaining every resource/count in the projection.
+# The owner caps one shift to twenty-four stock units.
+func _work_pickup_groups(w,raw:Variant)->Variant:
+	if not raw is Array or raw.is_empty() or raw.size()>MAX_WORK_SOURCE_LEGS:return null
+	var groups:Array=[]
+	var total:=0
+	for row in raw:
+		if not row is Dictionary or not _valid_work_point(w,row.get("source")) or not row.get("site_id") is String or str(row.site_id).is_empty() or str(row.site_id).length()>96:return null
+		if not row.get("resource") is String or str(row.resource).is_empty() or str(row.resource).length()>96:return null
+		if not (row.get("units") is int or row.get("units") is float) or not is_finite(float(row.units)) or float(row.units)!=floorf(float(row.units)) or int(row.units)<=0:return null
+		total+=int(row.units)
+		if total>WORK_CARRY_LIMIT:return null
+		var index:=-1
+		for j in groups.size():
+			if groups[j].site_id==row.site_id and groups[j].source==row.source:index=j;break
+		if index<0:index=groups.size();groups.append({"site_id":str(row.site_id),"source":row.source.duplicate(),"resources":{},"units":0})
+		var group:Dictionary=groups[index]
+		group.units=int(group.units)+int(row.units)
+		group.resources[row.resource]=int(group.resources.get(row.resource,0))+int(row.units)
+	return groups
 
 func _work_rows(w,people:Array,assignments:Dictionary,search_orders:Dictionary)->Dictionary:
 	var result:Dictionary={}
@@ -713,8 +750,15 @@ func _work_rows(w,people:Array,assignments:Dictionary,search_orders:Dictionary)-
 		if search_orders.has(id) and int(search_orders[id].get("day",-1))>=int(row.day):continue
 		var site:Array=row.site.duplicate()
 		var source:Array=row.source.duplicate() if _valid_work_point(w,row.get("source")) else []
+		var groups:Array=[]
+		if row.action=="collect" and row.has("routes"):
+			var picks:Variant=_work_pickup_groups(w,row.routes)
+			# Fail closed for a malformed exact-source projection, rather
+			# than inventing or using an unrelated source fallback.
+			if picks==null:source=[]
+			else:groups=picks;source=groups[0].source.duplicate()
 		var radius:float=clampf(float(row.get("radius",2.2)),1.0,75.0)
-		result[i]={"entity_id":id,"day":int(row.day),"site":site,"source":source,"action":row.action,"radius":radius}
+		result[i]={"entity_id":id,"day":int(row.day),"site":site,"source":source,"pickup_groups":groups,"action":row.action,"radius":radius}
 	return result
 
 func _clear_work_prop(index:int,resume:bool=true)->void:
@@ -730,6 +774,14 @@ func _clear_work_prop(index:int,resume:bool=true)->void:
 			var clip:=str(clips.get("idle",clips.get("idle_rest_breathing","")))
 			if player!=null and not clip.is_empty():player.play(clip,.12)
 
+func _current_work_payload(index:int)->Dictionary:
+	if not _travel.has(index):return {}
+	var route:Dictionary=_travel[index]
+	if route.get("kind","")!="construction":return {}
+	var payloads:Array=route.get("payloads",[])
+	var leg:int=int(route.get("leg",-1))
+	return payloads[leg] if leg>=0 and leg<payloads.size() else {}
+
 func _advance_construction_props(delta:float)->void:
 	var kept:Dictionary={}
 	var keys:Array=_construction_rows.keys();keys.sort()
@@ -740,13 +792,14 @@ func _advance_construction_props(delta:float)->void:
 		if not is_instance_valid(actor) or not actor.is_visible_in_tree() or actor.is_queued_for_deletion():continue
 		var row:Dictionary=_construction_rows[i]
 		var action:String=row.action
-		if action=="collect" and (not _travel.has(i) or _travel[i].get("kind","")!="construction"):continue
+		var payload:Dictionary=_current_work_payload(i) if action=="collect" else {}
+		if action=="collect" and payload.is_empty():continue
 		# No fictitious hammer from an interrupted or merely offered worker.
 		if action!="collect" and _travel.has(i):continue
-		if _work_props.has(i) and _work_props[i].action!=action:_clear_work_prop(i)
+		if _work_props.has(i) and (_work_props[i].action!=action or _work_props[i].payload!=payload):_clear_work_prop(i)
 		if not _work_props.has(i):
 			var prop:=WorkerProp.new()
-			if not prop.attach(actor,action):prop.free();continue
+			if not prop.attach(actor,action,payload):prop.free();continue
 			_work_props[i]=prop
 		_work_props[i].pose(0.0 if _paused else delta)
 		kept[i]=true
@@ -754,31 +807,65 @@ func _advance_construction_props(delta:float)->void:
 		if not kept.has(i):_clear_work_prop(i)
 
 func _sync_construction_routes(w,named:Dictionary)->void:
-	# A delivery is a bounded visual rendering of a completed named material
-	# transfer, not a second stock move. No source coordinate => no carried
-	# bundle or invented route. The existing terrain-aware walking code
-	# handles shorelines, slopes, and per-frame sample limits.
+	# A delivery is a bounded visual rendering of completed named material
+	# transfers, not a second stock move. Every carrying segment originates
+	# at its real paid source; between sources the worker carries nothing.
+	# The existing terrain-aware walking code handles shoreline and slope.
 	_construction_rows=named
 	var kept:Dictionary={}
 	for i in named:
 		var row:Dictionary=named[i]
 		var id:String=row.entity_id
-		var signature:Array=[row.day,row.action,row.site,row.source]
+		var groups:Array=row.get("pickup_groups",[])
+		var signature:Array=[row.day,row.action,row.site,row.source,groups]
+		var prior:Array=_work_seen.get(id,[])
+		if prior==signature:kept[id]=signature;continue
+		if _travel.has(i):
+			if _travel[i].get("kind","")=="construction":
+				# Faster days may publish a new real shift before a long
+				# cosmetic route finishes. Drop only that old presentation,
+				# clear its prop, and start the new proved source exactly once.
+				if i<_targets.size():_targets[i]=_travel[i].home
+				_travel.erase(i);_clear_work_prop(i);_travel_clip(i,false)
+			else:
+				# Never override a real search presentation. Also do not
+				# mark the new construction shift seen until it can start.
+				if not prior.is_empty():kept[id]=prior
+				continue
+		# Mark a deliberate no-route visual decision once; unknown/unreachable
+		# source does not keep generating attempted paths each refresh.
 		kept[id]=signature
-		if _work_seen.get(id,[])==signature:continue
 		if row.action!="collect" or row.source.is_empty() or i>=_targets.size():continue
-		var dist:float=w.distance_m(float(row.source[0]),float(row.source[1]),float(row.site[0]),float(row.site[1]))
-		if dist<=.5 or dist>160.0:continue
-		if w.sample(float(row.source[0]),float(row.source[1]),0).get("water","none")!="none":continue
-		if _travel.has(i):continue
-		_travel_world=w
+		# Legacy/old starter owners prove a source and shift, but do not
+		# identify individual resource quantities. Represent a neutral bundle.
+		if groups.is_empty():groups=[{"source":row.source,"site_id":"","resources":{},"units":0}]
 		var home:Dictionary=_targets[i].duplicate()
-		var source:=_ground(w,row.source)
-		_targets[i]={"pos":source,"angle":home.angle}
-		if actors.has(i):actors[i].position=source
 		var route_goal:Vector3=home.pos
-		_travel[i]={"kind":"construction","home":home,"stops":[route_goal],"leg":0,"wait":float(i%8)*.07,"moving":false,"next":source}
+		var first:=Vector3.ZERO
+		var stops:Array[Vector3]=[]
+		var payloads:Array[Dictionary]=[]
+		var length:=0.0
+		for group in groups:
+			var source:Array=group.source
+			var dist:float=w.distance_m(float(source[0]),float(source[1]),float(row.site[0]),float(row.site[1]))
+			if dist<=.5 or dist>160.0 or w.sample(float(source[0]),float(source[1]),0).get("water","none")!="none":continue
+			var ground:=_ground(w,source)
+			if stops.is_empty():first=ground
+			else:
+				stops.append(ground);payloads.append({})
+				length+=route_goal.distance_to(ground)
+			stops.append(route_goal);payloads.append(group.duplicate(true))
+			length+=ground.distance_to(route_goal)
+		if stops.is_empty():continue
+		_travel_world=w
+		_targets[i]={"pos":first,"angle":home.angle}
+		if actors.has(i):actors[i].position=first
+		# A day is compressed time in the city sim; show nearby committed
+		# material legs inside a reasonable base-time window when practical.
+		# Stretch/longer routes remain capped and terrain samples budgeted.
+		_travel[i]={"kind":"construction","home":home,"stops":stops,"payloads":payloads,"leg":0,"wait":float(i%8)*.07,"stop_wait":minf(.6,1.0/maxf(1.0,float(stops.size()))),"speed":clampf(length/4.0,1.45,12.0),"moving":false,"next":first}
 	_work_seen=kept
+
 
 # Pooled texture pictograms follow the actual mesh bounds. The bounded
 # refresh projects candidates into screen space; no per-frame text layout.

@@ -264,6 +264,26 @@ func release_market_batch(stock,record:Dictionary,transfers:Dictionary)->bool:
 	else:active[site]=rows
 	return true
 
+# Construction owner validates operational local sites and source reach
+# before this transfer. Actual cache reservations move atomically into a
+# new exact stage-delivery receipt, never duplicate cache/available stock.
+func commit_construction_delivery(stock,id:String,requirements:Dictionary,picks:Array)->bool:
+	if picks.size()>64:return false
+	var transfers:Dictionary={};var sites:Dictionary={}
+	for pick in picks:
+		var site:String=str(pick.site)
+		var lot_id:String=str(pick.lot_id)
+		if transfers.has(lot_id) or _haul_locks.has(lot_id) or not active.get(site,{}).has(lot_id):return false
+		var lot:Dictionary=active[site][lot_id]
+		if lot.resource!=pick.resource or int(pick.units)<=0 or int(pick.units)>int(lot.units):return false
+		transfers[lot_id]=int(pick.units);sites[lot_id]=site
+	if not stock.reserve_construction_delivery(id,requirements,transfers):return false
+	for lot_id in sites:
+		var site:String=sites[lot_id]
+		active[site].erase(lot_id)
+		if active[site].is_empty():active.erase(site)
+	return true
+
 func used_free(rows:Dictionary,definition_id:String=TYPE_ID,record:Dictionary={})->int:return capacity_for(definition_id,record)-_units(rows)
 func restore(stock,records:Dictionary,day:int,offset:int)->bool:
 	# Restore only from validated production receipts. Reject orphan, malformed,

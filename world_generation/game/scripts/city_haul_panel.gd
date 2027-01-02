@@ -4,6 +4,7 @@ extends PanelContainer
 ## sole write path and supplies trusted actor/time/context itself.
 signal closed
 const ThemeUI=preload("res://game/ui/workbench_theme.gd")
+const DeskStyle=preload("res://game/ui/compact_management_ui.gd")
 const Assets=preload("res://game/scripts/city_haul_catalog.gd")
 const Cache=preload("res://game/scripts/local_basket_storage.gd")
 const MAX_ENDPOINTS:=64
@@ -69,10 +70,15 @@ func open_panel()->void:
 	_build();refresh(true);show()
 
 func _label(text_value:String,heading:bool=false)->Label:
+	if heading:
+		var band:=DeskStyle.band(_content,text_value,"Transport")
+		_labels.append(band);return band
 	var label:=Label.new();label.text=text_value;label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	label.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	if heading:label.add_theme_font_size_override("font_size",18)
 	_content.add_child(label);_labels.append(label);return label
+
+func _detail()->Label:
+	var label:=DeskStyle.details(_content);_labels.append(label);return label
 
 func _picker(node_name:String,caption:String)->OptionButton:
 	_label(caption)
@@ -88,9 +94,11 @@ func _build()->void:
 	if _built:return
 	_built=true
 	theme=ThemeUI.create_city();add_theme_stylebox_override("panel",ThemeUI.city_panel())
-	var column:=VBoxContainer.new();column.add_theme_constant_override("separation",8);add_child(column)
-	var header:=HBoxContainer.new();column.add_child(header)
-	var heading:=Label.new();heading.text="Cargo • carriers & routes";heading.size_flags_horizontal=Control.SIZE_EXPAND_FILL;heading.add_theme_font_size_override("font_size",18);header.add_child(heading)
+	var column:=VBoxContainer.new();column.add_theme_constant_override("separation",5);add_child(column)
+	var header_panel:=PanelContainer.new();header_panel.add_theme_stylebox_override("panel",ThemeUI.box(Color("#285b57"),ThemeUI.CITY_BORDER,6,6,3));column.add_child(header_panel)
+	var header:=HBoxContainer.new();header_panel.add_child(header)
+	var heading:=Label.new();heading.text="Cargo & routes";heading.size_flags_horizontal=Control.SIZE_EXPAND_FILL;heading.add_theme_font_size_override("font_size",18);heading.add_theme_color_override("font_color",ThemeUI.CITY_PAPER)
+	heading.clip_text=true;heading.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS;header.add_child(heading)
 	refresh_button=Button.new();refresh_button.name="HaulRefresh";refresh_button.text="Refresh";refresh_button.custom_minimum_size=Vector2(72,48);header.add_child(refresh_button);refresh_button.pressed.connect(func():refresh(true))
 	close_button=Button.new();close_button.name="HaulClose";close_button.text="Close";close_button.custom_minimum_size=Vector2(64,48);header.add_child(close_button)
 	close_button.pressed.connect(func():hide();closed.emit())
@@ -99,18 +107,18 @@ func _build()->void:
 	_scroll=ScrollContainer.new();_scroll.name="HaulScroll";_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
 	_scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL;_scroll.size_flags_horizontal=Control.SIZE_EXPAND_FILL;column.add_child(_scroll)
 	_content=VBoxContainer.new();_content.size_flags_horizontal=Control.SIZE_EXPAND_FILL;_content.add_theme_constant_override("separation",7);_scroll.add_child(_content)
-	status_label=_label("Select a completed loading depot to assemble paid carriers. Move nearby to send or recall cargo.")
+	status_label=_detail();status_label.text="Complete a loading depot and assemble a carrier. Move nearby to send or recall cargo."
 	_label("1. Assemble a carrier",true)
 	depot_picker=_picker("HaulAssemblyDepot","Loading depot")
 	type_picker=_picker("HaulCarrierType","Carrier type")
 	for type in Assets.VEHICLES:
 		var spec:=Assets.vehicle(type);type_picker.add_item(str(spec.name));type_picker.set_item_metadata(type_picker.item_count-1,type)
 	type_picker.select(0)
-	assembly_details=_label("")
+	assembly_details=_detail()
 	assemble_button=_button("HaulAssemble","Reserve materials & assemble",_assemble)
 	_label("2. Owned carriers",true)
 	carrier_picker=_picker("HaulOwnedCarrier","Carrier")
-	carrier_details=_label("")
+	carrier_details=_detail()
 	cancel_assembly_button=_button("HaulCancelAssembly","Cancel unfinished assembly",_cancel_assembly)
 	_label("3. Send an owned cargo lot",true)
 	lot_picker=_picker("HaulSourceLot","Source lot · whole reserved material")
@@ -121,7 +129,7 @@ func _build()->void:
 		reserve_picker.set_item_metadata(reserve_picker.item_count-1,amount)
 	reserve_picker.select(0)
 	_label("Excludes committed cargo. Manual shipments check once; enabled routes reuse this floor. Does not prevent later withdrawals.")
-	route_details=_label("")
+	route_details=_detail()
 	request_button=_button("HaulRequest","Reserve & request haul",_request)
 	_label("4. Automatic storage replenishment",true)
 	_label("Use the selected resource, source, destination and source floor. On later days the route sends whole lots up to this target only if an actual idle carrier is at source. No automatic empty return. Yards, markets and warehouses accept local cargo only. Market provisions are protected; automatic shipping out is unavailable. Regional depot rules require actual route and named cargo work; no OriginCoin toll.")
@@ -136,12 +144,12 @@ func _build()->void:
 	regional_fee_picker.select(0)
 	regional_replenish_button=_button("HaulRegionalReplenishSet","Authorize / update regional route",_set_regional_replenishment)
 	replenish_picker=_picker("HaulReplenishRules","Enabled routes")
-	replenish_details=_label("")
+	replenish_details=_detail()
 	remove_replenish_button=_button("HaulReplenishRemove","Stop future automatic requests",_remove_replenishment)
 	_label("5. Cargo progress",true)
 	job_picker=_picker("HaulJobs","Active and recent jobs")
-	job_details=_label("")
-	progress=ProgressBar.new();progress.name="HaulProgress";progress.custom_minimum_size.y=24;progress.min_value=0;progress.max_value=100;progress.show_percentage=false;_content.add_child(progress)
+	job_details=_detail()
+	progress=ProgressBar.new();progress.name="HaulProgress";progress.custom_minimum_size.y=14;progress.min_value=0;progress.max_value=100;DeskStyle.style_meter(progress);_content.add_child(progress)
 	cancel_job_button=_button("HaulCancelJob","Cancel or return cargo",_cancel_job)
 	depot_picker.item_selected.connect(func(_i):_review_assembly())
 	type_picker.item_selected.connect(func(_i):_review_assembly())
@@ -154,6 +162,7 @@ func _build()->void:
 	regional_fee_picker.item_selected.connect(func(_i):_review_request())
 	replenish_picker.item_selected.connect(func(_i):_review_replenishment())
 	assemble_button.disabled=true;request_button.disabled=true;cancel_assembly_button.disabled=true;cancel_job_button.disabled=true
+	for action in [assemble_button,request_button,replenish_button,regional_replenish_button]:DeskStyle.primary(action)
 
 func set_mobile_touch_style(height:float,font:int)->void:
 	_build()
@@ -192,7 +201,7 @@ func _indexed(rows:Variant,limit:int)->Dictionary:
 func _endpoint_name(id:String)->String:
 	if id.is_empty():return "Unknown endpoint"
 	var r:Dictionary=_endpoints.get(id,{})
-	return "%s · %s"%[str(r.get("storage_name",r.get("name","Depot"))),id] if not r.is_empty() else id
+	return DeskStyle.named_reference(str(r.get("storage_name",r.get("name","Depot"))),id) if not r.is_empty() else DeskStyle.named_reference("Other storage site",id)
 
 func _vehicle_name(row:Dictionary)->String:
 	return str(Assets.vehicle(str(row.get("type",""))).get("name",row.get("type","Unknown carrier")))
@@ -234,15 +243,15 @@ func refresh(force:bool=false)->void:
 	for id in keys:
 		var row:Dictionary=_carriers[id]
 		if row.get("status")=="cancelled":continue
-		owned.append({"id":id,"label":"%s · %s · %s"%[_vehicle_name(row),id,_status_text(str(row.get("status","")))]})
+		owned.append({"id":id,"label":"%s · %s"%[DeskStyle.named_reference(_vehicle_name(row),str(id)),_status_text(str(row.get("status","")))]})
 	_fill(carrier_picker,owned,"No owned carrier")
 	var recent:Array=[]
 	# Preserve authority's active-first + newest history ordering.
-	for row in _jobs.values():recent.append({"id":row.id,"label":"%s · %s · %d units"%[row.id,_status_text(str(row.get("status",""))),int(row.get("units",0))]})
+	for row in _jobs.values():recent.append({"id":row.id,"label":"%s · %s · %d %s"%[DeskStyle.named_reference("Delivery",str(row.id)),_status_text(str(row.get("status",""))),int(row.get("units",0)),_resource_name(str(row.get("resource","")))]})
 	_fill(job_picker,recent,"No cargo job")
 	var routes:Array=[]
 	for row in _rules.values():
-		routes.append({"id":row.id,"label":"%s · %s → %s"%[_resource_name(str(row.resource)),row.source,row.destination]})
+		routes.append({"id":row.id,"label":"%s · %s → %s"%[_resource_name(str(row.resource)),_endpoint_name(str(row.source)),_endpoint_name(str(row.destination))]})
 	_fill(replenish_picker,routes,"No enabled route")
 	_review_assembly();_review_carrier();_review_job();_review_replenishment()
 
@@ -289,7 +298,7 @@ func _review_carrier()->void:
 			carrier_details.text+="\nAssembly %d / %d completed shifts. Materials remain reserved until assembly or cancellation."%[int(carrier.get("assembly_steps",0)),int(spec.get("assembly_days",0))]
 			cancel_assembly_button.disabled=not panel_ready or not dispatch.is_valid() or not _endpoint_near(str(carrier.get("depot","")))
 		elif state=="ready":
-			if not str(carrier.get("active_job","")).is_empty():carrier_details.text+="\nBusy with "+str(carrier.active_job)
+			if not str(carrier.get("active_job","")).is_empty():carrier_details.text+="\nBusy with "+DeskStyle.named_reference("delivery",str(carrier.active_job))
 			else:
 				_source=str(carrier.get("location",""))
 				carrier_details.text+="\nIdle · whole-load capacity %d units."%int(spec.get("load",0))
@@ -298,7 +307,7 @@ func _review_carrier()->void:
 					if _selected_lots.size()>=MAX_LOTS:break
 					if not lot is Dictionary or not lot.get("id") is String or lot.id.is_empty() or bool(lot.get("haul_locked",false)) or int(lot.get("units",0))<=0 or int(lot.units)>int(spec.get("load",0)) or not Cache.haul_source_resource_allowed(str(source.get("definition_id","")),str(lot.get("resource",""))):continue
 					_selected_lots[lot.id]=lot
-					lot_rows.append({"id":lot.id,"label":"%s · %d stored units"%[str(lot.get("name",_resource_name(str(lot.resource)))),int(lot.units)]})
+					lot_rows.append({"id":lot.id,"label":"%s · %d stored units · lot %d"%[str(lot.get("name",_resource_name(str(lot.resource)))),int(lot.units),lot_rows.size()+1]})
 				var endpoint_ids:=_endpoints.keys();endpoint_ids.sort()
 				for id in endpoint_ids:
 					var r:Dictionary=_endpoints[id]
@@ -334,7 +343,7 @@ func _review_request()->void:
 	var valid_limits:=int(replenish_target_picker.get_selected_metadata())<=int(destination_site.get("capacity",0)) and int(reserve_picker.get_selected_metadata())<=int(source_site.get("capacity",0))
 	replenish_button.disabled=not panel_ready or not dispatch.is_valid() or not _endpoint_near(_id(destination_picker)) or not automatic_source or not valid_limits
 	_request_quote=_read_quote(_haul_command())
-	var text_value:="%d %s · source %s\nLot: %s\nDestination: %s"%[int(lot.units),str(lot.get("name",_resource_name(str(lot.resource)))),_endpoint_name(_source),str(lot.id),_endpoint_name(_id(destination_picker))]
+	var text_value:="%d %s · source %s\nWhole stored lot %d\nDestination: %s"%[int(lot.units),str(lot.get("name",_resource_name(str(lot.resource)))),_endpoint_name(_source),lot_picker.selected+1,_endpoint_name(_id(destination_picker))]
 	if bool(_request_quote.get("ok",false)):
 		if _request_quote.has("retained_after"):
 			text_value+="\nAfter reservation: %d unlocked units of this resource remain at source."%int(_request_quote.retained_after)
@@ -385,15 +394,19 @@ func _review_job()->void:
 	var job:Dictionary=_jobs.get(_id(job_picker),{})
 	cancel_job_button.disabled=true
 	if job.is_empty():
-		job_details.text="No cargo job. Calendar progress and delivery receipts appear here.";progress.value=0;return
+		job_details.text="No cargo job. Calendar progress and delivery receipts appear here.";progress.value=0;progress.hide();return
+	progress.show()
 	var state:=str(job.get("status",""))
 	var travel:=maxi(1,int(job.get("distance_m",1)))
 	var moved:=clampi(int(job.get("progress_m",0)),0,travel)
 	progress.value=100.0*float(moved)/float(travel)
-	job_details.text="%s · %s\n%s × %d · carrier %s\nFrom %s\nTo %s\n%d / %d m from source · %d outbound shifts · %d return shifts"%[str(job.id),_status_text(state),_resource_name(str(job.get("resource",""))),int(job.get("units",0)),str(job.get("vehicle_id","")),_endpoint_name(str(job.get("source",""))),_endpoint_name(str(job.get("destination",""))),moved,travel,int(job.get("outbound_steps",0)),int(job.get("return_steps",0))]
+	var carrier_id:=str(job.get("vehicle_id",""))
+	var vehicle:Dictionary=_carriers.get(carrier_id,{})
+	var carrier_caption:=DeskStyle.named_reference(_vehicle_name(vehicle) if not vehicle.is_empty() else "Carrier",carrier_id)
+	job_details.text="%s · %s\n%s × %d · %s\nFrom %s\nTo %s\n%d / %d m from source · %d outbound shifts · %d return shifts"%[DeskStyle.named_reference("Delivery",str(job.id)),_status_text(state),_resource_name(str(job.get("resource",""))),int(job.get("units",0)),carrier_caption,_endpoint_name(str(job.get("source",""))),_endpoint_name(str(job.get("destination",""))),moved,travel,int(job.get("outbound_steps",0)),int(job.get("return_steps",0))]
 	if job.has("regional"):
 		var route:Dictionary=job.regional
-		job_details.text+="\nRegional route %d → %d · max %d m per working day. Historical toll paid: %d OriginCoin."%[int(route.source_region),int(route.destination_region),int(route.speed_m),int(route.fee_amount)]
+		job_details.text+="\nRegional route · max %d m per working day. Historical toll paid: %d OriginCoin."%[int(route.speed_m),int(route.fee_amount)]
 	match state:
 		"queued":job_details.text+="\nCargo still reserved at source; cancellation unlocks it."
 		"outbound":job_details.text+="\nCargo currently in transit. Cancellation requests a real return journey."
@@ -408,7 +421,7 @@ func _review_job()->void:
 	cancel_job_button.text="Request return journey" if state=="outbound" else "Cancel queued cargo"
 
 func _feedback(text_value:String,ok:bool=false)->void:
-	result_label.text=text_value;result_label.visible=not text_value.is_empty();result_label.add_theme_color_override("font_color",ThemeUI.CITY_GOOD if ok else ThemeUI.CITY_WARN)
+	result_label.text=DeskStyle.readable_log(text_value);result_label.visible=not text_value.is_empty();result_label.add_theme_color_override("font_color",ThemeUI.CITY_GOOD if ok else ThemeUI.CITY_WARN)
 
 func _submit(command:Dictionary)->void:
 	if not panel_ready or _busy or not dispatch.is_valid():return

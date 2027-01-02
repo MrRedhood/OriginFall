@@ -69,6 +69,10 @@ func run()->void:
 	ck(place.ok,"Normal player construction order")
 	if not place.ok:quit(1);return
 	var next_id:String=place.instance.id
+	ck(s.command({"api":1,"action":"set_crew","instance_id":next_id,"workers":0},2).ok,"Player can deliberately pause the site")
+	var needs:Dictionary=s.construction.settlement_needs_snapshot()
+	ck(needs.get("ok",false) and needs.rows.any(func(row):return row.id==next_id and row.title=="Awaiting crew" and row.missing.is_empty()),"Real locally held construction materials are not falsely reported missing in crew decision")
+	ck(s.command({"api":1,"action":"set_crew","instance_id":next_id,"workers":1},2).ok,"Real paused site accepts crew again")
 	ck(day_to(e,s,3),"Actual third day delivery from settlement storage")
 	ck(s.construction.progress(next_id).material_done==s.construction.progress(next_id).material_total and s.construction.progress(next_id).labor_done==0 and s.production.audit().valid,"Exact new stage escrow from finite owned supply before hammering")
 	var source_point:Array=[s.construction.get_instance(yard).lat,s.construction.get_instance(yard).lon]

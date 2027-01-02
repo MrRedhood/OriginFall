@@ -1420,6 +1420,7 @@ func _refresh_site_impl()->void:
 	if PracticalSchool.alias_matches(d,_authority):_site_label.text+="\n"+PracticalSchool.alias_description(str(d.id))
 	if ResearchSupport.matches(d,_authority):_site_label.text+="\n"+ResearchSupport.description(str(d.id))
 	_site_label.text+="\nTotal work: %s crew-hours\nMaterials (needed / available now): %s\nFirst stage missing: %s"%[hours,_resources(total,true),_resources(a.get("material_shortage",{}))]
+	if _authority.has_method("enable_automatic_construction") and bool(_authority.get("automatic_construction")):_site_label.text+="\nAvailable counts above show free stock. First-stage shortages also account for exact goods workers can retrieve from reachable storage."
 	if not upgrades.is_empty() and (int(upgrades.get("speed_pct",0))>0 or int(upgrades.get("material_pct",0))>0):
 		_site_label.text+="\nResearch: +%d%% build speed, %d%% material saving (actual per-material quantities rounded up)."%[int(upgrades.speed_pct),int(upgrades.material_pct)]
 	if a.has("tiles"):
@@ -1933,6 +1934,7 @@ func _review_material_queue()->void:
 	if not q.get("ok",false):
 		_material_queue_info.text=str(q.get("reason","Review unavailable."));_material_queue_info.show();return
 	var text:="Stock snapshot • day %d • %s\nStage needs: %s"%[int(q.day),str(q.stage),_resources(q.requirements)]
+	if q.status!="held" and not q.held.is_empty():text+="\nAlready delivered to this stage: "+_resources(q.held)+". Not charged again."
 	if q.status=="held":
 		text+="\nAlready reserved for this project: "+_resources(q.held)+". Not taken from current stock again."
 		if int(q.crew_requested)==0:text+=" Crew request paused; reservation stays held."

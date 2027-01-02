@@ -3,6 +3,7 @@ extends VBoxContainer
 ## calls go through the existing session's single finite merchant owner.
 const Geometry=preload("res://game/scripts/physical_screen_geometry.gd")
 const UITheme=preload("res://game/ui/workbench_theme.gd")
+const DeskStyle=preload("res://game/ui/compact_management_ui.gd")
 var _quote_provider:Callable
 var _dispatch:Callable
 var _site:=""
@@ -29,16 +30,17 @@ var confirm:Button
 
 func _ready()->void:
 	name="MaterialBarterDesk"
-	var title:=Label.new();title.text="Goods barter · before OriginCoin";add_child(title)
-	_info=Label.new();_info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;add_child(_info)
+	theme=UITheme.create_city();add_theme_constant_override("separation",5)
+	DeskStyle.band(self,"Barter · goods for goods","Stores")
+	_info=DeskStyle.details(self)
 	var give_label:=Label.new();give_label.text="Offer your goods";add_child(give_label)
-	_give=OptionButton.new();_give.name="BarterGive";_give.fit_to_longest_item=false;add_child(_give)
+	_give=OptionButton.new();_give.name="BarterGive";DeskStyle.picker(_give);add_child(_give)
 	_units=SpinBox.new();_units.name="BarterGiveUnits";_units.min_value=1;_units.max_value=24;_units.step=1;_units.rounded=true;_units.value=1;add_child(_units)
 	var take_label:=Label.new();take_label.text="Choose merchant goods";add_child(take_label)
-	_take=OptionButton.new();_take.name="BarterTake";_take.fit_to_longest_item=false;add_child(_take)
-	_terms=Label.new();_terms.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;add_child(_terms)
+	_take=OptionButton.new();_take.name="BarterTake";DeskStyle.picker(_take);add_child(_take)
+	_terms=DeskStyle.details(self)
 	review=Button.new();review.name="ReviewMaterialBarter";review.text="Review exact exchange";add_child(review)
-	confirm=Button.new();confirm.name="ConfirmMaterialBarter";confirm.text="Confirm goods barter";confirm.disabled=true;UITheme.apply_primary(confirm);add_child(confirm)
+	confirm=Button.new();confirm.name="ConfirmMaterialBarter";confirm.text="Confirm goods barter";confirm.disabled=true;DeskStyle.primary(confirm);add_child(confirm)
 	_give.item_selected.connect(func(_i):_rebuild(false);_forget())
 	_take.item_selected.connect(func(_i):_forget();_controls())
 	_units.value_changed.connect(func(_n):_forget())
@@ -132,6 +134,7 @@ func _controls()->void:
 func _forget()->void:
 	if _syncing:return
 	_revision+=1;_quote={};confirm.disabled=true
+	_terms.add_theme_color_override("font_color",UITheme.CITY_INK)
 	_terms.text="Offer only owned units. The merchant receives your goods; exact whole incoming units are shown on review. No currency or leftover credit."
 	if _id(_give).is_empty() or _id(_take).is_empty():_terms.text="Choose two different available goods to review an exchange."
 
@@ -159,12 +162,13 @@ func _review()->void:
 	if str(result.get("instance_id",""))!=_site or str(result.get("give_resource",""))!=give or int(result.get("give_units",0))!=n or str(result.get("take_resource",""))!=take:return
 	_quote=result.duplicate(true)
 	_terms.text="Give %d × %s; receive %d × %s. Exact exchange value %d. No OriginCoin."%[n,_name_for(give),int(result.take_units),_name_for(take),int(result.value)]
+	_terms.add_theme_color_override("font_color",UITheme.CITY_GOOD)
 	confirm.disabled=false
 
 func _name_for(id:String)->String:
 	for r in _rows:
 		if str(r.id)==id:return str(r.name)
-	return id
+	return "Selected goods"
 
 func _confirm()->void:
 	if not _accept("ConfirmMaterialBarter"):return

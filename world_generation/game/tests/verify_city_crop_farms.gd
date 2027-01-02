@@ -52,6 +52,7 @@ func run()->void:
 	for i in panel.fields.size():
 		if panel.fields[i].id==general:panel.field_choices.select(i);panel.field_choices.item_selected.emit(i);break
 	check(panel.selected_field==general and panel.sow_button.disabled and panel.harvest_button.disabled,"Actual embedded controls expose real field and refuse unowned seeds")
+	check(not panel.field_choices.get_item_text(panel.field_choices.selected).contains(general) and not panel._cycle_meter_row.visible,"Readable field label without stable ID; no made-up crop progress before sowing")
 	check(p.credit_external("bread_wheat",402,"fixture:farm:wheat") and p.credit_external("rice",21,"fixture:farm:rice") and p.credit_external("sugarcane_stalk",8,"fixture:farm:cane"),"Finite owned planting stock")
 	check(not farms.sow(general,"rice",day,["wood.basic"],"Neolithic").ok,"Dryland field refuses rice paddy crop")
 	check(not farms.sow(paddy,"bread_wheat",day,["wood.basic"],"Neolithic").ok,"Paddy rejects dryland wheat")
@@ -67,6 +68,8 @@ func run()->void:
 	check(not panel.sow_button.disabled and panel.crop_details.text.contains("Potential wheat straw: 400"),"Real crop quote enables valid sow button and shows exact undamaged residue forecast")
 	panel.sow_button.pressed.emit()
 	check(farms.active.has(general) and panel.sow_button.disabled and panel.details.text.contains("Sowing"),"Actual crop UI signal dispatches authoritative sow order and refreshes progress")
+	var exact_cycle:Dictionary=panel.fields[panel.field_choices.selected].cycle
+	check(panel._cycle_meter_row.visible and is_equal_approx(panel._sow_meter.bar.value,float(exact_cycle.sow_progress)) and is_equal_approx(panel._growth_meter.bar.value,float(exact_cycle.growth_progress)) and is_equal_approx(panel._harvest_meter.bar.value,float(exact_cycle.harvest_progress)),"Three actual farm stage meters use owner-observed fractions")
 	check(p.available("bread_wheat")==2,"Exactly one seed unit consumed per tile")
 	check(farms.sow(tiny,"bread_wheat",day,["wood.basic"],"Neolithic").ok and p.available("bread_wheat")==1,"1×1 plot consumes exactly one seed")
 	check(farms.sow(paddy,"rice",day,["wood.basic"],"Neolithic").ok,"Actual rice paddy seed receipt")

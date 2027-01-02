@@ -257,7 +257,7 @@ func configure(w,catalog_override=null)->bool:
 	research=null
 	pasture_trip={};pasture_notice="";area_order={};area_queue=[];area_progress={};_area_daily_shift={};area_report="";search_walks={}
 	clearance_order={};_clearance_daily_shift={};clearance_notice="";_worker_clearance_adapter=null;_clearance_visuals=[]
-	_starter_yard_cursor=0;_starter_yard_day=-1
+	_starter_yard_cursor=0;_starter_yard_day=-1;_starter_yard_clear_candidate={};_starter_yard_clear_attempt_day=-1
 	farms=null
 	survival=null
 	safety=null
@@ -379,26 +379,89 @@ const STARTER_YARD_RINGS:=[12.0,22.0,34.0,48.0]
 const STARTER_YARD_ANGLES:=8
 var _starter_yard_cursor:=0
 var _starter_yard_day:=-1
+var _starter_yard_clear_candidate:Dictionary={}
+var _starter_yard_clear_attempt_day:=-1
+
+# A fallback must be otherwise suitable, fully and exactly surveyed, and
+# every obstruction must be an actually reachable mapped whole tree.
+func _starter_yard_clearable(q:Dictionary,day:int)->bool:
+	if q.get("reason")!="vegetation_clearance_required" or not q.has("tiles") or not q.get("blockers",[]).is_empty():return false
+	var vegetation:Dictionary=q.get("vegetation",{})
+	var rows:Array=vegetation.get("obstructions",[])
+	if rows.is_empty() or bool(vegetation.get("truncated",true)) or rows.size()!=int(vegetation.get("obstruction_count",-1)):return false
+	for row in rows:
+		if not bool(row.can_attempt_fell) or world.distance_m(q.lat,q.lon,row.latitude,row.longitude)>Gather.REACH_M or not Ecology.AnimalSites.accessible(world,row.latitude,row.longitude,day):return false
+	return true
+
+func _consider_starter_yard_clearance(q:Dictionary,day:int)->void:
+	if not _starter_yard_clearable(q,day):return
+	var count:int=int(q.vegetation.obstruction_count)
+	if _starter_yard_clear_candidate.is_empty() or count<int(_starter_yard_clear_candidate.count):
+		_starter_yard_clear_candidate={"point":[float(q.lat),float(q.lon)],"count":count}
+
+func _starter_yard_quote(point:Array,day:int,side:int)->Dictionary:
+	return construction.assess(Plots.STORAGE_YARD,float(point[0]),float(point[1]),day,current_techs(),current_era(),0,"standard",side,side)
+
+func _starter_yard_pending_quote(q:Dictionary)->bool:
+	return q.get("reason")=="site_clearance_unavailable" and str(q.get("vegetation",{}).get("reason","")).begins_with("Preparing exact seeded")
+
+func _place_starter_yard(point:Array,day:int,side:int)->bool:
+	# The ordinary player command also checks cultivation, research and
+	# current day. Automatic placement never bypasses another owner.
+	var result:Dictionary=command({"api":1,"action":"place","definition_id":Plots.STORAGE_YARD,"lat":float(point[0]),"lon":float(point[1]),"accept_conditional":true,"plot_width":side,"plot_depth":side},day)
+	return bool(result.get("ok",false)) and construction.mark_starter_yard(str(result.instance.id))
+
+func _queue_starter_yard_clearance(point:Array,day:int,side:int)->bool:
+	if construction.starter_auto_clear_paused or not clearance_order.is_empty() or _starter_yard_clear_attempt_day==day:return false
+	var q:Dictionary=_starter_yard_quote(point,day,side)
+	if not _starter_yard_clearable(q,day):return false
+	var order:Dictionary=queue_site_clearance(gathering.ecology,Plots.STORAGE_YARD,float(q.lat),float(q.lon),day,0,side,side)
+	if not order.get("ok",false):return false
+	_starter_yard_clear_attempt_day=day
+	return construction.remember_starter_clear_target([float(q.lat),float(q.lon)])
+
 func _try_starter_yard()->bool:
 	if camp==null or construction==null or not construction.automatic_construction or not construction.starter_yard_id.is_empty() or site_clearance==null:return false
 	var day:int=construction.current_day()
 	if not synchronized(day) or not site_clearance._at_boundary(day):return false
+	var side:=7 if camp.difficulty=="easy" else 6
+	# Resume the exact auto-cleared target even after save/reload. The
+	# existing named clearance owner completes first; then re-survey.
+	if not construction.starter_clear_target.is_empty():
+		if not clearance_order.is_empty():return false
+		var target:Array=construction.starter_clear_target.duplicate()
+		var verified:=_starter_yard_quote(target,day,side)
+		if verified.ok and _place_starter_yard(target,day,side):return true
+		if _starter_yard_pending_quote(verified):return false
+		if _starter_yard_clearable(verified,day):
+			if _queue_starter_yard_clearance(target,day,side):return true
+			if _starter_yard_clear_attempt_day==day:return false
+		# Terrain/occupation or unsupported vegetation changed. Never clear
+		# or place at an invalid site; search legitimate alternatives.
+		construction.starter_clear_target=[]
+		_starter_yard_cursor=0;_starter_yard_clear_candidate={}
 	if _starter_yard_cursor>=STARTER_YARD_RINGS.size()*STARTER_YARD_ANGLES:
+		# Only after all bounded clear alternatives were tried may the
+		# best fully clearable site be submitted to normal worker clearing.
+		if not _starter_yard_clear_candidate.is_empty() and not construction.starter_auto_clear_paused:
+			if not clearance_order.is_empty():return false
+			var target:Array=_starter_yard_clear_candidate.point
+			var current:=_starter_yard_quote(target,day,side)
+			if current.ok and _place_starter_yard(target,day,side):return true
+			if _starter_yard_pending_quote(current):return false
+			if _starter_yard_clearable(current,day) and _queue_starter_yard_clearance(target,day,side):return true
+			_starter_yard_clear_candidate={}
 		if day==_starter_yard_day:return false
-		_starter_yard_cursor=0
+		_starter_yard_cursor=0;_starter_yard_clear_candidate={}
 	_starter_yard_day=day
 	var ring:int=_starter_yard_cursor/STARTER_YARD_ANGLES
 	var angle:float=TAU*float(_starter_yard_cursor%STARTER_YARD_ANGLES)/STARTER_YARD_ANGLES
 	var distance:float=STARTER_YARD_RINGS[ring]
 	var point:Array=world.geodesic(camp.point[0],camp.point[1],cos(angle)*distance,sin(angle)*distance)
-	var side:=7 if camp.difficulty=="easy" else 6
-	var quote:Dictionary=construction.assess(Plots.STORAGE_YARD,float(point[0]),float(point[1]),day,current_techs(),current_era(),0,"standard",side,side)
-	if quote.ok:
-		# Ordinary valid conditional terrain is acceptable for this basic
-		# automated yard. Standing trees and hard site blockers are not.
-		var result:Dictionary=construction.place(Plots.STORAGE_YARD,float(point[0]),float(point[1]),day,current_techs(),true,current_era(),0,"standard",side,side)
-		if result.ok:return construction.mark_starter_yard(str(result.instance.id))
-	if quote.get("reason")=="site_clearance_unavailable" and str(quote.get("vegetation",{}).get("reason","")).begins_with("Preparing exact seeded"):return false
+	var quote:=_starter_yard_quote(point,day,side)
+	if quote.ok and _place_starter_yard(point,day,side):return true
+	if _starter_yard_pending_quote(quote):return false
+	if not construction.starter_auto_clear_paused:_consider_starter_yard_clearance(quote,day)
 	_starter_yard_cursor+=1
 	return false
 func poll_site_clearance()->bool:
@@ -915,6 +978,11 @@ func queue_site_clearance(ecology,definition_id:String,site_lat:float,site_lon:f
 func cancel_site_clearance(day:int)->Dictionary:
 	if not synchronized(day) or (_site_read_guard.is_valid() and not bool(_site_read_guard.call())):return {"ok":false,"reason":"Wait for a completed city day"}
 	if clearance_order.is_empty():return {"ok":false,"reason":"No pending worker clearance"}
+	if construction.automatic_construction and not construction.starter_clear_target.is_empty() and clearance_order.definition==Plots.STORAGE_YARD:
+		var center:=_clearance_center(clearance_order)
+		if world.distance_m(center[0],center[1],construction.starter_clear_target[0],construction.starter_clear_target[1])<.001:
+			construction.cancel_starter_clear_target()
+			_starter_yard_clear_candidate={}
 	clearance_order={};_worker_clearance_adapter=null
 	clearance_notice="Cancelled pending clearance; already gathered finite wood remains owned."
 	return {"ok":true,"reason":clearance_notice}
@@ -2779,6 +2847,10 @@ func _restore_validated(data:Dictionary)->Dictionary:
 	if not saved_clearance.is_empty():
 		var clearance_adapter:=SiteClearance.new()
 		if not clearance_adapter.bind(world,next_ecology,next_gather) or not _valid_clearance_order(saved_clearance,area_day,next_construction,next_camp,clearance_adapter):return {}
+		if not next_construction.starter_clear_target.is_empty() and saved_clearance.definition==Plots.STORAGE_YARD:
+			var target:Array=next_construction.starter_clear_target
+			var center:=_clearance_center(saved_clearance)
+			if world.distance_m(target[0],target[1],center[0],center[1])>.001:return {}
 		saved_clearance=saved_clearance.duplicate(true)
 		for field in ["day","orientation","plot_width","plot_depth"]:saved_clearance[field]=int(saved_clearance[field])
 		for field in ["x","z","width","depth"]:saved_clearance.tiles[field]=int(saved_clearance.tiles[field])
@@ -2813,6 +2885,7 @@ func _apply_restored(validated:Dictionary,generation:String)->Dictionary:
 	area_order=validated.area_order;area_queue=validated.area_queue;area_progress=validated.area_progress;_area_daily_shift=validated.area_shift;area_report="";search_walks={}
 	pasture_trip=validated.pasture_trip;pasture_notice=""
 	clearance_order=validated.clearance_order;_clearance_daily_shift=validated.clearance_shift;_worker_clearance_adapter=null;_clearance_visuals=[];clearance_notice="Worker clearance restored; review actual remaining sources." if not clearance_order.is_empty() else ""
+	_starter_yard_cursor=0;_starter_yard_day=-1;_starter_yard_clear_candidate={};_starter_yard_clear_attempt_day=-1
 	_bind_site_clearance(validated.ecology)
 	validated["restore_generation"]=generation
 	return validated

@@ -124,6 +124,17 @@ func run()->void:
 	ck(native.start_world("20261227").ok,"fresh native world after menu")
 	await process_frame
 	ck(native.decorative_cover.view_snapshot().profile=="low","actual native cover uses low profile")
+	# Exercise the same real return and audio ownership teardown as the
+	# native menu regression. Freeing an active controller directly leaves
+	# detached mixer playback references alive until the next audio tick.
+	native._request_exit()
+	ck(native._leave_dialog.visible,"Actual native menu return confirmation")
+	native._leave_dialog.confirmed.emit()
+	await process_frame;await process_frame
+	ck(controller.world==null and controller.menu.visible and not is_instance_valid(native),"Actual native scene retired before controller teardown")
+	ck(is_instance_valid(controller.audio_director) and controller.audio_director.audio_snapshot().music_playing,"Actual return-to-menu score active")
+	ck(await controller.audio_director.drain_shutdown(),"Actual native cover fixture releases the detached audio decoder")
+	ck(controller.audio_director.shutdown_drained() and controller.audio_director.audio_snapshot().simultaneous==0 and not controller.audio_director.audio_snapshot().music_loaded,"No retained playable audio owner")
 	controller.free();await process_frame;await process_frame
 	print("NATIVE_DECORATIVE_COVER checks=",checks," failures=",failures," max_instances=",max_count," max_triangles=",max_triangles)
 	quit(1 if failures else 0)

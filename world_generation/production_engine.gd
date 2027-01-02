@@ -379,6 +379,71 @@ func _reserve(requirements:Dictionary,receipt_id:String)->bool:
 	_adjust_reserved(requirements,1)
 	return true
 
+# Named construction delivery owns only already available stock and exact
+# unlocked storage lots offered by the storage owner. Releasing whole cache
+# lots and reserving the precise delivered quantity is atomic; unused lot
+# surplus becomes common available stock. Never creates an external credit.
+func reserve_construction_delivery(id:String,requirements:Dictionary,cache_sources:Dictionary)->bool:
+	if not _ready() or not _construction_delivery_identity(id) or not _receipt_available(id) or not _valid_units(requirements) or cache_sources.size()>64:return false
+	var released:Dictionary={};var carried:Dictionary={}
+	for source in cache_sources:
+		var row:Dictionary=_reservations.get(source,{})
+		if not source is String or not source.begins_with("cache:") or row.get("status")!="reserved" or row.requirements.size()!=1:return false
+		var resource:String=row.requirements.keys()[0]
+		var n:int=int(row.requirements[resource])
+		var used:Variant=cache_sources[source]
+		if not _whole(used,1,n) or not requirements.has(resource):return false
+		released[resource]=int(released.get(resource,0))+n
+		carried[resource]=int(carried.get(resource,0))+int(used)
+	for resource in requirements:
+		var n:=int(requirements[resource])
+		var source_units:=int(carried.get(resource,0))
+		if source_units>n or available(resource)<n-source_units or available(resource)+int(released.get(resource,0))-n>MAX_STOCK:return false
+	for source in cache_sources:
+		_reservations[source].status="released"
+		_adjust_reserved(_reservations[source].requirements,-1)
+	_add(released)
+	_subtract(requirements)
+	_reservations[id]={"status":"reserved","requirements":_normalized(requirements),"hour":clock}
+	_adjust_reserved(requirements,1)
+	return true
+
+func _construction_delivery_identity(id:String)->bool:
+	var fields:=id.split(":")
+	return fields.size()==6 and fields[0]=="build" and fields[1].begins_with("BUILD-") and fields[2]=="stage" and fields[3].is_valid_int() and int(fields[3])>=0 and fields[4]=="delivery" and fields[5].is_valid_int() and int(fields[5])>0
+
+# Exact aggregate escrow preserves the historical stage receipt contract.
+# Released partial receipts become immutable history; their ownership
+# transfers atomically without touching available inventory.
+func merge_construction_deliveries(stage_receipt:String,lots:Array,requirements:Dictionary)->bool:
+	if not _ready() or not stage_receipt.begins_with("build:") or stage_receipt.split(":").size()!=4 or not _receipt_available(stage_receipt) or not _valid_units(requirements) or lots.is_empty() or lots.size()>2048:return false
+	var total:Dictionary={};var seen:Dictionary={}
+	for id in lots:
+		var row:Dictionary=_reservations.get(id,{})
+		if not id is String or not id.begins_with(stage_receipt+":delivery:") or not _construction_delivery_identity(id) or seen.has(id) or row.get("status")!="reserved":return false
+		seen[id]=true
+		_sum_into(total,row.requirements,1)
+	if _normalized(total)!=_normalized(requirements):return false
+	for id in lots:_reservations[id].status="released"
+	_reservations[stage_receipt]={"status":"reserved","requirements":_normalized(requirements),"hour":clock}
+	_economy_revision+=1
+	return true
+
+# Cancellation of a partially materialized stage is one bounded operation,
+# with no partial state change on an overflow or duplicate/invalid lot.
+func cancel_construction_deliveries(stage_receipt:String,lots:Array)->bool:
+	if not _ready() or lots.is_empty() or lots.size()>2048:return false
+	var total:Dictionary={};var seen:Dictionary={}
+	for id in lots:
+		var row:Dictionary=_reservations.get(id,{})
+		if not id is String or not id.begins_with(stage_receipt+":delivery:") or not _construction_delivery_identity(id) or seen.has(id) or row.get("status")!="reserved":return false
+		seen[id]=true
+		_sum_into(total,row.requirements,1)
+	if not _credit_fits(total):return false
+	for id in lots:_reservations[id].status="released"
+	_add(total);_adjust_reserved(total,-1)
+	return true
+
 func consume_reservation(receipt_id:String)->bool:
 	if not _ready():return _fail("Invalid catalog or unfinished simulation hour")
 	if receipt_id.begins_with("production:") or receipt_id.begins_with("market-release:") or receipt_id.begins_with("trade:") or receipt_id.begins_with("power-commission:") or _reservations.get(receipt_id,{}).has("power_repair"):return _fail("Private production receipt")

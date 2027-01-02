@@ -23,6 +23,13 @@ static func valid(groups:Variant)->bool:
 		seen[row.resource]=true
 	return true
 
+static func signature(groups:Array)->Array:
+	if not valid(groups):return []
+	var result:Array=[]
+	for row in groups:
+		result.append([str(row.resource),clampi(ceili(log(float(row.units)+1.0)/log(3.0)),1,MAX_PIECES)])
+	return result
+
 static func mesh(groups:Array,width:int,depth:int)->ArrayMesh:
 	if groups.is_empty() or not valid(groups) or width<2 or depth<2:return null
 	var surface:=SurfaceTool.new();surface.begin(Mesh.PRIMITIVE_TRIANGLES)

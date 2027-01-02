@@ -2,6 +2,7 @@ extends VBoxContainer
 ## Selected, physically placed materials-yard desk. Quotes are read-only;
 ## only the explicit confirmation button submits the exact quote token.
 const UITheme=preload("res://game/ui/workbench_theme.gd")
+const DeskStyle=preload("res://game/ui/compact_management_ui.gd")
 const Geometry=preload("res://game/scripts/physical_screen_geometry.gd")
 const BarterDesk=preload("res://game/ui/material_barter_panel.gd")
 var _view_provider:Callable
@@ -41,26 +42,27 @@ var _touch_size:=Vector2.ZERO
 
 func _ready()->void:
 	name="MaterialTradeDesk"
-	_currency_box=VBoxContainer.new();add_child(_currency_box)
-	var heading:=Label.new();heading.text="Goods trade · OriginCoin";_currency_box.add_child(heading)
-	_info=Label.new();_info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;_currency_box.add_child(_info)
-	_direction=OptionButton.new();_direction.name="MaterialTradeDirection";_direction.fit_to_longest_item=false;_direction.custom_minimum_size.y=48;_direction.add_item("Sell to merchant");_direction.add_item("Buy from merchant");_currency_box.add_child(_direction)
+	theme=UITheme.create_city()
+	_currency_box=VBoxContainer.new();_currency_box.add_theme_constant_override("separation",5);add_child(_currency_box)
+	DeskStyle.band(_currency_box,"Trade · OriginCoin","Finance")
+	_info=DeskStyle.details(_currency_box)
+	_direction=OptionButton.new();_direction.name="MaterialTradeDirection";DeskStyle.picker(_direction);_direction.custom_minimum_size.y=48;_direction.add_item("Sell to merchant");_direction.add_item("Buy from merchant");_currency_box.add_child(_direction)
 	var search_row:=HBoxContainer.new();_currency_box.add_child(search_row)
 	_search=LineEdit.new();_search.name="MaterialTradeSearch";_search.placeholder_text="Find goods";_search.max_length=80;_search.clear_button_enabled=true;_search.size_flags_horizontal=Control.SIZE_EXPAND_FILL;_search.custom_minimum_size.y=48;search_row.add_child(_search)
 	_stocked=Button.new();_stocked.name="MaterialTradeStocked";_stocked.text="Stocked";_stocked.toggle_mode=true;_stocked.tooltip_text="Show goods with owned stock when selling, or merchant stock when buying. A quote may still be refused.";_stocked.custom_minimum_size=Vector2(72,48);search_row.add_child(_stocked)
 	_filter_status=Label.new();_filter_status.name="MaterialTradeFilterStatus";_filter_status.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;_filter_status.hide();_currency_box.add_child(_filter_status)
-	_resource=OptionButton.new();_resource.name="MaterialTradeResource";_resource.fit_to_longest_item=false;_resource.custom_minimum_size.y=48;_currency_box.add_child(_resource)
+	_resource=OptionButton.new();_resource.name="MaterialTradeResource";DeskStyle.picker(_resource);_resource.custom_minimum_size.y=48;_currency_box.add_child(_resource)
 	var units_row:=HBoxContainer.new();_currency_box.add_child(units_row)
 	_units=SpinBox.new();_units.name="MaterialTradeUnits";_units.custom_minimum_size.y=48;_units.min_value=1;_units.max_value=24;_units.step=1;_units.rounded=true;_units.value=1;_units.size_flags_horizontal=Control.SIZE_EXPAND_FILL;units_row.add_child(_units)
 	max_button=Button.new();max_button.name="MaterialTradeMax";max_button.text="Max";max_button.custom_minimum_size=Vector2(64,48);max_button.tooltip_text="Review the largest valid trade without spending or transferring anything.";units_row.add_child(max_button);max_button.pressed.connect(_read_max_quote)
-	_history=Label.new();_history.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;_currency_box.add_child(_history)
+	_history=DeskStyle.details(_currency_box)
 	_keep=SpinBox.new();_keep.name="ProtectedStock";_keep.prefix="Keep at least";_keep.min_value=0;_keep.max_value=1000000000;_keep.rounded=true;_keep.custom_minimum_size.y=48;_currency_box.add_child(_keep)
 	_keep.value_changed.connect(func(_v):_forget_quote())
 	_winter_floor=Button.new();_winter_floor.name="UseWinterFuelFloor";_winter_floor.custom_minimum_size.y=48;_winter_floor.hide();_currency_box.add_child(_winter_floor)
 	_winter_floor.pressed.connect(_use_winter_floor)
 	quote_button=Button.new();quote_button.name="MaterialTradeQuote";quote_button.text="Review trade quote";quote_button.custom_minimum_size.y=48;_currency_box.add_child(quote_button);quote_button.pressed.connect(_read_quote)
-	_quote_label=Label.new();_quote_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;_currency_box.add_child(_quote_label)
-	confirm_button=Button.new();confirm_button.name="ConfirmMaterialTrade";confirm_button.text="Confirm exact trade";confirm_button.custom_minimum_size.y=48;confirm_button.disabled=true;UITheme.apply_primary(confirm_button);_currency_box.add_child(confirm_button);confirm_button.pressed.connect(_confirm)
+	_quote_label=DeskStyle.details(_currency_box)
+	confirm_button=Button.new();confirm_button.name="ConfirmMaterialTrade";confirm_button.text="Confirm exact trade";confirm_button.custom_minimum_size.y=48;confirm_button.disabled=true;DeskStyle.primary(confirm_button);_currency_box.add_child(confirm_button);confirm_button.pressed.connect(_confirm)
 	_direction.item_selected.connect(func(_i):_filter_changed())
 	_search.text_changed.connect(func(_text):_filter_changed())
 	_stocked.toggled.connect(func(_on):_filter_changed())
@@ -117,6 +119,7 @@ func _sync_good()->void:
 	_keep.visible=_direction.selected==0 and _has_selected_good()
 	_winter_floor.hide()
 	_history.text=""
+	_history.get_parent().visible=_has_selected_good()
 	if not _has_selected_good():return
 	var row:Dictionary=_goods[_resource.selected]
 	var totals:Dictionary=row.get("activity",{})
@@ -174,6 +177,7 @@ func _forget_quote()->void:
 	if _syncing:return
 	_action_revision+=1
 	_quote={};confirm_button.disabled=true;_quote_label.text="Review the exact price before confirming."
+	_quote_label.add_theme_color_override("font_color",UITheme.CITY_INK)
 
 func _selected_id()->String:
 	return str(_resource.get_item_metadata(_resource.selected)) if _resource.selected>=0 and _resource.selected<_resource.item_count and _resource.get_item_metadata(_resource.selected)!=null else ""
@@ -272,7 +276,7 @@ func refresh(site:String)->void:
 			_info.text+="\nToday's actual regional arrivals: %d · %d delivered · %d lost. %d held; %d released; %d sold."%[arrival.count,arrival.units,arrival.lost,arrival.held,arrival.released,arrival.sold]
 			if int(arrival.held)>0:_info.text+=" Retrieve held cargo from storage before selling."
 			var ids:Array=[]
-			for lot in arrival.lots.slice(0,3):ids.append(str(lot.id)+" ("+str(lot.custody)+")")
+			for lot in arrival.lots.slice(0,3):ids.append(DeskStyle.named_reference("Delivery",str(lot.id))+" ("+str(lot.custody)+")")
 			if not ids.is_empty():_info.text+="\n"+", ".join(ids)+(" +%d more"%maxi(0,int(arrival.count)-ids.size()) if int(arrival.count)>ids.size() else "")
 		if result.has("standing"):
 			var progress:="Top level" if result.standing==5 else "%d more selling days to advance"%(result.next_level_days-result.sales_days)
@@ -355,10 +359,11 @@ func _show_quote(answer:Dictionary)->void:
 		_quote_label.text="Buy %d × %s · %d base − %d merchant discount = %d OriginCoin"%[answer.units,str(_goods[_resource.selected].name),answer.units*answer.unit_price,answer.saving,answer.amount]
 	if answer.kind=="sale":_quote_label.text+="\nKeep at least %d units after this sale."%int(_keep.value)
 	if answer.has("arrival"):
-		_quote_label.text+=" · Regional delivery "+str(answer.arrival)
+		_quote_label.text+=" · "+DeskStyle.named_reference("Regional delivery",str(answer.arrival))
 		var lot:Dictionary=answer.get("arrival_custody",{})
 		if not lot.is_empty():_quote_label.text+="\nActual cargo: %d delivered, %d lost (%s)."%[lot.units,lot.lost,lot.custody]
-	if answer.has("warning"):_quote_label.text+="\n"+str(answer.warning)
+	if answer.has("warning"):_quote_label.text+="\n"+DeskStyle.readable_log(str(answer.warning))
+	_quote_label.add_theme_color_override("font_color",UITheme.CITY_GOOD)
 	confirm_button.disabled=false
 
 func _confirm()->void:

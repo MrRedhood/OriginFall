@@ -265,17 +265,37 @@ func prepare_workday(day:int,survival,production,farms=null)->bool:
 	# willingness and all role/identity checks stay unchanged.
 	var prioritized:bool=_owner.has_work_priorities()
 	var tiers:Array=[2,1,0] if prioritized else [1]
+	# Protect ordinary production duties and a real food/water/care reserve
+	# before offering even the default one-worker automatic construction
+	# position. Existing manually authorized legacy work stays unchanged.
+	var essentials:=0;var craft_remaining:=0
+	if ranked and _owner.automatic_construction:
+		essentials=mini(pool.size(),maxi(4,ceili(float(pool.size())*.15)))
+		var reserve:Dictionary=survival.ration_reserve_view()
+		var accessible:Dictionary=_owner.accessible_starter_rations()
+		reserve.food+=int(accessible.get("hazelnut",0));reserve.water+=int(accessible.get("rainwater",0))
+		if int(reserve.food)<int(reserve.population)*5 or int(reserve.water)<int(reserve.population)*5:essentials=mini(pool.size(),maxi(essentials,ceili(float(pool.size())*.40)))
+		if farms!=null and not farms.active.is_empty():essentials=mini(pool.size(),maxi(essentials,ceili(float(pool.size())*.35)))
+		for id in ids:craft_remaining+=int(production.job(id).workers)
 	for tier in tiers:
 		for r in builds:
 			if (r.status in ["planned","building","repairing"] or Portable.active(r)) and int(r.crew)>0 and (not prioritized or _owner.work_priority(str(r.id))==tier):
 				var requested:=int(r.crew)
-				if _owner.automatic_construction and r.has("delivered_units") and r.status in ["planned","building"]:requested=mini(requested,_owner.automatic_useful_crew(r))
-				var people:=_take_workday(available,orders,cursors,"builder",requested) if ranked else _take(pool,"builder",requested)
+				var people:Array=[]
+				if ranked and _owner.automatic_construction and r.has("delivered_units") and r.status in ["planned","building"]:
+					requested=mini(requested,mini(_owner.automatic_useful_crew(r),maxi(0,available.size()-essentials-craft_remaining)))
+					var idle_pool:Array=[]
+					for person in available:
+						if idle.has(person):idle_pool.append(person)
+					people=_take(idle_pool,"builder",requested)
+					for person in people:available.erase(person)
+				else:people=_take_workday(available,orders,cursors,"builder",requested) if ranked else _take(pool,"builder",requested)
 				jobs["builder:"+str(r.id)]={"role":"builder","station":str(r.id),"people":people,"before":_construction_before(r)}
 		for id in ids:
 			if prioritized and _owner.work_priority(str(id))!=tier:continue
 			var j:Dictionary=production.job(id)
 			if int(j.workers)<=0:continue
+			craft_remaining=maxi(0,craft_remaining-int(j.workers))
 			var people:=_take_workday(available,orders,cursors,"craftsman",int(j.workers)) if ranked else _take(pool,"craftsman",int(j.workers))
 			jobs["craftsman:"+str(id)]={"role":"craftsman","station":str(id),"people":people,"before":_job_before(j)}
 	# Once ordinary requested production and construction duty offers
@@ -283,12 +303,7 @@ func prepare_workday(day:int,survival,production,farms=null)->bool:
 	# shifts. Keep an essential reserve for food/water, clearance, health,
 	# school, public safety and active seasonal farming.
 	if ranked and _owner.automatic_construction and not available.is_empty():
-		var essentials:int=mini(available.size(),maxi(4,ceili(float(pool.size())*.15)))
-		var reserve:Dictionary=survival.ration_reserve_view()
-		var accessible:Dictionary=_owner.accessible_starter_rations()
-		reserve.food+=int(accessible.get("hazelnut",0));reserve.water+=int(accessible.get("rainwater",0))
-		if int(reserve.food)<int(reserve.population)*5 or int(reserve.water)<int(reserve.population)*5:essentials=mini(available.size(),maxi(essentials,ceili(float(pool.size())*.40)))
-		if farms!=null and not farms.active.is_empty():essentials=mini(available.size(),maxi(essentials,ceili(float(pool.size())*.35)))
+		essentials=mini(available.size(),essentials)
 		var candidates:Dictionary={}
 		for person in available:
 			if idle.has(person):candidates[person]=true
@@ -338,7 +353,7 @@ func _base_work(plan:Dictionary,production,farms)->Dictionary:
 	var worked:Dictionary={}
 	for row in plan.jobs.values():
 		var before:Dictionary=row.before
-		var actual:=false
+		var actual:=false;var actual_people:Array=row.people
 		if row.role=="builder":
 			var current:Dictionary=_owner.get_instance(row.station)
 			if current.is_empty():return {"ok":false}
@@ -349,15 +364,21 @@ func _base_work(plan:Dictionary,production,farms)->Dictionary:
 			else:
 				actual=int(current.stage_index)>int(before.stage_index) or (int(current.stage_index)==int(before.stage_index) and int(current.stage_labor)>int(before.stage_labor))
 				if before.has("delivery_units") and int(current.stage_index)==int(before.stage_index):
-					actual=actual or int(current.get("delivered_units",0))>int(before.delivery_units)
+					var carried:=int(current.get("delivered_units",0))-int(before.delivery_units)
+					actual=actual or carried>0
+					if carried>0 and current.has("delivery_rows"):
+						# A material shortfall/other project may leave fewer
+						# genuine deliveries than offered workers. Only the
+						# useful named shifts get actual career credit.
+						actual_people=row.people.slice(0,ceili(float(carried)/_owner.CARRY_UNITS_PER_SHIFT))
 		else:
 			if production==null:return {"ok":false}
 			var current:Dictionary=production.job(row.station)
 			if current.is_empty():return {"ok":false}
 			actual=int(current.labor_done)>int(before.labor_done) or int(current.elapsed_hours)>int(before.elapsed_hours)
 		if actual:
-			if row.people.is_empty():return {"ok":false}
-			for id in row.people:worked[id]={"role":row.role,"station":row.station}
+			if actual_people.is_empty():return {"ok":false}
+			for id in actual_people:worked[id]={"role":row.role,"station":row.station}
 	var farm_used:=0
 	if farms!=null:
 		var keys:Array=plan.farm_before.keys();keys.sort()
@@ -470,10 +491,28 @@ func construction_visual_assignments(day:int)->Dictionary:
 		var action:="repair" if job.before.status=="repairing" else "build"
 		if job.before.has("delivery_units") and int(site.stage_index)==int(job.before.stage_index) and int(site.get("delivered_units",0))>int(job.before.delivery_units):action="collect"
 		var source:Array=_owner.construction_delivery_point(str(job.station),day) if action=="collect" else []
+		var actual_routes:Array=_owner.construction_delivery_routes(str(job.station),day) if action=="collect" else []
+		var route_cursor:=0;var route_used:=0
 		for id in job.people:
 			if _last_plan.worked.get(id,{}).get("station","")!=job.station or _shifts.get(id,{})!=_last_plan.worked[id]:continue
 			var view:={"day":day,"site":[float(site.lat),float(site.lon)],"action":action,"site_open":site.status in ["planned","building","repairing"],"radius":maxf(1.0,_owner._record_radius(site)+0.85)}
-			if source.size()==2:view["source"]=source.duplicate()
+			if actual_routes.is_empty():
+				if source.size()==2:view["source"]=source.duplicate()
+			else:
+				var capacity:int=_owner.CARRY_UNITS_PER_SHIFT
+				var routes:Array=[]
+				while capacity>0 and route_cursor<actual_routes.size():
+					var actual:Dictionary=actual_routes[route_cursor]
+					var n:=mini(capacity,int(actual.units)-route_used)
+					if n>0:
+						var leg:=actual.duplicate(true);leg.units=n;routes.append(leg)
+					capacity-=n;route_used+=n
+					if route_used>=int(actual.units):route_cursor+=1;route_used=0
+				if not routes.is_empty():
+					view["routes"]=routes
+					# The first leg is a real committed source. Rendering may
+					# cycle later legs but cannot invent untraveled sources.
+					view["source"]=routes[0].source.duplicate()
 			result[id]=view
 	var storage:Dictionary=_owner.starter_delivery_assignments(day)
 	for id in storage:
