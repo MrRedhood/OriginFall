@@ -601,6 +601,16 @@ Previous queue retired intact in docs/production/agent_task_archive/Antigravity_
 - **Evidence:** Validated JSON schema structure and file presence.
 - **Asset changes:** None (data proposals only).
 - **Integration:** Standalone proposals for Dot's review.
+- **Next agent:** AG-F05 / AG-F24 data proposals.
+
+### 2027-01-02 10:00 IST — Antigravity — Tasks AG-F05 & AG-F24
+- **State:** standalone proposal complete — ready for review (released; **NOT in-game**)
+- **Base main SHA / result commit SHA:** `83dacf29` / uncommitted (working copy)
+- **Exclusive paths:** `future_work/antigravity/ag_f05_f24/`, `Antigravity-handover.md`.
+- **What changed:** Prepared structured data-only proposals for AG-F05 (Zoning visual variants and family capacities for low, medium, and mixed-use density tiers) and AG-F24 (Exact recipe proposals for remaining outputs with mass balance, era, workstation, and unit normalization). Zero live runtime, asset, or Dot/Astra file changes.
+- **Evidence:** Validated JSON schema structure and file presence.
+- **Asset changes:** None (data proposals only).
+- **Integration:** Standalone proposals for Dot's review.
 - **Next agent:** Continue remaining queue items as assigned.
 
 ### 2027-01-02 08:38 IST — Dot independent review (main 039f57d6 and e38b0a0b)

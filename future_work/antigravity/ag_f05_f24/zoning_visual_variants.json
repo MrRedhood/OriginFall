@@ -1,0 +1,27 @@
+{
+  "task": "AG-F05",
+  "description": "Zoning visual variants for low, medium, high density, and mixed use, preserving existing houses and distinct family capacities.",
+  "zoning_variants": [
+    {
+      "zone_tier": "low_density_residential",
+      "visual_variant_id": "ZONE-RES-LOW-01",
+      "family_capacity": 4,
+      "setback_meters": 3.0,
+      "building_height_max_m": 8.0
+    },
+    {
+      "zone_tier": "medium_density_residential",
+      "visual_variant_id": "ZONE-RES-MED-01",
+      "family_capacity": 16,
+      "setback_meters": 1.5,
+      "building_height_max_m": 15.0
+    },
+    {
+      "zone_tier": "mixed_use_commercial",
+      "visual_variant_id": "ZONE-MIX-COM-01",
+      "family_capacity": 8,
+      "ground_floor_commercial": true,
+      "building_height_max_m": 22.0
+    }
+  ]
+}

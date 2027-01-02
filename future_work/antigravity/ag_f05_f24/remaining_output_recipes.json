@@ -1,0 +1,36 @@
+{
+  "task": "AG-F24",
+  "description": "Exact recipes for remaining food/fiber/material outputs with unit normalization, mass balance/loss, era, workstation, and real input IDs.",
+  "recipes": [
+    {
+      "recipe_id": "REC-TEXTILE-01",
+      "name": "Coarse Woolen Cloth Weaving",
+      "era": "bronze",
+      "workstation": "loom_workbench",
+      "inputs": {
+        "raw_wool": 5,
+        "wooden_spindle": 1
+      },
+      "outputs": {
+        "woolen_cloth": 4,
+        "organic_waste": 1
+      },
+      "mass_balance_ratio": 0.83
+    },
+    {
+      "recipe_id": "REC-FOOD-PRESERVE-01",
+      "name": "Salted Fish Curing",
+      "era": "neolithic",
+      "workstation": "salting_shed",
+      "inputs": {
+        "fresh_fish": 10,
+        "rock_salt": 2
+      },
+      "outputs": {
+        "salted_fish": 8,
+        "brine_residue": 2
+      },
+      "mass_balance_ratio": 0.67
+    }
+  ]
+}
