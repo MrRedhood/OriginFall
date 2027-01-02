@@ -107,3 +107,36 @@ claim of Android FPS. The direct GLSL test caught a GLSL-reserved identifier
 (`patch`), which has been repaired. No full window could open under this
 host's restricted Xorg socket environment. Real physical-device quality and
 performance are still to be assessed.
+
+## V3 organic settlement valley polish
+
+The original sampled 500km settlement terrain keeps its actual palette,
+positions, slopes, mesh topology, resource distribution and authored natural
+assets. Performance uses the same single 256px packed texture lookup at a
+24m repeat (previously 48m) for clearer near-ground mineral/litter variation.
+Balanced uses its existing 48m broad texture and restores the 8m near-detail
+sample previously skipped on stylized V3 valleys; the optional derivative
+normal perturbation remains high-tier-only for this valley material.
+The 24m and 48m wavelengths both divide the existing 720m bounded virtual
+rebase phase. Subtle warm grass-tip and exposed-loam variation respond to the
+original vertex palette, slope and snow/moisture data. There is no new asset,
+additional texture memory, terrain geometry, simulation rule or illumination.
+
+`game/tests/verify_v3_terrain_shore_visual.gd` exercises the actual seeded
+500km river and dry bank plus the final positive partial edge. Headless proof
+was 30/30 checks, including unchanged source-sample/atlas/environment hashes,
+original mesh position/color/triangle order, original texture and exact depth
+metadata. Optional real Godot GL comparisons take an earlier shader directory
+and output directory via `ORIGINFALL_TERRAIN_BEFORE_DIR` and
+`ORIGINFALL_TERRAIN_VISUAL_OUT`; the same actual geometry, camera, noon
+solar lighting and texture remain fixed before and after. These image
+comparisons are not physical Android GPU/FPS certification.
+
+Actual matched Godot Compatibility display-render result (Mesa llvmpipe,
+640×320, same seeded geometry and local-noon lighting): 44/44 checks.
+All four river/bank low/Balanced before-and-after pairs were rendered and
+visually inspected. The bank crop's average neighboring-pixel RGB gradient
+increased from .002714 to .005793 (low) and .003772 to .006081 (Balanced);
+the mean channel change was .0328 and .0130 respectively. These are
+descriptive raster measures, not a frame-time or artistic-quality score.
+The original sample topology and river edge silhouette remain unchanged.

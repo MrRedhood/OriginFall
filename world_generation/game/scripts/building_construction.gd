@@ -439,6 +439,25 @@ func starter_delivery_assignments(day:int)->Dictionary:
 ## Selected local read-only projection of exact held custody. Do not use
 ## incoming reservations, global free stock, queued shipments or output
 ## projections. Closed stores intentionally expose no world piles.
+## A bounded projection of currently owned storage lots, not a second
+## stock authority. Active cache rows are created only after subtracting
+## communal inventory; retrieval/construction/cargo removes them in the
+## same synchronous transaction. Other production/work escrow is excluded.
+func storage_owned_stock_snapshot()->Dictionary:
+	var totals:Dictionary={}
+	var seen:Dictionary={}
+	if _stock==null:return totals
+	for site in _basket_storage.active:
+		for lot_id in _basket_storage.active[site]:
+			if seen.has(lot_id):continue
+			seen[lot_id]=true
+			var lot:Dictionary=_basket_storage.active[site][lot_id]
+			var resource:=str(lot.resource);var units:=int(lot.units)
+			var receipt:Dictionary=_stock.reservation(str(lot_id))
+			if units<=0 or receipt.get("status")!="reserved" or receipt.get("requirements")!={resource:units}:continue
+			totals[resource]=int(totals.get(resource,0))+units
+	return totals
+
 func open_storage_groups(id:String)->Array:
 	var groups:Array=[]
 	if id.is_empty() or not _records.has(id):return groups

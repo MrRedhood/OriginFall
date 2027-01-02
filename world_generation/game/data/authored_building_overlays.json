@@ -1,0 +1,8079 @@
+{
+  "schema": 1,
+  "policy": "existing approved authored source overlays; actual paid owner dimensions unchanged",
+  "rows": [
+    {
+      "id": "BLD-000020",
+      "pack": "Early_Housing_002.glb",
+      "name": "Early Urban Rowhouse",
+      "owner": {
+        "role": "shelter",
+        "width": 6.2,
+        "depth": 11.74,
+        "site_width": 6.22,
+        "site_depth": 11.74
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Early_Housing_002.glb",
+        "sha256": "1d30f2ebef89159b6aa7cbb6e77378becc75bc30a0cab8b1bc2804414c4bf343",
+        "bytes": 2951612,
+        "git_blob_sha1": "a512ac3581af5170524d23de9c86918b7fa4d829"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 1686,
+          "surfaces": 1,
+          "min": [
+            -3.089905,
+            -0.017186,
+            -5.87
+          ],
+          "max": [
+            3.106684,
+            7.97,
+            5.87
+          ]
+        },
+        "R1": {
+          "triangles": 630,
+          "surfaces": 1,
+          "min": [
+            -3.04,
+            -0.017186,
+            -5.87
+          ],
+          "max": [
+            3.04,
+            7.97,
+            5.87
+          ]
+        },
+        "R2": {
+          "triangles": 174,
+          "surfaces": 1,
+          "min": [
+            -3.04,
+            -0.017186,
+            -5.87
+          ],
+          "max": [
+            3.04,
+            7.97,
+            5.87
+          ]
+        },
+        "frame": {
+          "triangles": 212,
+          "surfaces": 1,
+          "min": [
+            -2.94,
+            -0.017186,
+            -5.765
+          ],
+          "max": [
+            2.94,
+            3.02,
+            5.683732
+          ]
+        },
+        "damaged": {
+          "triangles": 620,
+          "surfaces": 1,
+          "min": [
+            -3.04,
+            -0.017186,
+            -5.87
+          ],
+          "max": [
+            3.04,
+            7.97,
+            5.87
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-000028",
+      "pack": "Storage_Preservation_003.glb",
+      "name": "Salted-Food Store",
+      "owner": {
+        "role": "exterior",
+        "width": 9.0,
+        "depth": 7.0,
+        "site_width": 10.0,
+        "site_depth": 8.0
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Storage_Preservation_003.glb",
+        "sha256": "2e264251f50d8e6e9ad527f33ab255c5aa5cdb465161e1a56a1ecd50e8d97f97",
+        "bytes": 2542232,
+        "git_blob_sha1": "f93ad948973548bc7d78c8abe5cd9f13fadbffa7"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 1798,
+          "surfaces": 1,
+          "min": [
+            -3.533559,
+            -0.019781,
+            -2.668819
+          ],
+          "max": [
+            3.570947,
+            3.592697,
+            2.97
+          ]
+        },
+        "R1": {
+          "triangles": 732,
+          "surfaces": 1,
+          "min": [
+            -3.5,
+            -0.019781,
+            -2.5
+          ],
+          "max": [
+            3.5,
+            3.599302,
+            2.97
+          ]
+        },
+        "R2": {
+          "triangles": 221,
+          "surfaces": 1,
+          "min": [
+            -3.5,
+            -0.019781,
+            -2.5
+          ],
+          "max": [
+            3.5,
+            3.604664,
+            2.97
+          ]
+        },
+        "frame": {
+          "triangles": 156,
+          "surfaces": 1,
+          "min": [
+            -3.39,
+            -0.019781,
+            -2.315
+          ],
+          "max": [
+            3.39,
+            1.2435,
+            2.244858
+          ]
+        },
+        "damaged": {
+          "triangles": 1110,
+          "surfaces": 1,
+          "min": [
+            -3.5,
+            -0.019781,
+            -2.5
+          ],
+          "max": [
+            3.5,
+            3.500344,
+            2.97
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-000030",
+      "pack": "Storage_Preservation_003.glb",
+      "name": "Early Trade Warehouse",
+      "owner": {
+        "role": "storage",
+        "width": 15.0,
+        "depth": 10.0,
+        "site_width": 15.0,
+        "site_depth": 13.1
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Storage_Preservation_003.glb",
+        "sha256": "2e264251f50d8e6e9ad527f33ab255c5aa5cdb465161e1a56a1ecd50e8d97f97",
+        "bytes": 2542232,
+        "git_blob_sha1": "f93ad948973548bc7d78c8abe5cd9f13fadbffa7"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 1314,
+          "surfaces": 1,
+          "min": [
+            -7.5,
+            -0.016697,
+            -5.16965
+          ],
+          "max": [
+            7.5,
+            6.352513,
+            6.525
+          ]
+        },
+        "R1": {
+          "triangles": 767,
+          "surfaces": 1,
+          "min": [
+            -7.5,
+            -0.016697,
+            -5
+          ],
+          "max": [
+            7.5,
+            6.359789,
+            6.525
+          ]
+        },
+        "R2": {
+          "triangles": 240,
+          "surfaces": 1,
+          "min": [
+            -7.500003,
+            -0.016697,
+            -5
+          ],
+          "max": [
+            7.500006,
+            6.336383,
+            6.525
+          ]
+        },
+        "frame": {
+          "triangles": 396,
+          "surfaces": 1,
+          "min": [
+            -7.14,
+            -0.016697,
+            -4.665
+          ],
+          "max": [
+            7.14,
+            1.932,
+            4.665
+          ]
+        },
+        "damaged": {
+          "triangles": 1046,
+          "surfaces": 1,
+          "min": [
+            -7.5,
+            -0.016697,
+            -5
+          ],
+          "max": [
+            7.5,
+            6.248497,
+            6.525
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-000080",
+      "pack": "Early_Water_008.glb",
+      "name": "Water Distribution Cistern",
+      "owner": {
+        "role": "water",
+        "width": 6.354,
+        "depth": 4.883,
+        "site_width": 6.383,
+        "site_depth": 4.892
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Early_Water_008.glb",
+        "sha256": "cca494b5935c5bed79c774902ab99400d3685132deaa50cbf8d55abbfc60260c",
+        "bytes": 1996880,
+        "git_blob_sha1": "00d89e8695c7c8abcd51b840cc8a3b1c650790e1"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 648,
+          "surfaces": 1,
+          "min": [
+            -3.162225,
+            -0.016603,
+            -2.445512
+          ],
+          "max": [
+            3.191353,
+            2.638023,
+            2.437837
+          ]
+        },
+        "R1": {
+          "triangles": 164,
+          "surfaces": 1,
+          "min": [
+            -2.998588,
+            -0.017751,
+            -2.333574
+          ],
+          "max": [
+            2.984884,
+            2.633838,
+            2.439315
+          ]
+        },
+        "R2": {
+          "triangles": 160,
+          "surfaces": 1,
+          "min": [
+            -2.998588,
+            -0.017751,
+            -2.333574
+          ],
+          "max": [
+            2.984884,
+            2.633791,
+            2.43826
+          ]
+        },
+        "frame": {
+          "triangles": 72,
+          "surfaces": 1,
+          "min": [
+            -2.998588,
+            -0.017751,
+            -2.333574
+          ],
+          "max": [
+            2.984884,
+            1.136482,
+            2.349015
+          ]
+        },
+        "damaged": {
+          "triangles": 156,
+          "surfaces": 1,
+          "min": [
+            -2.998588,
+            -0.017751,
+            -2.333574
+          ],
+          "max": [
+            2.984884,
+            2.45,
+            2.439399
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-000087",
+      "pack": "Animal_Processing_009.glb",
+      "name": "Fat-Rendering Hut",
+      "owner": {
+        "role": "processing",
+        "width": 5.5,
+        "depth": 4.312,
+        "site_width": 5.5,
+        "site_depth": 4.32
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Animal_Processing_009.glb",
+        "sha256": "894e82090ae4591fbd17df055f99ab6264e839f03494d65086620a5ff8ccd2a0",
+        "bytes": 2428728,
+        "git_blob_sha1": "ae8f31526d6a1cbb02f44ee5d2b3d9e0e3625d42"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 810,
+          "surfaces": 1,
+          "min": [
+            -2.75,
+            -0.018268,
+            -2.156
+          ],
+          "max": [
+            2.75,
+            2.79233,
+            2.156
+          ]
+        },
+        "R1": {
+          "triangles": 314,
+          "surfaces": 1,
+          "min": [
+            -2.75,
+            -0.018268,
+            -2.156
+          ],
+          "max": [
+            2.75,
+            2.783111,
+            2.156
+          ]
+        },
+        "R2": {
+          "triangles": 238,
+          "surfaces": 1,
+          "min": [
+            -2.75,
+            -0.018268,
+            -2.156
+          ],
+          "max": [
+            2.75,
+            2.793791,
+            2.156
+          ]
+        },
+        "frame": {
+          "triangles": 124,
+          "surfaces": 1,
+          "min": [
+            -2.512224,
+            -0.018268,
+            -1.938182
+          ],
+          "max": [
+            2.50973,
+            2.405594,
+            1.938957
+          ]
+        },
+        "damaged": {
+          "triangles": 314,
+          "surfaces": 1,
+          "min": [
+            -2.75,
+            -0.018268,
+            -2.156
+          ],
+          "max": [
+            2.50973,
+            2.783111,
+            2.156
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-000107",
+      "pack": "Dairy_Food_011.glb",
+      "name": "Honey Extraction Hut",
+      "owner": {
+        "role": "processing",
+        "width": 4.533,
+        "depth": 4.559,
+        "site_width": 4.54,
+        "site_depth": 4.56
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Dairy_Food_011.glb",
+        "sha256": "a30e85482cc38e0e338cb548a7dde9530ee0e536161a1d08f194f62ac0f81079",
+        "bytes": 2829248,
+        "git_blob_sha1": "4e2b0cff3284e933aa2791e20870fc68ec679ec2"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 1224,
+          "surfaces": 1,
+          "min": [
+            -2.253785,
+            -0.01962,
+            -2.279728
+          ],
+          "max": [
+            2.278967,
+            3.234521,
+            2.279723
+          ]
+        },
+        "R1": {
+          "triangles": 374,
+          "surfaces": 1,
+          "min": [
+            -2.083454,
+            -0.01962,
+            -2.118332
+          ],
+          "max": [
+            2.13,
+            3.233066,
+            2.118332
+          ]
+        },
+        "R2": {
+          "triangles": 208,
+          "surfaces": 1,
+          "min": [
+            -2.008867,
+            -0.01962,
+            -2.097641
+          ],
+          "max": [
+            2.13,
+            3.232663,
+            2.097641
+          ]
+        },
+        "frame": {
+          "triangles": 124,
+          "surfaces": 1,
+          "min": [
+            -2.008867,
+            -0.01962,
+            -1.687151
+          ],
+          "max": [
+            1.994776,
+            2.080931,
+            1.679882
+          ]
+        },
+        "damaged": {
+          "triangles": 358,
+          "surfaces": 1,
+          "min": [
+            -2.083454,
+            -0.01962,
+            -2.118332
+          ],
+          "max": [
+            2.13,
+            3.228663,
+            2.118332
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-000115",
+      "pack": "Plant_Processing_012.glb",
+      "name": "Oilseed Pressing Hut",
+      "owner": {
+        "role": "processing",
+        "width": 5.34,
+        "depth": 5.333,
+        "site_width": 5.35,
+        "site_depth": 5.34
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Plant_Processing_012.glb",
+        "sha256": "4f1be59c7a60430538f187d9f30b29f613ef0c2b5e505808633dea6d4b0c502f",
+        "bytes": 2326532,
+        "git_blob_sha1": "831894e1cf287ebdd75bd18c234f2630d5552bda"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 657,
+          "surfaces": 1,
+          "min": [
+            -2.669757,
+            0.02,
+            -2.669888
+          ],
+          "max": [
+            2.669924,
+            3.454169,
+            2.663522
+          ]
+        },
+        "R1": {
+          "triangles": 346,
+          "surfaces": 1,
+          "min": [
+            -2.464932,
+            0.02,
+            -2.506195
+          ],
+          "max": [
+            2.52,
+            3.445676,
+            2.535
+          ]
+        },
+        "R2": {
+          "triangles": 220,
+          "surfaces": 1,
+          "min": [
+            -2.368025,
+            0.02,
+            -2.481715
+          ],
+          "max": [
+            2.52,
+            3.450467,
+            2.535
+          ]
+        },
+        "frame": {
+          "triangles": 352,
+          "surfaces": 1,
+          "min": [
+            -2.295568,
+            0.039338,
+            -2.359766
+          ],
+          "max": [
+            2.316752,
+            2.1,
+            2.26029
+          ]
+        },
+        "damaged": {
+          "triangles": 330,
+          "surfaces": 1,
+          "min": [
+            -2.464932,
+            0.02,
+            -2.506195
+          ],
+          "max": [
+            2.52,
+            3.454618,
+            2.535
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-000123",
+      "pack": "Forest_Gathering_013.glb",
+      "name": "Woodland Resource Depot",
+      "owner": {
+        "role": "storage",
+        "width": 8.21,
+        "depth": 5.54,
+        "site_width": 8.22,
+        "site_depth": 5.54
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Forest_Gathering_013.glb",
+        "sha256": "56b2f410394f79eeb1b815dfdbfeac31aa2cac7a062098d92d718a8850c95129",
+        "bytes": 2350912,
+        "git_blob_sha1": "aa228fb95204853a1894e303fb2126566ce5d9d2"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 2112,
+          "surfaces": 1,
+          "min": [
+            -4.1,
+            -0.015613,
+            -2.765289
+          ],
+          "max": [
+            4.108036,
+            4.187534,
+            2.765682
+          ]
+        },
+        "R1": {
+          "triangles": 628,
+          "surfaces": 1,
+          "min": [
+            -4.1,
+            -0.015613,
+            -2.6
+          ],
+          "max": [
+            4.1,
+            4.202915,
+            2.6
+          ]
+        },
+        "R2": {
+          "triangles": 240,
+          "surfaces": 1,
+          "min": [
+            -4.1,
+            -0.015613,
+            -2.6
+          ],
+          "max": [
+            4.100012,
+            4.178462,
+            2.6
+          ]
+        },
+        "frame": {
+          "triangles": 276,
+          "surfaces": 1,
+          "min": [
+            -3.869631,
+            -0.015613,
+            -2.24361
+          ],
+          "max": [
+            3.864622,
+            3.056087,
+            2.254278
+          ]
+        },
+        "damaged": {
+          "triangles": 612,
+          "surfaces": 1,
+          "min": [
+            -4.1,
+            -0.015613,
+            -2.6
+          ],
+          "max": [
+            4.1,
+            4.092252,
+            2.6
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-000134",
+      "pack": "Timber_Sawmills_014.glb",
+      "name": "Hand-Sawing Workshop",
+      "owner": {
+        "role": "processing",
+        "width": 8.211,
+        "depth": 6.135,
+        "site_width": 8.22,
+        "site_depth": 6.14
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Timber_Sawmills_014.glb",
+        "sha256": "fec7e910fd8b2678d79a4c6a00611c5b6584e80557274e8756d2e36fc588c814",
+        "bytes": 2879828,
+        "git_blob_sha1": "59605a76c8bf17db6aa38eae729d7731dd65f518"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 1516,
+          "surfaces": 1,
+          "min": [
+            -4.1,
+            -0.016053,
+            -3.06887
+          ],
+          "max": [
+            4.110921,
+            4.484674,
+            3.06638
+          ]
+        },
+        "R1": {
+          "triangles": 480,
+          "surfaces": 1,
+          "min": [
+            -4.1,
+            -0.016053,
+            -2.9
+          ],
+          "max": [
+            4.1,
+            4.487986,
+            2.9
+          ]
+        },
+        "R2": {
+          "triangles": 240,
+          "surfaces": 1,
+          "min": [
+            -4.1,
+            -0.016053,
+            -2.9
+          ],
+          "max": [
+            4.1,
+            4.456132,
+            2.9
+          ]
+        },
+        "frame": {
+          "triangles": 204,
+          "surfaces": 1,
+          "min": [
+            -3.739828,
+            -0.016053,
+            -2.58562
+          ],
+          "max": [
+            3.742769,
+            2.865119,
+            2.587406
+          ]
+        },
+        "damaged": {
+          "triangles": 464,
+          "surfaces": 1,
+          "min": [
+            -4.1,
+            -0.016053,
+            -2.9
+          ],
+          "max": [
+            4.1,
+            4.38455,
+            2.9
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-000144",
+      "pack": "Fuel_Biomass_015.glb",
+      "name": "Brick Charcoal Kiln",
+      "owner": {
+        "role": "exterior",
+        "width": 9.0,
+        "depth": 7.0,
+        "site_width": 10.0,
+        "site_depth": 8.0
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Fuel_Biomass_015.glb",
+        "sha256": "c44f37cdbe1bb7897bc888938de99313500bade75d6c62affe4c59d079bc9bfb",
+        "bytes": 2365876,
+        "git_blob_sha1": "ac544642a84cd20ba71edf06c10453115b4b6150",
+        "visual_only": true
+      },
+      "roles": {
+        "R0": {
+          "triangles": 1082,
+          "surfaces": 1,
+          "min": [
+            -3.547858,
+            -0.018245,
+            -2.85017
+          ],
+          "max": [
+            3.559037,
+            3.34,
+            2.836656
+          ]
+        },
+        "R1": {
+          "triangles": 280,
+          "surfaces": 1,
+          "min": [
+            -3.362075,
+            -0.018245,
+            -2.739084
+          ],
+          "max": [
+            3.340146,
+            3.34,
+            2.741571
+          ]
+        },
+        "R2": {
+          "triangles": 150,
+          "surfaces": 1,
+          "min": [
+            -3.362075,
+            -0.018245,
+            -2.739084
+          ],
+          "max": [
+            3.340146,
+            3.34,
+            2.741571
+          ]
+        },
+        "frame": {
+          "triangles": 58,
+          "surfaces": 1,
+          "min": [
+            -3.362075,
+            -0.018245,
+            -2.739084
+          ],
+          "max": [
+            3.340146,
+            0.76,
+            2.741571
+          ]
+        },
+        "damaged": {
+          "triangles": 259,
+          "surfaces": 1,
+          "min": [
+            -3.362075,
+            -0.018245,
+            -2.739084
+          ],
+          "max": [
+            3.340146,
+            3.34,
+            2.741571
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-000146",
+      "pack": "Fuel_Biomass_015.glb",
+      "name": "Firewood Cutting Yard",
+      "owner": {
+        "role": "processing",
+        "width": 7.802,
+        "depth": 4.984,
+        "site_width": 7.81,
+        "site_depth": 4.99
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Fuel_Biomass_015.glb",
+        "sha256": "c44f37cdbe1bb7897bc888938de99313500bade75d6c62affe4c59d079bc9bfb",
+        "bytes": 2365876,
+        "git_blob_sha1": "ac544642a84cd20ba71edf06c10453115b4b6150",
+        "visual_only": true
+      },
+      "roles": {
+        "R0": {
+          "triangles": 712,
+          "surfaces": 1,
+          "min": [
+            -3.901,
+            -0.008398,
+            -2.492
+          ],
+          "max": [
+            3.901,
+            1.08,
+            2.492
+          ]
+        },
+        "R1": {
+          "triangles": 324,
+          "surfaces": 1,
+          "min": [
+            -3.901,
+            -0.011664,
+            -2.492
+          ],
+          "max": [
+            3.901,
+            1.08,
+            2.492
+          ]
+        },
+        "R2": {
+          "triangles": 164,
+          "surfaces": 1,
+          "min": [
+            -3.901,
+            -0.013655,
+            -2.492
+          ],
+          "max": [
+            3.901,
+            1.08,
+            2.492
+          ]
+        },
+        "frame": {
+          "triangles": 76,
+          "surfaces": 1,
+          "min": [
+            -3.901,
+            0,
+            -2.492
+          ],
+          "max": [
+            3.901,
+            1.08,
+            2.492
+          ]
+        },
+        "damaged": {
+          "triangles": 276,
+          "surfaces": 1,
+          "min": [
+            -3.901,
+            -0.011664,
+            -2.492
+          ],
+          "max": [
+            3.901,
+            1.08,
+            2.492
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-000152",
+      "pack": "Woodcraft_Manufacturing_016.glb",
+      "name": "Carpenter's Workshop",
+      "owner": {
+        "role": "exterior",
+        "width": 9.0,
+        "depth": 7.0,
+        "site_width": 10.0,
+        "site_depth": 8.0
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Woodcraft_Manufacturing_016.glb",
+        "sha256": "47fd9e77c0d530cb98f472bf6f3d696a3b93772b3fe44cc00e933603a79f6b8d",
+        "bytes": 3013676,
+        "git_blob_sha1": "ef368c51bef93bc33170b31b7a88faff5c004083"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 1570,
+          "surfaces": 1,
+          "min": [
+            -4.25,
+            -0.014104,
+            -3.469947
+          ],
+          "max": [
+            4.25,
+            4.404165,
+            3.828
+          ]
+        },
+        "R1": {
+          "triangles": 728,
+          "surfaces": 1,
+          "min": [
+            -4.25,
+            -0.014104,
+            -3.3
+          ],
+          "max": [
+            4.25,
+            4.402683,
+            3.828
+          ]
+        },
+        "R2": {
+          "triangles": 240,
+          "surfaces": 1,
+          "min": [
+            -4.250006,
+            -0.014104,
+            -3.3
+          ],
+          "max": [
+            4.250002,
+            4.396352,
+            3.828
+          ]
+        },
+        "frame": {
+          "triangles": 276,
+          "surfaces": 1,
+          "min": [
+            -3.879799,
+            -0.014104,
+            -2.804955
+          ],
+          "max": [
+            3.88217,
+            3.003901,
+            2.801915
+          ]
+        },
+        "damaged": {
+          "triangles": 712,
+          "surfaces": 1,
+          "min": [
+            -4.25,
+            -0.014104,
+            -3.3
+          ],
+          "max": [
+            4.25,
+            4.301435,
+            3.828
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-000154",
+      "pack": "Woodcraft_Manufacturing_016.glb",
+      "name": "Furniture Workshop",
+      "owner": {
+        "role": "exterior",
+        "width": 9.0,
+        "depth": 7.0,
+        "site_width": 10.0,
+        "site_depth": 8.0
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Woodcraft_Manufacturing_016.glb",
+        "sha256": "47fd9e77c0d530cb98f472bf6f3d696a3b93772b3fe44cc00e933603a79f6b8d",
+        "bytes": 3013676,
+        "git_blob_sha1": "ef368c51bef93bc33170b31b7a88faff5c004083"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 1648,
+          "surfaces": 1,
+          "min": [
+            -4.6,
+            -0.003947,
+            -3.31955
+          ],
+          "max": [
+            4.6,
+            4.645131,
+            3.327531
+          ]
+        },
+        "R1": {
+          "triangles": 770,
+          "surfaces": 1,
+          "min": [
+            -4.6,
+            -0.003947,
+            -3.15
+          ],
+          "max": [
+            4.6,
+            4.657669,
+            3.327986
+          ]
+        },
+        "R2": {
+          "triangles": 238,
+          "surfaces": 1,
+          "min": [
+            -4.600007,
+            -0.003947,
+            -3.15
+          ],
+          "max": [
+            4.6,
+            4.658412,
+            3.324129
+          ]
+        },
+        "frame": {
+          "triangles": 276,
+          "surfaces": 1,
+          "min": [
+            -4.289779,
+            -0.003947,
+            -2.811269
+          ],
+          "max": [
+            4.281353,
+            3.210466,
+            2.804752
+          ]
+        },
+        "damaged": {
+          "triangles": 754,
+          "surfaces": 1,
+          "min": [
+            -4.6,
+            -0.003947,
+            -3.15
+          ],
+          "max": [
+            4.6,
+            4.552255,
+            3.327909
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-000161",
+      "pack": "Geological_Gathering_017.glb",
+      "name": "Surface Stone Gathering Camp",
+      "owner": {
+        "role": "surface_collection",
+        "width": 5.9,
+        "depth": 4.0,
+        "site_width": 5.9,
+        "site_depth": 4.0
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Geological_Gathering_017.glb",
+        "sha256": "8d8f9e74e37b0932f59ebbcb4231236060f9bbaabae19411abba358c28966163",
+        "bytes": 2158172,
+        "git_blob_sha1": "302ec08383635e2b2e8e3d69bb9118f1ac9a553d"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 592,
+          "surfaces": 1,
+          "min": [
+            -2.95,
+            0.03,
+            -2
+          ],
+          "max": [
+            2.95,
+            2.485893,
+            2
+          ]
+        },
+        "R1": {
+          "triangles": 378,
+          "surfaces": 1,
+          "min": [
+            -2.95,
+            0.03,
+            -2
+          ],
+          "max": [
+            2.95,
+            2.485893,
+            2
+          ]
+        },
+        "R2": {
+          "triangles": 230,
+          "surfaces": 1,
+          "min": [
+            -2.95,
+            0.03,
+            -2
+          ],
+          "max": [
+            2.95,
+            2.471109,
+            2
+          ]
+        },
+        "frame": {
+          "triangles": 112,
+          "surfaces": 1,
+          "min": [
+            -2.596,
+            0.03,
+            -1.600593
+          ],
+          "max": [
+            2.596,
+            2.485893,
+            1.59869
+          ]
+        },
+        "damaged": {
+          "triangles": 326,
+          "surfaces": 1,
+          "min": [
+            -2.95,
+            0.03,
+            -2
+          ],
+          "max": [
+            2.596,
+            2.485893,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-000164",
+      "pack": "Geological_Gathering_017.glb",
+      "name": "Obsidian Collection Camp",
+      "owner": {
+        "role": "surface_collection",
+        "width": 6.37,
+        "depth": 4.71,
+        "site_width": 6.39,
+        "site_depth": 4.83
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Geological_Gathering_017.glb",
+        "sha256": "8d8f9e74e37b0932f59ebbcb4231236060f9bbaabae19411abba358c28966163",
+        "bytes": 2158172,
+        "git_blob_sha1": "302ec08383635e2b2e8e3d69bb9118f1ac9a553d"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 1136,
+          "surfaces": 1,
+          "min": [
+            -3.175965,
+            -0.01572,
+            -2.288711
+          ],
+          "max": [
+            3.192863,
+            2.587039,
+            2.411948
+          ]
+        },
+        "R1": {
+          "triangles": 524,
+          "surfaces": 1,
+          "min": [
+            -3.188378,
+            -0.01572,
+            -2.293154
+          ],
+          "max": [
+            3.192731,
+            2.574579,
+            2.411981
+          ]
+        },
+        "R2": {
+          "triangles": 240,
+          "surfaces": 1,
+          "min": [
+            -3.188378,
+            -0.01572,
+            -2.293154
+          ],
+          "max": [
+            3.192731,
+            2.574608,
+            2.293772
+          ]
+        },
+        "frame": {
+          "triangles": 204,
+          "surfaces": 1,
+          "min": [
+            -2.686099,
+            -0.01572,
+            -1.853516
+          ],
+          "max": [
+            2.69891,
+            2.572982,
+            1.851279
+          ]
+        },
+        "damaged": {
+          "triangles": 404,
+          "surfaces": 1,
+          "min": [
+            -3.188378,
+            -0.01572,
+            -2.293154
+          ],
+          "max": [
+            3.192731,
+            2.574579,
+            2.411981
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-000169",
+      "pack": "Geological_Gathering_017.glb",
+      "name": "River Sand Gathering Yard",
+      "owner": {
+        "role": "surface_collection",
+        "width": 8.45,
+        "depth": 5.95,
+        "site_width": 8.47,
+        "site_depth": 5.96
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Geological_Gathering_017.glb",
+        "sha256": "8d8f9e74e37b0932f59ebbcb4231236060f9bbaabae19411abba358c28966163",
+        "bytes": 2158172,
+        "git_blob_sha1": "302ec08383635e2b2e8e3d69bb9118f1ac9a553d"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 1078,
+          "surfaces": 1,
+          "min": [
+            -4.21233,
+            -0.006671,
+            -2.976473
+          ],
+          "max": [
+            4.234691,
+            1.17,
+            2.967841
+          ]
+        },
+        "R1": {
+          "triangles": 320,
+          "surfaces": 1,
+          "min": [
+            -4.028911,
+            -0.006671,
+            -2.870121
+          ],
+          "max": [
+            4.033663,
+            1.17,
+            2.853292
+          ]
+        },
+        "R2": {
+          "triangles": 248,
+          "surfaces": 1,
+          "min": [
+            -4.028911,
+            -0.006671,
+            -2.870121
+          ],
+          "max": [
+            4.033663,
+            1.17,
+            2.853292
+          ]
+        },
+        "frame": {
+          "triangles": 76,
+          "surfaces": 1,
+          "min": [
+            -4.028911,
+            -0.006671,
+            -2.870121
+          ],
+          "max": [
+            4.033663,
+            1.17,
+            2.853292
+          ]
+        },
+        "damaged": {
+          "triangles": 268,
+          "surfaces": 1,
+          "min": [
+            -4.028911,
+            -0.006671,
+            -2.870121
+          ],
+          "max": [
+            4.033663,
+            1.17,
+            2.853292
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-000191",
+      "pack": "Mineral_Workshops_020.glb",
+      "name": "Ore Sorting Shelter",
+      "owner": {
+        "role": "processing",
+        "width": 6.37,
+        "depth": 4.704,
+        "site_width": 6.37,
+        "site_depth": 4.71
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Mineral_Workshops_020.glb",
+        "sha256": "e764f80a1b2601c514e40ba9f4ba5c95c981e3db8f0c78595d1008ad56a6aff6",
+        "bytes": 2875508,
+        "git_blob_sha1": "f073bd175fbc9da2a878d46bff4f41060380c93f"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 1034,
+          "surfaces": 1,
+          "min": [
+            -3.185,
+            -0.011969,
+            -2.352
+          ],
+          "max": [
+            3.185,
+            2.587487,
+            2.352
+          ]
+        },
+        "R1": {
+          "triangles": 426,
+          "surfaces": 1,
+          "min": [
+            -3.185,
+            -0.011969,
+            -2.352
+          ],
+          "max": [
+            3.185,
+            2.590531,
+            2.352
+          ]
+        },
+        "R2": {
+          "triangles": 238,
+          "surfaces": 1,
+          "min": [
+            -3.185,
+            -0.011969,
+            -2.352
+          ],
+          "max": [
+            3.185,
+            2.573404,
+            2.352
+          ]
+        },
+        "frame": {
+          "triangles": 124,
+          "surfaces": 1,
+          "min": [
+            -2.925257,
+            -0.011969,
+            -2.034477
+          ],
+          "max": [
+            2.918292,
+            2.590531,
+            2.039529
+          ]
+        },
+        "damaged": {
+          "triangles": 426,
+          "surfaces": 1,
+          "min": [
+            -3.185,
+            -0.011969,
+            -2.352
+          ],
+          "max": [
+            2.918292,
+            2.590531,
+            2.352
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-000200",
+      "pack": "Mineral_Workshops_020.glb",
+      "name": "Mineral Concentrate Storage Depot",
+      "owner": {
+        "role": "storage",
+        "width": 12.7,
+        "depth": 9.21,
+        "site_width": 12.7,
+        "site_depth": 9.58
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Mineral_Workshops_020.glb",
+        "sha256": "e764f80a1b2601c514e40ba9f4ba5c95c981e3db8f0c78595d1008ad56a6aff6",
+        "bytes": 2875508,
+        "git_blob_sha1": "f073bd175fbc9da2a878d46bff4f41060380c93f"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 2132,
+          "surfaces": 1,
+          "min": [
+            -6.35,
+            -0.003833,
+            -4.418869
+          ],
+          "max": [
+            6.35,
+            5.370051,
+            4.79
+          ]
+        },
+        "R1": {
+          "triangles": 768,
+          "surfaces": 1,
+          "min": [
+            -6.350008,
+            -0.003833,
+            -4.25
+          ],
+          "max": [
+            6.350005,
+            5.370132,
+            4.79
+          ]
+        },
+        "R2": {
+          "triangles": 223,
+          "surfaces": 1,
+          "min": [
+            -6.350007,
+            -0.003833,
+            -4.25
+          ],
+          "max": [
+            6.350006,
+            5.32407,
+            4.79
+          ]
+        },
+        "frame": {
+          "triangles": 228,
+          "surfaces": 1,
+          "min": [
+            -6.060615,
+            -0.003833,
+            -3.793236
+          ],
+          "max": [
+            6.048296,
+            3.885361,
+            3.778798
+          ]
+        },
+        "damaged": {
+          "triangles": 716,
+          "surfaces": 1,
+          "min": [
+            -6.35,
+            -0.003833,
+            -4.25
+          ],
+          "max": [
+            6.35,
+            5.26647,
+            4.79
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-000281",
+      "pack": "Tile_Workshops_029.glb",
+      "name": "Adobe Tile Workshop",
+      "owner": {
+        "role": "exterior",
+        "width": 9.0,
+        "depth": 7.0,
+        "site_width": 10.0,
+        "site_depth": 8.0
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Tile_Workshops_029.glb",
+        "sha256": "254e1b5502de428e35c4a6d11ec68fbe86337d64a021c737921afbf77beed702",
+        "bytes": 2283808,
+        "git_blob_sha1": "8a8301049d3f22b767a05e43a9a173c636d58de6"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 758,
+          "surfaces": 1,
+          "min": [
+            -4.345577,
+            -0.007385,
+            -3.590945
+          ],
+          "max": [
+            4.328121,
+            3.146275,
+            3.58774
+          ]
+        },
+        "R1": {
+          "triangles": 128,
+          "surfaces": 1,
+          "min": [
+            -4.345577,
+            -0.007385,
+            -3.590945
+          ],
+          "max": [
+            4.328121,
+            3.144876,
+            3.58774
+          ]
+        },
+        "R2": {
+          "triangles": 78,
+          "surfaces": 1,
+          "min": [
+            -4.345577,
+            -0.007385,
+            -3.590945
+          ],
+          "max": [
+            4.328121,
+            3.138584,
+            3.58774
+          ]
+        },
+        "frame": {
+          "triangles": 204,
+          "surfaces": 1,
+          "min": [
+            -4.345577,
+            -0.007385,
+            -3.590945
+          ],
+          "max": [
+            4.328121,
+            2.328211,
+            3.58774
+          ]
+        },
+        "damaged": {
+          "triangles": 140,
+          "surfaces": 1,
+          "min": [
+            -4.345577,
+            -0.007385,
+            -3.590945
+          ],
+          "max": [
+            4.328121,
+            3.147557,
+            3.58774
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-000312",
+      "pack": "Crop_Grinding_Mills_032.glb",
+      "name": "Barley Grinding Mill",
+      "owner": {
+        "role": "processing",
+        "width": 12.774,
+        "depth": 10.193,
+        "site_width": 12.78,
+        "site_depth": 10.2
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Crop_Grinding_Mills_032.glb",
+        "sha256": "5835ec1f3dbd561679ba657e9f5e7fff7f74e8eb2fe956cd19d2a14ef4b3061e",
+        "bytes": 2512256,
+        "git_blob_sha1": "fde33be2818c172a63d11787cf5430264a1f0f30"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 698,
+          "surfaces": 1,
+          "min": [
+            -6.389524,
+            -0.013278,
+            -5.093902
+          ],
+          "max": [
+            6.384934,
+            5.990737,
+            5.099571
+          ]
+        },
+        "R1": {
+          "triangles": 226,
+          "surfaces": 1,
+          "min": [
+            -6.389524,
+            -0.013278,
+            -5.093902
+          ],
+          "max": [
+            6.384934,
+            5.990737,
+            5.099571
+          ]
+        },
+        "R2": {
+          "triangles": 139,
+          "surfaces": 1,
+          "min": [
+            -6.389524,
+            -0.013278,
+            -5.093902
+          ],
+          "max": [
+            6.384934,
+            5.990737,
+            5.099571
+          ]
+        },
+        "frame": {
+          "triangles": 228,
+          "surfaces": 1,
+          "min": [
+            -6.389524,
+            -0.013278,
+            -5.093902
+          ],
+          "max": [
+            6.384934,
+            4.4,
+            5.099571
+          ]
+        },
+        "damaged": {
+          "triangles": 234,
+          "surfaces": 1,
+          "min": [
+            -6.389524,
+            -0.013278,
+            -5.093902
+          ],
+          "max": [
+            6.384934,
+            5.990737,
+            5.099571
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-000316",
+      "pack": "Crop_Grinding_Mills_032.glb",
+      "name": "Maize Grinding Mill",
+      "owner": {
+        "role": "processing",
+        "width": 15.696,
+        "depth": 11.982,
+        "site_width": 15.7,
+        "site_depth": 11.99
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Crop_Grinding_Mills_032.glb",
+        "sha256": "5835ec1f3dbd561679ba657e9f5e7fff7f74e8eb2fe956cd19d2a14ef4b3061e",
+        "bytes": 2512256,
+        "git_blob_sha1": "fde33be2818c172a63d11787cf5430264a1f0f30"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 1982,
+          "surfaces": 1,
+          "min": [
+            -7.849613,
+            -0.01391,
+            -5.995723
+          ],
+          "max": [
+            7.845983,
+            5.725921,
+            5.986409
+          ]
+        },
+        "R1": {
+          "triangles": 384,
+          "surfaces": 1,
+          "min": [
+            -7.849613,
+            -0.01391,
+            -5.995723
+          ],
+          "max": [
+            7.845983,
+            5.715486,
+            5.986409
+          ]
+        },
+        "R2": {
+          "triangles": 168,
+          "surfaces": 1,
+          "min": [
+            -7.849613,
+            -0.01391,
+            -5.995723
+          ],
+          "max": [
+            7.845983,
+            5.715486,
+            5.986409
+          ]
+        },
+        "frame": {
+          "triangles": 420,
+          "surfaces": 1,
+          "min": [
+            -7.849613,
+            -0.01391,
+            -5.995723
+          ],
+          "max": [
+            7.845983,
+            3.77644,
+            5.986409
+          ]
+        },
+        "damaged": {
+          "triangles": 374,
+          "surfaces": 1,
+          "min": [
+            -7.849613,
+            -0.01391,
+            -5.995723
+          ],
+          "max": [
+            7.845983,
+            5.621359,
+            5.986409
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-000320",
+      "pack": "Crop_Grinding_Mills_032.glb",
+      "name": "Cassava Grinding Mill",
+      "owner": {
+        "role": "processing",
+        "width": 13.586,
+        "depth": 10.478,
+        "site_width": 13.59,
+        "site_depth": 10.48
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Crop_Grinding_Mills_032.glb",
+        "sha256": "5835ec1f3dbd561679ba657e9f5e7fff7f74e8eb2fe956cd19d2a14ef4b3061e",
+        "bytes": 2512256,
+        "git_blob_sha1": "fde33be2818c172a63d11787cf5430264a1f0f30"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 922,
+          "surfaces": 1,
+          "min": [
+            -6.791281,
+            -0.015169,
+            -5.230865
+          ],
+          "max": [
+            6.79459,
+            4.106965,
+            5.247265
+          ]
+        },
+        "R1": {
+          "triangles": 400,
+          "surfaces": 1,
+          "min": [
+            -6.791281,
+            -0.015169,
+            -5.230865
+          ],
+          "max": [
+            6.79459,
+            4.098328,
+            5.247265
+          ]
+        },
+        "R2": {
+          "triangles": 190,
+          "surfaces": 1,
+          "min": [
+            -6.791281,
+            -0.015169,
+            -5.230865
+          ],
+          "max": [
+            6.79459,
+            4.093103,
+            5.247265
+          ]
+        },
+        "frame": {
+          "triangles": 252,
+          "surfaces": 1,
+          "min": [
+            -6.791281,
+            -0.013149,
+            -5.230865
+          ],
+          "max": [
+            6.79459,
+            2.976181,
+            5.247265
+          ]
+        },
+        "damaged": {
+          "triangles": 396,
+          "surfaces": 1,
+          "min": [
+            -6.791281,
+            -0.015169,
+            -5.230865
+          ],
+          "max": [
+            6.79459,
+            3.98889,
+            5.247265
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-000332",
+      "pack": "Crop_Baking_Houses_034.glb",
+      "name": "Barley Baking House",
+      "owner": {
+        "role": "processing",
+        "width": 12.168,
+        "depth": 9.791,
+        "site_width": 12.17,
+        "site_depth": 9.8
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Crop_Baking_Houses_034.glb",
+        "sha256": "2878225f9177e9c456666d2c2f657d2bb3ba9df54d449a2f64f5980a59b44a38",
+        "bytes": 2405580,
+        "git_blob_sha1": "fbae3e362397044b279dd41b2c760a6d534da4b8"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 1002,
+          "surfaces": 1,
+          "min": [
+            -6.078001,
+            -0.017664,
+            -4.898813
+          ],
+          "max": [
+            6.089954,
+            4.12,
+            4.891776
+          ]
+        },
+        "R1": {
+          "triangles": 328,
+          "surfaces": 1,
+          "min": [
+            -6.078001,
+            -0.017664,
+            -4.898813
+          ],
+          "max": [
+            6.089954,
+            4.12,
+            4.891776
+          ]
+        },
+        "R2": {
+          "triangles": 230,
+          "surfaces": 1,
+          "min": [
+            -6.078001,
+            -0.017664,
+            -4.898813
+          ],
+          "max": [
+            6.089954,
+            4.06,
+            4.891776
+          ]
+        },
+        "frame": {
+          "triangles": 300,
+          "surfaces": 1,
+          "min": [
+            -6.078001,
+            -0.017664,
+            -4.898813
+          ],
+          "max": [
+            6.089954,
+            3.030987,
+            4.891776
+          ]
+        },
+        "damaged": {
+          "triangles": 340,
+          "surfaces": 1,
+          "min": [
+            -6.078001,
+            -0.017664,
+            -4.898813
+          ],
+          "max": [
+            6.089954,
+            3.406273,
+            4.891776
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-000333",
+      "pack": "Crop_Baking_Houses_034.glb",
+      "name": "Rye Baking House",
+      "owner": {
+        "role": "processing",
+        "width": 10.698,
+        "depth": 9.263,
+        "site_width": 10.7,
+        "site_depth": 9.27
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Crop_Baking_Houses_034.glb",
+        "sha256": "2878225f9177e9c456666d2c2f657d2bb3ba9df54d449a2f64f5980a59b44a38",
+        "bytes": 2405580,
+        "git_blob_sha1": "fbae3e362397044b279dd41b2c760a6d534da4b8"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 1136,
+          "surfaces": 1,
+          "min": [
+            -5.348324,
+            -0.02,
+            -4.63696
+          ],
+          "max": [
+            5.349349,
+            5.55,
+            4.626254
+          ]
+        },
+        "R1": {
+          "triangles": 234,
+          "surfaces": 1,
+          "min": [
+            -5.348324,
+            -0.012225,
+            -4.63696
+          ],
+          "max": [
+            5.349349,
+            5.55,
+            4.626254
+          ]
+        },
+        "R2": {
+          "triangles": 96,
+          "surfaces": 1,
+          "min": [
+            -5.348324,
+            -0.012225,
+            -4.63696
+          ],
+          "max": [
+            5.349349,
+            5.49,
+            4.626254
+          ]
+        },
+        "frame": {
+          "triangles": 348,
+          "surfaces": 1,
+          "min": [
+            -5.348324,
+            -0.012225,
+            -4.63696
+          ],
+          "max": [
+            5.349349,
+            3.777781,
+            4.626254
+          ]
+        },
+        "damaged": {
+          "triangles": 242,
+          "surfaces": 1,
+          "min": [
+            -5.348324,
+            -0.012225,
+            -4.63696
+          ],
+          "max": [
+            5.349349,
+            5.220709,
+            4.626254
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-000334",
+      "pack": "Crop_Baking_Houses_034.glb",
+      "name": "Oat Baking House",
+      "owner": {
+        "role": "processing",
+        "width": 13.282,
+        "depth": 9.572,
+        "site_width": 13.29,
+        "site_depth": 9.58
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Crop_Baking_Houses_034.glb",
+        "sha256": "2878225f9177e9c456666d2c2f657d2bb3ba9df54d449a2f64f5980a59b44a38",
+        "bytes": 2405580,
+        "git_blob_sha1": "fbae3e362397044b279dd41b2c760a6d534da4b8"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 1204,
+          "surfaces": 1,
+          "min": [
+            -6.649638,
+            -0.015918,
+            -4.79152
+          ],
+          "max": [
+            6.631879,
+            4.741289,
+            4.780239
+          ]
+        },
+        "R1": {
+          "triangles": 356,
+          "surfaces": 1,
+          "min": [
+            -6.649638,
+            -0.015918,
+            -4.79152
+          ],
+          "max": [
+            6.631879,
+            4.743433,
+            4.780239
+          ]
+        },
+        "R2": {
+          "triangles": 206,
+          "surfaces": 1,
+          "min": [
+            -6.649638,
+            -0.015918,
+            -4.79152
+          ],
+          "max": [
+            6.631879,
+            4.743433,
+            4.780239
+          ]
+        },
+        "frame": {
+          "triangles": 300,
+          "surfaces": 1,
+          "min": [
+            -6.649638,
+            -0.015918,
+            -4.79152
+          ],
+          "max": [
+            6.631879,
+            3.331433,
+            4.780239
+          ]
+        },
+        "damaged": {
+          "triangles": 352,
+          "surfaces": 1,
+          "min": [
+            -6.649638,
+            -0.015918,
+            -4.79152
+          ],
+          "max": [
+            6.631879,
+            4.627307,
+            4.780239
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-000335",
+      "pack": "Crop_Baking_Houses_034.glb",
+      "name": "Rice Baking House",
+      "owner": {
+        "role": "processing",
+        "width": 12.98,
+        "depth": 10.789,
+        "site_width": 12.98,
+        "site_depth": 10.79
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Crop_Baking_Houses_034.glb",
+        "sha256": "2878225f9177e9c456666d2c2f657d2bb3ba9df54d449a2f64f5980a59b44a38",
+        "bytes": 2405580,
+        "git_blob_sha1": "fbae3e362397044b279dd41b2c760a6d534da4b8"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 1324,
+          "surfaces": 1,
+          "min": [
+            -6.493009,
+            -0.012962,
+            -5.394736
+          ],
+          "max": [
+            6.48677,
+            4.781133,
+            5.394469
+          ]
+        },
+        "R1": {
+          "triangles": 515,
+          "surfaces": 1,
+          "min": [
+            -6.493009,
+            -0.012962,
+            -5.394736
+          ],
+          "max": [
+            6.48677,
+            4.774179,
+            5.394469
+          ]
+        },
+        "R2": {
+          "triangles": 246,
+          "surfaces": 1,
+          "min": [
+            -6.493009,
+            -0.012962,
+            -5.394736
+          ],
+          "max": [
+            6.48677,
+            4.774179,
+            5.394469
+          ]
+        },
+        "frame": {
+          "triangles": 216,
+          "surfaces": 1,
+          "min": [
+            -6.493009,
+            -0.012962,
+            -5.394736
+          ],
+          "max": [
+            6.48677,
+            3.35,
+            5.394469
+          ]
+        },
+        "damaged": {
+          "triangles": 491,
+          "surfaces": 1,
+          "min": [
+            -6.493009,
+            -0.012962,
+            -5.394736
+          ],
+          "max": [
+            6.48677,
+            4.677483,
+            5.394469
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-000336",
+      "pack": "Crop_Baking_Houses_034.glb",
+      "name": "Maize Baking House",
+      "owner": {
+        "role": "processing",
+        "width": 11.295,
+        "depth": 10.072,
+        "site_width": 11.3,
+        "site_depth": 10.08
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Crop_Baking_Houses_034.glb",
+        "sha256": "2878225f9177e9c456666d2c2f657d2bb3ba9df54d449a2f64f5980a59b44a38",
+        "bytes": 2405580,
+        "git_blob_sha1": "fbae3e362397044b279dd41b2c760a6d534da4b8"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 1032,
+          "surfaces": 1,
+          "min": [
+            -5.648599,
+            -0.01794,
+            -5.03397
+          ],
+          "max": [
+            5.646442,
+            3.739137,
+            5.037655
+          ]
+        },
+        "R1": {
+          "triangles": 340,
+          "surfaces": 1,
+          "min": [
+            -5.648599,
+            -0.01794,
+            -5.03397
+          ],
+          "max": [
+            5.646442,
+            3.743613,
+            5.037655
+          ]
+        },
+        "R2": {
+          "triangles": 226,
+          "surfaces": 1,
+          "min": [
+            -5.648599,
+            -0.01794,
+            -5.03397
+          ],
+          "max": [
+            5.646442,
+            3.743613,
+            5.037655
+          ]
+        },
+        "frame": {
+          "triangles": 204,
+          "surfaces": 1,
+          "min": [
+            -5.648599,
+            -0.01794,
+            -5.03397
+          ],
+          "max": [
+            5.646442,
+            2.634407,
+            5.037655
+          ]
+        },
+        "damaged": {
+          "triangles": 328,
+          "surfaces": 1,
+          "min": [
+            -5.648599,
+            -0.01794,
+            -5.03397
+          ],
+          "max": [
+            5.646442,
+            3.637223,
+            5.037655
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-000337",
+      "pack": "Crop_Baking_Houses_034.glb",
+      "name": "Millet Baking House",
+      "owner": {
+        "role": "processing",
+        "width": 9.789,
+        "depth": 8.49,
+        "site_width": 9.79,
+        "site_depth": 8.49
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Crop_Baking_Houses_034.glb",
+        "sha256": "2878225f9177e9c456666d2c2f657d2bb3ba9df54d449a2f64f5980a59b44a38",
+        "bytes": 2405580,
+        "git_blob_sha1": "fbae3e362397044b279dd41b2c760a6d534da4b8"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 586,
+          "surfaces": 1,
+          "min": [
+            -4.896094,
+            -0.006373,
+            -4.247648
+          ],
+          "max": [
+            4.892764,
+            3.111,
+            4.24203
+          ]
+        },
+        "R1": {
+          "triangles": 377,
+          "surfaces": 1,
+          "min": [
+            -4.896094,
+            -0.006373,
+            -4.247648
+          ],
+          "max": [
+            4.892764,
+            3.111,
+            4.24203
+          ]
+        },
+        "R2": {
+          "triangles": 196,
+          "surfaces": 1,
+          "min": [
+            -4.896094,
+            -0.006373,
+            -4.247648
+          ],
+          "max": [
+            4.892764,
+            3.111,
+            4.24203
+          ]
+        },
+        "frame": {
+          "triangles": 216,
+          "surfaces": 1,
+          "min": [
+            -4.896094,
+            -0.006373,
+            -4.247648
+          ],
+          "max": [
+            4.892764,
+            2.34,
+            4.24203
+          ]
+        },
+        "damaged": {
+          "triangles": 353,
+          "surfaces": 1,
+          "min": [
+            -4.896094,
+            -0.006373,
+            -4.247648
+          ],
+          "max": [
+            4.892764,
+            3.111,
+            4.24203
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-000338",
+      "pack": "Crop_Baking_Houses_034.glb",
+      "name": "Sorghum Baking House",
+      "owner": {
+        "role": "processing",
+        "width": 14.896,
+        "depth": 10.993,
+        "site_width": 14.9,
+        "site_depth": 11.0
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Crop_Baking_Houses_034.glb",
+        "sha256": "2878225f9177e9c456666d2c2f657d2bb3ba9df54d449a2f64f5980a59b44a38",
+        "bytes": 2405580,
+        "git_blob_sha1": "fbae3e362397044b279dd41b2c760a6d534da4b8"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 1548,
+          "surfaces": 1,
+          "min": [
+            -7.449939,
+            -0.02,
+            -5.49448
+          ],
+          "max": [
+            7.445743,
+            6,
+            5.498303
+          ]
+        },
+        "R1": {
+          "triangles": 330,
+          "surfaces": 1,
+          "min": [
+            -7.449939,
+            -0.010422,
+            -5.49448
+          ],
+          "max": [
+            7.445743,
+            6,
+            5.498303
+          ]
+        },
+        "R2": {
+          "triangles": 168,
+          "surfaces": 1,
+          "min": [
+            -7.449939,
+            -0.010422,
+            -5.49448
+          ],
+          "max": [
+            7.445743,
+            5.94,
+            5.498303
+          ]
+        },
+        "frame": {
+          "triangles": 372,
+          "surfaces": 1,
+          "min": [
+            -7.449939,
+            -0.010422,
+            -5.49448
+          ],
+          "max": [
+            7.445743,
+            4.278069,
+            5.498303
+          ]
+        },
+        "damaged": {
+          "triangles": 338,
+          "surfaces": 1,
+          "min": [
+            -7.449939,
+            -0.010422,
+            -5.49448
+          ],
+          "max": [
+            7.445743,
+            5.693006,
+            5.498303
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-000339",
+      "pack": "Crop_Baking_Houses_034.glb",
+      "name": "Buckwheat Baking House",
+      "owner": {
+        "role": "processing",
+        "width": 10.973,
+        "depth": 8.889,
+        "site_width": 10.98,
+        "site_depth": 8.89
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Crop_Baking_Houses_034.glb",
+        "sha256": "2878225f9177e9c456666d2c2f657d2bb3ba9df54d449a2f64f5980a59b44a38",
+        "bytes": 2405580,
+        "git_blob_sha1": "fbae3e362397044b279dd41b2c760a6d534da4b8"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 702,
+          "surfaces": 1,
+          "min": [
+            -5.488773,
+            -0.017259,
+            -4.439337
+          ],
+          "max": [
+            5.483745,
+            3.903813,
+            4.449489
+          ]
+        },
+        "R1": {
+          "triangles": 235,
+          "surfaces": 1,
+          "min": [
+            -5.488773,
+            -0.017259,
+            -4.439337
+          ],
+          "max": [
+            5.483745,
+            3.900226,
+            4.449489
+          ]
+        },
+        "R2": {
+          "triangles": 166,
+          "surfaces": 1,
+          "min": [
+            -5.488773,
+            -0.017259,
+            -4.439337
+          ],
+          "max": [
+            5.483745,
+            3.89364,
+            4.449489
+          ]
+        },
+        "frame": {
+          "triangles": 204,
+          "surfaces": 1,
+          "min": [
+            -5.488773,
+            -0.017259,
+            -4.439337
+          ],
+          "max": [
+            5.483745,
+            2.772812,
+            4.449489
+          ]
+        },
+        "damaged": {
+          "triangles": 226,
+          "surfaces": 1,
+          "min": [
+            -5.488773,
+            -0.017259,
+            -4.439337
+          ],
+          "max": [
+            5.483745,
+            3.89364,
+            4.449489
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-000340",
+      "pack": "Crop_Baking_Houses_034.glb",
+      "name": "Cassava Baking House",
+      "owner": {
+        "role": "processing",
+        "width": 12.888,
+        "depth": 10.776,
+        "site_width": 12.89,
+        "site_depth": 10.78
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Crop_Baking_Houses_034.glb",
+        "sha256": "2878225f9177e9c456666d2c2f657d2bb3ba9df54d449a2f64f5980a59b44a38",
+        "bytes": 2405580,
+        "git_blob_sha1": "fbae3e362397044b279dd41b2c760a6d534da4b8"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 1384,
+          "surfaces": 1,
+          "min": [
+            -6.440286,
+            -0.010857,
+            -5.394745
+          ],
+          "max": [
+            6.448198,
+            3.636683,
+            5.381051
+          ]
+        },
+        "R1": {
+          "triangles": 431,
+          "surfaces": 1,
+          "min": [
+            -6.440286,
+            -0.010857,
+            -5.394745
+          ],
+          "max": [
+            6.448198,
+            3.628715,
+            5.381051
+          ]
+        },
+        "R2": {
+          "triangles": 198,
+          "surfaces": 1,
+          "min": [
+            -6.440286,
+            -0.010857,
+            -5.394745
+          ],
+          "max": [
+            6.448198,
+            3.628715,
+            5.381051
+          ]
+        },
+        "frame": {
+          "triangles": 312,
+          "surfaces": 1,
+          "min": [
+            -6.440286,
+            -0.010857,
+            -5.394745
+          ],
+          "max": [
+            6.448198,
+            2.773531,
+            5.381051
+          ]
+        },
+        "damaged": {
+          "triangles": 407,
+          "surfaces": 1,
+          "min": [
+            -6.440286,
+            -0.010857,
+            -5.394745
+          ],
+          "max": [
+            6.448198,
+            3.528616,
+            5.381051
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-000401",
+      "pack": "Fiber_Preparation_Houses_041.glb",
+      "name": "Flax Fiber Preparation House",
+      "owner": {
+        "role": "processing",
+        "width": 12.073,
+        "depth": 9.992,
+        "site_width": 12.08,
+        "site_depth": 10.0
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Fiber_Preparation_Houses_041.glb",
+        "sha256": "eacc390898693d92db606178a76f14b5367acf4c7ecca0bd91c5ddee3c529d0a",
+        "bytes": 2644384,
+        "git_blob_sha1": "7a8ff0d531e1f52403499308a54135154a3d9055"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 1178,
+          "surfaces": 1,
+          "min": [
+            -6.02531,
+            -0.012643,
+            -4.998868
+          ],
+          "max": [
+            6.048042,
+            3.836376,
+            4.992803
+          ]
+        },
+        "R1": {
+          "triangles": 358,
+          "surfaces": 1,
+          "min": [
+            -6.02531,
+            -0.012643,
+            -4.998868
+          ],
+          "max": [
+            6.048042,
+            3.825716,
+            4.992803
+          ]
+        },
+        "R2": {
+          "triangles": 136,
+          "surfaces": 1,
+          "min": [
+            -6.02531,
+            -0.012643,
+            -4.998868
+          ],
+          "max": [
+            6.048042,
+            3.825716,
+            4.992803
+          ]
+        },
+        "frame": {
+          "triangles": 276,
+          "surfaces": 1,
+          "min": [
+            -6.02531,
+            -0.012643,
+            -4.998868
+          ],
+          "max": [
+            6.048042,
+            2.822252,
+            4.992803
+          ]
+        },
+        "damaged": {
+          "triangles": 354,
+          "surfaces": 1,
+          "min": [
+            -6.02531,
+            -0.012643,
+            -4.998868
+          ],
+          "max": [
+            6.048042,
+            3.728129,
+            4.992803
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-000403",
+      "pack": "Fiber_Preparation_Houses_041.glb",
+      "name": "Cotton Fiber Preparation House",
+      "owner": {
+        "role": "processing",
+        "width": 13.685,
+        "depth": 10.593,
+        "site_width": 13.69,
+        "site_depth": 10.6
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Fiber_Preparation_Houses_041.glb",
+        "sha256": "eacc390898693d92db606178a76f14b5367acf4c7ecca0bd91c5ddee3c529d0a",
+        "bytes": 2644384,
+        "git_blob_sha1": "7a8ff0d531e1f52403499308a54135154a3d9055"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 1342,
+          "surfaces": 1,
+          "min": [
+            -6.841599,
+            -0.014966,
+            -5.292797
+          ],
+          "max": [
+            6.843074,
+            5.026134,
+            5.299851
+          ]
+        },
+        "R1": {
+          "triangles": 464,
+          "surfaces": 1,
+          "min": [
+            -6.841599,
+            -0.014966,
+            -5.292797
+          ],
+          "max": [
+            6.843074,
+            5.04219,
+            5.299851
+          ]
+        },
+        "R2": {
+          "triangles": 204,
+          "surfaces": 1,
+          "min": [
+            -6.841599,
+            -0.014966,
+            -5.292797
+          ],
+          "max": [
+            6.843074,
+            5.04219,
+            5.299851
+          ]
+        },
+        "frame": {
+          "triangles": 300,
+          "surfaces": 1,
+          "min": [
+            -6.841599,
+            -0.014966,
+            -5.292797
+          ],
+          "max": [
+            6.843074,
+            3.621418,
+            5.299851
+          ]
+        },
+        "damaged": {
+          "triangles": 444,
+          "surfaces": 1,
+          "min": [
+            -6.841599,
+            -0.014966,
+            -5.292797
+          ],
+          "max": [
+            6.843074,
+            4.928169,
+            5.299851
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-000406",
+      "pack": "Fiber_Preparation_Houses_041.glb",
+      "name": "Jute Fiber Preparation House",
+      "owner": {
+        "role": "processing",
+        "width": 13.282,
+        "depth": 10.795,
+        "site_width": 13.29,
+        "site_depth": 10.8
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Fiber_Preparation_Houses_041.glb",
+        "sha256": "eacc390898693d92db606178a76f14b5367acf4c7ecca0bd91c5ddee3c529d0a",
+        "bytes": 2644384,
+        "git_blob_sha1": "7a8ff0d531e1f52403499308a54135154a3d9055"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 1308,
+          "surfaces": 1,
+          "min": [
+            -6.638508,
+            -0.006397,
+            -5.395316
+          ],
+          "max": [
+            6.643802,
+            5.002899,
+            5.399767
+          ]
+        },
+        "R1": {
+          "triangles": 490,
+          "surfaces": 1,
+          "min": [
+            -6.638508,
+            -0.006397,
+            -5.395316
+          ],
+          "max": [
+            6.643802,
+            5.000859,
+            5.399767
+          ]
+        },
+        "R2": {
+          "triangles": 186,
+          "surfaces": 1,
+          "min": [
+            -6.638508,
+            -0.006397,
+            -5.395316
+          ],
+          "max": [
+            6.643802,
+            5.000859,
+            5.399767
+          ]
+        },
+        "frame": {
+          "triangles": 276,
+          "surfaces": 1,
+          "min": [
+            -6.638508,
+            -0.006397,
+            -5.395316
+          ],
+          "max": [
+            6.643802,
+            4.168653,
+            5.399767
+          ]
+        },
+        "damaged": {
+          "triangles": 469,
+          "surfaces": 1,
+          "min": [
+            -6.638508,
+            -0.006397,
+            -5.395316
+          ],
+          "max": [
+            6.643802,
+            5.000859,
+            5.399767
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-000407",
+      "pack": "Fiber_Preparation_Houses_041.glb",
+      "name": "Ramie Fiber Preparation House",
+      "owner": {
+        "role": "processing",
+        "width": 12.081,
+        "depth": 11.298,
+        "site_width": 12.09,
+        "site_depth": 11.3
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Fiber_Preparation_Houses_041.glb",
+        "sha256": "eacc390898693d92db606178a76f14b5367acf4c7ecca0bd91c5ddee3c529d0a",
+        "bytes": 2644384,
+        "git_blob_sha1": "7a8ff0d531e1f52403499308a54135154a3d9055"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 1338,
+          "surfaces": 1,
+          "min": [
+            -6.043715,
+            -0.019876,
+            -5.649326
+          ],
+          "max": [
+            6.037602,
+            4.520454,
+            5.648943
+          ]
+        },
+        "R1": {
+          "triangles": 522,
+          "surfaces": 1,
+          "min": [
+            -6.043715,
+            -0.019876,
+            -5.649326
+          ],
+          "max": [
+            6.037602,
+            4.51513,
+            5.648943
+          ]
+        },
+        "R2": {
+          "triangles": 170,
+          "surfaces": 1,
+          "min": [
+            -6.043715,
+            -0.019876,
+            -5.649326
+          ],
+          "max": [
+            6.037602,
+            4.51513,
+            5.648943
+          ]
+        },
+        "frame": {
+          "triangles": 132,
+          "surfaces": 1,
+          "min": [
+            -6.043715,
+            -0.019876,
+            -5.649326
+          ],
+          "max": [
+            6.037602,
+            3.5,
+            5.648943
+          ]
+        },
+        "damaged": {
+          "triangles": 518,
+          "surfaces": 1,
+          "min": [
+            -6.043715,
+            -0.019876,
+            -5.649326
+          ],
+          "max": [
+            6.037602,
+            4.412778,
+            5.648943
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-000632",
+      "pack": "Aquatic_Catch_Processing_Houses_064.glb",
+      "name": "Lake Fish Catch Processing House",
+      "owner": {
+        "role": "processing",
+        "width": 18.12,
+        "depth": 16.12,
+        "site_width": 18.12,
+        "site_depth": 16.12
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Aquatic_Catch_Processing_Houses_064.glb",
+        "sha256": "2c45380562b34ebc764ff53b520160a01503245275183b213a995651e201c754",
+        "bytes": 2784272,
+        "git_blob_sha1": "1861a28cc1053451868f996c50d4bfd7f3ede7a2"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 1174,
+          "surfaces": 1,
+          "min": [
+            -9.06,
+            0,
+            -8.06
+          ],
+          "max": [
+            9.06,
+            3.811864,
+            8.06
+          ]
+        },
+        "R1": {
+          "triangles": 424,
+          "surfaces": 1,
+          "min": [
+            -9.06,
+            0,
+            -8.06
+          ],
+          "max": [
+            9.06,
+            3.77207,
+            8.06
+          ]
+        },
+        "R2": {
+          "triangles": 114,
+          "surfaces": 1,
+          "min": [
+            -9.06,
+            0,
+            -8.06
+          ],
+          "max": [
+            9.06,
+            3.69389,
+            8.06
+          ]
+        },
+        "frame": {
+          "triangles": 348,
+          "surfaces": 1,
+          "min": [
+            -9.06,
+            0,
+            -8.06
+          ],
+          "max": [
+            9.06,
+            3.031405,
+            8.06
+          ]
+        },
+        "damaged": {
+          "triangles": 436,
+          "surfaces": 1,
+          "min": [
+            -9.06,
+            0,
+            -8.06
+          ],
+          "max": [
+            9.06,
+            3.771382,
+            8.06
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-000639",
+      "pack": "Aquatic_Catch_Processing_Houses_064.glb",
+      "name": "Seaweed Catch Processing House",
+      "owner": {
+        "role": "processing",
+        "width": 21.12,
+        "depth": 17.12,
+        "site_width": 21.12,
+        "site_depth": 17.12
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Aquatic_Catch_Processing_Houses_064.glb",
+        "sha256": "2c45380562b34ebc764ff53b520160a01503245275183b213a995651e201c754",
+        "bytes": 2784272,
+        "git_blob_sha1": "1861a28cc1053451868f996c50d4bfd7f3ede7a2"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 1534,
+          "surfaces": 1,
+          "min": [
+            -10.56,
+            0,
+            -8.56
+          ],
+          "max": [
+            10.56,
+            4.580519,
+            8.56
+          ]
+        },
+        "R1": {
+          "triangles": 544,
+          "surfaces": 1,
+          "min": [
+            -10.56,
+            0,
+            -8.56
+          ],
+          "max": [
+            10.56,
+            4.579123,
+            8.56
+          ]
+        },
+        "R2": {
+          "triangles": 152,
+          "surfaces": 1,
+          "min": [
+            -10.56,
+            0,
+            -8.56
+          ],
+          "max": [
+            10.56,
+            4.579123,
+            8.56
+          ]
+        },
+        "frame": {
+          "triangles": 348,
+          "surfaces": 1,
+          "min": [
+            -10.56,
+            0,
+            -8.56
+          ],
+          "max": [
+            10.56,
+            3.177057,
+            8.56
+          ]
+        },
+        "damaged": {
+          "triangles": 540,
+          "surfaces": 1,
+          "min": [
+            -10.56,
+            0,
+            -8.56
+          ],
+          "max": [
+            10.56,
+            4.483624,
+            8.56
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-000921",
+      "pack": "Applied_Research_Laboratories_093.glb",
+      "name": "Stone Tools Applied Research Laboratory",
+      "owner": {
+        "role": "civic",
+        "width": 24.0,
+        "depth": 19.0,
+        "site_width": 24.0,
+        "site_depth": 19.0
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Applied_Research_Laboratories_093.glb",
+        "sha256": "998c63cfa19d29e15a2c5dc87c8e2fc365ee9e540066867681fea895f2e83bc8",
+        "bytes": 2230112,
+        "git_blob_sha1": "a2a2f9cfbaf846d12fbd19fadc2f76aa741a5a9a"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 1204,
+          "surfaces": 1,
+          "min": [
+            -12,
+            0,
+            -9.5
+          ],
+          "max": [
+            12,
+            5.077,
+            9.5
+          ]
+        },
+        "R1": {
+          "triangles": 262,
+          "surfaces": 1,
+          "min": [
+            -12,
+            0,
+            -9.5
+          ],
+          "max": [
+            12,
+            5.077,
+            9.5
+          ]
+        },
+        "R2": {
+          "triangles": 116,
+          "surfaces": 1,
+          "min": [
+            -12,
+            0,
+            -9.5
+          ],
+          "max": [
+            12,
+            5.077,
+            9.5
+          ]
+        },
+        "frame": {
+          "triangles": 336,
+          "surfaces": 1,
+          "min": [
+            -12,
+            0,
+            -9.5
+          ],
+          "max": [
+            12,
+            3.483728,
+            9.5
+          ]
+        },
+        "damaged": {
+          "triangles": 240,
+          "surfaces": 1,
+          "min": [
+            -12,
+            0,
+            -9.5
+          ],
+          "max": [
+            12,
+            5.077,
+            9.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-000922",
+      "pack": "Applied_Research_Laboratories_093.glb",
+      "name": "Fire Management Applied Research Laboratory",
+      "owner": {
+        "role": "civic",
+        "width": 25.0,
+        "depth": 20.0,
+        "site_width": 25.0,
+        "site_depth": 20.0
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Applied_Research_Laboratories_093.glb",
+        "sha256": "998c63cfa19d29e15a2c5dc87c8e2fc365ee9e540066867681fea895f2e83bc8",
+        "bytes": 2230112,
+        "git_blob_sha1": "a2a2f9cfbaf846d12fbd19fadc2f76aa741a5a9a"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 558,
+          "surfaces": 1,
+          "min": [
+            -12.5,
+            0,
+            -10
+          ],
+          "max": [
+            12.5,
+            4.812365,
+            10
+          ]
+        },
+        "R1": {
+          "triangles": 374,
+          "surfaces": 1,
+          "min": [
+            -12.5,
+            0,
+            -10
+          ],
+          "max": [
+            12.5,
+            4.812365,
+            10
+          ]
+        },
+        "R2": {
+          "triangles": 76,
+          "surfaces": 1,
+          "min": [
+            -12.5,
+            0,
+            -10
+          ],
+          "max": [
+            12.5,
+            4.812365,
+            10
+          ]
+        },
+        "frame": {
+          "triangles": 408,
+          "surfaces": 1,
+          "min": [
+            -12.5,
+            0,
+            -10
+          ],
+          "max": [
+            12.5,
+            3.634876,
+            10
+          ]
+        },
+        "damaged": {
+          "triangles": 381,
+          "surfaces": 1,
+          "min": [
+            -12.5,
+            0,
+            -10
+          ],
+          "max": [
+            12.5,
+            4.812365,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-000923",
+      "pack": "Applied_Research_Laboratories_093.glb",
+      "name": "Crop Selection Applied Research Laboratory",
+      "owner": {
+        "role": "civic",
+        "width": 27.0,
+        "depth": 22.0,
+        "site_width": 27.0,
+        "site_depth": 22.0
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Applied_Research_Laboratories_093.glb",
+        "sha256": "998c63cfa19d29e15a2c5dc87c8e2fc365ee9e540066867681fea895f2e83bc8",
+        "bytes": 2230112,
+        "git_blob_sha1": "a2a2f9cfbaf846d12fbd19fadc2f76aa741a5a9a"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 628,
+          "surfaces": 1,
+          "min": [
+            -13.5,
+            0,
+            -11
+          ],
+          "max": [
+            13.5,
+            5.234893,
+            11
+          ]
+        },
+        "R1": {
+          "triangles": 428,
+          "surfaces": 1,
+          "min": [
+            -13.5,
+            0,
+            -11
+          ],
+          "max": [
+            13.5,
+            5.234893,
+            11
+          ]
+        },
+        "R2": {
+          "triangles": 118,
+          "surfaces": 1,
+          "min": [
+            -13.5,
+            0,
+            -11
+          ],
+          "max": [
+            13.5,
+            5.234893,
+            11
+          ]
+        },
+        "frame": {
+          "triangles": 408,
+          "surfaces": 1,
+          "min": [
+            -13.5,
+            0,
+            -11
+          ],
+          "max": [
+            13.5,
+            4.034876,
+            11
+          ]
+        },
+        "damaged": {
+          "triangles": 407,
+          "surfaces": 1,
+          "min": [
+            -13.5,
+            0,
+            -11
+          ],
+          "max": [
+            13.5,
+            5.234893,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-000924",
+      "pack": "Applied_Research_Laboratories_093.glb",
+      "name": "Animal Breeding Applied Research Laboratory",
+      "owner": {
+        "role": "civic",
+        "width": 28.0,
+        "depth": 23.0,
+        "site_width": 28.0,
+        "site_depth": 23.0
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Applied_Research_Laboratories_093.glb",
+        "sha256": "998c63cfa19d29e15a2c5dc87c8e2fc365ee9e540066867681fea895f2e83bc8",
+        "bytes": 2230112,
+        "git_blob_sha1": "a2a2f9cfbaf846d12fbd19fadc2f76aa741a5a9a"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 692,
+          "surfaces": 1,
+          "min": [
+            -14,
+            0,
+            -11.5
+          ],
+          "max": [
+            14,
+            5.07,
+            11.5
+          ]
+        },
+        "R1": {
+          "triangles": 542,
+          "surfaces": 1,
+          "min": [
+            -14,
+            0,
+            -11.5
+          ],
+          "max": [
+            14,
+            5.07,
+            11.5
+          ]
+        },
+        "R2": {
+          "triangles": 182,
+          "surfaces": 1,
+          "min": [
+            -14,
+            0,
+            -11.5
+          ],
+          "max": [
+            14,
+            5.07,
+            11.5
+          ]
+        },
+        "frame": {
+          "triangles": 312,
+          "surfaces": 1,
+          "min": [
+            -14,
+            0,
+            -11.5
+          ],
+          "max": [
+            14,
+            4.034876,
+            11.5
+          ]
+        },
+        "damaged": {
+          "triangles": 514,
+          "surfaces": 1,
+          "min": [
+            -14,
+            0,
+            -11.5
+          ],
+          "max": [
+            14,
+            5.07,
+            11.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-000925",
+      "pack": "Applied_Research_Laboratories_093.glb",
+      "name": "Metallurgy Applied Research Laboratory",
+      "owner": {
+        "role": "civic",
+        "width": 29.0,
+        "depth": 23.0,
+        "site_width": 29.0,
+        "site_depth": 23.0
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Applied_Research_Laboratories_093.glb",
+        "sha256": "998c63cfa19d29e15a2c5dc87c8e2fc365ee9e540066867681fea895f2e83bc8",
+        "bytes": 2230112,
+        "git_blob_sha1": "a2a2f9cfbaf846d12fbd19fadc2f76aa741a5a9a"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 468,
+          "surfaces": 1,
+          "min": [
+            -14.5,
+            0,
+            -11.5
+          ],
+          "max": [
+            14.5,
+            5.394,
+            11.5
+          ]
+        },
+        "R1": {
+          "triangles": 362,
+          "surfaces": 1,
+          "min": [
+            -14.5,
+            0,
+            -11.5
+          ],
+          "max": [
+            14.5,
+            5.332625,
+            11.5
+          ]
+        },
+        "R2": {
+          "triangles": 144,
+          "surfaces": 1,
+          "min": [
+            -14.5,
+            0,
+            -11.5
+          ],
+          "max": [
+            14.5,
+            5.225996,
+            11.5
+          ]
+        },
+        "frame": {
+          "triangles": 480,
+          "surfaces": 1,
+          "min": [
+            -14.5,
+            0,
+            -11.5
+          ],
+          "max": [
+            14.5,
+            4.233336,
+            11.5
+          ]
+        },
+        "damaged": {
+          "triangles": 372,
+          "surfaces": 1,
+          "min": [
+            -14.5,
+            0,
+            -11.5
+          ],
+          "max": [
+            14.5,
+            5.332625,
+            11.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-000926",
+      "pack": "Applied_Research_Laboratories_093.glb",
+      "name": "Mechanics Applied Research Laboratory",
+      "owner": {
+        "role": "civic",
+        "width": 30.0,
+        "depth": 24.0,
+        "site_width": 30.0,
+        "site_depth": 24.0
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Applied_Research_Laboratories_093.glb",
+        "sha256": "998c63cfa19d29e15a2c5dc87c8e2fc365ee9e540066867681fea895f2e83bc8",
+        "bytes": 2230112,
+        "git_blob_sha1": "a2a2f9cfbaf846d12fbd19fadc2f76aa741a5a9a"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 646,
+          "surfaces": 1,
+          "min": [
+            -15,
+            0,
+            -12
+          ],
+          "max": [
+            15,
+            5.08,
+            12
+          ]
+        },
+        "R1": {
+          "triangles": 520,
+          "surfaces": 1,
+          "min": [
+            -15,
+            0,
+            -12
+          ],
+          "max": [
+            15,
+            5.08,
+            12
+          ]
+        },
+        "R2": {
+          "triangles": 164,
+          "surfaces": 1,
+          "min": [
+            -15,
+            0,
+            -12
+          ],
+          "max": [
+            15,
+            5.08,
+            12
+          ]
+        },
+        "frame": {
+          "triangles": 504,
+          "surfaces": 1,
+          "min": [
+            -15,
+            0,
+            -12
+          ],
+          "max": [
+            15,
+            4.934876,
+            12
+          ]
+        },
+        "damaged": {
+          "triangles": 518,
+          "surfaces": 1,
+          "min": [
+            -15,
+            0,
+            -12
+          ],
+          "max": [
+            15,
+            5.08,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-000927",
+      "pack": "Applied_Research_Laboratories_093.glb",
+      "name": "Chemistry Applied Research Laboratory",
+      "owner": {
+        "role": "civic",
+        "width": 31.0,
+        "depth": 24.0,
+        "site_width": 31.0,
+        "site_depth": 24.0
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Applied_Research_Laboratories_093.glb",
+        "sha256": "998c63cfa19d29e15a2c5dc87c8e2fc365ee9e540066867681fea895f2e83bc8",
+        "bytes": 2230112,
+        "git_blob_sha1": "a2a2f9cfbaf846d12fbd19fadc2f76aa741a5a9a"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 426,
+          "surfaces": 1,
+          "min": [
+            -15.5,
+            0,
+            -12
+          ],
+          "max": [
+            15.5,
+            5.705,
+            12
+          ]
+        },
+        "R1": {
+          "triangles": 356,
+          "surfaces": 1,
+          "min": [
+            -15.5,
+            0,
+            -12
+          ],
+          "max": [
+            15.5,
+            5.705,
+            12
+          ]
+        },
+        "R2": {
+          "triangles": 150,
+          "surfaces": 1,
+          "min": [
+            -15.5,
+            0,
+            -12
+          ],
+          "max": [
+            15.5,
+            5.705,
+            12
+          ]
+        },
+        "frame": {
+          "triangles": 336,
+          "surfaces": 1,
+          "min": [
+            -15.5,
+            0,
+            -12
+          ],
+          "max": [
+            15.5,
+            4.433337,
+            12
+          ]
+        },
+        "damaged": {
+          "triangles": 352,
+          "surfaces": 1,
+          "min": [
+            -15.5,
+            0,
+            -12
+          ],
+          "max": [
+            15.5,
+            5.705,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-001273",
+      "pack": "Timber_Longhouses_128.glb",
+      "name": "Tropical Rainforest Timber Longhouse",
+      "owner": {
+        "role": "shelter",
+        "width": 13.2,
+        "depth": 6.73,
+        "site_width": 13.2,
+        "site_depth": 8.96
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Timber_Longhouses_128.glb",
+        "sha256": "87a29ad49bcdde76921f69031057cc7eae064a8821ce114747105f93eb488a3f",
+        "bytes": 1913544,
+        "git_blob_sha1": "3a6fe91ea82bfda3c4189ba67b2012e068ad0259"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 728,
+          "surfaces": 1,
+          "min": [
+            -6.6,
+            0,
+            -2.25
+          ],
+          "max": [
+            6.6,
+            5.943574,
+            4.48
+          ]
+        },
+        "R1": {
+          "triangles": 336,
+          "surfaces": 1,
+          "min": [
+            -6.6,
+            0,
+            -2.25
+          ],
+          "max": [
+            6.6,
+            5.943574,
+            4.22
+          ]
+        },
+        "R2": {
+          "triangles": 132,
+          "surfaces": 1,
+          "min": [
+            -6.6,
+            0,
+            -2.25
+          ],
+          "max": [
+            6.6,
+            5.942221,
+            4.12
+          ]
+        },
+        "frame": {
+          "triangles": 312,
+          "surfaces": 1,
+          "min": [
+            -6.099364,
+            0,
+            -2.194746
+          ],
+          "max": [
+            6.09393,
+            4.171218,
+            3.31
+          ]
+        },
+        "damaged": {
+          "triangles": 343,
+          "surfaces": 1,
+          "min": [
+            -6.6,
+            0,
+            -2.25
+          ],
+          "max": [
+            6.6,
+            5.942221,
+            4.22
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-001274",
+      "pack": "Timber_Longhouses_128.glb",
+      "name": "Monsoon Forest Timber Longhouse",
+      "owner": {
+        "role": "shelter",
+        "width": 13.11,
+        "depth": 6.13,
+        "site_width": 13.11,
+        "site_depth": 7.45
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Timber_Longhouses_128.glb",
+        "sha256": "87a29ad49bcdde76921f69031057cc7eae064a8821ce114747105f93eb488a3f",
+        "bytes": 1913544,
+        "git_blob_sha1": "3a6fe91ea82bfda3c4189ba67b2012e068ad0259"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 400,
+          "surfaces": 1,
+          "min": [
+            -6.552,
+            0,
+            -2.4
+          ],
+          "max": [
+            6.552,
+            5.854051,
+            3.725
+          ]
+        },
+        "R1": {
+          "triangles": 236,
+          "surfaces": 1,
+          "min": [
+            -6.552,
+            0,
+            -2.4
+          ],
+          "max": [
+            6.552,
+            5.849514,
+            3.725
+          ]
+        },
+        "R2": {
+          "triangles": 92,
+          "surfaces": 1,
+          "min": [
+            -6.552,
+            0,
+            -2.4
+          ],
+          "max": [
+            6.552,
+            5.849049,
+            3.725
+          ]
+        },
+        "frame": {
+          "triangles": 228,
+          "surfaces": 1,
+          "min": [
+            -6.552,
+            0,
+            -2.344746
+          ],
+          "max": [
+            6.552,
+            3.681218,
+            3.46
+          ]
+        },
+        "damaged": {
+          "triangles": 243,
+          "surfaces": 1,
+          "min": [
+            -6.552,
+            0,
+            -2.4
+          ],
+          "max": [
+            6.552,
+            5.849049,
+            3.725
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-001275",
+      "pack": "Timber_Longhouses_128.glb",
+      "name": "Bamboo Grove Timber Longhouse",
+      "owner": {
+        "role": "shelter",
+        "width": 12.1,
+        "depth": 6.26,
+        "site_width": 12.1,
+        "site_depth": 8.46
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Timber_Longhouses_128.glb",
+        "sha256": "87a29ad49bcdde76921f69031057cc7eae064a8821ce114747105f93eb488a3f",
+        "bytes": 1913544,
+        "git_blob_sha1": "3a6fe91ea82bfda3c4189ba67b2012e068ad0259"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 784,
+          "surfaces": 1,
+          "min": [
+            -6.05,
+            0,
+            -2.03
+          ],
+          "max": [
+            6.05,
+            5.010983,
+            4.23
+          ]
+        },
+        "R1": {
+          "triangles": 368,
+          "surfaces": 1,
+          "min": [
+            -6.05,
+            0,
+            -2.03
+          ],
+          "max": [
+            6.05,
+            5.004053,
+            3.97
+          ]
+        },
+        "R2": {
+          "triangles": 152,
+          "surfaces": 1,
+          "min": [
+            -6.05,
+            0,
+            -2.03
+          ],
+          "max": [
+            6.05,
+            5.020744,
+            3.87
+          ]
+        },
+        "frame": {
+          "triangles": 312,
+          "surfaces": 1,
+          "min": [
+            -5.599364,
+            0,
+            -1.944746
+          ],
+          "max": [
+            5.59393,
+            3.621218,
+            3.06
+          ]
+        },
+        "damaged": {
+          "triangles": 364,
+          "surfaces": 1,
+          "min": [
+            -6.05,
+            0,
+            -2.03
+          ],
+          "max": [
+            6.05,
+            4.909995,
+            3.97
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-001278",
+      "pack": "Timber_Longhouses_128.glb",
+      "name": "Flooded Forest Timber Longhouse",
+      "owner": {
+        "role": "shelter",
+        "width": 12.21,
+        "depth": 7.96,
+        "site_width": 12.21,
+        "site_depth": 10.16
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Timber_Longhouses_128.glb",
+        "sha256": "87a29ad49bcdde76921f69031057cc7eae064a8821ce114747105f93eb488a3f",
+        "bytes": 1913544,
+        "git_blob_sha1": "3a6fe91ea82bfda3c4189ba67b2012e068ad0259"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 808,
+          "surfaces": 1,
+          "min": [
+            -6.105,
+            0,
+            -2.88
+          ],
+          "max": [
+            6.105,
+            6.580984,
+            5.08
+          ]
+        },
+        "R1": {
+          "triangles": 368,
+          "surfaces": 1,
+          "min": [
+            -6.105,
+            0,
+            -2.88
+          ],
+          "max": [
+            6.105,
+            6.574053,
+            4.82
+          ]
+        },
+        "R2": {
+          "triangles": 152,
+          "surfaces": 1,
+          "min": [
+            -6.105,
+            0,
+            -2.88
+          ],
+          "max": [
+            6.105,
+            6.590744,
+            4.72
+          ]
+        },
+        "frame": {
+          "triangles": 312,
+          "surfaces": 1,
+          "min": [
+            -5.649364,
+            0,
+            -2.794746
+          ],
+          "max": [
+            5.64393,
+            4.591218,
+            3.91
+          ]
+        },
+        "damaged": {
+          "triangles": 364,
+          "surfaces": 1,
+          "min": [
+            -6.105,
+            0,
+            -2.88
+          ],
+          "max": [
+            6.105,
+            6.479994,
+            4.82
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-001291",
+      "pack": "Forest_Edge_Lodges_130.glb",
+      "name": "Temperate Deciduous Forest Edge Lodge",
+      "owner": {
+        "role": "shelter",
+        "width": 10.96,
+        "depth": 6.88,
+        "site_width": 14.31,
+        "site_depth": 8.32
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Forest_Edge_Lodges_130.glb",
+        "sha256": "e9bf39586e61e1f0a5ecfd4b94ae1f1b7335411921d38989ff9661eb2fb155c6",
+        "bytes": 2231756,
+        "git_blob_sha1": "aa27bd98c861553a51f591f82ac720db34c67fc4"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 612,
+          "surfaces": 1,
+          "min": [
+            -3.805,
+            0,
+            -2.72
+          ],
+          "max": [
+            7.155,
+            5.745,
+            4.16
+          ]
+        },
+        "R1": {
+          "triangles": 362,
+          "surfaces": 1,
+          "min": [
+            -3.805,
+            0,
+            -2.72
+          ],
+          "max": [
+            7.155,
+            5.745,
+            4.16
+          ]
+        },
+        "R2": {
+          "triangles": 164,
+          "surfaces": 1,
+          "min": [
+            -3.805,
+            0,
+            -2.72
+          ],
+          "max": [
+            7.155,
+            5.68,
+            4.015
+          ]
+        },
+        "frame": {
+          "triangles": 432,
+          "surfaces": 1,
+          "min": [
+            -3.77,
+            0,
+            -2.6416
+          ],
+          "max": [
+            7.06893,
+            3.431218,
+            3.75
+          ]
+        },
+        "damaged": {
+          "triangles": 338,
+          "surfaces": 1,
+          "min": [
+            -3.805,
+            0,
+            -2.72
+          ],
+          "max": [
+            7.155,
+            5.745,
+            4.16
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-001292",
+      "pack": "Forest_Edge_Lodges_130.glb",
+      "name": "Boreal Conifer Forest Edge Lodge",
+      "owner": {
+        "role": "shelter",
+        "width": 9.83,
+        "depth": 7.38,
+        "site_width": 13.15,
+        "site_depth": 8.82
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Forest_Edge_Lodges_130.glb",
+        "sha256": "e9bf39586e61e1f0a5ecfd4b94ae1f1b7335411921d38989ff9661eb2fb155c6",
+        "bytes": 2231756,
+        "git_blob_sha1": "aa27bd98c861553a51f591f82ac720db34c67fc4"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 490,
+          "surfaces": 1,
+          "min": [
+            -6.575,
+            0,
+            -2.97
+          ],
+          "max": [
+            3.255,
+            6.805,
+            4.41
+          ]
+        },
+        "R1": {
+          "triangles": 342,
+          "surfaces": 1,
+          "min": [
+            -6.575,
+            0,
+            -2.97
+          ],
+          "max": [
+            3.255,
+            6.805,
+            4.41
+          ]
+        },
+        "R2": {
+          "triangles": 156,
+          "surfaces": 1,
+          "min": [
+            -6.575,
+            0,
+            -2.97
+          ],
+          "max": [
+            3.255,
+            6.74,
+            4.265
+          ]
+        },
+        "frame": {
+          "triangles": 432,
+          "surfaces": 1,
+          "min": [
+            -6.524364,
+            0,
+            -2.9016
+          ],
+          "max": [
+            3.198,
+            3.391218,
+            4
+          ]
+        },
+        "damaged": {
+          "triangles": 329,
+          "surfaces": 1,
+          "min": [
+            -6.575,
+            0,
+            -2.97
+          ],
+          "max": [
+            3.255,
+            6.805,
+            4.41
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-001293",
+      "pack": "Forest_Edge_Lodges_130.glb",
+      "name": "Tropical Rainforest Forest Edge Lodge",
+      "owner": {
+        "role": "shelter",
+        "width": 10.94,
+        "depth": 7.21,
+        "site_width": 14.11,
+        "site_depth": 9.44
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Forest_Edge_Lodges_130.glb",
+        "sha256": "e9bf39586e61e1f0a5ecfd4b94ae1f1b7335411921d38989ff9661eb2fb155c6",
+        "bytes": 2231756,
+        "git_blob_sha1": "aa27bd98c861553a51f591f82ac720db34c67fc4"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 856,
+          "surfaces": 1,
+          "min": [
+            -3.8775,
+            0,
+            -2.49
+          ],
+          "max": [
+            7.055,
+            6.675,
+            4.72
+          ]
+        },
+        "R1": {
+          "triangles": 474,
+          "surfaces": 1,
+          "min": [
+            -3.8775,
+            0,
+            -2.49
+          ],
+          "max": [
+            7.055,
+            6.675,
+            4.46
+          ]
+        },
+        "R2": {
+          "triangles": 208,
+          "surfaces": 1,
+          "min": [
+            -3.8775,
+            0,
+            -2.49
+          ],
+          "max": [
+            7.055,
+            6.61,
+            4.36
+          ]
+        },
+        "frame": {
+          "triangles": 540,
+          "surfaces": 1,
+          "min": [
+            -3.624364,
+            0,
+            -2.434746
+          ],
+          "max": [
+            6.96893,
+            4.211218,
+            3.55
+          ]
+        },
+        "damaged": {
+          "triangles": 461,
+          "surfaces": 1,
+          "min": [
+            -3.8775,
+            0,
+            -2.49
+          ],
+          "max": [
+            7.055,
+            6.675,
+            4.46
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-001294",
+      "pack": "Forest_Edge_Lodges_130.glb",
+      "name": "Monsoon Forest Forest Edge Lodge",
+      "owner": {
+        "role": "shelter",
+        "width": 11.31,
+        "depth": 6.61,
+        "site_width": 14.65,
+        "site_depth": 7.93
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Forest_Edge_Lodges_130.glb",
+        "sha256": "e9bf39586e61e1f0a5ecfd4b94ae1f1b7335411921d38989ff9661eb2fb155c6",
+        "bytes": 2231756,
+        "git_blob_sha1": "aa27bd98c861553a51f591f82ac720db34c67fc4"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 410,
+          "surfaces": 1,
+          "min": [
+            -7.325,
+            0,
+            -2.64
+          ],
+          "max": [
+            3.978,
+            6.585,
+            3.965
+          ]
+        },
+        "R1": {
+          "triangles": 280,
+          "surfaces": 1,
+          "min": [
+            -7.325,
+            0,
+            -2.64
+          ],
+          "max": [
+            3.978,
+            6.585,
+            3.965
+          ]
+        },
+        "R2": {
+          "triangles": 136,
+          "surfaces": 1,
+          "min": [
+            -7.325,
+            0,
+            -2.64
+          ],
+          "max": [
+            3.978,
+            6.52,
+            3.965
+          ]
+        },
+        "frame": {
+          "triangles": 432,
+          "surfaces": 1,
+          "min": [
+            -7.274364,
+            0,
+            -2.5896
+          ],
+          "max": [
+            3.978,
+            3.721219,
+            3.7
+          ]
+        },
+        "damaged": {
+          "triangles": 294,
+          "surfaces": 1,
+          "min": [
+            -7.325,
+            0,
+            -2.64
+          ],
+          "max": [
+            3.978,
+            6.585,
+            3.965
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-001295",
+      "pack": "Forest_Edge_Lodges_130.glb",
+      "name": "Bamboo Grove Forest Edge Lodge",
+      "owner": {
+        "role": "shelter",
+        "width": 9.89,
+        "depth": 6.74,
+        "site_width": 13.11,
+        "site_depth": 8.94
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Forest_Edge_Lodges_130.glb",
+        "sha256": "e9bf39586e61e1f0a5ecfd4b94ae1f1b7335411921d38989ff9661eb2fb155c6",
+        "bytes": 2231756,
+        "git_blob_sha1": "aa27bd98c861553a51f591f82ac720db34c67fc4"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 912,
+          "surfaces": 1,
+          "min": [
+            -3.3275,
+            0,
+            -2.27
+          ],
+          "max": [
+            6.555,
+            5.625,
+            4.47
+          ]
+        },
+        "R1": {
+          "triangles": 506,
+          "surfaces": 1,
+          "min": [
+            -3.3275,
+            0,
+            -2.27
+          ],
+          "max": [
+            6.555,
+            5.625,
+            4.21
+          ]
+        },
+        "R2": {
+          "triangles": 228,
+          "surfaces": 1,
+          "min": [
+            -3.3275,
+            0,
+            -2.27
+          ],
+          "max": [
+            6.555,
+            5.56,
+            4.11
+          ]
+        },
+        "frame": {
+          "triangles": 540,
+          "surfaces": 1,
+          "min": [
+            -3.124364,
+            0,
+            -2.184746
+          ],
+          "max": [
+            6.46893,
+            3.661218,
+            3.3
+          ]
+        },
+        "damaged": {
+          "triangles": 482,
+          "surfaces": 1,
+          "min": [
+            -3.3275,
+            0,
+            -2.27
+          ],
+          "max": [
+            6.555,
+            5.625,
+            4.21
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-001296",
+      "pack": "Forest_Edge_Lodges_130.glb",
+      "name": "Cloud Forest Forest Edge Lodge",
+      "owner": {
+        "role": "shelter",
+        "width": 10.0,
+        "depth": 6.55,
+        "site_width": 13.35,
+        "site_depth": 8.02
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Forest_Edge_Lodges_130.glb",
+        "sha256": "e9bf39586e61e1f0a5ecfd4b94ae1f1b7335411921d38989ff9661eb2fb155c6",
+        "bytes": 2231756,
+        "git_blob_sha1": "aa27bd98c861553a51f591f82ac720db34c67fc4"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 464,
+          "surfaces": 1,
+          "min": [
+            -6.675,
+            0,
+            -2.54
+          ],
+          "max": [
+            3.325,
+            6.665,
+            4.01
+          ]
+        },
+        "R1": {
+          "triangles": 310,
+          "surfaces": 1,
+          "min": [
+            -6.675,
+            0,
+            -2.54
+          ],
+          "max": [
+            3.325,
+            6.665,
+            4.01
+          ]
+        },
+        "R2": {
+          "triangles": 136,
+          "surfaces": 1,
+          "min": [
+            -6.675,
+            0,
+            -2.54
+          ],
+          "max": [
+            3.325,
+            6.6,
+            3.865
+          ]
+        },
+        "frame": {
+          "triangles": 432,
+          "surfaces": 1,
+          "min": [
+            -6.624364,
+            0,
+            -2.4856
+          ],
+          "max": [
+            3.302,
+            3.951218,
+            3.6
+          ]
+        },
+        "damaged": {
+          "triangles": 308,
+          "surfaces": 1,
+          "min": [
+            -6.675,
+            0,
+            -2.54
+          ],
+          "max": [
+            3.325,
+            6.665,
+            4.01
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-001298",
+      "pack": "Forest_Edge_Lodges_130.glb",
+      "name": "Flooded Forest Forest Edge Lodge",
+      "owner": {
+        "role": "shelter",
+        "width": 9.96,
+        "depth": 8.44,
+        "site_width": 13.15,
+        "site_depth": 10.64
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Forest_Edge_Lodges_130.glb",
+        "sha256": "e9bf39586e61e1f0a5ecfd4b94ae1f1b7335411921d38989ff9661eb2fb155c6",
+        "bytes": 2231756,
+        "git_blob_sha1": "aa27bd98c861553a51f591f82ac720db34c67fc4"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 856,
+          "surfaces": 1,
+          "min": [
+            -3.3825,
+            0,
+            -3.12
+          ],
+          "max": [
+            6.575,
+            7.195,
+            5.32
+          ]
+        },
+        "R1": {
+          "triangles": 474,
+          "surfaces": 1,
+          "min": [
+            -3.3825,
+            0,
+            -3.12
+          ],
+          "max": [
+            6.575,
+            7.195,
+            5.06
+          ]
+        },
+        "R2": {
+          "triangles": 208,
+          "surfaces": 1,
+          "min": [
+            -3.3825,
+            0,
+            -3.12
+          ],
+          "max": [
+            6.575,
+            7.13,
+            4.96
+          ]
+        },
+        "frame": {
+          "triangles": 540,
+          "surfaces": 1,
+          "min": [
+            -3.174364,
+            0,
+            -3.034746
+          ],
+          "max": [
+            6.51893,
+            4.631218,
+            4.15
+          ]
+        },
+        "damaged": {
+          "triangles": 461,
+          "surfaces": 1,
+          "min": [
+            -3.3825,
+            0,
+            -3.12
+          ],
+          "max": [
+            6.575,
+            7.195,
+            5.06
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-001299",
+      "pack": "Forest_Edge_Lodges_130.glb",
+      "name": "Mountain Forest Forest Edge Lodge",
+      "owner": {
+        "role": "shelter",
+        "width": 10.46,
+        "depth": 7.08,
+        "site_width": 13.81,
+        "site_depth": 8.52
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Forest_Edge_Lodges_130.glb",
+        "sha256": "e9bf39586e61e1f0a5ecfd4b94ae1f1b7335411921d38989ff9661eb2fb155c6",
+        "bytes": 2231756,
+        "git_blob_sha1": "aa27bd98c861553a51f591f82ac720db34c67fc4"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 624,
+          "surfaces": 1,
+          "min": [
+            -6.905,
+            0,
+            -2.82
+          ],
+          "max": [
+            3.555,
+            7.115,
+            4.26
+          ]
+        },
+        "R1": {
+          "triangles": 374,
+          "surfaces": 1,
+          "min": [
+            -6.905,
+            0,
+            -2.82
+          ],
+          "max": [
+            3.555,
+            7.115,
+            4.26
+          ]
+        },
+        "R2": {
+          "triangles": 176,
+          "surfaces": 1,
+          "min": [
+            -6.905,
+            0,
+            -2.82
+          ],
+          "max": [
+            3.555,
+            7.05,
+            4.115
+          ]
+        },
+        "frame": {
+          "triangles": 432,
+          "surfaces": 1,
+          "min": [
+            -6.824364,
+            0,
+            -2.7456
+          ],
+          "max": [
+            3.51,
+            3.851218,
+            3.85
+          ]
+        },
+        "damaged": {
+          "triangles": 350,
+          "surfaces": 1,
+          "min": [
+            -6.905,
+            0,
+            -2.82
+          ],
+          "max": [
+            3.555,
+            7.115,
+            4.26
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-001300",
+      "pack": "Forest_Edge_Lodges_130.glb",
+      "name": "Fire-Adapted Woodland Forest Edge Lodge",
+      "owner": {
+        "role": "shelter",
+        "width": 10.83,
+        "depth": 6.38,
+        "site_width": 14.15,
+        "site_depth": 7.82
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Forest_Edge_Lodges_130.glb",
+        "sha256": "e9bf39586e61e1f0a5ecfd4b94ae1f1b7335411921d38989ff9661eb2fb155c6",
+        "bytes": 2231756,
+        "git_blob_sha1": "aa27bd98c861553a51f591f82ac720db34c67fc4"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 532,
+          "surfaces": 1,
+          "min": [
+            -3.755,
+            0,
+            -2.47
+          ],
+          "max": [
+            7.075,
+            5.455,
+            3.91
+          ]
+        },
+        "R1": {
+          "triangles": 330,
+          "surfaces": 1,
+          "min": [
+            -3.755,
+            0,
+            -2.47
+          ],
+          "max": [
+            7.075,
+            5.455,
+            3.91
+          ]
+        },
+        "R2": {
+          "triangles": 144,
+          "surfaces": 1,
+          "min": [
+            -3.755,
+            0,
+            -2.47
+          ],
+          "max": [
+            7.075,
+            5.39,
+            3.765
+          ]
+        },
+        "frame": {
+          "triangles": 432,
+          "surfaces": 1,
+          "min": [
+            -3.718,
+            0,
+            -2.384746
+          ],
+          "max": [
+            7.01893,
+            3.541219,
+            3.5
+          ]
+        },
+        "damaged": {
+          "triangles": 317,
+          "surfaces": 1,
+          "min": [
+            -3.755,
+            0,
+            -2.47
+          ],
+          "max": [
+            7.075,
+            5.455,
+            3.91
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-001351",
+      "pack": "Alpine_Stone_Cottages_136.glb",
+      "name": "Granite Highlands Alpine Stone Cottage",
+      "owner": {
+        "role": "shelter",
+        "width": 5.89,
+        "depth": 6.35,
+        "site_width": 5.89,
+        "site_depth": 7.75
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Alpine_Stone_Cottages_136.glb",
+        "sha256": "75982ce526690f64daeebd92b25c305138e1af1a1a1fd091f81734f052a9467d",
+        "bytes": 1843080,
+        "git_blob_sha1": "d89bf9403748a48c727d353293f8786b20e838ea"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 674,
+          "surfaces": 1,
+          "min": [
+            -2.945,
+            0,
+            -2.475
+          ],
+          "max": [
+            2.945,
+            6.64,
+            3.875
+          ]
+        },
+        "R1": {
+          "triangles": 234,
+          "surfaces": 1,
+          "min": [
+            -2.945,
+            0,
+            -2.475
+          ],
+          "max": [
+            2.945,
+            6.64,
+            3.875
+          ]
+        },
+        "R2": {
+          "triangles": 116,
+          "surfaces": 1,
+          "min": [
+            -2.945,
+            0,
+            -2.475
+          ],
+          "max": [
+            2.945,
+            6.56,
+            3.776
+          ]
+        },
+        "frame": {
+          "triangles": 228,
+          "surfaces": 1,
+          "min": [
+            -2.864364,
+            0,
+            -2.389746
+          ],
+          "max": [
+            2.85893,
+            3.431218,
+            3.6045
+          ]
+        },
+        "damaged": {
+          "triangles": 226,
+          "surfaces": 1,
+          "min": [
+            -2.945,
+            0,
+            -2.475
+          ],
+          "max": [
+            2.945,
+            6.64,
+            3.875
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-001354",
+      "pack": "Alpine_Stone_Cottages_136.glb",
+      "name": "Subalpine Forest Alpine Stone Cottage",
+      "owner": {
+        "role": "shelter",
+        "width": 5.74,
+        "depth": 6.98,
+        "site_width": 5.74,
+        "site_depth": 8.37
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Alpine_Stone_Cottages_136.glb",
+        "sha256": "75982ce526690f64daeebd92b25c305138e1af1a1a1fd091f81734f052a9467d",
+        "bytes": 1843080,
+        "git_blob_sha1": "d89bf9403748a48c727d353293f8786b20e838ea"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 644,
+          "surfaces": 1,
+          "min": [
+            -2.87,
+            0,
+            -2.795
+          ],
+          "max": [
+            2.87,
+            6.992,
+            4.185
+          ]
+        },
+        "R1": {
+          "triangles": 228,
+          "surfaces": 1,
+          "min": [
+            -2.87,
+            0,
+            -2.795
+          ],
+          "max": [
+            2.87,
+            6.992,
+            4.096
+          ]
+        },
+        "R2": {
+          "triangles": 116,
+          "surfaces": 1,
+          "min": [
+            -2.87,
+            0,
+            -2.795
+          ],
+          "max": [
+            2.87,
+            6.912,
+            4.096
+          ]
+        },
+        "frame": {
+          "triangles": 228,
+          "surfaces": 1,
+          "min": [
+            -2.789364,
+            0,
+            -2.709746
+          ],
+          "max": [
+            2.78393,
+            3.913218,
+            3.9245
+          ]
+        },
+        "damaged": {
+          "triangles": 236,
+          "surfaces": 1,
+          "min": [
+            -2.87,
+            0,
+            -2.795
+          ],
+          "max": [
+            2.87,
+            6.992,
+            4.096
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-001355",
+      "pack": "Alpine_Stone_Cottages_136.glb",
+      "name": "Permafrost Mountain Alpine Stone Cottage",
+      "owner": {
+        "role": "shelter",
+        "width": 6.41,
+        "depth": 6.32,
+        "site_width": 6.41,
+        "site_depth": 7.28
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Alpine_Stone_Cottages_136.glb",
+        "sha256": "75982ce526690f64daeebd92b25c305138e1af1a1a1fd091f81734f052a9467d",
+        "bytes": 1843080,
+        "git_blob_sha1": "d89bf9403748a48c727d353293f8786b20e838ea"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 512,
+          "surfaces": 1,
+          "min": [
+            -3.205,
+            0,
+            -2.68
+          ],
+          "max": [
+            3.205,
+            7.436,
+            3.64
+          ]
+        },
+        "R1": {
+          "triangles": 192,
+          "surfaces": 1,
+          "min": [
+            -3.205,
+            0,
+            -2.68
+          ],
+          "max": [
+            3.205,
+            7.436,
+            3.64
+          ]
+        },
+        "R2": {
+          "triangles": 80,
+          "surfaces": 1,
+          "min": [
+            -3.205,
+            0,
+            -2.68
+          ],
+          "max": [
+            3.205,
+            7.356,
+            2.98
+          ]
+        },
+        "frame": {
+          "triangles": 204,
+          "surfaces": 1,
+          "min": [
+            -3.124364,
+            0,
+            -2.594746
+          ],
+          "max": [
+            3.11893,
+            3.707218,
+            2.602394
+          ]
+        },
+        "damaged": {
+          "triangles": 200,
+          "surfaces": 1,
+          "min": [
+            -3.205,
+            0,
+            -2.68
+          ],
+          "max": [
+            3.205,
+            7.436,
+            3.64
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-001356",
+      "pack": "Alpine_Stone_Cottages_136.glb",
+      "name": "Rainy Highland Alpine Stone Cottage",
+      "owner": {
+        "role": "shelter",
+        "width": 9.13,
+        "depth": 5.86,
+        "site_width": 11.51,
+        "site_depth": 6.82
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Alpine_Stone_Cottages_136.glb",
+        "sha256": "75982ce526690f64daeebd92b25c305138e1af1a1a1fd091f81734f052a9467d",
+        "bytes": 1843080,
+        "git_blob_sha1": "d89bf9403748a48c727d353293f8786b20e838ea"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 670,
+          "surfaces": 1,
+          "min": [
+            -3.375,
+            0,
+            -2.45
+          ],
+          "max": [
+            5.755,
+            6.84,
+            3.41
+          ]
+        },
+        "R1": {
+          "triangles": 290,
+          "surfaces": 1,
+          "min": [
+            -3.375,
+            0,
+            -2.45
+          ],
+          "max": [
+            5.755,
+            6.84,
+            3.41
+          ]
+        },
+        "R2": {
+          "triangles": 112,
+          "surfaces": 1,
+          "min": [
+            -3.375,
+            0,
+            -2.45
+          ],
+          "max": [
+            5.755,
+            6.76,
+            2.75
+          ]
+        },
+        "frame": {
+          "triangles": 408,
+          "surfaces": 1,
+          "min": [
+            -3.294364,
+            0,
+            -2.364746
+          ],
+          "max": [
+            5.69893,
+            3.501219,
+            2.681094
+          ]
+        },
+        "damaged": {
+          "triangles": 305,
+          "surfaces": 1,
+          "min": [
+            -3.375,
+            0,
+            -2.45
+          ],
+          "max": [
+            5.755,
+            6.84,
+            3.41
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-001357",
+      "pack": "Alpine_Stone_Cottages_136.glb",
+      "name": "Seismic Mountain Alpine Stone Cottage",
+      "owner": {
+        "role": "shelter",
+        "width": 6.04,
+        "depth": 7.19,
+        "site_width": 6.04,
+        "site_depth": 8.58
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Alpine_Stone_Cottages_136.glb",
+        "sha256": "75982ce526690f64daeebd92b25c305138e1af1a1a1fd091f81734f052a9467d",
+        "bytes": 1843080,
+        "git_blob_sha1": "d89bf9403748a48c727d353293f8786b20e838ea"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 644,
+          "surfaces": 1,
+          "min": [
+            -3.02,
+            0,
+            -2.9
+          ],
+          "max": [
+            3.02,
+            6.794,
+            4.29
+          ]
+        },
+        "R1": {
+          "triangles": 228,
+          "surfaces": 1,
+          "min": [
+            -3.02,
+            0,
+            -2.9
+          ],
+          "max": [
+            3.02,
+            6.794,
+            4.201
+          ]
+        },
+        "R2": {
+          "triangles": 116,
+          "surfaces": 1,
+          "min": [
+            -3.02,
+            0,
+            -2.9
+          ],
+          "max": [
+            3.02,
+            6.714,
+            4.201
+          ]
+        },
+        "frame": {
+          "triangles": 228,
+          "surfaces": 1,
+          "min": [
+            -2.939364,
+            0,
+            -2.814746
+          ],
+          "max": [
+            2.93393,
+            3.845218,
+            4.0295
+          ]
+        },
+        "damaged": {
+          "triangles": 236,
+          "surfaces": 1,
+          "min": [
+            -3.02,
+            0,
+            -2.9
+          ],
+          "max": [
+            3.02,
+            6.794,
+            4.201
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-001358",
+      "pack": "Alpine_Stone_Cottages_136.glb",
+      "name": "Volcanic Highland Alpine Stone Cottage",
+      "owner": {
+        "role": "shelter",
+        "width": 7.09,
+        "depth": 6.19,
+        "site_width": 7.09,
+        "site_depth": 7.15
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Alpine_Stone_Cottages_136.glb",
+        "sha256": "75982ce526690f64daeebd92b25c305138e1af1a1a1fd091f81734f052a9467d",
+        "bytes": 1843080,
+        "git_blob_sha1": "d89bf9403748a48c727d353293f8786b20e838ea"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 512,
+          "surfaces": 1,
+          "min": [
+            -3.545,
+            0,
+            -2.615
+          ],
+          "max": [
+            3.545,
+            7.238,
+            3.575
+          ]
+        },
+        "R1": {
+          "triangles": 192,
+          "surfaces": 1,
+          "min": [
+            -3.545,
+            0,
+            -2.615
+          ],
+          "max": [
+            3.545,
+            7.238,
+            3.575
+          ]
+        },
+        "R2": {
+          "triangles": 80,
+          "surfaces": 1,
+          "min": [
+            -3.545,
+            0,
+            -2.615
+          ],
+          "max": [
+            3.545,
+            7.158,
+            2.915
+          ]
+        },
+        "frame": {
+          "triangles": 204,
+          "surfaces": 1,
+          "min": [
+            -3.464364,
+            0,
+            -2.529746
+          ],
+          "max": [
+            3.45893,
+            3.639219,
+            2.537394
+          ]
+        },
+        "damaged": {
+          "triangles": 200,
+          "surfaces": 1,
+          "min": [
+            -3.545,
+            0,
+            -2.615
+          ],
+          "max": [
+            3.545,
+            7.238,
+            3.575
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-001359",
+      "pack": "Alpine_Stone_Cottages_136.glb",
+      "name": "Windy Pass Alpine Stone Cottage",
+      "owner": {
+        "role": "shelter",
+        "width": 5.6,
+        "depth": 6.42,
+        "site_width": 5.6,
+        "site_depth": 7.82
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Alpine_Stone_Cottages_136.glb",
+        "sha256": "75982ce526690f64daeebd92b25c305138e1af1a1a1fd091f81734f052a9467d",
+        "bytes": 1843080,
+        "git_blob_sha1": "d89bf9403748a48c727d353293f8786b20e838ea"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 698,
+          "surfaces": 1,
+          "min": [
+            -2.8,
+            0,
+            -2.51
+          ],
+          "max": [
+            2.8,
+            7.192,
+            3.91
+          ]
+        },
+        "R1": {
+          "triangles": 258,
+          "surfaces": 1,
+          "min": [
+            -2.8,
+            0,
+            -2.51
+          ],
+          "max": [
+            2.8,
+            7.192,
+            3.91
+          ]
+        },
+        "R2": {
+          "triangles": 116,
+          "surfaces": 1,
+          "min": [
+            -2.8,
+            0,
+            -2.51
+          ],
+          "max": [
+            2.8,
+            7.112,
+            3.811
+          ]
+        },
+        "frame": {
+          "triangles": 228,
+          "surfaces": 1,
+          "min": [
+            -2.719364,
+            0,
+            -2.424746
+          ],
+          "max": [
+            2.71393,
+            3.983218,
+            3.6395
+          ]
+        },
+        "damaged": {
+          "triangles": 250,
+          "surfaces": 1,
+          "min": [
+            -2.8,
+            0,
+            -2.51
+          ],
+          "max": [
+            2.8,
+            7.192,
+            3.91
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-001360",
+      "pack": "Alpine_Stone_Cottages_136.glb",
+      "name": "Steep Terrace Alpine Stone Cottage",
+      "owner": {
+        "role": "shelter",
+        "width": 8.68,
+        "depth": 6.44,
+        "site_width": 11.06,
+        "site_depth": 7.4
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Alpine_Stone_Cottages_136.glb",
+        "sha256": "75982ce526690f64daeebd92b25c305138e1af1a1a1fd091f81734f052a9467d",
+        "bytes": 1843080,
+        "git_blob_sha1": "d89bf9403748a48c727d353293f8786b20e838ea"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 670,
+          "surfaces": 1,
+          "min": [
+            -3.15,
+            0,
+            -2.74
+          ],
+          "max": [
+            5.53,
+            8.016,
+            3.7
+          ]
+        },
+        "R1": {
+          "triangles": 290,
+          "surfaces": 1,
+          "min": [
+            -3.15,
+            0,
+            -2.74
+          ],
+          "max": [
+            5.53,
+            8.016,
+            3.7
+          ]
+        },
+        "R2": {
+          "triangles": 112,
+          "surfaces": 1,
+          "min": [
+            -3.15,
+            0,
+            -2.74
+          ],
+          "max": [
+            5.53,
+            7.936,
+            3.04
+          ]
+        },
+        "frame": {
+          "triangles": 408,
+          "surfaces": 1,
+          "min": [
+            -3.069364,
+            0,
+            -2.654746
+          ],
+          "max": [
+            5.47393,
+            4.157218,
+            2.915994
+          ]
+        },
+        "damaged": {
+          "triangles": 305,
+          "surfaces": 1,
+          "min": [
+            -3.15,
+            0,
+            -2.74
+          ],
+          "max": [
+            5.53,
+            8.016,
+            3.7
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-001511",
+      "pack": "Earth_Block_Cottages_152.glb",
+      "name": "Temperate Prairie Earth Block Cottage",
+      "owner": {
+        "role": "shelter",
+        "width": 6.74,
+        "depth": 6.21,
+        "site_width": 6.74,
+        "site_depth": 7.61
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Earth_Block_Cottages_152.glb",
+        "sha256": "8d9e744edf3074e029b32a4a0b8994e6d107577c96b9ab638b189f7bb9259b29",
+        "bytes": 2237560,
+        "git_blob_sha1": "a8b960a1cc52f5165bdb36363eb2a6c6804ded36"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 846,
+          "surfaces": 1,
+          "min": [
+            -3.3655,
+            0,
+            -2.403
+          ],
+          "max": [
+            3.3655,
+            5.085,
+            3.805
+          ]
+        },
+        "R1": {
+          "triangles": 342,
+          "surfaces": 1,
+          "min": [
+            -3.3655,
+            0,
+            -2.403
+          ],
+          "max": [
+            3.3655,
+            5.085,
+            3.805
+          ]
+        },
+        "R2": {
+          "triangles": 116,
+          "surfaces": 1,
+          "min": [
+            -3.3655,
+            0,
+            -2.403
+          ],
+          "max": [
+            3.3655,
+            4.94,
+            3.706
+          ]
+        },
+        "frame": {
+          "triangles": 420,
+          "surfaces": 1,
+          "min": [
+            -3.274364,
+            0,
+            -2.319746
+          ],
+          "max": [
+            3.26893,
+            4.851219,
+            3.5345
+          ]
+        },
+        "damaged": {
+          "triangles": 362,
+          "surfaces": 1,
+          "min": [
+            -3.24,
+            0,
+            -2.403
+          ],
+          "max": [
+            3.24,
+            5.085,
+            3.805
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-001514",
+      "pack": "Earth_Block_Cottages_152.glb",
+      "name": "Flooded Grassland Earth Block Cottage",
+      "owner": {
+        "role": "shelter",
+        "width": 6.58,
+        "depth": 6.87,
+        "site_width": 6.58,
+        "site_depth": 8.23
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Earth_Block_Cottages_152.glb",
+        "sha256": "8d9e744edf3074e029b32a4a0b8994e6d107577c96b9ab638b189f7bb9259b29",
+        "bytes": 2237560,
+        "git_blob_sha1": "a8b960a1cc52f5165bdb36363eb2a6c6804ded36"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 816,
+          "surfaces": 1,
+          "min": [
+            -3.286,
+            0,
+            -2.7486
+          ],
+          "max": [
+            3.286,
+            5.887,
+            4.115
+          ]
+        },
+        "R1": {
+          "triangles": 336,
+          "surfaces": 1,
+          "min": [
+            -3.286,
+            0,
+            -2.7486
+          ],
+          "max": [
+            3.286,
+            5.887,
+            4.026
+          ]
+        },
+        "R2": {
+          "triangles": 116,
+          "surfaces": 1,
+          "min": [
+            -3.286,
+            0,
+            -2.7486
+          ],
+          "max": [
+            3.286,
+            5.742,
+            4.026
+          ]
+        },
+        "frame": {
+          "triangles": 420,
+          "surfaces": 1,
+          "min": [
+            -3.199364,
+            0,
+            -2.639746
+          ],
+          "max": [
+            3.19393,
+            5.653218,
+            3.8545
+          ]
+        },
+        "damaged": {
+          "triangles": 372,
+          "surfaces": 1,
+          "min": [
+            -3.165,
+            0,
+            -2.7486
+          ],
+          "max": [
+            3.165,
+            5.887,
+            4.026
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-001517",
+      "pack": "Earth_Block_Cottages_152.glb",
+      "name": "Alluvial Plain Earth Block Cottage",
+      "owner": {
+        "role": "shelter",
+        "width": 6.89,
+        "depth": 7.09,
+        "site_width": 6.89,
+        "site_depth": 8.44
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Earth_Block_Cottages_152.glb",
+        "sha256": "8d9e744edf3074e029b32a4a0b8994e6d107577c96b9ab638b189f7bb9259b29",
+        "bytes": 2237560,
+        "git_blob_sha1": "a8b960a1cc52f5165bdb36363eb2a6c6804ded36"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 816,
+          "surfaces": 1,
+          "min": [
+            -3.445,
+            0,
+            -2.862
+          ],
+          "max": [
+            3.445,
+            5.499,
+            4.22
+          ]
+        },
+        "R1": {
+          "triangles": 336,
+          "surfaces": 1,
+          "min": [
+            -3.445,
+            0,
+            -2.862
+          ],
+          "max": [
+            3.445,
+            5.499,
+            4.131
+          ]
+        },
+        "R2": {
+          "triangles": 128,
+          "surfaces": 1,
+          "min": [
+            -3.445,
+            0,
+            -2.862
+          ],
+          "max": [
+            3.445,
+            5.354,
+            4.131
+          ]
+        },
+        "frame": {
+          "triangles": 420,
+          "surfaces": 1,
+          "min": [
+            -3.349364,
+            0,
+            -2.744746
+          ],
+          "max": [
+            3.34393,
+            5.265218,
+            3.9595
+          ]
+        },
+        "damaged": {
+          "triangles": 372,
+          "surfaces": 1,
+          "min": [
+            -3.315,
+            0,
+            -2.862
+          ],
+          "max": [
+            3.315,
+            5.499,
+            4.131
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-001519",
+      "pack": "Earth_Block_Cottages_152.glb",
+      "name": "Cold Steppe Earth Block Cottage",
+      "owner": {
+        "role": "shelter",
+        "width": 6.43,
+        "depth": 6.29,
+        "site_width": 6.43,
+        "site_depth": 7.68
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Earth_Block_Cottages_152.glb",
+        "sha256": "8d9e744edf3074e029b32a4a0b8994e6d107577c96b9ab638b189f7bb9259b29",
+        "bytes": 2237560,
+        "git_blob_sha1": "a8b960a1cc52f5165bdb36363eb2a6c6804ded36"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 870,
+          "surfaces": 1,
+          "min": [
+            -3.2118,
+            0,
+            -2.4408
+          ],
+          "max": [
+            3.2118,
+            5.637,
+            3.84
+          ]
+        },
+        "R1": {
+          "triangles": 366,
+          "surfaces": 1,
+          "min": [
+            -3.2118,
+            0,
+            -2.4408
+          ],
+          "max": [
+            3.2118,
+            5.637,
+            3.84
+          ]
+        },
+        "R2": {
+          "triangles": 128,
+          "surfaces": 1,
+          "min": [
+            -3.2118,
+            0,
+            -2.4408
+          ],
+          "max": [
+            3.2118,
+            5.492,
+            3.741
+          ]
+        },
+        "frame": {
+          "triangles": 420,
+          "surfaces": 1,
+          "min": [
+            -3.129364,
+            0,
+            -2.354746
+          ],
+          "max": [
+            3.12393,
+            5.403218,
+            3.5695
+          ]
+        },
+        "damaged": {
+          "triangles": 386,
+          "surfaces": 1,
+          "min": [
+            -3.095,
+            0,
+            -2.4408
+          ],
+          "max": [
+            3.095,
+            5.637,
+            3.84
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-001521",
+      "pack": "Steppe_Longhouses_153.glb",
+      "name": "Temperate Prairie Steppe Longhouse",
+      "owner": {
+        "role": "shelter",
+        "width": 14.36,
+        "depth": 6.04,
+        "site_width": 16.53,
+        "site_depth": 7.43
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Steppe_Longhouses_153.glb",
+        "sha256": "859008b41b94e66a6bfc1714f5acb9131a706a4e8480ce9dcd238823c138c5a6",
+        "bytes": 2217340,
+        "git_blob_sha1": "551c80501d56c3b260aad84acdc0a84c4a84be5e"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 1012,
+          "surfaces": 1,
+          "min": [
+            -6.095,
+            0,
+            -2.31935
+          ],
+          "max": [
+            8.265,
+            4.650983,
+            3.715
+          ]
+        },
+        "R1": {
+          "triangles": 344,
+          "surfaces": 1,
+          "min": [
+            -6.095,
+            0,
+            -2.31935
+          ],
+          "max": [
+            8.265,
+            4.644053,
+            3.715
+          ]
+        },
+        "R2": {
+          "triangles": 160,
+          "surfaces": 1,
+          "min": [
+            -6.095,
+            0,
+            -2.31935
+          ],
+          "max": [
+            8.265,
+            4.660744,
+            3.616
+          ]
+        },
+        "frame": {
+          "triangles": 432,
+          "surfaces": 1,
+          "min": [
+            -6.014364,
+            0,
+            -2.234096
+          ],
+          "max": [
+            8.17893,
+            3.021219,
+            3.4445
+          ]
+        },
+        "damaged": {
+          "triangles": 332,
+          "surfaces": 1,
+          "min": [
+            -6.095,
+            0,
+            -2.31935
+          ],
+          "max": [
+            8.265,
+            4.549994,
+            3.715
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-001524",
+      "pack": "Steppe_Longhouses_153.glb",
+      "name": "Flooded Grassland Steppe Longhouse",
+      "owner": {
+        "role": "shelter",
+        "width": 14.9,
+        "depth": 6.66,
+        "site_width": 17.76,
+        "site_depth": 8.05
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Steppe_Longhouses_153.glb",
+        "sha256": "859008b41b94e66a6bfc1714f5acb9131a706a4e8480ce9dcd238823c138c5a6",
+        "bytes": 2217340,
+        "git_blob_sha1": "551c80501d56c3b260aad84acdc0a84c4a84be5e"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 950,
+          "surfaces": 1,
+          "min": [
+            -6.02,
+            0,
+            -2.635
+          ],
+          "max": [
+            8.88,
+            5.322984,
+            4.025
+          ]
+        },
+        "R1": {
+          "triangles": 306,
+          "surfaces": 1,
+          "min": [
+            -6.02,
+            0,
+            -2.635
+          ],
+          "max": [
+            8.88,
+            5.316053,
+            3.936
+          ]
+        },
+        "R2": {
+          "triangles": 140,
+          "surfaces": 1,
+          "min": [
+            -6.02,
+            0,
+            -2.635
+          ],
+          "max": [
+            8.88,
+            5.332744,
+            3.936
+          ]
+        },
+        "frame": {
+          "triangles": 432,
+          "surfaces": 1,
+          "min": [
+            -5.939364,
+            0,
+            -2.549746
+          ],
+          "max": [
+            8.82393,
+            3.823219,
+            3.7645
+          ]
+        },
+        "damaged": {
+          "triangles": 321,
+          "surfaces": 1,
+          "min": [
+            -6.02,
+            0,
+            -2.635
+          ],
+          "max": [
+            8.88,
+            5.221994,
+            3.936
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-001527",
+      "pack": "Steppe_Longhouses_153.glb",
+      "name": "Alluvial Plain Steppe Longhouse",
+      "owner": {
+        "role": "shelter",
+        "width": 14.99,
+        "depth": 6.87,
+        "site_width": 17.64,
+        "site_depth": 8.26
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Steppe_Longhouses_153.glb",
+        "sha256": "859008b41b94e66a6bfc1714f5acb9131a706a4e8480ce9dcd238823c138c5a6",
+        "bytes": 2217340,
+        "git_blob_sha1": "551c80501d56c3b260aad84acdc0a84c4a84be5e"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 982,
+          "surfaces": 1,
+          "min": [
+            -6.17,
+            0,
+            -2.74
+          ],
+          "max": [
+            8.82,
+            5.374,
+            4.13
+          ]
+        },
+        "R1": {
+          "triangles": 338,
+          "surfaces": 1,
+          "min": [
+            -6.17,
+            0,
+            -2.74
+          ],
+          "max": [
+            8.82,
+            5.374,
+            4.041
+          ]
+        },
+        "R2": {
+          "triangles": 172,
+          "surfaces": 1,
+          "min": [
+            -6.17,
+            0,
+            -2.74
+          ],
+          "max": [
+            8.82,
+            5.294,
+            4.041
+          ]
+        },
+        "frame": {
+          "triangles": 432,
+          "surfaces": 1,
+          "min": [
+            -6.089364,
+            0,
+            -2.654746
+          ],
+          "max": [
+            8.733931,
+            3.435219,
+            3.8695
+          ]
+        },
+        "damaged": {
+          "triangles": 342,
+          "surfaces": 1,
+          "min": [
+            -6.17,
+            0,
+            -2.74
+          ],
+          "max": [
+            8.82,
+            5.374,
+            4.041
+          ]
+        }
+      }
+    },
+    {
+      "id": "BLD-001529",
+      "pack": "Steppe_Longhouses_153.glb",
+      "name": "Cold Steppe Steppe Longhouse",
+      "owner": {
+        "role": "shelter",
+        "width": 14.07,
+        "depth": 6.1,
+        "site_width": 16.24,
+        "site_depth": 7.5
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/Steppe_Longhouses_153.glb",
+        "sha256": "859008b41b94e66a6bfc1714f5acb9131a706a4e8480ce9dcd238823c138c5a6",
+        "bytes": 2217340,
+        "git_blob_sha1": "551c80501d56c3b260aad84acdc0a84c4a84be5e"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 1036,
+          "surfaces": 1,
+          "min": [
+            -8.12,
+            0,
+            -2.35
+          ],
+          "max": [
+            5.95,
+            6.312,
+            3.75
+          ]
+        },
+        "R1": {
+          "triangles": 368,
+          "surfaces": 1,
+          "min": [
+            -8.12,
+            0,
+            -2.35
+          ],
+          "max": [
+            5.95,
+            6.312,
+            3.75
+          ]
+        },
+        "R2": {
+          "triangles": 172,
+          "surfaces": 1,
+          "min": [
+            -8.12,
+            0,
+            -2.35
+          ],
+          "max": [
+            5.95,
+            6.232,
+            3.651
+          ]
+        },
+        "frame": {
+          "triangles": 432,
+          "surfaces": 1,
+          "min": [
+            -8.039364,
+            0,
+            -2.264746
+          ],
+          "max": [
+            5.86393,
+            3.573219,
+            3.4795
+          ]
+        },
+        "damaged": {
+          "triangles": 356,
+          "surfaces": 1,
+          "min": [
+            -8.12,
+            0,
+            -2.35
+          ],
+          "max": [
+            5.95,
+            6.312,
+            3.75
+          ]
+        }
+      }
+    },
+    {
+      "id": "PBL-000013",
+      "pack": "Priority_Industrial_002.glb",
+      "name": "Jaggery boiling and moulding workshop",
+      "owner": {
+        "role": "exterior",
+        "width": 9.0,
+        "depth": 7.0,
+        "site_width": 10.0,
+        "site_depth": 8.0
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+        "sha256": "73f8f59cd71ecf363b27fc88a1f6cb44f427d92e7e8b7010ae1c9ca45803725e",
+        "bytes": 1457080,
+        "git_blob_sha1": "89c5af83f28abc1731d7e5f7807dc8ecc7ee631f"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 292,
+          "surfaces": 1,
+          "min": [
+            -3.875,
+            0,
+            -3.175
+          ],
+          "max": [
+            3.875,
+            4.483,
+            3.43
+          ]
+        },
+        "R1": {
+          "triangles": 216,
+          "surfaces": 1,
+          "min": [
+            -3.875,
+            0,
+            -3.175
+          ],
+          "max": [
+            3.875,
+            4.483,
+            3.336218
+          ]
+        },
+        "R2": {
+          "triangles": 80,
+          "surfaces": 1,
+          "min": [
+            -3.875,
+            0,
+            -3.175
+          ],
+          "max": [
+            3.875,
+            4.483,
+            3.175
+          ]
+        }
+      }
+    },
+    {
+      "id": "PBL-000017",
+      "pack": "Priority_Industrial_002.glb",
+      "name": "Sugarcane residue composting yard",
+      "owner": {
+        "role": "exterior",
+        "width": 12.0,
+        "depth": 10.0,
+        "site_width": 13.0,
+        "site_depth": 11.0
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+        "sha256": "73f8f59cd71ecf363b27fc88a1f6cb44f427d92e7e8b7010ae1c9ca45803725e",
+        "bytes": 1457080,
+        "git_blob_sha1": "89c5af83f28abc1731d7e5f7807dc8ecc7ee631f"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 144,
+          "surfaces": 1,
+          "min": [
+            -5.175,
+            0,
+            -4.175
+          ],
+          "max": [
+            5.175,
+            2.74,
+            4.175
+          ]
+        },
+        "R1": {
+          "triangles": 108,
+          "surfaces": 1,
+          "min": [
+            -5.175,
+            0,
+            -4.175
+          ],
+          "max": [
+            5.175,
+            2.74,
+            4.175
+          ]
+        },
+        "R2": {
+          "triangles": 72,
+          "surfaces": 1,
+          "min": [
+            -5.175,
+            0,
+            -4.175
+          ],
+          "max": [
+            5.175,
+            2.74,
+            4.175
+          ]
+        }
+      }
+    },
+    {
+      "id": "PBL-000025",
+      "pack": "Priority_Industrial_002.glb",
+      "name": "Cheese and yogurt production house",
+      "owner": {
+        "role": "exterior",
+        "width": 9.0,
+        "depth": 7.0,
+        "site_width": 10.0,
+        "site_depth": 8.0
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+        "sha256": "73f8f59cd71ecf363b27fc88a1f6cb44f427d92e7e8b7010ae1c9ca45803725e",
+        "bytes": 1457080,
+        "git_blob_sha1": "89c5af83f28abc1731d7e5f7807dc8ecc7ee631f"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 208,
+          "surfaces": 1,
+          "min": [
+            -4.575,
+            0,
+            -3.525
+          ],
+          "max": [
+            4.575,
+            4.666,
+            3.525
+          ]
+        },
+        "R1": {
+          "triangles": 152,
+          "surfaces": 1,
+          "min": [
+            -4.575,
+            0,
+            -3.525
+          ],
+          "max": [
+            4.575,
+            4.666,
+            3.525
+          ]
+        },
+        "R2": {
+          "triangles": 52,
+          "surfaces": 1,
+          "min": [
+            -4.575,
+            0,
+            -3.525
+          ],
+          "max": [
+            4.575,
+            4.666,
+            3.525
+          ]
+        }
+      }
+    },
+    {
+      "id": "PBL-000028",
+      "pack": "Priority_Industrial_002.glb",
+      "name": "Tea leaf drying and grading factory",
+      "owner": {
+        "role": "exterior",
+        "width": 15.0,
+        "depth": 12.0,
+        "site_width": 16.0,
+        "site_depth": 13.0
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+        "sha256": "73f8f59cd71ecf363b27fc88a1f6cb44f427d92e7e8b7010ae1c9ca45803725e",
+        "bytes": 1457080,
+        "git_blob_sha1": "89c5af83f28abc1731d7e5f7807dc8ecc7ee631f"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 316,
+          "surfaces": 1,
+          "min": [
+            -6.225,
+            0,
+            -4.575
+          ],
+          "max": [
+            6.225,
+            6.042,
+            4.81
+          ]
+        },
+        "R1": {
+          "triangles": 196,
+          "surfaces": 1,
+          "min": [
+            -6.225,
+            0,
+            -4.575
+          ],
+          "max": [
+            6.225,
+            6.042,
+            4.81
+          ]
+        },
+        "R2": {
+          "triangles": 64,
+          "surfaces": 1,
+          "min": [
+            -6.225,
+            0,
+            -4.575
+          ],
+          "max": [
+            6.225,
+            6.042,
+            4.575
+          ]
+        }
+      }
+    },
+    {
+      "id": "PBL-000031",
+      "pack": "Priority_Industrial_002.glb",
+      "name": "Fermentation and pickle production house",
+      "owner": {
+        "role": "exterior",
+        "width": 9.0,
+        "depth": 7.0,
+        "site_width": 10.0,
+        "site_depth": 8.0
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+        "sha256": "73f8f59cd71ecf363b27fc88a1f6cb44f427d92e7e8b7010ae1c9ca45803725e",
+        "bytes": 1457080,
+        "git_blob_sha1": "89c5af83f28abc1731d7e5f7807dc8ecc7ee631f"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 472,
+          "surfaces": 1,
+          "min": [
+            -4.575,
+            0,
+            -3.375
+          ],
+          "max": [
+            4.575,
+            4.432,
+            3.38
+          ]
+        },
+        "R1": {
+          "triangles": 236,
+          "surfaces": 1,
+          "min": [
+            -4.575,
+            0,
+            -3.375
+          ],
+          "max": [
+            4.575,
+            4.432,
+            3.375
+          ]
+        },
+        "R2": {
+          "triangles": 148,
+          "surfaces": 1,
+          "min": [
+            -4.575,
+            0,
+            -3.375
+          ],
+          "max": [
+            4.575,
+            4.432,
+            3.38
+          ]
+        }
+      }
+    },
+    {
+      "id": "PBL-000038",
+      "pack": "Priority_Industrial_002.glb",
+      "name": "Textile and leather recycling depot",
+      "owner": {
+        "role": "exterior",
+        "width": 15.0,
+        "depth": 12.0,
+        "site_width": 16.0,
+        "site_depth": 13.0
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/priority/Priority_Industrial_002.glb",
+        "sha256": "73f8f59cd71ecf363b27fc88a1f6cb44f427d92e7e8b7010ae1c9ca45803725e",
+        "bytes": 1457080,
+        "git_blob_sha1": "89c5af83f28abc1731d7e5f7807dc8ecc7ee631f"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 248,
+          "surfaces": 1,
+          "min": [
+            -6.925,
+            0,
+            -5.675
+          ],
+          "max": [
+            6.925,
+            6.408,
+            5.675
+          ]
+        },
+        "R1": {
+          "triangles": 104,
+          "surfaces": 1,
+          "min": [
+            -6.925,
+            0,
+            -5.675
+          ],
+          "max": [
+            6.925,
+            6.408,
+            5.675
+          ]
+        },
+        "R2": {
+          "triangles": 68,
+          "surfaces": 1,
+          "min": [
+            -6.925,
+            0,
+            -5.675
+          ],
+          "max": [
+            6.925,
+            6.408,
+            5.675
+          ]
+        }
+      }
+    },
+    {
+      "id": "PBL-000044",
+      "pack": "Priority_Civic_003.glb",
+      "name": "Council gathering shelter",
+      "owner": {
+        "role": "civic",
+        "width": 8.3,
+        "depth": 8.3,
+        "site_width": 8.31,
+        "site_depth": 8.31
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/priority/Priority_Civic_003.glb",
+        "sha256": "ecaf00c7929c5decb6a8bd7525b619bdb8d44a3be0a38d3ae53f33239a2e323b",
+        "bytes": 1690368,
+        "git_blob_sha1": "482adce4b8c638b7b24ea8cca88a6ac429f8c86b"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 296,
+          "surfaces": 1,
+          "min": [
+            -4.15,
+            0,
+            -4.15
+          ],
+          "max": [
+            4.15,
+            3.692,
+            4.15
+          ]
+        },
+        "R1": {
+          "triangles": 160,
+          "surfaces": 1,
+          "min": [
+            -4.15,
+            0,
+            -4.15
+          ],
+          "max": [
+            4.15,
+            3.692,
+            4.15
+          ]
+        },
+        "R2": {
+          "triangles": 140,
+          "surfaces": 1,
+          "min": [
+            -4.15,
+            0,
+            -4.15
+          ],
+          "max": [
+            4.15,
+            3.692,
+            4.15
+          ]
+        }
+      }
+    },
+    {
+      "id": "PBL-000046",
+      "pack": "Priority_Civic_003.glb",
+      "name": "Technical College Campus",
+      "owner": {
+        "role": "civic",
+        "width": 18.3,
+        "depth": 14.3,
+        "site_width": 18.3,
+        "site_depth": 14.31
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/priority/Priority_Civic_003.glb",
+        "sha256": "ecaf00c7929c5decb6a8bd7525b619bdb8d44a3be0a38d3ae53f33239a2e323b",
+        "bytes": 1690368,
+        "git_blob_sha1": "482adce4b8c638b7b24ea8cca88a6ac429f8c86b"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 1452,
+          "surfaces": 1,
+          "min": [
+            -9.15,
+            0,
+            -7.15
+          ],
+          "max": [
+            9.15,
+            8.12,
+            7.15
+          ]
+        },
+        "R1": {
+          "triangles": 240,
+          "surfaces": 1,
+          "min": [
+            -9.15,
+            0,
+            -7.15
+          ],
+          "max": [
+            9.15,
+            8.12,
+            7.15
+          ]
+        },
+        "R2": {
+          "triangles": 96,
+          "surfaces": 1,
+          "min": [
+            -9.15,
+            0,
+            -7.15
+          ],
+          "max": [
+            9.15,
+            8.12,
+            7.15
+          ]
+        }
+      }
+    },
+    {
+      "id": "PBL-000047",
+      "pack": "Priority_Civic_003.glb",
+      "name": "University Research Campus",
+      "owner": {
+        "role": "civic",
+        "width": 20.3,
+        "depth": 16.3,
+        "site_width": 20.3,
+        "site_depth": 16.3
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/priority/Priority_Civic_003.glb",
+        "sha256": "ecaf00c7929c5decb6a8bd7525b619bdb8d44a3be0a38d3ae53f33239a2e323b",
+        "bytes": 1690368,
+        "git_blob_sha1": "482adce4b8c638b7b24ea8cca88a6ac429f8c86b"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 792,
+          "surfaces": 1,
+          "min": [
+            -10.15,
+            0,
+            -8.15
+          ],
+          "max": [
+            10.15,
+            7.64658,
+            8.15
+          ]
+        },
+        "R1": {
+          "triangles": 284,
+          "surfaces": 1,
+          "min": [
+            -10.15,
+            0,
+            -8.15
+          ],
+          "max": [
+            10.15,
+            7.64658,
+            8.15
+          ]
+        },
+        "R2": {
+          "triangles": 148,
+          "surfaces": 1,
+          "min": [
+            -10.15,
+            0,
+            -8.15
+          ],
+          "max": [
+            10.15,
+            7.64658,
+            8.15
+          ]
+        }
+      }
+    },
+    {
+      "id": "PBL-000065",
+      "pack": "Priority_Retail_004.glb",
+      "name": "Bakery and pastry shop",
+      "owner": {
+        "role": "civic",
+        "width": 6.1,
+        "depth": 5.274,
+        "site_width": 6.1,
+        "site_depth": 5.448
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/priority/Priority_Retail_004.glb",
+        "sha256": "066e5f4bb0cb07fe929199a9de5a983a2f2a2664aac38babc66a8807bde996ca",
+        "bytes": 1256544,
+        "git_blob_sha1": "339305ceeedd6d23662e7dc00a026bbda97e7d56",
+        "visual_only": true
+      },
+      "roles": {
+        "R0": {
+          "triangles": 348,
+          "surfaces": 1,
+          "min": [
+            -3.05,
+            0,
+            -2.55
+          ],
+          "max": [
+            3.05,
+            3.962,
+            2.724
+          ]
+        },
+        "R1": {
+          "triangles": 204,
+          "surfaces": 1,
+          "min": [
+            -3.05,
+            0,
+            -2.55
+          ],
+          "max": [
+            3.05,
+            3.962,
+            2.724
+          ]
+        },
+        "R2": {
+          "triangles": 116,
+          "surfaces": 1,
+          "min": [
+            -3.05,
+            0,
+            -2.55
+          ],
+          "max": [
+            3.05,
+            3.962,
+            2.55
+          ]
+        }
+      }
+    },
+    {
+      "id": "PBL-000066",
+      "pack": "Priority_Retail_004.glb",
+      "name": "Noodle and ramen shop",
+      "owner": {
+        "role": "civic",
+        "width": 4.0,
+        "depth": 4.984,
+        "site_width": 4.0,
+        "site_depth": 5.068
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/priority/Priority_Retail_004.glb",
+        "sha256": "066e5f4bb0cb07fe929199a9de5a983a2f2a2664aac38babc66a8807bde996ca",
+        "bytes": 1256544,
+        "git_blob_sha1": "339305ceeedd6d23662e7dc00a026bbda97e7d56",
+        "visual_only": true
+      },
+      "roles": {
+        "R0": {
+          "triangles": 256,
+          "surfaces": 1,
+          "min": [
+            -2,
+            0,
+            -2.45
+          ],
+          "max": [
+            2,
+            3.962,
+            2.534
+          ]
+        },
+        "R1": {
+          "triangles": 136,
+          "surfaces": 1,
+          "min": [
+            -2,
+            0,
+            -2.45
+          ],
+          "max": [
+            2,
+            3.962,
+            2.507
+          ]
+        },
+        "R2": {
+          "triangles": 112,
+          "surfaces": 1,
+          "min": [
+            -2,
+            0,
+            -2.45
+          ],
+          "max": [
+            2,
+            3.962,
+            2.507
+          ]
+        }
+      }
+    },
+    {
+      "id": "PBL-000068",
+      "pack": "Priority_Retail_004.glb",
+      "name": "Pizza and pasta restaurant",
+      "owner": {
+        "role": "civic",
+        "width": 7.6,
+        "depth": 6.1,
+        "site_width": 7.6,
+        "site_depth": 6.1
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/priority/Priority_Retail_004.glb",
+        "sha256": "066e5f4bb0cb07fe929199a9de5a983a2f2a2664aac38babc66a8807bde996ca",
+        "bytes": 1256544,
+        "git_blob_sha1": "339305ceeedd6d23662e7dc00a026bbda97e7d56",
+        "visual_only": true
+      },
+      "roles": {
+        "R0": {
+          "triangles": 348,
+          "surfaces": 1,
+          "min": [
+            -3.8,
+            0,
+            -3.05
+          ],
+          "max": [
+            3.8,
+            4.37,
+            3.05
+          ]
+        },
+        "R1": {
+          "triangles": 220,
+          "surfaces": 1,
+          "min": [
+            -3.8,
+            0,
+            -3.05
+          ],
+          "max": [
+            3.8,
+            4.37,
+            3.05
+          ]
+        },
+        "R2": {
+          "triangles": 104,
+          "surfaces": 1,
+          "min": [
+            -3.8,
+            0,
+            -3.05
+          ],
+          "max": [
+            3.8,
+            4.192,
+            3.05
+          ]
+        }
+      }
+    },
+    {
+      "id": "PBL-000073",
+      "pack": "Priority_Retail_004.glb",
+      "name": "Community canteen",
+      "owner": {
+        "role": "civic",
+        "width": 9.3,
+        "depth": 7.245,
+        "site_width": 9.301,
+        "site_depth": 7.29
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/priority/Priority_Retail_004.glb",
+        "sha256": "066e5f4bb0cb07fe929199a9de5a983a2f2a2664aac38babc66a8807bde996ca",
+        "bytes": 1256544,
+        "git_blob_sha1": "339305ceeedd6d23662e7dc00a026bbda97e7d56",
+        "visual_only": true
+      },
+      "roles": {
+        "R0": {
+          "triangles": 200,
+          "surfaces": 1,
+          "min": [
+            -4.65,
+            0,
+            -3.6
+          ],
+          "max": [
+            4.65,
+            3.962,
+            3.645
+          ]
+        },
+        "R1": {
+          "triangles": 140,
+          "surfaces": 1,
+          "min": [
+            -4.65,
+            0,
+            -3.6
+          ],
+          "max": [
+            4.65,
+            3.962,
+            3.645
+          ]
+        },
+        "R2": {
+          "triangles": 128,
+          "surfaces": 1,
+          "min": [
+            -4.65,
+            0,
+            -3.6
+          ],
+          "max": [
+            4.65,
+            3.962,
+            3.645
+          ]
+        }
+      }
+    },
+    {
+      "id": "PBL-000074",
+      "pack": "Priority_Retail_004.glb",
+      "name": "Seed and farm-supply shop",
+      "owner": {
+        "role": "exterior",
+        "width": 9.0,
+        "depth": 7.0,
+        "site_width": 10.0,
+        "site_depth": 8.0
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/priority/Priority_Retail_004.glb",
+        "sha256": "066e5f4bb0cb07fe929199a9de5a983a2f2a2664aac38babc66a8807bde996ca",
+        "bytes": 1256544,
+        "git_blob_sha1": "339305ceeedd6d23662e7dc00a026bbda97e7d56",
+        "visual_only": true
+      },
+      "roles": {
+        "R0": {
+          "triangles": 284,
+          "surfaces": 1,
+          "min": [
+            -3.5,
+            0,
+            -2.95
+          ],
+          "max": [
+            3.5,
+            3.962,
+            2.95
+          ]
+        },
+        "R1": {
+          "triangles": 152,
+          "surfaces": 1,
+          "min": [
+            -3.5,
+            0,
+            -2.95
+          ],
+          "max": [
+            3.5,
+            3.962,
+            2.95
+          ]
+        },
+        "R2": {
+          "triangles": 88,
+          "surfaces": 1,
+          "min": [
+            -3.5,
+            0,
+            -2.95
+          ],
+          "max": [
+            3.5,
+            3.962,
+            2.95
+          ]
+        }
+      }
+    },
+    {
+      "id": "PBL-000075",
+      "pack": "Priority_Retail_004.glb",
+      "name": "Village general store",
+      "owner": {
+        "role": "exterior",
+        "width": 9.0,
+        "depth": 7.0,
+        "site_width": 10.0,
+        "site_depth": 8.0
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/priority/Priority_Retail_004.glb",
+        "sha256": "066e5f4bb0cb07fe929199a9de5a983a2f2a2664aac38babc66a8807bde996ca",
+        "bytes": 1256544,
+        "git_blob_sha1": "339305ceeedd6d23662e7dc00a026bbda97e7d56",
+        "visual_only": true
+      },
+      "roles": {
+        "R0": {
+          "triangles": 316,
+          "surfaces": 1,
+          "min": [
+            -3.4,
+            0,
+            -2.7
+          ],
+          "max": [
+            3.4,
+            3.84,
+            2.765
+          ]
+        },
+        "R1": {
+          "triangles": 208,
+          "surfaces": 1,
+          "min": [
+            -3.4,
+            0,
+            -2.7
+          ],
+          "max": [
+            3.4,
+            3.84,
+            2.765
+          ]
+        },
+        "R2": {
+          "triangles": 136,
+          "surfaces": 1,
+          "min": [
+            -3.4,
+            0,
+            -2.7
+          ],
+          "max": [
+            3.4,
+            3.84,
+            2.71
+          ]
+        }
+      }
+    },
+    {
+      "id": "PBL-000078",
+      "pack": "Priority_Retail_004.glb",
+      "name": "Hardware and equipment shop",
+      "owner": {
+        "role": "exterior",
+        "width": 9.0,
+        "depth": 7.0,
+        "site_width": 10.0,
+        "site_depth": 8.0
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/priority/Priority_Retail_004.glb",
+        "sha256": "066e5f4bb0cb07fe929199a9de5a983a2f2a2664aac38babc66a8807bde996ca",
+        "bytes": 1256544,
+        "git_blob_sha1": "339305ceeedd6d23662e7dc00a026bbda97e7d56",
+        "visual_only": true
+      },
+      "roles": {
+        "R0": {
+          "triangles": 236,
+          "surfaces": 1,
+          "min": [
+            -3.55,
+            0,
+            -2.9
+          ],
+          "max": [
+            3.55,
+            4.328,
+            2.9
+          ]
+        },
+        "R1": {
+          "triangles": 116,
+          "surfaces": 1,
+          "min": [
+            -3.55,
+            0,
+            -2.9
+          ],
+          "max": [
+            3.55,
+            4.328,
+            2.9
+          ]
+        },
+        "R2": {
+          "triangles": 80,
+          "surfaces": 1,
+          "min": [
+            -3.55,
+            0,
+            -2.9
+          ],
+          "max": [
+            3.55,
+            4.328,
+            2.9
+          ]
+        }
+      }
+    },
+    {
+      "id": "PBL-000136",
+      "pack": "Priority_Utilities_007.glb",
+      "name": "Concrete batching yard",
+      "owner": {
+        "role": "exterior",
+        "width": 12.0,
+        "depth": 10.0,
+        "site_width": 13.0,
+        "site_depth": 11.0
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/priority/Priority_Utilities_007.glb",
+        "sha256": "afb9a4784e578a579aa3bf17c64298307fd7923fb8d4a72daf1395808b0ce60b",
+        "bytes": 1412944,
+        "git_blob_sha1": "1b14459500e08e92cf8d976b2150397b08a1c3a7"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 308,
+          "surfaces": 1,
+          "min": [
+            -6.125,
+            0,
+            -4.725
+          ],
+          "max": [
+            6.125,
+            5.292,
+            4.725
+          ]
+        },
+        "R1": {
+          "triangles": 244,
+          "surfaces": 1,
+          "min": [
+            -6.125,
+            0,
+            -4.725
+          ],
+          "max": [
+            6.125,
+            5.292,
+            4.725
+          ]
+        },
+        "R2": {
+          "triangles": 164,
+          "surfaces": 1,
+          "min": [
+            -6.125,
+            0,
+            -4.725
+          ],
+          "max": [
+            6.125,
+            5.292,
+            4.725
+          ]
+        }
+      }
+    },
+    {
+      "id": "PBL-000154",
+      "pack": "Priority_Utilities_007.glb",
+      "name": "Glass bottle and container factory",
+      "owner": {
+        "role": "exterior",
+        "width": 15.0,
+        "depth": 12.0,
+        "site_width": 16.0,
+        "site_depth": 13.0
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/priority/Priority_Utilities_007.glb",
+        "sha256": "afb9a4784e578a579aa3bf17c64298307fd7923fb8d4a72daf1395808b0ce60b",
+        "bytes": 1412944,
+        "git_blob_sha1": "1b14459500e08e92cf8d976b2150397b08a1c3a7"
+      },
+      "roles": {
+        "R0": {
+          "triangles": 304,
+          "surfaces": 1,
+          "min": [
+            -6.675,
+            0,
+            -5.125
+          ],
+          "max": [
+            6.675,
+            6.498,
+            5.125
+          ]
+        },
+        "R1": {
+          "triangles": 168,
+          "surfaces": 1,
+          "min": [
+            -6.675,
+            0,
+            -5.125
+          ],
+          "max": [
+            6.675,
+            6.498,
+            5.125
+          ]
+        },
+        "R2": {
+          "triangles": 120,
+          "surfaces": 1,
+          "min": [
+            -6.675,
+            0,
+            -5.125
+          ],
+          "max": [
+            6.675,
+            6.498,
+            5.125
+          ]
+        }
+      }
+    },
+    {
+      "id": "PBL-000160",
+      "pack": "Priority_Resilience_008.glb",
+      "name": "Earthquake-resistant emergency shelter exterior",
+      "owner": {
+        "role": "exterior",
+        "width": 9.0,
+        "depth": 7.0,
+        "site_width": 10.0,
+        "site_depth": 8.0
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/priority/Priority_Resilience_008.glb",
+        "sha256": "c3ee9e6fdc0e413c0364a3ad2864d8703d0e11890abaf0e931e6dcc9f97a74ad",
+        "bytes": 473808,
+        "git_blob_sha1": "56d4233f2a5f8502c1326a3e0256e1ecd4f1b207",
+        "visual_only": true
+      },
+      "roles": {
+        "R0": {
+          "triangles": 156,
+          "surfaces": 1,
+          "min": [
+            -4.65,
+            0,
+            -3.9
+          ],
+          "max": [
+            4.65,
+            3.8,
+            3.9
+          ]
+        },
+        "R1": {
+          "triangles": 156,
+          "surfaces": 1,
+          "min": [
+            -4.65,
+            0,
+            -3.9
+          ],
+          "max": [
+            4.65,
+            3.8,
+            3.9
+          ]
+        },
+        "R2": {
+          "triangles": 120,
+          "surfaces": 1,
+          "min": [
+            -4.65,
+            0,
+            -3.9
+          ],
+          "max": [
+            4.65,
+            3.8,
+            3.9
+          ]
+        }
+      }
+    },
+    {
+      "id": "PBL-000175",
+      "pack": "Priority_Civic_Utilities_009.glb",
+      "name": "Brick drying and kiln yard",
+      "owner": {
+        "role": "exterior",
+        "width": 12.0,
+        "depth": 10.0,
+        "site_width": 13.0,
+        "site_depth": 11.0
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/priority/Priority_Civic_Utilities_009.glb",
+        "sha256": "79d8a670f79e5ec20030ba20a2965ed49b89f53c8a5f5bfdbae0db2fed033327",
+        "bytes": 1545720,
+        "git_blob_sha1": "543835af99d34129a886d665b07b3f3f2554dcce",
+        "visual_only": true
+      },
+      "roles": {
+        "R0": {
+          "triangles": 344,
+          "surfaces": 1,
+          "min": [
+            -5.165,
+            0,
+            -4.415
+          ],
+          "max": [
+            5.165,
+            3.412,
+            4.415
+          ]
+        },
+        "R1": {
+          "triangles": 256,
+          "surfaces": 1,
+          "min": [
+            -5.165,
+            0,
+            -4.415
+          ],
+          "max": [
+            5.165,
+            3.412,
+            4.415
+          ]
+        },
+        "R2": {
+          "triangles": 228,
+          "surfaces": 1,
+          "min": [
+            -5.165,
+            0,
+            -4.415
+          ],
+          "max": [
+            5.165,
+            3.412,
+            4.415
+          ]
+        }
+      }
+    },
+    {
+      "id": "PBL-000181",
+      "pack": "Priority_Civic_Utilities_009.glb",
+      "name": "Grid substation and transformer yard",
+      "owner": {
+        "role": "exterior",
+        "width": 12.0,
+        "depth": 10.0,
+        "site_width": 13.0,
+        "site_depth": 11.0
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/priority/Priority_Civic_Utilities_009.glb",
+        "sha256": "79d8a670f79e5ec20030ba20a2965ed49b89f53c8a5f5bfdbae0db2fed033327",
+        "bytes": 1545720,
+        "git_blob_sha1": "543835af99d34129a886d665b07b3f3f2554dcce",
+        "visual_only": true
+      },
+      "roles": {
+        "R0": {
+          "triangles": 552,
+          "surfaces": 1,
+          "min": [
+            -5.765,
+            0,
+            -4.615
+          ],
+          "max": [
+            5.765,
+            3.07,
+            4.615
+          ]
+        },
+        "R1": {
+          "triangles": 216,
+          "surfaces": 1,
+          "min": [
+            -5.765,
+            0,
+            -4.615
+          ],
+          "max": [
+            5.765,
+            3.07,
+            4.615
+          ]
+        },
+        "R2": {
+          "triangles": 204,
+          "surfaces": 1,
+          "min": [
+            -5.765,
+            0,
+            -4.615
+          ],
+          "max": [
+            5.765,
+            3.07,
+            4.615
+          ]
+        }
+      }
+    },
+    {
+      "id": "PBL-000192",
+      "pack": "Priority_Civic_Utilities_009.glb",
+      "name": "Brick kiln and clay mixer",
+      "owner": {
+        "role": "exterior",
+        "width": 9.0,
+        "depth": 7.0,
+        "site_width": 10.0,
+        "site_depth": 8.0
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/priority/Priority_Civic_Utilities_009.glb",
+        "sha256": "79d8a670f79e5ec20030ba20a2965ed49b89f53c8a5f5bfdbae0db2fed033327",
+        "bytes": 1545720,
+        "git_blob_sha1": "543835af99d34129a886d665b07b3f3f2554dcce",
+        "visual_only": true
+      },
+      "roles": {
+        "R0": {
+          "triangles": 304,
+          "surfaces": 1,
+          "min": [
+            -4.715,
+            0,
+            -4.015
+          ],
+          "max": [
+            4.715,
+            3.21,
+            4.015
+          ]
+        },
+        "R1": {
+          "triangles": 224,
+          "surfaces": 1,
+          "min": [
+            -4.715,
+            0,
+            -4.015
+          ],
+          "max": [
+            4.715,
+            3.21,
+            4.015
+          ]
+        },
+        "R2": {
+          "triangles": 172,
+          "surfaces": 1,
+          "min": [
+            -4.715,
+            0,
+            -4.015
+          ],
+          "max": [
+            4.715,
+            3.21,
+            4.015
+          ]
+        }
+      }
+    },
+    {
+      "id": "PBL-000194",
+      "pack": "Priority_Civic_Utilities_009.glb",
+      "name": "Public assembly plaza",
+      "owner": {
+        "role": "civic",
+        "width": 13.63,
+        "depth": 11.63,
+        "site_width": 13.64,
+        "site_depth": 11.64
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/priority/Priority_Civic_Utilities_009.glb",
+        "sha256": "79d8a670f79e5ec20030ba20a2965ed49b89f53c8a5f5bfdbae0db2fed033327",
+        "bytes": 1545720,
+        "git_blob_sha1": "543835af99d34129a886d665b07b3f3f2554dcce",
+        "visual_only": true
+      },
+      "roles": {
+        "R0": {
+          "triangles": 196,
+          "surfaces": 1,
+          "min": [
+            -6.815,
+            0,
+            -5.815
+          ],
+          "max": [
+            6.815,
+            2.067,
+            5.815
+          ]
+        },
+        "R1": {
+          "triangles": 164,
+          "surfaces": 1,
+          "min": [
+            -6.815,
+            0,
+            -5.815
+          ],
+          "max": [
+            6.815,
+            2.067,
+            5.815
+          ]
+        },
+        "R2": {
+          "triangles": 128,
+          "surfaces": 1,
+          "min": [
+            -6.815,
+            0,
+            -5.815
+          ],
+          "max": [
+            6.815,
+            2.067,
+            5.815
+          ]
+        }
+      }
+    },
+    {
+      "id": "PBL-000200",
+      "pack": "Priority_Civic_Utilities_009.glb",
+      "name": "African and regional food restaurant",
+      "owner": {
+        "role": "civic",
+        "width": 7.63,
+        "depth": 6.53,
+        "site_width": 7.631,
+        "site_depth": 6.531
+      },
+      "proof": {
+        "repository_path": "assets/runtime/buildings/priority/Priority_Civic_Utilities_009.glb",
+        "sha256": "79d8a670f79e5ec20030ba20a2965ed49b89f53c8a5f5bfdbae0db2fed033327",
+        "bytes": 1545720,
+        "git_blob_sha1": "543835af99d34129a886d665b07b3f3f2554dcce",
+        "visual_only": true
+      },
+      "roles": {
+        "R0": {
+          "triangles": 368,
+          "surfaces": 1,
+          "min": [
+            -3.815,
+            0,
+            -3.265
+          ],
+          "max": [
+            3.815,
+            3.368,
+            3.265
+          ]
+        },
+        "R1": {
+          "triangles": 240,
+          "surfaces": 1,
+          "min": [
+            -3.815,
+            0,
+            -3.265
+          ],
+          "max": [
+            3.815,
+            3.368,
+            3.265
+          ]
+        },
+        "R2": {
+          "triangles": 172,
+          "surfaces": 1,
+          "min": [
+            -3.815,
+            0,
+            -3.265
+          ],
+          "max": [
+            3.815,
+            3.368,
+            3.265
+          ]
+        }
+      }
+    }
+  ]
+}

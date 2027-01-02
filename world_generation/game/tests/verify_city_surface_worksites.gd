@@ -62,7 +62,7 @@ func run()->void:
 	var audit:=Assets.summary()
 	ck(Assets.IDS.size()==7 and int(audit.audited)==30 and int(audit.mapped)==7 and int(audit.existing)==1 and int(audit.blocked)==22,"Exact source and current terrain capability audit")
 	for id in ["BLD-000162","BLD-000163","BLD-000168","BLD-000171","BLD-000172","BLD-001709","BLD-001710"]:
-		ck(not Assets.has(id) and Assets.mesh(id)==null,"No deep quarry, disabled geological source or duplicate station")
+		ck(not Assets.has(id) and Assets.mesh(id)==null,"No unsupported deep quarry or duplicate measured procedural site replacement")
 	for resource in WITNESS:
 		var p:Array=WITNESS[resource]
 		var d:=Loose.geographic_source(world,p[0],p[1])

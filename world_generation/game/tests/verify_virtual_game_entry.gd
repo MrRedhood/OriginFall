@@ -220,6 +220,12 @@ func run()->void:
 	check(sum==exact,"Category counters reconcile exactly to available stock ledger")
 	var timber:Button=hud._stock_group_buttons["Timber"]
 	for frame in 5:await process_frame
+	if hud._compact_stock_mode:
+		var inventory_point:=preload("res://game/scripts/physical_screen_geometry.gd").point(hud._inventory_button,hud._inventory_button.size*.5)
+		for down in [true,false]:
+			var open_inventory:=InputEventMouseButton.new();open_inventory.position=inventory_point;open_inventory.global_position=inventory_point;open_inventory.button_index=MOUSE_BUTTON_LEFT;open_inventory.pressed=down
+			root.push_input(open_inventory,false);await process_frame
+		for frame in 5:await process_frame
 	var stock_point:=preload("res://game/scripts/physical_screen_geometry.gd").point(timber,timber.size*.5)
 	for down in [true,false]:
 		var event:=InputEventMouseButton.new();event.position=stock_point;event.global_position=stock_point;event.button_index=MOUSE_BUTTON_LEFT;event.pressed=down

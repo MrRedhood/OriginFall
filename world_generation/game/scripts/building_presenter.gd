@@ -2,6 +2,7 @@ class_name OriginFallBuildingPresenter
 extends Node3D
 ## Render-only view of immutable construction snapshots. No inventory or clock writes.
 ## Load existing allowlisted packs lazily; instantiate only a chosen mesh, never a whole scene.
+const AuthoredOverlays=preload("res://game/scripts/authored_building_overlays.gd")
 const V1Variants=preload("res://game/scripts/v1_variant_catalog.gd")
 const EarlyWorkplaces=preload("res://game/scripts/early_workplace_catalog.gd")
 const RiverWorkplace=preload("res://game/scripts/river_workplace_catalog.gd")
@@ -73,6 +74,9 @@ var _activity_callable:=Callable()
 var _world_seed:=""
 var _visual_defs:Dictionary={}
 var _allowed:Dictionary={}
+var _overlay_optional:Dictionary={}
+var _overlay_rows:Dictionary={}
+var _overlay_rejected:Dictionary={}
 var _cache:Dictionary={}
 var _lru:Array[String]=[]
 var _visible_nodes:Dictionary={}
@@ -141,7 +145,7 @@ func _campus_activity(id:String, source:WeakRef)->void:
 func bind_source(source)->bool:
 	_unbind_campus_activity()
 	clear_view()
-	_source=null;_world_seed="";_allowed={};_visual_defs={}
+	_source=null;_world_seed="";_allowed={};_visual_defs={};_overlay_optional={};_overlay_rows={};_overlay_rejected={}
 	if source==null or not source is RefCounted or not source.has_method("visual_catalog") or not source.has_method("render_snapshot"):return false
 	var raw=source.visual_catalog()
 	if not raw is Dictionary or raw.get("ok")!=true or raw.get("version")!=API_VERSION or not raw.get("world_seed") is String or not raw.get("definitions") is Array:return false
@@ -182,18 +186,22 @@ func bind_source(source)->bool:
 				var prior:Dictionary=approval_records[file]
 				for key in ["repository_path","sha256","path","bytes"]:
 					if prior.get(key)!=pack.get(key):return false
-			else:approvals[file]={}
+			else:approvals[file]={};approval_records[file]=pack
 			for mesh in pack.mesh_names:
 				if approvals[file].has(mesh):return false
 				approvals[file][mesh]=true
 	var definitions:Dictionary={}
 	var allowed:Dictionary={}
 	var aux_supply:Dictionary={}
+	var overlays:Array[String]=[]
 	if raw.definitions.is_empty() or raw.definitions.size()>4096:return false
 	for d in raw.definitions:
 		if not d is Dictionary or not d.get("id") is String or not d.get("pack_file") is String or not d.get("mesh_roles") is Dictionary or not d.get("state_mesh_proxy") is bool:return false
 		var id:String=d.id
 		if (not id.begins_with("BLD-") and not id.begins_with("PBL-") and not Lights.has(id) and not Exteriors.has(id)) or id.length()!=10 or not id.substr(4).is_valid_int() or definitions.has(id):return false
+		if d.get("exact_authored_overlay",false):
+			if not source is LocalViewSource or not AuthoredOverlays.rows().has(id):return false
+			overlays.append(id)
 		if MetalWorks.has(id):
 			var pack:=MetalWorks.pack(id)
 			var approved:=MetalWorks.definition(id)
@@ -448,6 +456,23 @@ func bind_source(source)->bool:
 		for mesh_id in aux_supply:
 			if allowed[supply_pack].has(mesh_id):return false
 			allowed[supply_pack][mesh_id]=true
+	# Preserve every prior base manifest role. Extra original visual
+	# identities use only existing verified packs and the local source's
+	# exact canonical footprint declaration. Failed rows cannot invalidate
+	# other authored models in the same pack.
+	for id in overlays:
+		var spec:Dictionary=AuthoredOverlays.rows()[id]
+		var pack:String=spec.pack
+		if not definitions.has(id) or not str(definitions[id].get("pack_file","")).is_empty() or not AuthoredOverlays.verify_pack(spec,approval_records.get(pack,{})):return false
+		if not allowed.has(pack):allowed[pack]={}
+		if not _overlay_optional.has(pack):_overlay_optional[pack]={}
+		if not _overlay_rows.has(pack):_overlay_rows[pack]={}
+		for role in spec.roles:
+			var name:=id+"_"+str(role)
+			if not allowed[pack].has(name):_overlay_optional[pack][name]=true
+			allowed[pack][name]=true
+		_overlay_rows[pack][id]=spec
+		definitions[id]={"id":id,"pack_file":pack,"mesh_roles":AuthoredOverlays.role_map(spec),"state_mesh_proxy":not spec.roles.has("damaged"),"authored_overlay":true}
 	_source=source;_world_seed=seed;_visual_defs=definitions;_allowed=allowed
 	return true
 
@@ -586,9 +611,16 @@ func _process(_dt:float)->void:
 	if pack==null:_failed[f]="invalid_scene";return
 	var node:=pack.instantiate();var found:Dictionary={}
 	_collect(node,found,_allowed[f]);node.free()
-	if found.size()!=_allowed[f].size():
-		_failed[f]="missing_verified_mesh_roles"
-		return
+	for required in _allowed[f]:
+		if not found.has(required) and not _overlay_optional.get(f,{}).has(required):
+			_failed[f]="missing_verified_mesh_roles"
+			return
+	for id in _overlay_rows.get(f,{}):
+		var spec:Dictionary=_overlay_rows[f][id]
+		for role in spec.roles:
+			if not AuthoredOverlays.valid_mesh(spec,str(role),found.get(str(id)+"_"+str(role))):
+				_overlay_rejected[id]=true
+				break
 	while _lru.size()>=MAX_CACHED_PACKS:
 		_cache.erase(_lru.pop_front())
 	_cache[f]=found;_touch(f)
@@ -950,7 +982,7 @@ func refresh(lat:float,lon:float,max_distance_m:float=420.0)->Dictionary:
 			if Plots.is_storage_yard(str(row.definition_id)):_refresh_yard_piles(_visible_nodes[key],row)
 			_last[key]=str(row.definition_id)+"_plot";_last_state[key]=state
 			continue
-		if (Exteriors.has(str(row.definition_id)) and not d.get("authored_winnowing_yard",false) and not d.get("authored_root_cellar",false) and not d.get("authored_notice_board",false) and not d.get("authored_material_trade",false) and not d.get("authored_timber_raw_tank",false) and not d.get("authored_aux_supply",false) and not d.get("authored_tailor",false)) or SafetyBuildings.has(str(row.definition_id)) or TrainingBuildings.has(str(row.definition_id)) or StorageBuildings.has(str(row.definition_id)) or Industry.has(str(row.definition_id)) or ExtraHousing.has(str(row.definition_id)) or CivicVariants.has(str(row.definition_id)) or SpecialStorage.has(str(row.definition_id)) or HaulCatalog.has(str(row.definition_id)) or RecipeVariants.has(str(row.definition_id)) or RawWaterCatalog.has(str(row.definition_id)) or HygieneCatalog.has(str(row.definition_id)) or PracticalSchool.has(str(row.definition_id)) or SurfaceCatalog.has(str(row.definition_id)) or SnackCatalog.has(str(row.definition_id)) or MasonryCatalog.has(str(row.definition_id)) or PortableCatalog.has(str(row.definition_id)):
+		if not d.get("authored_overlay",false) and ((Exteriors.has(str(row.definition_id)) and not d.get("authored_winnowing_yard",false) and not d.get("authored_root_cellar",false) and not d.get("authored_notice_board",false) and not d.get("authored_material_trade",false) and not d.get("authored_timber_raw_tank",false) and not d.get("authored_aux_supply",false) and not d.get("authored_tailor",false)) or SafetyBuildings.has(str(row.definition_id)) or TrainingBuildings.has(str(row.definition_id)) or StorageBuildings.has(str(row.definition_id)) or Industry.has(str(row.definition_id)) or ExtraHousing.has(str(row.definition_id)) or CivicVariants.has(str(row.definition_id)) or SpecialStorage.has(str(row.definition_id)) or HaulCatalog.has(str(row.definition_id)) or RecipeVariants.has(str(row.definition_id)) or RawWaterCatalog.has(str(row.definition_id)) or HygieneCatalog.has(str(row.definition_id)) or PracticalSchool.has(str(row.definition_id)) or SurfaceCatalog.has(str(row.definition_id)) or SnackCatalog.has(str(row.definition_id)) or MasonryCatalog.has(str(row.definition_id)) or PortableCatalog.has(str(row.definition_id))):
 			var mesh:=ExteriorArt.mesh(str(row.definition_id)) if Exteriors.has(str(row.definition_id)) else SafetyBuildings.mesh(str(row.definition_id)) if SafetyBuildings.has(str(row.definition_id)) else TrainingBuildings.mesh(str(row.definition_id)) if TrainingBuildings.has(str(row.definition_id)) else StorageBuildings.mesh(str(row.definition_id)) if StorageBuildings.has(str(row.definition_id)) else Industry.mesh(str(row.definition_id)) if Industry.has(str(row.definition_id)) else ExtraHousing.mesh(str(row.definition_id)) if ExtraHousing.has(str(row.definition_id)) else CivicVariants.mesh(str(row.definition_id)) if CivicVariants.has(str(row.definition_id)) else SpecialStorage.mesh(str(row.definition_id)) if SpecialStorage.has(str(row.definition_id)) else HaulCatalog.mesh(str(row.definition_id)) if HaulCatalog.has(str(row.definition_id)) else RecipeVariants.mesh(str(row.definition_id)) if RecipeVariants.has(str(row.definition_id)) else RawWaterCatalog.mesh(str(row.definition_id)) if RawWaterCatalog.has(str(row.definition_id)) else HygieneCatalog.mesh(str(row.definition_id)) if HygieneCatalog.has(str(row.definition_id)) else PracticalSchool.mesh(str(row.definition_id)) if PracticalSchool.has(str(row.definition_id)) else SurfaceCatalog.mesh(str(row.definition_id)) if SurfaceCatalog.has(str(row.definition_id)) else SnackCatalog.mesh(str(row.definition_id)) if SnackCatalog.has(str(row.definition_id)) else MasonryCatalog.mesh(str(row.definition_id)) if MasonryCatalog.has(str(row.definition_id)) else PortableCatalog.mesh(str(row.definition_id))
 			if mesh==null:unresolved+=1;continue
 			var asset_id:=str(row.definition_id)+"_fixed"
@@ -964,6 +996,11 @@ func refresh(lat:float,lon:float,max_distance_m:float=420.0)->Dictionary:
 		if Footpath.is_route(str(row.definition_id)):
 			if not _render_footpath(row,pos,yaw,state):unresolved+=1
 			continue
+		if _overlay_rejected.has(str(d.id)):
+			_drop_individual(key)
+			if _batched.erase(key):_batch_dirty=true
+			_last.erase(key);_last_state.erase(key)
+			unresolved+=1;continue
 		var asset_id:=str(d.id)+"_"+_role(row,d,row.distance_m)
 		var pack:=str(d.pack_file)
 		var eligible:=_eligible_for_batch(row,d,state)
@@ -975,7 +1012,9 @@ func refresh(lat:float,lon:float,max_distance_m:float=420.0)->Dictionary:
 		if prior_mesh!=null and str(_last.get(key,""))==asset_id:
 			mesh=prior_mesh
 		elif _cache.has(pack):
-			_touch(pack);mesh=_cache[pack].get((MetalWorks.visual_id(str(d.id)) if MetalWorks.has(str(d.id)) else Census.VISUAL if Census.has(str(d.id)) else Grain.VISUAL if Grain.has(str(d.id)) else Cobbler.VISUAL if Cobbler.has(str(d.id)) else WoodTub.VISUAL if WoodTub.has(str(d.id)) else WoodTool.VISUAL if WoodTool.has(str(d.id)) else Glass.VISUAL if Glass.has(str(d.id)) else Reserve.VISUAL if Reserve.has(str(d.id)) else SeedBank.VISUAL if SeedBank.has(str(d.id)) else Segmented.VISUAL if Segmented.has(str(d.id)) else StarterMarket.VISUAL if StarterMarket.has(str(d.id)) else Campus.visual_id(d.id))+"_"+_role(row,d,row.distance_m),null)
+			_touch(pack)
+			if d.get("authored_overlay",false):mesh=_cache[pack].get(asset_id)
+			else:mesh=_cache[pack].get((MetalWorks.visual_id(str(d.id)) if MetalWorks.has(str(d.id)) else Census.VISUAL if Census.has(str(d.id)) else Grain.VISUAL if Grain.has(str(d.id)) else Cobbler.VISUAL if Cobbler.has(str(d.id)) else WoodTub.VISUAL if WoodTub.has(str(d.id)) else WoodTool.VISUAL if WoodTool.has(str(d.id)) else Glass.VISUAL if Glass.has(str(d.id)) else Reserve.VISUAL if Reserve.has(str(d.id)) else SeedBank.VISUAL if SeedBank.has(str(d.id)) else Segmented.VISUAL if Segmented.has(str(d.id)) else StarterMarket.VISUAL if StarterMarket.has(str(d.id)) else Campus.visual_id(d.id))+"_"+_role(row,d,row.distance_m),null)
 		else:_queue(pack)
 		if mesh==null:
 			unresolved+=1
@@ -1035,6 +1074,12 @@ func inspection_candidates()->Array:
 ## settlement. No instantiation per camera movement or new placement entity.
 func preview_mesh(id:String)->Mesh:
 	if not _visual_defs.has(id) or Footpath.is_route(id):return null
+	if _visual_defs[id].get("authored_overlay",false):
+		if _overlay_rejected.has(id):return null
+		var selected:Dictionary=_visual_defs[id]
+		var original_pack:String=selected.pack_file
+		if not _cache.has(original_pack):_queue(original_pack);return null
+		return _cache[original_pack].get(id+"_"+str(selected.mesh_roles.near))
 	if Plots.is_plot(id):return Plots.mesh(id,Plots.minimum(id),Plots.minimum(id))
 	if Plots.PenAliases.matches(_visual_defs[id]):
 		var dims:=Plots.PenAliases.dimensions(id)

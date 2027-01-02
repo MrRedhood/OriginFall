@@ -39,7 +39,7 @@ static func apply_anchor(m:ShaderMaterial,seed:int,lat:float,lon:float,radius:fl
 	m.set_shader_parameter("detail_phase",Vector2(fposmod(lon*radius*cos(lat)+sx,720),fposmod(-lat*radius+sz,720)))
 
 static func apply_virtual_anchor(m:ShaderMaterial,seed:int,x:float,z:float)->void:
-	# 720m is an exact multiple of all active texture wavelengths (48, 8,
+	# 720m is an exact multiple of all active texture wavelengths (48, 24, 8,
 	# 1.8 m). Independent planar phase ensures rebasing does not slide grain.
 	m.set_shader_parameter("planar_phase",true)
 	m.set_shader_parameter("detail_phase",Vector2(fposmod(x+float(posmod(seed,1021)),720.0),fposmod(z+float(posmod(seed,1031)),720.0)))

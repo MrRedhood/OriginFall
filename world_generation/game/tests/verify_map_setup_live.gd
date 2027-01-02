@@ -17,6 +17,7 @@ func run()->void:
 	check(start!=null and start.text=="Start New","Actual primary New Game opens setup")
 	if start==null:controller.queue_free();await process_frame;quit(1);return
 	await tap_control(start)
+	check(await wait_for(func():return controller.menu.find_child("WorldSetupPanel",true,false)!=null,30000),"Actual survey module loaded before controls")
 	var setup=controller.menu.find_child("WorldSetupPanel",true,false)
 	var confirm:Button=controller.menu.find_child("StartPreparedWorld",true,false)
 	check(setup!=null and confirm!=null and confirm.disabled and controller.world==null,"Actual new-map creation before any world or camp")

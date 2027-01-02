@@ -2,8 +2,10 @@ extends Control
 const Camp=preload("res://game/scripts/settler_camp.gd")
 const ClimateScenarios=preload("res://game/scripts/virtual_world_environment.gd")
 const StartPresets=preload("res://game/scripts/virtual_start_presets.gd")
-const SetupPanel=preload("res://game/ui/world_setup_panel.gd")
-const SetupPreview=preload("res://game/scripts/world_setup_preview.gd")
+# Geographic preview owns terrain/flora dependencies. Existing save
+# browsing and Home must never eagerly compile the separate survey.
+const SETUP_PANEL_PATH="res://game/ui/world_setup_panel.gd"
+const SETUP_PREVIEW_PATH="res://game/scripts/world_setup_preview.gd"
 const ScreenGeometry=preload("res://game/scripts/physical_screen_geometry.gd")
 ## Standalone main menu. Saved-world UI is metadata-only, not a simulation loader.
 signal start_requested(seed: int, load_existing: bool)
@@ -55,6 +57,9 @@ var _saved_section:VBoxContainer
 var _play_jump:Button
 var _setup_panel
 var _setup_request:Dictionary={}
+var _setup_pending:Dictionary={}
+var _setup_script_loading:=false
+var _setup_request_started:=false
 var _city_art:TextureRect
 var _city_art_scheduled:=false
 var _seasonal_backdrop
@@ -73,6 +78,7 @@ func _ready() -> void:
 	last_graphics_application = storage.apply_graphics(settings, get_viewport())
 	_build()
 	show_home()
+	set_process(false)
 
 func _apply_theme() -> void:
 	theme = UI.create(true,float(settings.menu_scale))
@@ -133,13 +139,11 @@ func _build() -> void:
 	_adapt_layout()
 
 func _request_city_art()->void:
-	if _city_art_scheduled or _city_art.texture!=null:return
+	if _city_art_scheduled or _city_art.texture!=null or not is_inside_tree():return
 	_city_art_scheduled=true
-	_load_city_art.call_deferred()
+	get_tree().process_frame.connect(_load_city_art,CONNECT_ONE_SHOT)
 
 func _load_city_art()->void:
-	if not is_inside_tree():return
-	await get_tree().process_frame
 	_city_art_scheduled=false
 	if not is_inside_tree() or not is_visible_in_tree() or _world_settings:return
 	if ResourceLoader.exists(CITY_ART_PATH):
@@ -254,7 +258,7 @@ func _clear_container(container:Container)->void:
 		child.queue_free()
 
 func _clear() -> void:
-	_setup_panel=null;_setup_request.clear()
+	_setup_panel=null;_setup_request.clear();_setup_pending.clear()
 	_responsive_rows.clear()
 	_home_flow=null;_home_hero=null;_home_actions=null;_home_wordmark=null;_home_emblem=null;_home_tagline=null
 	_saved_heading=null;_saved_section=null;_play_jump=null
@@ -437,9 +441,9 @@ func _v1_package()->bool:
 
 func show_play() -> void:
 	var from_setup:=page==Page.SETUP and is_instance_valid(_setup_panel)
-	var prior_seed:String=_setup_panel.seed_field.text if from_setup else ""
-	var prior_difficulty:String=_setup_panel.difficulty() if from_setup else "normal"
-	var prior_climate:String=_setup_panel.climate() if from_setup else "temperate"
+	var prior_seed:String=_setup_panel.seed_field.text if from_setup else str(_setup_pending.get("seed","")) if page==Page.SETUP else ""
+	var prior_difficulty:String=_setup_panel.difficulty() if from_setup else str(_setup_pending.get("difficulty","normal")) if page==Page.SETUP else "normal"
+	var prior_climate:String=_setup_panel.climate() if from_setup else str(_setup_pending.get("climate","temperate")) if page==Page.SETUP else "temperate"
 	page=Page.PLAY
 	_clear()
 	_page_header("WORLD SELECT","Choose a world","Offline worlds • Separate saves • Independent simulation owners")
@@ -598,15 +602,59 @@ func show_map_setup()->void:
 	_page_feedback("Generate a preview to choose a real starting site.")
 	var launch:=_button("Start settlement",_launch_prepared_setup,"StartPreparedWorld")
 	launch.disabled=true;UI.apply_primary(launch);_footer.add_child(launch)
-	_setup_panel=SetupPanel.new()
+	_setup_pending={"seed":seed_text,"difficulty":difficulty,"climate":climate}
+	status.text="Opening the map creator…"
+	_adapt_layout()
+	# Show the genuine navigation and disabled launch while the actual
+	# setup module loads, independent of world creation and save ownership.
+	if ResourceLoader.has_cached(SETUP_PANEL_PATH):
+		_install_setup_panel(load(SETUP_PANEL_PATH))
+	elif not _setup_script_loading:
+		_setup_script_loading=true
+		get_tree().process_frame.connect(_prepare_setup_script,CONNECT_ONE_SHOT)
+
+func _prepare_setup_script()->void:
+	if not is_inside_tree() or page!=Page.SETUP or _setup_pending.is_empty():
+		_setup_script_loading=false;return
+	var error:=ResourceLoader.load_threaded_request(SETUP_PANEL_PATH,"Script")
+	if error!=OK:
+		_setup_script_loading=false
+		if page==Page.SETUP and is_instance_valid(status):status.text="Map creator unavailable. Return and try again."
+		return
+	_setup_request_started=true
+	set_process(true)
+
+func _process(_delta:float)->void:
+	if not _setup_request_started:set_process(false);return
+	var state:=ResourceLoader.load_threaded_get_status(SETUP_PANEL_PATH)
+	if state==ResourceLoader.THREAD_LOAD_IN_PROGRESS:return
+	var script:Variant=ResourceLoader.load_threaded_get(SETUP_PANEL_PATH) if state in [ResourceLoader.THREAD_LOAD_LOADED,ResourceLoader.THREAD_LOAD_FAILED] else null
+	_setup_request_started=false;_setup_script_loading=false;set_process(false)
+	if page==Page.SETUP and not _setup_pending.is_empty():
+		_install_setup_panel(script)
+
+func _install_setup_panel(script:Variant)->void:
+	if page!=Page.SETUP or _setup_pending.is_empty() or is_instance_valid(_setup_panel):return
+	var launch:=find_child("StartPreparedWorld",true,false) as Button
+	if script==null or launch==null:
+		if is_instance_valid(status):status.text="Map creator unavailable. Return and try again."
+		return
+	_setup_panel=script.new()
 	_setup_panel.name="WorldSetupPanel"
-	_setup_panel.configure(seed_text,difficulty,climate,float(settings.menu_scale),_touch_height())
+	_setup_panel.configure(str(_setup_pending.seed),str(_setup_pending.difficulty),str(_setup_pending.climate),float(settings.menu_scale),_touch_height())
+	_setup_pending.clear()
 	_setup_panel.feedback_changed.connect(func(text:String,ready:bool):
 		if is_instance_valid(status):status.text=text
 		if is_instance_valid(launch):launch.disabled=not ready)
 	_setup_panel.launch_requested.connect(_prepared_setup_requested)
 	body.add_child(_setup_panel)
 	_adapt_layout()
+
+func _setup_site_valid(site:Variant,seed:int,climate:String)->bool:
+	# Only the actual survey panel can offer a candidate here. Its original
+	# reference validator is loaded in that module before this call.
+	var preview=load(SETUP_PREVIEW_PATH)
+	return preview!=null and preview.valid_site_payload(site,seed,climate)
 
 func _launch_prepared_setup()->void:
 	if is_instance_valid(_setup_panel):_setup_panel.launch()
@@ -615,7 +663,7 @@ func _prepared_setup_requested(request:Dictionary)->void:
 	var seed:Variant=request.get("seed")
 	var climate:Variant=request.get("climate")
 	var difficulty:Variant=request.get("difficulty")
-	if not seed is int or not Camp.valid_difficulty(difficulty) or not ClimateScenarios.valid_climate(climate) or not SetupPreview.valid_site_payload(request.get("site"),seed,climate):return
+	if not seed is int or not Camp.valid_difficulty(difficulty) or not ClimateScenarios.valid_climate(climate) or not _setup_site_valid(request.get("site"),seed,climate):return
 	if storage.save_exists(seed):
 		status.text="This seed already has a saved generation. Choose another seed or load the existing world."
 		status.add_theme_color_override("font_color",UI.WARNING)
@@ -624,7 +672,7 @@ func _prepared_setup_requested(request:Dictionary)->void:
 	start_requested.emit(seed,false)
 
 func requested_start_site(seed:int)->Dictionary:
-	if _setup_request.get("seed",0)!=seed or not SetupPreview.valid_site_payload(_setup_request.get("site"),seed,requested_climate()):return {}
+	if _setup_request.is_empty() or _setup_request.get("seed",0)!=seed or not _setup_site_valid(_setup_request.get("site"),seed,requested_climate()):return {}
 	return _setup_request.site.duplicate(true)
 
 func _select_suggested_seed()->void:
@@ -781,3 +829,18 @@ func _notification(what: int) -> void:
 		elif page == Page.HOME:_ask_exit()
 		elif page==Page.SETUP:show_play()
 		else:show_home()
+
+
+func _exit_tree()->void:
+	var tree:=get_tree()
+	if tree!=null and tree.process_frame.is_connected(_prepare_setup_script):
+		tree.process_frame.disconnect(_prepare_setup_script)
+	if _setup_request_started:
+		var state:=ResourceLoader.load_threaded_get_status(SETUP_PANEL_PATH)
+		if state in [ResourceLoader.THREAD_LOAD_IN_PROGRESS,ResourceLoader.THREAD_LOAD_LOADED]:ResourceLoader.load_threaded_get(SETUP_PANEL_PATH)
+		_setup_request_started=false
+	_setup_script_loading=false
+	set_process(false)
+	if _city_art_scheduled and tree!=null and tree.process_frame.is_connected(_load_city_art):
+		tree.process_frame.disconnect(_load_city_art)
+	_city_art_scheduled=false

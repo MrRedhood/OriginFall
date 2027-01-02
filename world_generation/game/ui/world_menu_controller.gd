@@ -49,13 +49,11 @@ func _ready()->void:
 	set_process(false)
 	# Menu construction and initial layout come first; soundtrack starts on
 	# the next frame, without adding decoder work to first menu paint.
-	_start_audio.call_deferred()
+	get_tree().process_frame.connect(_start_audio,CONNECT_ONE_SHOT)
 	print("ORIGINFALL_MENU_READY ticks_ms=",Time.get_ticks_msec())
 
 func _start_audio()->void:
 	if _exiting or is_instance_valid(audio_director) or not is_inside_tree():return
-	await get_tree().process_frame
-	if _exiting or not is_inside_tree():return
 	audio_director=AudioDirector.new();audio_director.name="OriginFallAudio"
 	audio_director.set_preferences(menu.settings);add_child(audio_director)
 	menu.preferences_saved.connect(audio_director.set_preferences)
@@ -115,11 +113,11 @@ func _request_world(request:Dictionary)->void:
 	_loading_failed=false
 	set_process(true)
 	# Give the overlay a frame before requesting expensive script dependencies.
-	_begin_resource_request.call_deferred()
+	if not get_tree().process_frame.is_connected(_begin_resource_request):
+		get_tree().process_frame.connect(_begin_resource_request,CONNECT_ONE_SHOT)
 
 func _begin_resource_request()->void:
-	await get_tree().process_frame
-	if _pending.is_empty() or _loading_failed:return
+	if not is_inside_tree() or _pending.is_empty() or _loading_failed:return
 	_warm_resource_cursor=0
 	_warm_render_resources.clear();_warm_render_usec.clear()
 	_warming_render_resources=true
@@ -316,6 +314,10 @@ func _exit_requested()->void:
 	if is_inside_tree():get_tree().quit()
 
 func _exit_tree()->void:
+	var tree:=get_tree()
+	if tree!=null:
+		if tree.process_frame.is_connected(_start_audio):tree.process_frame.disconnect(_start_audio)
+		if tree.process_frame.is_connected(_begin_resource_request):tree.process_frame.disconnect(_begin_resource_request)
 	# Scene resources are detached data until the selected PackedScene
 	# is instantiated. Finish the outstanding request on graceful exit,
 	# rather than tearing down the engine beneath its compiler worker.

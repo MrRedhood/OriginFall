@@ -50,9 +50,10 @@ func run()->void:
 		ck(tris(r1.mesh)==spec[0] and tris(original.mesh)==6,"original R1 and excluded6-card exact "+id)
 		var admit:bool=compact and ((future and id!="PLT-000052") or id=="PLT-000055")
 		ck(policy.allowed(id,"R2")==admit,"actual compact admission "+id)
-		ck(policy.select(id,"low",Vector2i.ZERO,Vector2i.ZERO,true,true)==("R2" if admit else "R1"),"actual Performance mature exact selection "+id)
+		ck(policy.select(id,"low",Vector2i.ZERO,Vector2i.ZERO,true,true)=="R1","Preserve actual authored close tree even in Performance "+id)
+		ck(policy.select(id,"low",Vector2i(3,0),Vector2i.ZERO,true,true)=="R1","Retain original authored R1 where only synthetic far sibling exists "+id)
 		ck(policy.select(id,"low",Vector2i(2,2),Vector2i.ZERO,false,true)=="R1","immature/falling lifecycle not replaced "+id)
-		ck(policy.select(id,"balanced",Vector2i.ZERO,Vector2i.ZERO,true,true)=="R1","normal close exact R1 retained "+id)
+		ck(policy.select(id,"balanced",Vector2i.ZERO,Vector2i.ZERO,true,true)==("R0" if policy.allowed(id,"R0") else "R1"),"Balanced close audited authored R0 or exact R1 "+id)
 		var selected:=r1.mesh
 		weighted_before+=int(spec[0])*int(spec[2])
 		if admit:

@@ -128,7 +128,7 @@ func _circle_rect(east:float,z:float,hw:float,hd:float,radius:float)->bool:
 
 func _cache_contains(lat:float,lon:float,hw:float,hd:float)->bool:
 	if _cache_view==null or _cache_bounds.size()!=4 or _cache_environment_revision!=int(world.environment_revision) or _cache_flora_revision!=int(world.flora_revision()):return false
-	var pos:=_offset(float(_cache_view.anchor_lat),float(_cache_view.anchor_lon),lat,lon)
+	var pos:Array=_cache_view.local_xy(lat,lon)
 	# Conservative extra metre guards tiny local-axis changes when reusing nearby sites.
 	var x:=hw+_max_radius+1.0
 	var z:=hd+_max_radius+1.0
@@ -169,6 +169,11 @@ func _install_cache(job:Dictionary,result:Dictionary)->bool:
 	_cache_rows=result.rows
 	_cache_bounds=[int(job.left)*float(World.CHUNK_M),(int(job.right)+1)*float(World.CHUNK_M),int(job.top)*float(World.CHUNK_M),(int(job.bottom)+1)*float(World.CHUNK_M)]
 	_cache_environment_revision=int(job.environment_revision);_cache_flora_revision=int(job.flora_revision)
+	# Never approve a cache that does not cover the exact requested site's
+	# conservative geometry margin. Synchronous callers also fail closed.
+	if not _cache_contains(float(job.lat),float(job.lon),float(job.hw),float(job.hd)):
+		_cache_view=null;_cache_rows.clear();_cache_bounds.clear()
+		return false
 	generation_calls+=1
 	return true
 
@@ -204,15 +209,23 @@ func _collect_candidates(lat:float,lon:float,hw:float,hd:float)->Dictionary:
 	_failed_job={}
 	var margin:=_max_radius+1.0
 	var size:=float(World.CHUNK_M)
-	var left:=floori((-hw-margin)/size)
-	var right:=floori((hw+margin)/size)
-	var top:=floori((-hd-margin)/size)
-	var bottom:=floori((hd+margin)/size)
-	var chunks:=(right-left+1)*(bottom-top+1)
-	if chunks<1 or chunks>MAX_CHUNKS:return {"ok":false,"reason":"Footprint exceeds bounded vegetation assessment; select a smaller verified site"}
-	# Snapshot only: live camera anchor and global world remain unchanged.
+	# The spherical world anchors exactly at the request, but planar worlds
+	# snap their immutable render anchor to a chunk corner. A requested
+	# site may therefore be anywhere in the 128 m chunk, not at (0,0).
+	# Cover the real footprint plus standing vegetation margin in snapshot
+	# coordinates before enumerating chunks. Otherwise a completed async
+	# job can never satisfy its own cache coverage at a chunk edge, and
+	# synchronous callers could omit genuine adjacent-chunk vegetation.
 	var view=world.render_snapshot()
 	view.set_anchor(lat,lon)
+	var offset:Array=view.local_xy(lat,lon)
+	if offset.size()!=2 or not is_finite(float(offset[0])) or not is_finite(float(offset[1])):return {"ok":false,"reason":"Invalid snapshot-local clearance position"}
+	var left:=floori((float(offset[0])-hw-margin)/size)
+	var right:=floori((float(offset[0])+hw+margin)/size)
+	var top:=floori((float(offset[1])-hd-margin)/size)
+	var bottom:=floori((float(offset[1])+hd+margin)/size)
+	var chunks:=(right-left+1)*(bottom-top+1)
+	if chunks<1 or chunks>MAX_CHUNKS:return {"ok":false,"reason":"Footprint exceeds bounded vegetation assessment; select a smaller verified site"}
 	var job:Dictionary={"view":view,"left":left,"right":right,"top":top,"bottom":bottom,"lat":lat,"lon":lon,"hw":hw,"hd":hd,"seed":int(world.world_seed),"environment_revision":int(world.environment_revision),"flora_revision":int(world.flora_revision())}
 	if _async_generation:
 		_job=job

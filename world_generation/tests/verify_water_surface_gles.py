@@ -32,23 +32,24 @@ uniform mat4 MODEL_MATRIX,VIEW_MATRIX,MVP;
 layout(location=0) in vec3 point;
 layout(location=1) in vec3 color;
 layout(location=2) in vec3 normal;
-out vec2 water_world_xz;
+layout(location=3) in vec2 water_conditions;
+out vec2 water_world_xz,UV2;
 out vec3 view_point,view_normal,vertex_color;
 void main(){vec3 VERTEX=point;
 """+vbody+"""
 view_point=(VIEW_MATRIX*MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;
-view_normal=mat3(VIEW_MATRIX)*normal;vertex_color=color;
+view_normal=mat3(VIEW_MATRIX)*normal;vertex_color=color;UV2=water_conditions;
 gl_Position=MVP*MODEL_MATRIX*vec4(VERTEX,1.0);}
 """
 fs="""#version 300 es
 precision highp float;
 uniform mat4 VIEW_MATRIX;
-uniform float TIME;
+uniform float TIME,simulation_seconds,origin_wave_a,origin_wave_b;
 uniform int mode;
 uniform float sky_reflection_strength,sun_glint_strength;
 uniform vec4 sky_reflection_color,sky_reflection_horizon,sun_reflection_color;
 uniform vec3 sun_reflection_direction;
-in vec2 water_world_xz;
+in vec2 water_world_xz,UV2;
 in vec3 view_point,view_normal,vertex_color;
 out vec4 frag;
 void main(){
@@ -87,7 +88,7 @@ def matrix(name,m):
 g('glViewport',None,I,I,I,I)(0,0,W,H)
 g('glEnable',None,U)(0x0B71)
 g('glDepthFunc',None,U)(0x0203)
-buf=(U*3)();g('glGenBuffers',None,I,C.POINTER(U))(3,buf)
+buf=(U*4)();g('glGenBuffers',None,I,C.POINTER(U))(4,buf)
 def camera(chunks):
     coords=[]
     for c in chunks:
@@ -102,7 +103,7 @@ def camera(chunks):
     # Orthographic view, negative camera z in front, actual 256m pair.
     m=np.diag([1/140.,1/(140.*H/W),-1/750.,1.]);return view,m@view
 def render(chunks,mode,time,view,mvp):
-    matrix('VIEW_MATRIX',view);matrix('MVP',mvp);u1('TIME',time)
+    matrix('VIEW_MATRIX',view);matrix('MVP',mvp);u1('TIME',time);u1('simulation_seconds',-1.0);u1('origin_wave_a',0.0);u1('origin_wave_b',0.0)
     g('glClearColor',None,F,F,F,F)(.12,.18,.24,1)
     g('glClear',None,U)(0x4100)
     for c in chunks:
@@ -117,18 +118,21 @@ def render(chunks,mode,time,view,mvp):
                 n=np.cross(raw[2::3,:3]-raw[0::3,:3],raw[1::3,:3]-raw[0::3,:3])
                 n/=np.maximum(np.linalg.norm(n,axis=1,keepdims=True),1e-8)
                 normal=np.repeat(n,3,axis=0)
+                conditions=np.zeros((len(raw),2),dtype=np.float32)
                 ub('mode',2)
             else:
                 normal=np.asarray(c['water_normals'],dtype=np.float32)
+                conditions=np.asarray(c['water_conditions'],dtype=np.float32)
+                assert conditions.shape==(len(raw),2)
                 ub('mode',mode)
             # ub() is for GL integer uniform; mode can be 0,1,2 (explicit).
             g('glUniform1i',None,I,I)(loc(pr,b'mode'),2 if feature=='ground' else mode)
-            for i,vs in enumerate([raw[:,:3],raw[:,3:],normal]):
+            for i,vs in enumerate([raw[:,:3],raw[:,3:],normal,conditions]):
                 a=np.ascontiguousarray(vs,dtype=np.float32)
                 g('glBindBuffer',None,U,U)(0x8892,buf[i])
                 g('glBufferData',None,U,C.c_ssize_t,P,U)(0x8892,a.nbytes,a.ctypes.data,0x88E4)
                 g('glEnableVertexAttribArray',None,U)(i)
-                g('glVertexAttribPointer',None,U,I,U,U,I,P)(i,3,0x1406,0,0,None)
+                g('glVertexAttribPointer',None,U,I,U,U,I,P)(i,2 if i==3 else 3,0x1406,0,0,None)
             g('glDrawArrays',None,U,I,I)(0x0004,0,len(raw))
     out=np.empty((H,W,4),dtype=np.uint8)
     g('glReadPixels',None,I,I,I,I,U,U,P)(0,0,W,H,0x1908,0x1401,out.ctypes.data)

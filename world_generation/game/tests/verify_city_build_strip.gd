@@ -60,9 +60,17 @@ func run()->void:
 		for b in [panel._review_card.cancel_button,panel._review_card.rotate_button,panel._review_card.plan_button]:
 			var r:=screen_rect(b)
 			check(b.is_visible_in_tree() and bounds.encloses(r) and r.size.x>=47.5 and r.size.y>=47.5,"Physical placement control "+b.text+" "+str(r))
+			var pair:Dictionary=panel._review_card._floating_visuals[b]
+			check(r.encloses(screen_rect(pair.symbol)) and r.encloses(screen_rect(pair.caption)) and not screen_rect(pair.symbol).intersects(screen_rect(pair.caption)),"Original symbol and readable accessible caption separate and fully contained")
+			check(pair.caption.text==b.text and pair.caption.get_theme_font_size("font_size")*scale>=11.9 and pair.symbol.mouse_filter==Control.MOUSE_FILTER_IGNORE and pair.caption.mouse_filter==Control.MOUSE_FILTER_IGNORE,"Native tap remains unobstructed and exact caption is readable")
+
 		var orientation:int=panel._orientation_deg
 		await tap(panel._review_card.rotate_button)
 		check(panel._orientation_deg==(orientation+90)%360,"Physical rotate updates real quote")
+		await tap(panel._review_card.cancel_button)
+		check(panel._preview_cancelled and panel._review_card._floating_visuals[panel._review_card.cancel_button].caption.text=="Resume","Cancelled preview changes the visible and accessible action to Resume")
+		await tap(panel._review_card.cancel_button)
+		check(not panel._preview_cancelled,"Real Resume button restores the reviewed preview")
 		check(s.construction.snapshot()==before and s.production.snapshot()==inventory,"Browsing and rotation conserve owner sites and inventory")
 		panel.hide();await frames()
 		check(not panel._review_card.actions.visible,"Closing inspector hides detached action row")

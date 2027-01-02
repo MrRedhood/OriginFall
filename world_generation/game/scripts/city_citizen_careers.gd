@@ -234,18 +234,43 @@ func prepare_educated_workday(day:int,survival,production,farms,education)->bool
 	_craft_foundations.clear()
 	return prepared
 
+## Yesterday's recorded occupation is not a permanent assignment.
+## A named craftsman whose exact job has ended may help construction when
+## no requested crafts are outstanding. Likewise a farmer whose field
+## cycle has ended may return between crop seasons. Protect ANY remaining
+## paid craft or seasonal farm work rather than guessing that specialty
+## workers are expendable. Permanent professions and essential service
+## roles still remain outside the supplemental building pool.
+func _automatic_idle_role(person:String,production,farms,craft_pending:bool)->bool:
+	var previous:Dictionary=_shifts.get(person,{})
+	match str(previous.get("role","")):
+		"","builder":return true
+		"craftsman":
+			if craft_pending:return false
+			var job:Dictionary=production.job(str(previous.get("station","")))
+			return job.get("status","") in ["completed","cancelled"]
+		"farmer":
+			return farms!=null and farms.active.is_empty() and not _owner.get_instance(str(previous.get("station",""))).is_empty()
+	return false
+
 func prepare_workday(day:int,survival,production,farms=null)->bool:
 	if _plan.get("day",-1)==day:return apply_workday(day,production)
 	if day!=last_day+1 or survival==null or production==null or not survival.synchronized(day-1) or _owner.current_day()!=day-1 or _owner.pending_work() or production.is_tick_pending():return false
 	var pool:Array=[]
 	var idle:Dictionary={}
+	# One pass over current actual recipe requests. A paused batch with no
+	# requested workers is not an active staffed duty, but only an exact
+	# completed/cancelled previous job can release its former craftsman.
+	var ids:Array=production.active_jobs();ids.sort()
+	var craft_pending:bool=_owner.automatic_construction and ids.any(func(id):return int(production.job(id).get("workers",0))>0)
 	for p in survival.workforce_residents():
 		if _adult_at(p,day):
 			var person:=str(p.entity_id)
 			pool.append(person)
-			# Existing assigned/specialized work is never commandeered by
-			# automatic supplemental building offers.
-			if str(p.get("profession","")).is_empty() and _shifts.get(person,{}).get("role","") in ["","builder"]:idle[person]=true
+			# Current actual assignments stay protected; the last completed
+			# craft/harvest shift alone does not keep an otherwise idle adult
+			# from returning to voluntary construction.
+			if _owner.automatic_construction and str(p.get("profession","")).is_empty() and _automatic_idle_role(person,production,farms,craft_pending):idle[person]=true
 	pool.sort()
 	if pool.size()>MAX_DAILY_WORKERS:return false
 	var jobs:Dictionary={}
@@ -254,7 +279,6 @@ func prepare_workday(day:int,survival,production,farms=null)->bool:
 	var ranked:bool=available.size()==pool.size()
 	var orders:Dictionary={};var cursors:Dictionary={}
 	var builds:Array=_owner.list_instances();builds.sort_custom(func(a,b):return str(a.id)<str(b.id))
-	var ids:Array=production.active_jobs();ids.sort()
 	# Only actual prior graduation records are considered, and only on a
 	# fresh named workday. Interrupted saves retain their existing offers.
 	if not ids.is_empty() and _preparation_education!=null and _preparation_education.synchronized(day-1):

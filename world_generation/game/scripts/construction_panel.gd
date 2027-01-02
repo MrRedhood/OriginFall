@@ -4,6 +4,7 @@ const ResearchSupport=preload("res://game/scripts/city_research_support_catalog.
 const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.gd")
 const Playability=preload("res://game/scripts/city_playability.gd")
 const UITheme=preload("res://game/ui/workbench_theme.gd")
+const PlacementGeometry=preload("res://game/scripts/physical_screen_geometry.gd")
 var _city_style:=false
 var _city_title_shell:PanelContainer
 const Industry=preload("res://game/scripts/city_industry_catalog.gd")
@@ -2369,7 +2370,10 @@ func _sync_review_card()->void:
 	if _preview_cancelled:status="Paused"
 	elif not a.is_empty() and not bool(_review_context.get("clock_busy",false)) and a.get("reason")!="site_clearance_unavailable":
 		status={"suitable":"Suitable","conditional":"Caution","prohibited":"Blocked"}.get(str(a.get("result","")),"Waiting")
-	_review_title.text=status
+	_review_title.text=status;_review_title.tooltip_text=status
+	if _city_style:
+		var scale:=maxf(.15,PlacementGeometry.screen_from_local(self).y.length())
+		_review_title.add_theme_font_size_override("font_size",maxi(12,ceili(11.0/scale)) if size.x*scale<210 else _review_font)
 	_review_title.add_theme_color_override("font_color",(Color("#e2f6d9") if status=="Suitable" else Color("#ffe1a7") if status in ["Caution","Blocked"] else Color("#f6f4e5")) if _city_style else (UITheme.TEAL if status=="Suitable" else UITheme.WARNING if status in ["Caution","Blocked"] else UITheme.INK))
 	var site_brief:String=PlacementReview.survey_brief(a.get("site_survey",{})) if status in ["Suitable","Caution","Blocked"] else ""
 	var issues:Array=a.get("blockers",[]) if status=="Blocked" else a.get("cautions",[]) if status=="Caution" else []

@@ -71,7 +71,7 @@ DATA_ROOT_FILES = {
 GAME_DATA_FILES = {
     "animal_animation_bindings.json", "animal_lifecycle_profiles.json", "animal_motion_library.json", "animal_close_bindings.json",
     "animal_species.json", "juvenile_growth_scales.json", "juvenile_model_bindings.json",
-    "juvenile_motion_library.json", "asset_connections.json", "city_housing_expansion.json", "city_specialized_storage.json", "city_material_stockpiles.json", "city_surface_worksites.json", "city_masonry_workshops.json", "city_portable_shelters.json", "city_recipe_variants.json", "city_outdoor_lighting.json", "city_solar_streetlight.json", "city_oil_fixture_extras.json", "building_definitions.json", "building_asset_manifest.json", "campus_visual_manifest.json", "early_workplaces.json", "river_workplace.json",
+    "juvenile_motion_library.json", "asset_connections.json", "city_housing_expansion.json", "city_specialized_storage.json", "city_material_stockpiles.json", "city_surface_worksites.json", "city_masonry_workshops.json", "city_portable_shelters.json", "city_recipe_variants.json", "city_outdoor_lighting.json", "city_solar_streetlight.json", "city_oil_fixture_extras.json", "building_definitions.json", "building_asset_manifest.json", "authored_building_overlays.json", "campus_visual_manifest.json", "early_workplaces.json", "river_workplace.json",
 }
 SOURCE_EXT = {".gd", ".gdshader", ".tscn", ".tres"}
 NATURAL_ROOTS = {"flora", "resources", "terrain", "crops"}

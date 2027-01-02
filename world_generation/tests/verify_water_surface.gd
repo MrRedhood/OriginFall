@@ -46,6 +46,10 @@ func _initialize()->void:
 		var before:=w.prepare_chunk_data(Vector2i.ZERO,180,true,false)
 		var second:=w.prepare_chunk_data(Vector2i(1,0),180,true,false)
 		ck(not before.water_vertices.is_empty(),"actual water mesh exists "+fixture[0])
+		var complete_conditions:bool=before.water_conditions.size()==before.water_vertices.size() and second.water_conditions.size()==second.water_vertices.size()
+		for uv in before.water_conditions:
+			complete_conditions=complete_conditions and uv.x>=0.0 and uv.x<=1.0 and uv.y in [0.0,1.0]
+		ck(complete_conditions,"Exact bounded visual-only wet/depth metadata "+fixture[0])
 		p._create_chunk(Vector2i.ZERO,before)
 		p._create_chunk(Vector2i(1,0),second)
 		var surface:MeshInstance3D=p.chunks[Vector2i.ZERO].get_node("WaterSurface")
@@ -69,11 +73,14 @@ func _initialize()->void:
 			var ground:=gm.surface_get_arrays(0)
 			var wet:Array=[]
 			var wet_normals:Array=[]
+			var wet_conditions:Array=[]
 			if wm.get_surface_count()>0:
 				var a:=wm.surface_get_arrays(0)
 				wet=rows(a[Mesh.ARRAY_VERTEX],a[Mesh.ARRAY_COLOR])
 				for n:Vector3 in a[Mesh.ARRAY_NORMAL]:wet_normals.append([n.x,n.y,n.z])
-			chunks.append({"origin":[data.chunk.x*World.CHUNK_M,data.chunk.y*World.CHUNK_M],"ground":rows(ground[Mesh.ARRAY_VERTEX],ground[Mesh.ARRAY_COLOR]),"ground_indices":Array(ground[Mesh.ARRAY_INDEX]),"water":wet,"water_normals":wet_normals})
+				for uv:Vector2 in a[Mesh.ARRAY_TEX_UV2]:wet_conditions.append([uv.x,uv.y])
+				ck(wet_conditions.size()==wet.size(),"Water mesh carries actual UV2 metadata")
+			chunks.append({"origin":[data.chunk.x*World.CHUNK_M,data.chunk.y*World.CHUNK_M],"ground":rows(ground[Mesh.ARRAY_VERTEX],ground[Mesh.ARRAY_COLOR]),"ground_indices":Array(ground[Mesh.ARRAY_INDEX]),"water":wet,"water_normals":wet_normals,"water_conditions":wet_conditions})
 		payload.append({"kind":fixture[0],"lat":fixture[1][0],"lon":fixture[1][1],"water":actual.water,"landform":actual.landform,"chunks":chunks})
 		for holder in p.chunks.values():holder.free()
 		p.chunks.clear()

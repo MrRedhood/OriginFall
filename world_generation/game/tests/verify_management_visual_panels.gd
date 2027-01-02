@@ -48,11 +48,12 @@ func run()->void:
 	ck(hud._research_info.bbcode_enabled and hud._research_info.get_parsed_text().contains("Remaining research path:"),"Readable exact prerequisite path")
 	ck(hud._research_unlock.disabled and hud._research_prerequisite.visible,"No visual status style bypasses authorization")
 	ck(s.research.snapshot()==before_research and dispatches.is_empty(),"Research navigation is read only")
+	if hud._research_compact:await click(hud._research_details_button);await frames()
 	var bounds:=Rect2(Vector2.ZERO,Vector2(root.size)).grow(1)
-	ck(bounds.encloses(rect(hud._modal_cards[hud._research_dialog])) and bounds.encloses(rect(hud._research_info)) and rect(hud._research_info).size.y>=48,"New header/scroll meter not clipping 640×320")
+	ck(hud._research_info.is_visible_in_tree() and bounds.encloses(rect(hud._modal_cards[hud._research_dialog])) and bounds.encloses(rect(hud._research_info)) and rect(hud._research_info).size.y>=48,"New header/scroll meter not clipping 640×320")
 	root.size=Vector2i(1600,720);await frames(15)
 	bounds=Rect2(Vector2.ZERO,Vector2(root.size)).grow(1)
-	ck(bounds.encloses(rect(hud._modal_cards[hud._research_dialog])) and bounds.encloses(rect(hud._research_info)) and rect(hud._research_info).size.y>=48,"New header/scroll meter not clipping 1600×720")
+	ck(hud._research_info.is_visible_in_tree() and bounds.encloses(rect(hud._modal_cards[hud._research_dialog])) and bounds.encloses(rect(hud._research_info)) and rect(hud._research_info).size.y>=48,"New header/scroll meter not clipping 1600×720")
 	# Explicit historical earned-point QA fixture plus a real eligible
 	# physical purchase verifies the meter advances only after authority.
 	if not ck(day_to(e,s,1) and s.research.restore({"schema":1,"earned":24,"spent":0,"last_day":1,"purchased":{},"legacy":[]},1,s.camp.rank,s.research.starter),"Actual completed history and synthetic earned-balance fixture"):quit(1);return

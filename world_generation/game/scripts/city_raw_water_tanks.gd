@@ -65,6 +65,14 @@ func _held(r:Dictionary)->bool:return str(r.status) in ["in_transit","waiting","
 func belongs_to_tank(transfer_id:String,destination:String)->bool:return _rows.has(transfer_id) and str(_rows[transfer_id].destination)==destination
 func has_held_stock(id:String)->bool:return int(_tank_units.get(id,0))>0
 func expected_reservation_ids()->Array:return _rows.values().map(func(r):return str(r.receipt_id))
+## Only physically stored, ledger-backed raw-water custody counts as
+## town stock. Waiting and travelling reservations remain separate cargo.
+func stored_stock_snapshot()->Dictionary:
+	var total:=0
+	for site in _tank_units:
+		total+=maxi(0,int(_tank_units[site])-int(_tank_pending.get(site,0)))
+	return {RESOURCE:total} if total>0 else {}
+
 func view(id:String)->Dictionary:
 	var row:=_tank(id)
 	if row.is_empty():return {}

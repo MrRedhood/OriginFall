@@ -25,14 +25,21 @@ void fragment() {
     // Broad variation preserves the sample's biome colour; elongated detail
     // on warm, dry soil evokes wind-shaped mineral grain rather than leaves.
     vec2 grain_xz = surface_xz * (planar_phase ? vec2(1.0) : mix(vec2(1.0), vec2(0.65, 1.8), warm_dry));
-    vec3 broad = texture(detail_texture, surface_xz / 48.0).rgb;
+    // V3 low uses the same single packed texture sample, but at 24m
+    // instead of 48m to avoid oversized soft blobs around citizens. Both
+    // wavelengths divide the existing 720m rebasing phase exactly.
+    float broad_scale = stylized_valley && detail_level == 0 ? 24.0 : 48.0;
+    vec3 broad = texture(detail_texture, surface_xz / broad_scale).rgb;
     float patch_signal = broad.r - 0.5;
     float grain = broad.g - 0.5;
     float relief = broad.b - 0.5;
     float near_detail = 1.0 - smoothstep(100.0, 450.0, length(VERTEX));
-    if (detail_level >= 1 && (!stylized_valley || detail_level >= 2)) {
+    if (detail_level >= 1) {
         vec3 close = texture(detail_texture, grain_xz / 8.0).rgb;
         grain = mix(grain, close.g - 0.5, near_detail * 0.85);
+        // Use a restrained second-scale soil pattern only in V3. Existing
+        // balanced mode still needs no extra texture object or bump path.
+        if (stylized_valley) patch_signal = mix(patch_signal, close.r - 0.5, 0.28 * near_detail);
         relief = mix(relief, close.b - 0.5, near_detail * 0.7);
     }
     if (detail_level >= 2) {
@@ -43,13 +50,20 @@ void fragment() {
     // The authoritative surface palette is already snow-tinted. UV2 provides
     // the actual snow/humidity sampled at this vertex, not camera-only weather.
     float rock = smoothstep(0.09, 0.55, slope_factor);
-    float contrast = mix(mix(1.05, 0.65, warm_dry), 0.50, snow) * (stylized_valley ? 0.48 : 1.0);
-    float value = 1.0 + contrast * patch_signal + grain * mix(0.36, 0.19, snow) * (stylized_valley ? 0.55 : 1.0);
+    float contrast = mix(mix(1.05, 0.65, warm_dry), 0.50, snow) * (stylized_valley ? 0.73 : 1.0);
+    float value = 1.0 + contrast * patch_signal + grain * mix(0.36, 0.19, snow) * (stylized_valley ? 0.82 : 1.0);
     // Bare loam/litter among green cover, not a universal green-only noise.
     // Snow keeps the site's pale seasonal palette with subtle drift shading.
-    float exposed = (1.0 - smoothstep(-0.20, 0.10, patch_signal)) * vegetation * (stylized_valley ? 0.17 : 0.38);
-    vec3 earth = vec3(base.r * 1.10, base.g * 0.69, base.b * 0.70);
+    float exposed = (1.0 - smoothstep(-0.20, 0.10, patch_signal)) * vegetation * (stylized_valley ? 0.29 : 0.38);
+    vec3 earth = stylized_valley ? vec3(base.r * 1.16, base.g * 0.72, base.b * 0.66)
+                                : vec3(base.r * 1.10, base.g * 0.69, base.b * 0.70);
     base = mix(base, earth, exposed);
+    if (stylized_valley) {
+        // Slight warm grass-tip/litter tint, not emissive light or a new
+        // biome. Snow, wetness, original surface palette and normals win.
+        float meadow = smoothstep(-0.05, 0.23, patch_signal + grain * 0.25) * vegetation * (1.0 - moist * 0.35);
+        base *= mix(vec3(1.0), vec3(1.10, 1.035, 0.92), meadow * 0.32);
+    }
     base = mix(base, base * vec3(0.90, 0.96, 1.02), snow * (1.0 - smoothstep(-0.22, 0.15, patch_signal)) * 0.33);
     // Snow collects on sheltered surfaces and stays paler than exposed banks.
     // Rain-darkened soil and the original biome palette remain dominant.

@@ -391,7 +391,9 @@ func _layout_dock(edge:Vector4,scale:float)->void:
 		if b.text in ["Projects","Craft","Stock"]:b.visible=frame.size.x>=touch*10.0
 	search.custom_minimum_size.x=0
 	search.add_theme_font_size_override("font_size",font_size)
-	info.add_theme_font_size_override("normal_font_size",font_size)
+	# The short, narrow detail pane can show more of the actual cost and
+	# role explanation without shrinking navigation or confirmation targets.
+	info.add_theme_font_size_override("normal_font_size",maxi(12,ceili(12.0/scale)) if size.y*scale<400.0 else font_size)
 	rows=1
 	tile_height=maxf(touch*1.35,strip_h-touch-32)
 	_arrange()

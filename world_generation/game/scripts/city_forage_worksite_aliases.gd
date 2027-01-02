@@ -27,7 +27,14 @@ const SURFACE_ROWS:={
 	"BLD-001009":["Clay Gathering Camp","Stone Age",10,8,"hall","","surface",["alluvial_clay"],[],false,"Clay collector"],
 	"BLD-000168":["Clay Hand-Digging Pit","Neolithic",13,11,"yard","family_1_industry","surface",["alluvial_clay"],[],false,"Clay collector"],
 	"BLD-001709":["Limestone Rubble Surface Collection Camp","Neolithic",10,8,"hall","family_1_industry","surface",["limestone"],[],false,"Limestone rubble collector"],
-	"BLD-001749":["Limestone Rubble Hand Tool Extraction Station","Neolithic",16,13,"compound","family_1_industry","surface",["limestone"],[],false,"Limestone rubble collector"]
+	"BLD-001749":["Limestone Rubble Hand Tool Extraction Station","Neolithic",16,13,"compound","family_1_industry","surface",["limestone"],[],false,"Limestone rubble collector"],
+	"BLD-001741":["Flint Nodules Hand Tool Extraction Station","Neolithic",16,13,"compound","family_1_industry","surface",["flint"],[],false,"Flint nodule collector"],
+	"BLD-001743":["Obsidian Fragments Hand Tool Extraction Station","Neolithic",16,13,"compound","family_1_industry","surface",["obsidian"],[],false,"Obsidian fragment collector"],
+	"BLD-001744":["River Gravel Hand Tool Extraction Station","Neolithic",16,13,"compound","family_1_industry","surface",["river_gravel"],[],false,"River gravel collector"],
+	"BLD-001746":["Clay Soil Hand Tool Extraction Station","Neolithic",16,13,"compound","family_1_food","surface",["alluvial_clay"],[],false,"Clay collector"],
+	"BLD-001748":["Sand Deposits Hand Tool Extraction Station","Neolithic",16,13,"compound","family_1_industry","surface",["river_sand"],[],false,"River sand collector"],
+	"BLD-001710":["Volcanic Pumice Surface Collection Camp","Neolithic",10,8,"hall","family_1_industry","surface",["pumice"],[],false,"Pumice fragment collector"],
+	"BLD-001750":["Volcanic Pumice Hand Tool Extraction Station","Neolithic",16,13,"compound","family_1_industry","surface",["pumice"],[],false,"Pumice fragment collector"]
 }
 static func has(id:String)->bool:return ROWS.has(id) or SURFACE_ROWS.has(id)
 static func is_surface(id:String)->bool:return SURFACE_ROWS.has(id)

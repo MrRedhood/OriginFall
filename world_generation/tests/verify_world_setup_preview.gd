@@ -72,6 +72,7 @@ func run()->void:
 	if open_button==null:c.free();quit(1);return
 	await click_control(open_button);await process_frame;await process_frame
 	check(c.menu.page==c.menu.Page.SETUP and c.world==null,"Primary opens setup, never starts generic world before confirm")
+	check(await wait_for(func():return c.menu.find_child("WorldSetupPanel",true,false)!=null),"Actual survey creator module loaded")
 	var setup=c.menu.find_child("WorldSetupPanel",true,false)
 	var launch:Button=c.menu.find_child("StartPreparedWorld",true,false)
 	check(setup!=null and launch!=null and launch.disabled,"Actual dedicated setup page requires a verified preview")
@@ -95,6 +96,7 @@ func run()->void:
 	c.menu.show_play();await process_frame;await process_frame
 	open_button=c.menu.find_child("MapSetupButton",true,false)
 	await click_control(open_button);await process_frame
+	check(await wait_for(func():return c.menu.find_child("WorldSetupPanel",true,false)!=null),"Reopened survey module is ready")
 	setup=c.menu.find_child("WorldSetupPanel",true,false);launch=c.menu.find_child("StartPreparedWorld",true,false)
 	check(setup!=null and launch.disabled,"Reopened setup still awaits an actual new preview")
 	if setup==null:c.free();quit(1);return

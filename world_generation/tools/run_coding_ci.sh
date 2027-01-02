@@ -33,8 +33,9 @@ run prepared-world-map 240 'PREPARED_WORLD_MAP' --script res://tests/verify_prep
 run chunk-stream-priority 240 'CHUNK_STREAM_PRIORITY' --script res://tests/verify_chunk_stream_priority.gd
 run mobile-hud 240 'WORLD HUD LAYOUT' --script res://tests/verify_world_hud_layout.gd
 run premium-menu 240 'PREMIUM MOBILE MENU' --script res://tests/verify_premium_mobile_menu.gd
-run scenic-menu-loading 90 'SCENIC_MENU_LOADING_QA checks=34 failures=0' --script res://tests/verify_scenic_menu_loading.gd
+run scenic-menu-loading 90 'SCENIC_MENU_LOADING_QA checks=68 failures=0' --script res://tests/verify_scenic_menu_loading.gd
 run home-touch-density 90 'HOME_TOUCH_DENSITY_QA checks=165 failures=0' --script res://tests/verify_home_touch_density.gd
+run menu-lazy-setup 120 'MENU_LAZY_SETUP_QA' --script res://tests/verify_menu_lazy_setup.gd
 run workshop-navigation 300 'MOBILE WORKSHOP NAVIGATION' --script res://tests/verify_mobile_workshop_navigation.gd
 run neolithic-road 240 'NEOLITHIC_ROAD_QA' --script res://game/tests/verify_neolithic_dirt_road.gd
 run regional-flora3 900 'REGIONAL_FLORA3_QA' --script res://game/tests/verify_regional_flora_revision3.gd

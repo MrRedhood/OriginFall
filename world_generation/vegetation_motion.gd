@@ -37,7 +37,10 @@ func build_mesh(source: Mesh, binding: Dictionary, lod: String="R1", geometric_r
 		if not original is StandardMaterial3D:continue
 		var mat=ShaderMaterial.new()
 		mat.shader=WIND_SHADER
-		mat.set_shader_parameter("base_texture",original.albedo_texture)
+		# A null spatial sampler may read black on the Compatibility
+		# driver. Untextured material uses its original albedo/vertex color.
+		mat.set_shader_parameter("has_base_texture",original.albedo_texture!=null)
+		if original.albedo_texture!=null:mat.set_shader_parameter("base_texture",original.albedo_texture)
 		mat.set_shader_parameter("base_color",original.albedo_color)
 		mat.set_shader_parameter("roughness_value",original.roughness)
 		mat.set_shader_parameter("metallic_value",original.metallic)
@@ -156,14 +159,27 @@ func _apply_weather(mesh:Mesh,wind:float,direction:Vector2,seconds:float,enabled
 			mat.set_shader_parameter("canopy_fraction",season.x)
 			mat.set_shader_parameter("autumn_amount",season.y)
 
-func prepare_multimesh(mesh: Mesh, items: Array) -> MultiMesh:
+# Read-only transform projection; juvenile size matches the old pre-adjusted
+# rows without allocating or mutating any source item or its nested metadata.
+static func instance_transform(item:Dictionary,base_height:float=-1.0,selected_height:float=0.01)->Transform3D:
+	var scale:float=item.scale
+	var growth:float=item.get("growth_scale",1.0)
+	if growth<.999 and base_height>=0.0:
+		scale*=clampf(base_height*growth/selected_height,.08,6.0)
+	return Transform3D(Basis(Vector3.UP,item.rotation).scaled(Vector3.ONE*scale),item.position)
+
+func prepare_multimesh(mesh: Mesh, items: Array, base_mesh:Mesh=null, selected_mesh:Mesh=null) -> MultiMesh:
 	var mm:=MultiMesh.new()
 	mm.transform_format=MultiMesh.TRANSFORM_3D
 	mm.use_custom_data=true
 	mm.mesh=mesh
 	mm.instance_count=items.size()
+	# Same AABB source heights as the old presentation loop, looked up
+	# once per authored group instead of once per growing plant.
+	var base_height:float=base_mesh.get_aabb().size.y if base_mesh!=null and selected_mesh!=null else -1.0
+	var selected_height:float=maxf(.01,selected_mesh.get_aabb().size.y) if selected_mesh!=null else .01
 	for i in range(items.size()):
 		var item: Dictionary=items[i]
-		mm.set_instance_transform(i,Transform3D(Basis(Vector3.UP,item.rotation).scaled(Vector3.ONE*item.scale),item.position))
+		mm.set_instance_transform(i,instance_transform(item,base_height,selected_height))
 		mm.set_instance_custom_data(i,Color(float(posmod(str(item.id).hash(),65521))/65521.0,0,0,0))
 	return mm

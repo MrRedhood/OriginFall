@@ -2,6 +2,7 @@ class_name OriginFallBuildingViewSource
 extends RefCounted
 ## Local implementation of the version-1 read-only building view protocol.
 ## This is a projection, not a second simulation or resource ledger.
+const AuthoredOverlays=preload("res://game/scripts/authored_building_overlays.gd")
 const API_VERSION:=1
 const Plots=preload("res://game/scripts/livestock_plot_catalog.gd")
 const SafetyBuildings=preload("res://game/scripts/city_safety_buildings.gd")
@@ -146,6 +147,10 @@ func visual_catalog()->Dictionary:
 		if HygieneCatalog.has(str(d.id)):entry["procedural_hygiene_care"]=true
 		if Lights.has(str(d.id)):entry["procedural_outdoor_light"]=true
 		if d.has("archetype_id"):entry["archetype_id"]=str(d.archetype_id)
+		# A visual only overlay may improve a currently procedural owner
+		# using the very same asset identity and exact checked dimensions.
+		if AuthoredOverlays.rows().has(str(d.id)) and owner.has_method("definition") and AuthoredOverlays.matches_owner(owner.definition(str(d.id))) and not Plots.is_plot(str(d.id)) and not Plots.PenAliases.has(str(d.id)) and not FieldAliases.has(str(d.id)) and not PortableCatalog.has(str(d.id)) and not SpecialStorage.is_open_stockpile(str(d.id)):
+			entry["exact_authored_overlay"]=true
 		defs.append(entry)
 	return {"ok":true,"version":API_VERSION,"world_seed":str(world.world_seed),"definitions":defs}
 

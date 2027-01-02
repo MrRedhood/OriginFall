@@ -54,6 +54,11 @@ func run()->void:
 	var total:int=0
 	for a in piles:total+=int(a.units)
 	ck(total>0 and s.construction.local_cache_view(yard,point[0],point[1],2).used==total,"Physical pile totals equal authoritative owned stock custody")
+	var stock_custody:Dictionary=s.construction.storage_owned_stock_snapshot()
+	var pile_totals:Dictionary={}
+	for a in piles:pile_totals[a.resource]=int(a.units)
+	ck(stock_custody==pile_totals and stock_custody.values().reduce(func(a,b):return a+int(b),0)==total,"Actual day2 Town stock custody equals exactly visible paid starter yard lots")
+
 	# Build a second ordinary yard with materials actually held in the
 	# existing yard. Find a suitable adjacent clear site using normal API.
 	var next_site:Array=[]
@@ -75,6 +80,10 @@ func run()->void:
 	ck(s.command({"api":1,"action":"set_crew","instance_id":next_id,"workers":1},2).ok,"Real paused site accepts crew again")
 	ck(day_to(e,s,3),"Actual third day delivery from settlement storage")
 	ck(s.construction.progress(next_id).material_done==s.construction.progress(next_id).material_total and s.construction.progress(next_id).labor_done==0 and s.production.audit().valid,"Exact new stage escrow from finite owned supply before hammering")
+	var after_storage:Dictionary=s.construction.storage_owned_stock_snapshot()
+	var after_reserved:Dictionary=s.production.reserved_stock_snapshot()
+	ck(after_storage.keys().all(func(resource):return int(after_storage[resource])<=int(after_reserved.get(resource,0))) and after_reserved.keys().any(func(resource):return int(after_reserved[resource])>int(after_storage.get(resource,0))),"Actual work escrow remains distinct from physical Town stock custody")
+
 	var source_point:Array=[s.construction.get_instance(yard).lat,s.construction.get_instance(yard).lon]
 	ck(s.careers.construction_visual_assignments(3).values().any(func(a):return not a.get("storage_delivery",false) and a.action=="collect" and a.get("source",[])==source_point),"Actual named delivery route originates from genuine prior owned storage")
 	var cache_lots:Array=s.production.validation_reservation_ids_matching("cache:"+yard+":")
@@ -126,10 +135,14 @@ func test_stock_hud(s)->void:
 	hud.configure_needs(func():return {},Callable())
 	hud.enable_city_layout(func(_group):pass,func():return {"population":30,"temperature":20},s.production.inventory_snapshot,s.catalog,Callable(),s.production.reserved_stock_snapshot)
 	hud.configure_city_accessible_rations(s.construction.accessible_starter_rations)
+	hud.configure_city_storage_stock(s.construction.storage_owned_stock_snapshot)
 	hud._refresh_city_stock_detail();await process_frame
 	var free:Dictionary=hud._stock_groups.totals(s.production.inventory_snapshot())
 	var accessible:Dictionary=hud._stock_groups.totals(s.construction.accessible_starter_rations())
-	ck(int(hud._city_stock_totals.Food)==int(free.Food)+int(accessible.Food) and int(hud._city_stock_totals.Water)==int(free.Water)+int(accessible.Water),"Actual stock badges show free plus usable opening rations")
+	var stored:Dictionary=hud._stock_groups.totals(s.construction.storage_owned_stock_snapshot())
+	ck(hud._city_stock_totals.keys().all(func(group):return int(hud._city_stock_totals[group])==int(free[group])+int(stored[group])),"Actual Town stock badges include all disjoint free and physical storage quantities, not ration subsets twice")
+	ck(int(stored.Food)>=int(accessible.Food) and int(stored.Water)>=int(accessible.Water),"Accessible opening rations are subset of stored totals")
 	hud._open_stock_inventory("Food")
-	ck(hud._stock_detail.text.contains(str(free.Food)+" available abstract stock") and (int(accessible.Food)==0 or hud._stock_detail.text.contains("directly accessible opening rations")),"Actual detail separates immediately available stock and held ration crates")
+	ck(hud._stock_detail.text.contains(str(free.Food)+" available abstract stock") and hud._stock_detail.text.contains(str(stored.Food)+" physically stored") and (int(accessible.Food)==0 or hud._stock_detail.text.contains("directly accessible opening rations")),"Actual detail separates immediately available, physical custody and opening ration subset")
+	ck(hud._stock_metric.text==str(int(free.Food)+int(stored.Food)),"Actual category header agrees with Town stock")
 	ui.queue_free();await process_frame

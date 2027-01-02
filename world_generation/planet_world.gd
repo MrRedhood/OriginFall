@@ -1,6 +1,7 @@
 class_name OriginFallPlanet
 extends RefCounted
 ## Authoritative geography only. No camera-dependent resources or gameplay.
+const V3ShoreVisual=preload("res://game/scripts/v3_shoreline_visual.gd")
 const WIDTH := 1000
 const HEIGHT := 500
 const RECORD := 8
@@ -561,6 +562,9 @@ func prepare_chunk_data(c:Vector2i,day:int=0,include_water:bool=true,include_nat
 	var ground_indices:=PackedInt32Array()
 	var water_vertices:=PackedVector3Array()
 	var water_colors:=PackedColorArray()
+	var water_conditions:=PackedVector2Array()
+	var water_render_patches:Array=[]
+	var smooth_shore:bool=has_method("shoreline_visual_enabled") and bool(call("shoreline_visual_enabled"))
 	var has_wet_samples:=false
 	for z in range(GRID+1):
 		for x in range(GRID+1):
@@ -589,16 +593,25 @@ func prepare_chunk_data(c:Vector2i,day:int=0,include_water:bool=true,include_nat
 				if corner.water!="none" or corner.get("freshwater_distance_m",INF)<step*2 or corner.get("lake_distance_m",INF)<step*2 or corner.get("landform_id",0) in [11,18]:possible=true;break
 			if not possible:continue
 			var center:=local_sample(c.x*CHUNK_M+(x+.5)*step,c.y*CHUNK_M+(z+.5)*step,day)
+			if smooth_shore:
+				var patch:=V3ShoreVisual.patch(samples,ground_vertices,[a,b,d,e],center,anchor_height,water_vertices.size(),0 if center.water=="none" else 6)
+				if not patch.is_empty():water_render_patches.append(patch)
 			if center.water=="none":continue
 			for i in [a,b,d,b,e,d]:
 				var corner:Dictionary=samples[i]
 				var h:float=corner.water_height if corner.water!="none" else corner.height-.15
 				var wc:Color=corner.get("surface_color",Color("#397a98")) if corner.water!="none" else center.get("surface_color",Color("#397a98"))
 				water_vertices.append(Vector3(ground_vertices[i].x,h-anchor_height,ground_vertices[i].z));water_colors.append(wc)
+				# Render-only UV2: normalized six-metre depth and the original
+				# exact corner wetness. No shore geometry or simulation changes.
+				var wet:bool=corner.water!="none"
+				water_conditions.append(Vector2(clampf((h-float(corner.height))/6.0,0.0,1.0) if wet else 0.0,1.0 if wet else 0.0))
 	var natural:Array[Dictionary]=[]
 	if include_natural:natural=natural_instances(c,day)
 	if _flora_revision>=FLORA_FLOATING_STOCK and include_natural:natural=_floating_render_rows(natural,ground_vertices,water_vertices,step)
-	return {"chunk":c,"ground_vertices":ground_vertices,"ground_colors":ground_colors,"ground_conditions":ground_conditions,"ground_indices":ground_indices,"sample_day":day,"has_wet_samples":has_wet_samples,"water_vertices":water_vertices,"water_colors":water_colors,"natural":natural}
+	var result:Dictionary={"chunk":c,"ground_vertices":ground_vertices,"ground_colors":ground_colors,"ground_conditions":ground_conditions,"ground_indices":ground_indices,"sample_day":day,"has_wet_samples":has_wet_samples,"water_vertices":water_vertices,"water_colors":water_colors,"water_conditions":water_conditions,"natural":natural}
+	if not water_render_patches.is_empty():result["water_render_patches"]=water_render_patches
+	return result
 
 ## High graphics, dry near-chunk rendering only. The coarse lattice and
 ## its edge interpolation are exact, preventing gaps beside 8 m chunks.
@@ -656,6 +669,12 @@ func coarse_ground_normals(mesh:ArrayMesh)->PackedVector3Array:
 		result[roundi(p.z/step)*(GRID+1)+roundi(p.x/step)]=arrays[Mesh.ARRAY_NORMAL][i]
 	return result
 
+func water_visual_mesh(data:Dictionary)->ArrayMesh:
+	if data.has("water_render_patches"):
+		var visual:=V3ShoreVisual.build(data)
+		if visual!=null:return visual
+	return mesh_from_prepared(data,true)
+
 func mesh_from_prepared(data:Dictionary,water:bool=false)->ArrayMesh:
 	# Main/render thread only: small bounded mesh construction.
 	var vs:PackedVector3Array=data.water_vertices if water else data.ground_vertices
@@ -665,6 +684,7 @@ func mesh_from_prepared(data:Dictionary,water:bool=false)->ArrayMesh:
 	for i in range(vs.size()):
 		st.set_color(cs[i])
 		if not water:st.set_uv2(data.ground_conditions[i])
+		elif data.has("water_conditions") and data.water_conditions.size()==vs.size():st.set_uv2(data.water_conditions[i])
 		st.add_vertex(vs[i])
 	if not water:
 		for i in data.ground_indices:st.add_index(i)

@@ -140,6 +140,7 @@ func _virtual_ready()->bool:
 		hud_layout.enable_city_layout(_open_build_category,_city_status,_city_inventory,workshop.catalog,_city_inventory_revision,_city_reserved_inventory)
 		hud_layout.configure_city_storage(_city_storage_view)
 		hud_layout.configure_city_accessible_rations(_city_accessible_rations)
+		hud_layout.configure_city_storage_stock(_city_storage_stock)
 		hud_layout.configure_city_stock_guide(_open_city_stock_guide)
 		if _choose_camp and workshop.camp==null:_starting_speed=1.0
 		recipe_book.enable_asset_group_icons()
@@ -373,7 +374,6 @@ func set_requested_world(seed:int,restore:bool)->void:
 const World=preload("res://planet_world.gd")
 const Living=preload("res://game/scripts/living_world.gd")
 const Motion=preload("res://vegetation_motion.gd")
-const SolidCanopy=preload("res://game/scripts/terrain_solid_canopy.gd")
 const FloraLod=preload("res://game/scripts/vegetation_lod_policy.gd")
 const Solar=preload("res://game/scripts/solar_presentation.gd")
 var sun_light:DirectionalLight3D
@@ -953,7 +953,8 @@ func _place_camp()->void:
 	_refresh_virtual_benchmark_visibility()
 	site_footprint.clear()
 	_camera_gestures.reset()
-	zoom=38
+	# A modestly closer initial city view preserves the selected site and all gesture limits.
+	zoom=30.0
 	_camera_input_dirty=true
 	living.game_speed=_starting_speed
 	living.message="30 settlers arrived at the settlement marker"
@@ -1335,7 +1336,7 @@ func _create_chunk(c:Vector2i,prepared:Dictionary)->void:
 		base["ground_coarse_normals"]=world.coarse_ground_normals(ground.mesh)
 		holder.set_meta("terrain_base_data",base)
 	_refresh_terrain_detail()
-	var wm:=world.mesh_from_prepared(prepared,true)
+	var wm:=world.water_visual_mesh(prepared)
 	if wm.get_surface_count()>0:
 		var water:=MeshInstance3D.new();water.name="WaterSurface";water.mesh=wm;water.material_override=_water_surface_material();holder.add_child(water)
 	chunk_natural[c]=prepared.natural
@@ -1473,7 +1474,7 @@ func _refresh_vegetation_lod(focus:Vector2i)->void:
 		# texture-pack reload and duplicate texture residency on a toggle.
 		# Live MultiMeshes still own their meshes until the in-place swap.
 		for key in wind_cache.keys():
-			if (str(key).ends_with("_R0") and profile!="high") or (str(key).ends_with("_R2") and profile!="low" and not _compact_life_lod()):wind_cache.erase(key)
+			if (str(key).ends_with("_R0") and not (profile=="high" or _compact_life_lod() and profile=="balanced")) or (str(key).ends_with("_R2") and profile!="low" and not _compact_life_lod()):wind_cache.erase(key)
 	for c in _flora_lod_groups:
 		if FloraLod.ring_tier(old_profile,c,old_focus,_compact_life_lod())==FloraLod.ring_tier(profile,c,focus,_compact_life_lod()):continue
 		for ref in _flora_lod_groups[c]:
@@ -1498,11 +1499,10 @@ func _motion_mesh(id:String,raw:Mesh,mkey:String)->Mesh:
 	if not wind_cache.has(mkey):
 		if wind_cache.size()>=64:wind_cache.erase(wind_cache.keys()[0])
 		var tier:="R2" if mkey.ends_with("_R2") else "R0" if mkey.ends_with("_R0") else "R1"
-		var visual_mesh:=raw
-		# Only fresh 500km world mature tree roles, not seedlings or old saved geography.
-		if _is_virtual_world() and world.virtual_contract()==VirtualCoordinates.PLAY_CONTRACT and mkey==id+"_"+tier and tier in ["R1","R2"]:
-			visual_mesh=SolidCanopy.derive(raw,vegetation_bindings[id])
-		wind_cache[mkey]=motion.build_mesh(visual_mesh,vegetation_bindings[id],tier,(tier=="R2" and flora_lod.allowed(id,"R2")) or visual_mesh!=raw)
+		# The selected authored LOD is the source of truth. Use the actual
+		# imported tree geometry, normals, UVs and albedo; never substitute
+		# a generic procedural crown for the original artwork.
+		wind_cache[mkey]=motion.build_mesh(raw,vegetation_bindings[id],tier,tier=="R2" and flora_lod.allowed(id,"R2"))
 	var mesh:Mesh=wind_cache[mkey]
 	motion.update_weather(mesh,living.climate if living!=null else {},living.environment_seconds if living!=null else 0.0,graphics_preferences.profile!="low")
 	return mesh
@@ -1648,13 +1648,7 @@ func _apply_decoration_group(ready_only:bool,latest_start:int)->bool:
 			if vegetation_bindings.has(id):
 				var wind_mesh:Mesh=_motion_mesh(id,mesh,mkey)
 				var base_mesh:=_cached_mesh(id,file,id+"_R1")
-				var adjusted:Array=[]
-				for raw in q.items:
-					var item:Dictionary=raw.duplicate(true)
-					var growth:float=item.get("growth_scale",1.0)
-					if growth<.999 and base_mesh!=null:item.scale*=clampf(base_mesh.get_aabb().size.y*growth/maxf(.01,mesh.get_aabb().size.y),.08,6.0)
-					adjusted.append(item)
-				mm=motion.prepare_multimesh(wind_mesh,adjusted)
+				mm=motion.prepare_multimesh(wind_mesh,q.items,base_mesh,mesh)
 			else:
 				mm=MultiMesh.new();mm.transform_format=MultiMesh.TRANSFORM_3D;mm.mesh=mesh;mm.instance_count=q.items.size()
 				for j in range(mm.instance_count):
@@ -2751,7 +2745,10 @@ func _city_storage_view(cursor:String,direction:String)->Dictionary:
 # changes and restoration. Include identity to invalidate across owners.
 func _city_inventory_revision()->String:
 	if workshop==null or not workshop.ready or workshop.production==null:return ""
-	return str(workshop.production.get_instance_id())+":"+str(workshop.production.economy_revision())
+	# Tank arrival changes physical custody without changing its reserved
+	# ledger amount. Its completed calendar day also invalidates Town stock.
+	var tank_day:int=int(workshop.raw_tanks.last_day) if workshop.raw_tanks!=null else -1
+	return str(workshop.production.get_instance_id())+":"+str(workshop.production.economy_revision())+":"+str(tank_day)
 
 func _city_inventory()->Dictionary:
 	if workshop==null or not workshop.ready:return {}
@@ -2760,6 +2757,14 @@ func _city_inventory()->Dictionary:
 func _city_accessible_rations()->Dictionary:
 	if workshop==null or not workshop.ready:return {}
 	return workshop.construction.accessible_starter_rations()
+
+func _city_storage_stock()->Dictionary:
+	if workshop==null or not workshop.ready:return {}
+	var totals:Dictionary=workshop.construction.storage_owned_stock_snapshot()
+	if workshop.raw_tanks!=null:
+		var water:Dictionary=workshop.raw_tanks.stored_stock_snapshot()
+		for resource in water:totals[resource]=int(totals.get(resource,0))+int(water[resource])
+	return totals
 
 func _city_reserved_inventory()->Dictionary:
 	if workshop==null or not workshop.ready:return {}

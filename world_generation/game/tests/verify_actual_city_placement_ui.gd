@@ -67,6 +67,7 @@ func run()->void:
 	if not await menu.await_world_instance():ck(false,"Actual world instance");await _finish();return
 	var scene=menu.world
 	if not await CampStart.place(self,scene):ck(false,"Actual camp confirmation");await _finish();return
+	ck(is_equal_approx(scene.zoom,30.0),"Actual founding defaults to the closer 30m camera without changing surveyed placement")
 	if not await wait_ready(scene):ck(false,"Actual world ready");await _finish();return
 	scene.living.game_speed=0.0
 	await frames()
@@ -92,6 +93,9 @@ func run()->void:
 	for button in [review.cancel_button,review.rotate_button,review.plan_button]:
 		var r:=physical(button)
 		ck(button.visible and bounds.encloses(r) and r.size.x>=47.5 and r.size.y>=47.5 and not r.intersects(physical(panel)),"Actual detached 48px target "+button.text+" "+str(r))
+		var pair:Dictionary=review._floating_visuals[button]
+		ck(r.encloses(physical(pair.symbol)) and r.encloses(physical(pair.caption)) and not physical(pair.symbol).intersects(physical(pair.caption)) and pair.caption.text==button.text,"Actual live symbol and accessible label do not overlap")
+
 	await tap(review.rotate_button)
 	ck(await wait_quote(scene,"BLD-000001",90),"Actual physical rotate creates exact rotated quote")
 	await tap(review.cancel_button)

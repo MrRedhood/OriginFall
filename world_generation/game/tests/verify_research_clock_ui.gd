@@ -50,7 +50,7 @@ func check_panel(hud,s,screen:Vector2i,active:bool)->void:
 	ck(text.contains("University · paused · 1 RP/15y base") and text.contains("0/5475 work-days"),"Actual paused university and zero progress explicit")
 	ck(text.contains("100% rate") and text.contains("if resumed") and text.contains("device speed may be slower") and text.contains("not a forecast"),"Current rates, paused estimates, and conditional horizon")
 	var bounds:=Rect2(Vector2.ZERO,Vector2(screen)).grow(1)
-	ck(bounds.encloses(rect(hud._modal_cards[hud._research_dialog])) and bounds.encloses(rect(hud._research_info)) and rect(hud._research_info).size.y>=48 and hud._research_info.scroll_active,"Scrollable details and dialog physically contained "+str(screen))
+	ck(hud._research_info.is_visible_in_tree() and bounds.encloses(rect(hud._modal_cards[hud._research_dialog])) and bounds.encloses(rect(hud._research_info)) and rect(hud._research_info).size.y>=48 and hud._research_info.scroll_active,"Scrollable details and dialog physically contained "+str(screen))
 	for control in [hud._research_filter,hud._research_branch_filter,hud._research_status_filter,hud._research_search,hud._research_unlock,hud._research_prerequisite]:
 		if control.visible:ck(bounds.encloses(rect(control)) and rect(control).size.y>=47.5 and rect(control).size.x>=47.5,"Existing physical 48px research tap "+str(control.name))
 	print("RESEARCH_CLOCK_LAYOUT ",screen," active=",active," modal=",rect(hud._modal_cards[hud._research_dialog])," detail=",rect(hud._research_info))
@@ -74,6 +74,7 @@ func run()->void:
 		await click(hud._research_button)
 		ck(hud.open_research_family("medicine_advanced"),"Exact current locked research deep link")
 		await frames()
+		if hud._research_compact:await click(hud._research_details_button);await frames()
 		check_panel(hud,s,screen,false)
 		ck(hud._research_prerequisite.visible and not hud._research_prerequisite.disabled and hud._research_unlock.disabled and hud._research_info.text.contains("Remaining research path:") and hud._research_info.text.contains("Novice Medicine") and hud._research_info.text.contains("Intermediate Medicine") and hud._research_info.text.contains("one at a time") and hud._research_info.text.contains("playable families completed") and hud._research_branch_filter.tooltip_text.contains("purchased / playable"),"Actual locked navigation and complete ordered path; no points to buy")
 		var prior:String=s.research.nodes["medicine_advanced"].prior
@@ -96,6 +97,7 @@ func run()->void:
 	for screen in [Vector2i(640,320),Vector2i(1600,720)]:
 		root.size=screen;await frames(15)
 		ck(hud.open_research_family("medicine_advanced"),"Actual locked family after school completes");await frames()
+		if hud._research_compact:await click(hud._research_details_button);await frames()
 		check_panel(hud,s,screen,true)
 		ck(hud._research_info.text.contains("Next earned point: Starter school") and s.research.points()==0 and dispatches.is_empty(),"True source changed without awarding or buying a point")
 		hud._research_dialog.hide()

@@ -151,6 +151,9 @@ const RESEARCH_PAGE_SIZE:=200
 var _research_list:ResearchTreePanel
 var _research_exact_target:=""
 var _research_info:RichTextLabel
+var _research_details_button:Button
+var _research_compact:=false
+var _research_details_open:=false
 var _research_unlock:Button
 var _research_prerequisite:Button
 var _research_rows:Array=[]
@@ -218,6 +221,8 @@ var _city_inventory_provider:Callable
 var _city_inventory_revision_provider:Callable
 var _city_reserved_provider:Callable
 var _city_accessible_ration_provider:Callable
+var _city_storage_stock_provider:Callable
+var _city_storage_stock_cache:Dictionary={}
 var _city_accessible_ration_cache:Dictionary={}
 var _city_held_revision:=""
 var _city_held_cache:Dictionary={}
@@ -227,6 +232,16 @@ var _city_stock_totals:Dictionary={}
 var _city_stock_detail_key:Array=[]
 var _stock_groups:=StockGroups.new()
 var _stock_group_buttons:Dictionary={}
+var _stock_wide_column:VBoxContainer
+var _compact_stock_summary:VBoxContainer
+var _compact_stock_grid:GridContainer
+var _compact_stock_labels:Dictionary={}
+var _compact_stock_icons:Dictionary={}
+var _compact_stock_cells:Dictionary={}
+var _inventory_button:Button
+var _stock_categories_dialog:Control
+var _stock_categories_grid:GridContainer
+var _compact_stock_mode:=false
 var _stock_dialog:Control
 var _stock_detail:RichTextLabel
 var _stock_title:Label
@@ -400,7 +415,7 @@ func enable_city_layout(category_handler:Callable,status_provider:Callable,inven
 	_city_stock_scroll.vertical_scroll_mode=ScrollContainer.SCROLL_MODE_AUTO
 	_root.add_child(_city_stock_scroll)
 	var vertical:=VBoxContainer.new();vertical.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	vertical.add_theme_constant_override("separation",1);_city_stock_scroll.add_child(vertical)
+	vertical.add_theme_constant_override("separation",1);_city_stock_scroll.add_child(vertical);_stock_wide_column=vertical
 	for group in StockGroups.GROUPS:
 		var button:=Button.new();button.name="StockCategory"+group;button.tooltip_text=group+" inventory"
 		button.set_meta("stock_group",group);button.size_flags_horizontal=Control.SIZE_EXPAND_FILL
@@ -408,6 +423,7 @@ func enable_city_layout(category_handler:Callable,status_provider:Callable,inven
 		button.alignment=HORIZONTAL_ALIGNMENT_LEFT;button.text=group+"\n0"
 		button.pressed.connect(_open_stock_inventory.bind(group));vertical.add_child(button);_stock_group_buttons[group]=button
 		_make_stock_badge(button,group)
+	_make_compact_inventory()
 	var stock_view:=_new_modal("Category inventory","SettlementCategoryInventory")
 	_stock_dialog=stock_view.overlay
 	var stock_column:VBoxContainer=stock_view.column
@@ -662,9 +678,16 @@ func configure_city_research(provider:Callable,dispatch:Callable)->void:
 	_research_prerequisite.button_up.connect(_finish_research_hold.bind("prerequisite"))
 	_research_prerequisite.pressed.connect(_review_research_prerequisite)
 	buttons.add_child(_research_prerequisite);_research_prerequisite.hide()
+	_research_details_button=Button.new();_research_details_button.name="TechnologyDetailsToggle"
+	_research_details_button.text="Details";_research_details_button.tooltip_text="Read the selected technology requirements and unlocks"
+	_research_details_button.custom_minimum_size.y=48;_research_details_button.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	_research_details_button.pressed.connect(func():
+		_research_details_open=not _research_details_open;_research_action_ticket.clear();_layout_research_workspace();_queue_layout())
+	buttons.add_child(_research_details_button);_research_details_button.hide()
 	_close_control(_research_dialog,buttons)
 	_research_dialog.visibility_changed.connect(func():
-		if not _research_dialog.visible:_research_action_ticket.clear())
+		if not _research_dialog.visible:
+			_research_action_ticket.clear();_research_details_open=false)
 	_research_button.visible=not _choosing_camp;_last_style_key=Vector3.ZERO;_queue_layout()
 
 # Only explicit navigation may intentionally choose another default row.
@@ -676,8 +699,23 @@ func _permit_research_default()->void:
 	if is_instance_valid(_research_unlock):_research_unlock.disabled=true
 	if is_instance_valid(_research_prerequisite):_research_prerequisite.disabled=true
 
+func _layout_research_workspace()->void:
+	if not is_instance_valid(_research_details_button):return
+	var physical:=Geometry.screen_from_local(_root)
+	_research_compact=_root.size.y*physical.y.length()<400.0 or _root.size.x*physical.x.length()<850.0
+	if not _research_compact:_research_details_open=false
+	_research_details_button.visible=_research_compact
+	_research_details_button.text="Tree" if _research_details_open else "Details"
+	_research_details_button.tooltip_text="Return to connected research tree" if _research_details_open else "Read selected technology details"
+	_research_list.visible=not _research_compact or not _research_details_open
+	_research_info.visible=not _research_compact or _research_details_open
+	_research_list.set_density(_touch,_font,_small_font,_research_compact)
+	_research_info.add_theme_font_size_override("normal_font_size",maxi(_small_font,ceili(12.0/maxf(.15,physical.y.length()))) if _research_compact else _font)
+	_research_search.placeholder_text="Find technology" if _research_compact else "Find technology or building"
+
 func _open_research()->void:
 	if not is_instance_valid(_research_dialog):return
+	_research_details_open=false
 	if not _research_exact_target.is_empty():
 		_research_exact_target="";_research_offset=0;_research_search.text=""
 	_permit_research_default()
@@ -690,6 +728,7 @@ func open_research_family(id:String)->bool:
 	var checked:Dictionary=_research_provider.call("All",0,1,"id:"+id,"","all")
 	var candidates:Array=checked.get("nodes",[])
 	if candidates.size()!=1 or str(candidates[0].get("id",""))!=id:return false
+	_research_details_open=false
 	_research_category="All";_research_branch="";_research_status="all";_research_offset=0
 	_research_search.text="";_research_exact_target=id;_research_search.release_focus()
 	_research_action_ticket.clear()
@@ -1598,6 +1637,73 @@ func _layout_stat_chips(height:float,widths:Array[float])->void:
 		x+=w+GAP
 	_stat_skin_height=height
 
+func _make_compact_inventory()->void:
+	# Read-only summary uses the same owner-derived numbers as the full
+	# 48px category buttons; it never impersonates a smaller tap target.
+	_compact_stock_summary=VBoxContainer.new();_compact_stock_summary.name="SettlementCompactStockSummary"
+	_compact_stock_summary.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	_compact_stock_summary.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	_compact_stock_summary.add_theme_constant_override("separation",3);_city_stock_scroll.add_child(_compact_stock_summary)
+	_compact_stock_grid=GridContainer.new();_compact_stock_grid.columns=2;_compact_stock_grid.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	_compact_stock_grid.add_theme_constant_override("h_separation",3);_compact_stock_grid.add_theme_constant_override("v_separation",2)
+	_compact_stock_summary.add_child(_compact_stock_grid)
+	for group in StockGroups.GROUPS:
+		var cell:=PanelContainer.new();cell.name="StockSummary"+group;cell.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		cell.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		cell.add_theme_stylebox_override("panel",ThemeFactory.box(CITY_CREAM,CITY_LINE,6,3,1))
+		var line:=HBoxContainer.new();line.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		line.add_theme_constant_override("separation",2);cell.add_child(line)
+		var symbol:=TextureRect.new();symbol.texture=Art.icon(StockGroups.ICONS[group],Color(STOCK_TINTS[group]))
+		symbol.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;symbol.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		symbol.mouse_filter=Control.MOUSE_FILTER_IGNORE;line.add_child(symbol)
+		var caption:=Label.new();caption.text=group+" 0";caption.clip_text=true;caption.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
+		caption.mouse_filter=Control.MOUSE_FILTER_IGNORE;caption.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		caption.vertical_alignment=VERTICAL_ALIGNMENT_CENTER;caption.add_theme_color_override("font_color",CITY_INK);line.add_child(caption)
+		_compact_stock_grid.add_child(cell);_compact_stock_cells[group]=cell;_compact_stock_icons[group]=symbol;_compact_stock_labels[group]=caption
+	_inventory_button=Button.new();_inventory_button.name="SettlementInventory";_inventory_button.text="Inventory"
+	_inventory_button.tooltip_text="Open all resource categories and exact current quantities"
+	_city_button(_inventory_button,Art.icon("Stores"),false);_inventory_button.icon_alignment=HORIZONTAL_ALIGNMENT_LEFT
+	_inventory_button.pressed.connect(_open_stock_categories);_compact_stock_summary.add_child(_inventory_button)
+	_compact_stock_summary.hide()
+	var chooser:=_new_modal("Inventory categories","SettlementStockCategories")
+	_stock_categories_dialog=chooser.overlay
+	var column:VBoxContainer=chooser.column
+	var card:PanelContainer=_modal_cards[_stock_categories_dialog]
+	card.theme=ThemeFactory.create_city();card.add_theme_stylebox_override("panel",ThemeFactory.city_panel(10,8))
+	var title:Label=column.get_child(0);title.add_theme_color_override("font_color",CITY_INK)
+	_stock_categories_grid=GridContainer.new();_stock_categories_grid.name="InventoryCategoryGrid";_stock_categories_grid.columns=3
+	_stock_categories_grid.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	_stock_categories_grid.add_theme_constant_override("h_separation",5);_stock_categories_grid.add_theme_constant_override("v_separation",4);column.add_child(_stock_categories_grid)
+	_close_control(_stock_categories_dialog,column)
+
+func _open_stock_categories()->void:
+	if not _stock_groups.valid or not _compact_stock_mode:return
+	_refresh_city_stock_detail()
+	_popup(_stock_categories_dialog,Vector2(610,430))
+
+func _layout_compact_stock(enabled:bool,scale:float,rail_height:float)->void:
+	if not is_instance_valid(_compact_stock_summary):return
+	if enabled!=_compact_stock_mode:
+		_compact_stock_mode=enabled
+		_compact_stock_summary.visible=enabled;_stock_wide_column.visible=not enabled
+		_city_stock_scroll.vertical_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED if enabled else ScrollContainer.SCROLL_MODE_AUTO
+		_city_stock_scroll.mouse_filter=Control.MOUSE_FILTER_IGNORE if enabled else Control.MOUSE_FILTER_STOP
+		_city_stock_scroll.scroll_vertical=0
+		for group in StockGroups.GROUPS:
+			var button:Button=_stock_group_buttons[group]
+			button.reparent(_stock_categories_grid if enabled else _stock_wide_column,false)
+		if not enabled and _stock_categories_dialog.visible:_stock_categories_dialog.hide()
+	if not enabled:return
+	var line_h:=maxf(15.0/scale,minf(22.0/scale,(rail_height-_touch-16.0)/6.0))
+	for group in StockGroups.GROUPS:
+		_compact_stock_cells[group].custom_minimum_size.y=line_h
+		_compact_stock_icons[group].custom_minimum_size=Vector2.ONE*(12.0/scale)
+		_compact_stock_labels[group].add_theme_font_size_override("font_size",maxi(12,roundi(10.0/scale)))
+	_inventory_button.custom_minimum_size=Vector2(_touch,_touch)
+	_inventory_button.add_theme_font_size_override("font_size",_small_font)
+	_inventory_button.add_theme_constant_override("icon_max_width",roundi(16.0/scale))
+	_paint_city_button(_inventory_button,_touch)
+
 func _make_stock_badge(button:Button,group:String)->void:
 	# Keep the genuine >=48px Button and its exact existing text/handler.
 	# Only its child drawing is a slimmer segmented ivory/celadon badge.
@@ -1866,6 +1972,16 @@ func configure_city_accessible_rations(provider:Callable)->void:
 	_city_accessible_ration_provider=provider
 	_city_inventory_key=""
 
+func configure_city_storage_stock(provider:Callable)->void:
+	_city_storage_stock_provider=provider;_city_inventory_key=""
+	if is_instance_valid(_inventory_button):
+		_inventory_button.text="Town stock" if provider.is_valid() else "Inventory"
+		_inventory_button.tooltip_text="Town stock includes free communal inventory and actual stored goods; other work and cargo reservations are separate."
+	if is_instance_valid(_stock_categories_grid):
+		var column:Control=_stock_categories_grid.get_parent()
+		var title:Label=column.get_child(0)
+		title.text="Town stock" if provider.is_valid() else "Inventory categories"
+
 func _city_inventory()->Dictionary:
 	var actual:Variant=_city_inventory_provider.call() if _city_inventory_provider.is_valid() else {}
 	return actual if actual is Dictionary else {}
@@ -1884,12 +2000,21 @@ func _refresh_city_stock_detail()->void:
 		if _city_accessible_ration_provider.is_valid():
 			var accessible:Variant=_city_accessible_ration_provider.call()
 			if accessible is Dictionary:_city_accessible_ration_cache=accessible
-		# Ration-accessible opening crates are included in badge totals
-		# but not misrepresented as free fungible inventory in detail.
+		_city_storage_stock_cache={}
+		if _city_storage_stock_provider.is_valid():
+			var storage:Variant=_city_storage_stock_provider.call()
+			if storage is Dictionary:_city_storage_stock_cache=storage
+		# Town stock counts distinct free inventory plus verified physical
+		# storage lots. Directly accessible ration crates are a subset of
+		# stored goods; never add that subset again or include other escrow.
+		# Older fixtures without the custody provider retain usable totals.
 		var visible_stock:=_city_inventory_cache.duplicate()
-		for id in _city_accessible_ration_cache:
-			visible_stock[id]=int(visible_stock.get(id,0))+int(_city_accessible_ration_cache[id])
+		var additional:Dictionary=_city_storage_stock_cache if _city_storage_stock_provider.is_valid() else _city_accessible_ration_cache
+		for id in additional:visible_stock[id]=int(visible_stock.get(id,0))+int(additional[id])
 		_city_stock_totals=_stock_groups.totals(visible_stock)
+		var free_groups:=_stock_groups.totals(_city_inventory_cache)
+		var storage_groups:=_stock_groups.totals(_city_storage_stock_cache)
+		var ration_groups:=_stock_groups.totals(_city_accessible_ration_cache)
 		_city_stock_detail_key.clear();_city_held_revision=""
 		for group in _stock_group_buttons:
 			var button:Button=_stock_group_buttons[group]
@@ -1897,10 +2022,15 @@ func _refresh_city_stock_detail()->void:
 			var caption:="%s\n%d"%[group,amount]
 			if button.text!=caption:button.text=caption;_queue_layout()
 			if _stock_badges.has(group):_stock_badges[group].count.text=str(amount)
-			var accessible_count:int=_stock_groups.totals(_city_accessible_ration_cache).get(group,0)
+			if _compact_stock_labels.has(group):_compact_stock_labels[group].text=group+" "+str(amount)
+			var accessible_count:int=ration_groups.get(group,0)
 			var tip:="%s: %d available abstract stock units. Open inventory."%[group,amount]
-			if accessible_count>0:tip="%s: %d units, including %d in directly accessible starter ration crates."%[group,amount,accessible_count]
+			if _city_storage_stock_provider.is_valid():
+				tip="%s: %d town stock (%d free, %d physically stored). Other work or cargo escrow is excluded."%[group,amount,int(free_groups.get(group,0)),int(storage_groups.get(group,0))]
+				if accessible_count>0:tip+=" %d of stored units are directly accessible opening rations."%accessible_count
+			elif accessible_count>0:tip="%s: %d units, including %d in directly accessible starter ration crates."%[group,amount,accessible_count]
 			if button.tooltip_text!=tip:button.tooltip_text=tip
+			if _compact_stock_cells.has(group):_compact_stock_cells[group].tooltip_text=tip
 	if not _stock_dialog.visible:return
 	if _stores_mode:_refresh_storage_overview();return
 	var query:=_stock_search.text.strip_edges().to_lower().left(128)
@@ -1917,9 +2047,16 @@ func _refresh_city_stock_detail()->void:
 	var held_count:=int(_stock_groups.totals(held).get(_open_stock_group,0))
 	var available_count:=int(_stock_groups.totals(_city_inventory_cache).get(_open_stock_group,0))
 	var direct_rations:=int(_stock_groups.totals(_city_accessible_ration_cache).get(_open_stock_group,0))
-	_show_catalog_metric(_stock_metric,_stock_meter,available_count+direct_rations,0,"Usable stock units for this category, including directly accessible opening rations. Not interchangeable or weight.")
+	var stored_count:=int(_stock_groups.totals(_city_storage_stock_cache).get(_open_stock_group,0))
+	var custody:=_city_storage_stock_provider.is_valid()
 	var lines:PackedStringArray=[_catalog_heading("%d available abstract stock units • %d resource types displayed"%[available_count,rows.size()])]
-	if _city_reserved_provider.is_valid():lines.append(_catalog_hint("%d reserved / held units · not free to spend (work, storage or cargo)."%held_count))
+	if custody:
+		_show_catalog_metric(_stock_metric,_stock_meter,available_count+stored_count,0,"Town stock includes free inventory plus physically stored goods. Other escrow excluded.")
+		lines.insert(0,_catalog_heading("%d town stock • %d physically stored"%[available_count+stored_count,stored_count]))
+		if _city_reserved_provider.is_valid():lines.append(_catalog_hint("%d other reserved units · work or cargo, excluded from Town stock."%maxi(0,held_count-stored_count)))
+	else:
+		_show_catalog_metric(_stock_metric,_stock_meter,available_count+direct_rations,0,"Usable stock units for this category, including directly accessible opening rations. Not interchangeable or weight.")
+		if _city_reserved_provider.is_valid():lines.append(_catalog_hint("%d reserved / held units · not free to spend (work, storage or cargo)."%held_count))
 	if direct_rations>0:lines.append(_catalog_hint("%d of those held units are directly accessible opening rations, supplied to citizens before normal daily consumption."%direct_rations))
 	lines.append(_catalog_hint("Stocks are separate resources, not interchangeable."))
 	# Organize the same exact available/held rows by their human-readable
@@ -1935,6 +2072,10 @@ func _refresh_city_stock_detail()->void:
 		lines.append(_catalog_heading(str(category)))
 		for row in sections[category]:
 			var suffix:=" · %d reserved / held"%int(row.reserved) if int(row.reserved)>0 else ""
+			if custody:
+				var local:=int(_city_storage_stock_cache.get(row.id,0))
+				var other:=maxi(0,int(row.reserved)-local)
+				suffix=(" · %d stored"%local if local>0 else "")+(" · %d other reserved"%other if other>0 else "")
 			lines.append(_catalog_row("%s  •  %d"%[row.name,int(row.available)]+suffix,odd,int(row.available)==0))
 			odd=not odd
 	if rows.is_empty():lines.append(_catalog_hint("No resources match this search. Enable Show empty for catalog-only entries." if not query.is_empty() else "No available or held stock in this category."))
@@ -2092,6 +2233,8 @@ func _fit_modal(dialog:Control)->void:
 		var scale:=maxf(.15,Geometry.window_from_local(_root).y.length())
 		preferred.x=maxf(preferred.x,440.0/scale)
 		preferred.y=maxf(preferred.y,290.0/scale)
+	if dialog==_stock_categories_dialog:
+		preferred=available-Vector2(12,12)
 	if dialog==_stock_dialog:
 		var stock_scale:=maxf(.15,Geometry.window_from_local(_root).y.length())
 		preferred.x=maxf(preferred.x,440.0/stock_scale)
@@ -2099,6 +2242,7 @@ func _fit_modal(dialog:Control)->void:
 	if dialog==_research_dialog:
 		# Research graph should occupy the landscape workspace; keep side
 		# categories, a real graph viewport, and details physically distinct.
+		_layout_research_workspace()
 		preferred=available-Vector2(12,12)
 	if dialog==_economy_dialog and is_instance_valid(_economy_panel):
 		var physical_height:=available.y*Geometry.screen_from_local(_root).y.length()
@@ -2116,7 +2260,7 @@ func _fit_modal(dialog:Control)->void:
 func _popup(dialog:Control,preferred:Vector2)->void:
 	if not is_instance_valid(_root):return
 	_hide_city_menu()
-	for other in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog,_journal_dialog,_research_dialog,_finance_dialog,_workforce_dialog]:
+	for other in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog,_stock_categories_dialog,_journal_dialog,_research_dialog,_finance_dialog,_workforce_dialog]:
 		if is_instance_valid(other) and other!=dialog:other.hide()
 	_modal_sizes[dialog]=preferred
 	_root.move_child(dialog,-1);dialog.show();_fit_modal(dialog);_queue_layout()
@@ -2127,7 +2271,7 @@ func _open_world()->void:_popup(_world_dialog,Vector2(570,maxf(250.0,_touch*3+_f
 
 func close_details_if_open()->bool:
 	if is_instance_valid(_city_menu_panel) and _city_menu_panel.visible:_hide_city_menu();return true
-	for dialog in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog,_journal_dialog,_research_dialog,_finance_dialog,_workforce_dialog]:
+	for dialog in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog,_stock_categories_dialog,_journal_dialog,_research_dialog,_finance_dialog,_workforce_dialog]:
 		if is_instance_valid(dialog) and dialog.visible:dialog.hide();return true
 	return false
 
@@ -2174,15 +2318,14 @@ func _physical_style()->void:
 			_stock_guide_picker.get_popup().add_theme_font_size_override("font_size",_font)
 			_stock_guide_picker.get_popup().add_theme_constant_override("v_separation",maxi(8,roundi(_touch-float(_font)*1.3)))
 	if is_instance_valid(_research_list):
-		for control in [_research_filter,_research_branch_filter,_research_status_filter,_research_search,_research_prev,_research_next,_research_unlock,_research_prerequisite]:
+		for control in [_research_filter,_research_branch_filter,_research_status_filter,_research_search,_research_prev,_research_next,_research_unlock,_research_prerequisite,_research_details_button]:
 			control.custom_minimum_size=Vector2(maxf(100.0 if control==_research_search else 0.0,_touch),_touch)
 			control.add_theme_font_size_override("font_size",_font)
 		for filter in [_research_filter,_research_branch_filter,_research_status_filter]:
 			filter.get_popup().add_theme_font_size_override("font_size",_font)
 			filter.get_popup().add_theme_constant_override("v_separation",maxi(8,roundi(_touch-float(_font)*1.3)))
-		_research_list.set_density(_touch,_font,_small_font)
+		_layout_research_workspace()
 		_research_metric.add_theme_font_size_override("font_size",_small_font)
-		_research_info.add_theme_font_size_override("normal_font_size",_font)
 		_research_page.add_theme_font_size_override("font_size",_small_font)
 	if is_instance_valid(_speed_picker):
 		var popup:=_speed_picker.get_popup()
@@ -2236,7 +2379,7 @@ func _layout()->void:
 		_layout_city_header(left,right,top,bottom,width,compact)
 		_layout_city_cards(size,safe,left,right,top,bottom,width)
 		_refresh_summary()
-		for modal in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog,_journal_dialog,_research_dialog,_finance_dialog,_workforce_dialog]:_fit_modal(modal)
+		for modal in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog,_stock_categories_dialog,_journal_dialog,_research_dialog,_finance_dialog,_workforce_dialog]:_fit_modal(modal)
 		return
 	for control in [_map_button,_status_button,_menu,_advance_button,_world_button]:
 		_caption(control,compact)
@@ -2315,7 +2458,7 @@ func _layout()->void:
 	_dock.position=Vector2(left-4,_action_top-4);_dock.size=Vector2(width+8,dock_height+8)
 	_layout_city_cards(size,safe,left,right,top,bottom,width)
 	_refresh_summary()
-	for modal in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog,_journal_dialog,_research_dialog,_finance_dialog,_workforce_dialog]:_fit_modal(modal)
+	for modal in [_details,_calendar,_world_dialog,_needs_dialog,_economy_dialog,_stock_dialog,_stock_categories_dialog,_journal_dialog,_research_dialog,_finance_dialog,_workforce_dialog]:_fit_modal(modal)
 
 
 func _scroll_city_dock(direction:int)->void:
@@ -2425,11 +2568,15 @@ func _layout_city_header(left:float,right:float,top:float,bottom:float,width:flo
 		var stock_font:Font=button.get_theme_font("font")
 		for line in button.text.split("\n"):
 			rail_width=maxf(rail_width,stock_font.get_string_size(line,HORIZONTAL_ALIGNMENT_LEFT,-1,_small_font).x+h*.65+6.0)
-	_city_stock_scroll.size=Vector2(minf(rail_width,width*.26),maxf(1.0,_action_top-hud_bottom-10.0-journal_h))
+	var rail_h:=maxf(1.0,_action_top-hud_bottom-10.0-journal_h)
+	var ui_scale:=maxf(.15,Geometry.screen_from_local(_root).x.length())
+	var compact_stock:=compact and _root.size.y*ui_scale<400.0 and width*ui_scale>=600.0 and rail_h*ui_scale>=144.0
+	if compact_stock:rail_width=maxf(rail_width,166.0/ui_scale)
+	_city_stock_scroll.size=Vector2(minf(rail_width,width*.26),rail_h)
+	_layout_compact_stock(compact_stock,ui_scale,rail_h)
 	for group in _stock_badges:_layout_stock_badge(group)
 	if is_instance_valid(_journal_button):
 		_journal_button.position=Vector2(left,_action_top-journal_h-4.0)
-		var ui_scale:=maxf(.15,Geometry.screen_from_local(_root).x.length())
 		_journal_button.size=Vector2(clampf(width*.32,180.0/ui_scale,280.0/ui_scale),maxf(h,journal_h))
 		_journal_button.add_theme_font_size_override("font_size",_small_font)
 	for label in _stock_names.values():label.add_theme_font_size_override("font_size",maxi(12,_small_font-2))

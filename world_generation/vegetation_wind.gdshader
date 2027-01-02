@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode cull_disabled, diffuse_burley;
-uniform sampler2D base_texture : source_color, filter_linear_mipmap, repeat_disable;
+uniform sampler2D base_texture : source_color, hint_default_white, filter_linear_mipmap, repeat_disable;
+uniform bool has_base_texture = false;
 uniform vec4 base_color : source_color = vec4(1.0);
 uniform float roughness_value = 0.86;
 uniform float metallic_value = 0.0;
@@ -43,7 +44,8 @@ void vertex() {
     }
 }
 void fragment() {
-    vec4 tex = texture(base_texture,UV)*base_color;
+    vec4 tex = base_color;
+    if (has_base_texture) { tex *= texture(base_texture,UV); }
     if (vertex_color) { tex *= COLOR; }
     if (cutout && tex.a < cutoff) { discard; }
     if (seasonal_canopy && (!solid_canopy || COLOR.a < 0.75)) {

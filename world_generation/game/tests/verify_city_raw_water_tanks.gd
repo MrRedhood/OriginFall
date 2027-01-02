@@ -77,7 +77,9 @@ func run()->void:
 	check(not copy_tanks.restore(tampered,day) and not copy_tanks.restore({},day),"Mismatched source and missing authority rejected")
 	check(tanks.cancel(transfer_ids[0],0,0,day).ok and p.available("rainwater")==available+4 and tanks.view(ids[0]).free==Tanks.capacity(Tanks.IDS[0]),"Cancellation releases exact held quantity locally")
 	check(not tanks.cancel(transfer_ids[0],0,0,day).ok,"No repeat release")
+	check(tanks.stored_stock_snapshot().is_empty(),"All pending/cancelled raw-water reservations excluded from stored Town stock")
 	day+=1;check(_tank_day(owner,water,tanks,day),"Actual dated arrival boundary")
+	check(tanks.stored_stock_snapshot()=={"rainwater":12},"Only three actual arrived tank lots count toward stored Town stock")
 	for i in range(1,4):
 		check(tanks.view(ids[i]).stored==4 and tanks.view(ids[i]).in_transit==0 and tanks.has_held_stock(ids[i]),"Real stored quantity and demolition protection")
 		var stock_before_access:Dictionary=p.snapshot();var owner_before_access:Dictionary=tanks.snapshot()
@@ -87,6 +89,7 @@ func run()->void:
 		check(p.snapshot()==stock_before_access and tanks.snapshot()==owner_before_access,"Actual water access inspection is read-only")
 		check(tanks.withdraw(transfer_ids[i],0,0,day).ok and not tanks.withdraw(transfer_ids[i],0,0,day).ok and not tanks.has_held_stock(ids[i]),"Withdraw same exact escrow once")
 	check(p.available("rainwater")==available+16 and p.available("potable_water")==0 and p.audit().valid and water.summary().conserved,"All four exact raw-water ownership transfers conserved")
+	check(tanks.stored_stock_snapshot().is_empty(),"Retrieved raw-water lot appears free, not doubly in stored Town stock")
 	# Fill the smallest destination with real weather and exact lots until
 	# its incoming+stored capacity reaches 32, then reject another unit.
 	var smallest:String=ids[1]

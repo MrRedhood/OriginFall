@@ -104,7 +104,8 @@ func run()->void:
 	for size in [Vector2i(640,320),Vector2i(1600,720)]:
 		root.size=size;await frames(15)
 		var group:Button=hud._stock_group_buttons["Timber"]
-		hud._city_stock_scroll.ensure_control_visible(group);await frames()
+		if hud._compact_stock_mode:await click_physical(hud._inventory_button);await frames()
+		else:hud._city_stock_scroll.ensure_control_visible(group);await frames()
 		await click_physical(group)
 		check(hud._stock_dialog.visible and hud._stock_search.visible and not hud._stores_mode,"Existing category resource search remains")
 		var toggle:Button=hud._stores_toggle

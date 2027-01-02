@@ -35,20 +35,65 @@ func run()->void:
 	ck(scene.world.side_length_m==500000 and scene.graphics_preferences.profile=="low" and scene.workshop.living_population()==30,"Real fresh 500km Performance world and 30 people")
 	var count:=0;var instances:=0;var triangles:=0;var original_triangles:=0
 	var exact_ids:Dictionary={}
-	for holder in scene.chunks.values():
+	var source_checks:=0
+	for cell in scene.chunks:
+		var holder:Node3D=scene.chunks[cell]
 		for node in holder.get_children():
-			if node is MultiMeshInstance3D and node.multimesh!=null and node.multimesh.mesh!=null and node.multimesh.mesh.get_meta("originfall_solid_canopy",false):
-				count+=1;instances+=node.multimesh.instance_count
-				var n:=Solid.triangle_count(node.multimesh.mesh)
-				triangles+=n*node.multimesh.instance_count
-				original_triangles+=int(node.multimesh.mesh.get_meta("originfall_source_triangles",0))*node.multimesh.instance_count
-				ck(n<=48 and node.multimesh.mesh.get_surface_count()==1,"Actual same source tree batch one surface and ≤48 triangles")
-				var rows:Array=node.get_meta("inspect_items",[])
-				ck(rows.size()==node.multimesh.instance_count,"Original inspectable flora instances preserved")
-				for row in rows:
-					ck(not exact_ids.has(row.id),"No duplicated live flora identity")
-					exact_ids[row.id]=true
-	if scene._v1_package():ck(count>0 and instances>0 and original_triangles>=triangles,"Actual imported solid canopy batches present and no added triangles")
+			if not node is MultiMeshInstance3D or node.multimesh==null or node.multimesh.mesh==null:continue
+			var mesh:Mesh=node.multimesh.mesh
+			var asset:String=str(node.get_meta("flora_lod_asset",""))
+			if asset.is_empty() or scene.vegetation_bindings.get(asset,{}).get("kind")!="tree":continue
+			count+=1;instances+=node.multimesh.instance_count
+			ck(not mesh.get_meta("originfall_solid_canopy",false),"Original artwork, no generic crown replacement")
+			var tier:String=node.get_meta("flora_lod_tier","R1")
+			var ring:int=maxi(absi(cell.x-scene._flora_lod_focus.x),absi(cell.y-scene._flora_lod_focus.y))
+			if ring<=1:ck(tier=="R1","Actual Performance close tree retains authored R1")
+			if tier=="R2":ck(ring>=2 and scene.flora_lod.low_far.has(asset),"Only distant audited original R2")
+			var n:=Solid.triangle_count(mesh)
+			triangles+=n*node.multimesh.instance_count
+			var source:Mesh=scene.meshes.get(asset+"_"+tier)
+			if source!=null:
+				source_checks+=1
+				original_triangles+=Solid.triangle_count(source)*node.multimesh.instance_count
+				ck(mesh.get_surface_count()==source.get_surface_count() and mesh.get_aabb()==source.get_aabb() and n==Solid.triangle_count(source),"Exact real imported tree surfaces, bounds and triangles")
+				for surface in source.get_surface_count():
+					ck(mesh.surface_get_arrays(surface)==source.surface_get_arrays(surface),"All original vertices, indices, normals and UVs unchanged")
+					var old:Material=source.surface_get_material(surface)
+					var actual:Material=mesh.surface_get_material(surface)
+					if old is StandardMaterial3D and actual is ShaderMaterial:
+						ck(actual.get_shader_parameter("has_base_texture")== (old.albedo_texture!=null) and actual.get_shader_parameter("base_texture")==old.albedo_texture and actual.get_shader_parameter("base_color")==old.albedo_color,"Exact authored texture and original base color in shared material")
+			var rows:Array=node.get_meta("inspect_items",[])
+			ck(rows.size()==node.multimesh.instance_count,"Original inspectable flora instances preserved")
+			for row in rows:
+				ck(not exact_ids.has(row.id),"No duplicated live flora identity")
+				exact_ids[row.id]=true
+	if scene._v1_package():ck(count>0 and instances>0 and source_checks>0,"Actual original tree batches inspected, no substitute geometry")
+	# The default Balanced profile is not a cosmetic reduction. Existing
+	# authored R0 is promoted only in the audited central ring; all instance
+	# records stay exactly the same while the existing mesh swap runs.
+	var before_flora:Dictionary={}
+	for cell in scene._flora_lod_groups:
+		for ref in scene._flora_lod_groups[cell]:
+			var node=ref.get_ref()
+			if is_instance_valid(node) and scene.vegetation_bindings.get(str(node.get_meta("flora_lod_asset","")),{}).get("kind")=="tree":
+				before_flora[node.get_instance_id()]={"node":ref,"items":node.get_meta("inspect_items",[]).duplicate(true),"count":node.multimesh.instance_count}
+	var prefs:Dictionary=scene.graphics_requested.duplicate(true);prefs.profile="balanced"
+	scene.set_graphics_preferences(prefs)
+	var end:=Time.get_ticks_msec()+120000
+	while Time.get_ticks_msec()<end and (not scene._flora_lod_swaps.is_empty() or not scene.pack_requests.is_empty() or not scene.decoration_queue.is_empty()):
+		await create_timer(.05).timeout
+	var balanced_r0:=0
+	for item in before_flora.values():
+		var node=item.node.get_ref()
+		ck(is_instance_valid(node) and node.multimesh.instance_count==item.count and node.get_meta("inspect_items",[])==item.items,"Balanced preserves exact existing tree instance identity and transform records")
+		if not is_instance_valid(node):continue
+		var actual_tier:String=node.get_meta("flora_lod_tier","R1")
+		if actual_tier=="R0":
+			balanced_r0+=1
+			var raw:Mesh=scene.meshes.get(str(node.get_meta("flora_lod_asset",""))+"_R0")
+			if raw!=null:ck(node.multimesh.mesh.surface_get_arrays(0)==raw.surface_get_arrays(0),"Balanced uses exact audited original R0 vertices and textures")
+		ck(not node.multimesh.mesh.get_meta("originfall_solid_canopy",false),"Balanced has no simplified tree override")
+	ck(scene._flora_lod_swaps.is_empty() and (not scene._v1_package() or balanced_r0>0),"Actual default Balanced central tree promotes original audited R0")
 	var b=scene.virtual_benchmark
 	ck(is_instance_valid(b) and b._secondary_only and not b._panel.visible and not b._toggle.visible and not b.is_processing(),"No default diagnostic overlay or sampling")
 	var h=scene.hud_layout
@@ -84,5 +129,5 @@ func run()->void:
 	ck(controller.world==null and controller.menu.visible,"Actual return retires world")
 	ck(await controller.audio_director.drain_shutdown(),"Menu teardown releases audio")
 	controller.free();await process_frame;await process_frame
-	print("CITY_VISUAL_THEME_QA checks=",checks," failures=",failures," canopy_batches=",count," canopy_instances=",instances," canopy_triangles=",triangles," original_canopy_triangles=",original_triangles," readout_calls=1000 refreshes=",sampled," bounded_usec=",bounded," unthrottled_usec=",every)
+	print("CITY_VISUAL_THEME_QA checks=",checks," failures=",failures," canopy_batches=",count," canopy_instances=",instances," canopy_triangles=",triangles," original_canopy_triangles=",original_triangles," balanced_R0_batches=",balanced_r0," readout_calls=1000 refreshes=",sampled," bounded_usec=",bounded," unthrottled_usec=",every)
 	quit(1 if failures else 0)

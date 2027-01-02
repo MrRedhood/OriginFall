@@ -118,7 +118,24 @@ func run()->void:
 		hud._refresh_journal()
 		ck((hud._journal_button.get_theme_stylebox("normal") as StyleBoxFlat).bg_color==HUD.CITY_SEA,"ordinary journal is teal")
 		ck(timber.text=="Timber\n72","exact live amount")
-		await press(timber);ck(hud._stock_dialog.visible,"real inventory opens");hud.close_details_if_open()
+		if screen.x==640:
+			ck(hud._compact_stock_mode and hud._compact_stock_summary.visible and not hud._stock_wide_column.visible,"Compact summary replaces oversized rail but retains real categories")
+			ck(rect(hud._inventory_button).size.x>=47.5 and rect(hud._inventory_button).size.y>=47.5 and rect(hud._city_stock_scroll).encloses(rect(hud._inventory_button)),"Inventory is a real non-overflowing 48px action")
+			for group in hud._compact_stock_labels:
+				var label:Label=hud._compact_stock_labels[group]
+				var cell:Control=hud._compact_stock_cells[group]
+				ck(rect(hud._city_stock_scroll).encloses(rect(cell)) and cell.is_visible_in_tree() and cell.mouse_filter==Control.MOUSE_FILTER_IGNORE,"Every read-only resource summary visible without scrolling: "+group)
+				ck(label.text==group+" "+str(hud._city_stock_totals[group]) and label.mouse_filter==Control.MOUSE_FILTER_IGNORE,"Exact owner-derived group total "+group)
+				var measured:=label.get_theme_font("font").get_string_size(label.text,HORIZONTAL_ALIGNMENT_LEFT,-1,label.get_theme_font_size("font_size")).x
+				ck(measured<=label.size.x+1.0,"Compact visible summary number fits without clipping "+group)
+
+			await press(hud._inventory_button)
+			ck(hud._stock_categories_dialog.visible and not hud._stock_dialog.visible,"Actual Inventory opens category chooser")
+			for group in hud._stock_group_buttons.values():
+				var r:=rect(group)
+				ck(group.is_visible_in_tree() and bounds.encloses(r) and r.size.x>=47.5 and r.size.y>=47.5,"Every category now has a genuine bounded 48px chooser target")
+		else:ck(not hud._compact_stock_mode and hud._stock_wide_column.visible and not hud._compact_stock_summary.visible,"Wide category rail preserved")
+		await press(timber);ck(hud._stock_dialog.visible and not hud._stock_categories_dialog.visible,"real category inventory opens");hud.close_details_if_open()
 		if hud._dock_next.visible:
 			var prior:int=hud._city_dock_scroll.scroll_horizontal
 			await press(hud._dock_next);ck(hud._city_dock_scroll.scroll_horizontal>prior,"actual next arrow")

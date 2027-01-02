@@ -7,10 +7,16 @@ func _body_bounds(hud,screen:Vector2i)->void:
 	var bounds:=Rect2(Vector2.ZERO,Vector2(screen)).grow(1)
 	var graph=hud._research_list
 	ck(not hud._research_info.text.contains("receipt slots") and not hud._research_info.text.contains("distinct technology grants") and not hud._research_info.text.contains("catalog references"),"No internal ledger/catalog diagnostics in the default technology card")
-	for control in [graph,graph._category_scroll,graph._graph_scroll,hud._research_info,hud._research_unlock,hud._research_filter,hud._research_branch_filter,hud._research_status_filter,hud._research_search]:
-		ck(bounds.encloses(rect(control)),"Real panel inside viewport: "+str(control.name)+" "+str(screen))
+	for control in [graph,graph._category_scroll,graph._graph_scroll,hud._research_info,hud._research_unlock,hud._research_filter,hud._research_branch_filter,hud._research_status_filter,hud._research_search,hud._research_details_button]:
+		if control.is_visible_in_tree():
+			ck(bounds.encloses(rect(control)),"Real visible panel inside viewport: "+str(control.name)+" "+str(screen))
 	ck(rect(graph._graph_scroll).size.x>=60 and rect(graph._graph_scroll).size.y>=48,"Scrollable graph usable")
-	ck(rect(graph._category_scroll).size.x>=48 and rect(hud._research_info).size.x>=48,"Readable side rail and selected details")
+	ck(rect(graph._category_scroll).size.x>=48,"Readable side category rail")
+	if hud._research_compact:
+		ck(not hud._research_info.visible and graph.visible and rect(graph._graph_scroll).size.x>=400,"Compact graph gets the full workspace, not a cramped right panel")
+		ck(graph._compact and graph._art_slots.values().all(func(art):return rect(art).size.x>=27.5 or not art.is_visible_in_tree()),"Compact graph medallions enlarge without losing original art")
+		ck(rect(hud._research_details_button).size.x>=47.5 and rect(hud._research_details_button).size.y>=47.5,"Details drawer keeps 48px physical target")
+	else:ck(hud._research_info.visible and rect(hud._research_info).size.x>=48 and not hud._research_details_button.visible,"Wide graph and details remain side by side")
 	for node in graph._buttons.values():
 		ck(rect(node).size.x>=47.5 and rect(node).size.y>=47.5,"Node retains physical 48px target")
 
@@ -55,6 +61,14 @@ func run()->void:
 		hud._open_research();await frames(15)
 		ck(hud._research_list.item_count==s.research.nodes.size(),"All current canonical families included in a bounded graph page")
 		_graph_edges(hud,s);_body_bounds(hud,screen)
+		if hud._research_compact:
+			var selected:String=hud._research_selection
+			await click(hud._research_details_button);await frames()
+			ck(hud._research_info.visible and not hud._research_list.visible and hud._research_details_button.text=="Tree","Physical Details opens full-width independent selected-family drawer")
+			ck(rect(hud._research_info).size.x>=500 and rect(hud._research_info).size.y>=100 and Rect2(Vector2.ZERO,Vector2(screen)).grow(1).encloses(rect(hud._research_info)),"Details are readable, bounded and scrollable at 640x320")
+			ck(hud._research_selection==selected and s.research.snapshot()==initial and dispatches.is_empty(),"Opening details is read only and preserves exact selection")
+			await click(hud._research_details_button);await frames()
+			ck(hud._research_list.visible and not hud._research_info.visible and hud._research_selection==selected,"Physical Tree returns to original selected graph")
 		# A real graph filter changes the existing query, not the owner.
 		hud._research_category="Medical";hud._research_branch="medicine";hud._research_status="all";hud._research_exact_target="";hud._research_search.text="";hud._research_offset=0;hud._permit_research_default();hud._refresh_research()
 		await frames(10)

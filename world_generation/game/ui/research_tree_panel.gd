@@ -23,6 +23,7 @@ const TOP:=14.0
 var _touch:=64.0
 var _font:=18
 var _small:=15
+var _compact:=false
 var _node_size:=Vector2(148,106)
 var _gap:=Vector2(26,42)
 
@@ -104,12 +105,17 @@ func put_category_picker(picker:OptionButton)->void:
 	else:_sidebar.add_child(picker)
 	_sidebar.move_child(picker,0)
 
-func set_density(touch:float,font:int,small:int)->void:
-	if is_equal_approx(_touch,touch) and _font==font and _small==small:return
-	_touch=touch;_font=font;_small=small
+func set_density(touch:float,font:int,small:int,compact:bool=false)->void:
+	if is_equal_approx(_touch,touch) and _font==font and _small==small and _compact==compact:return
+	_touch=touch;_font=font;_small=small;_compact=compact
 	_sidebar.custom_minimum_size.x=maxf(112.0,_touch*1.72)
 	_node_size=Vector2(maxf(142.0,_touch*2.15),maxf(104.0,_touch*1.58))
 	_gap=Vector2(maxf(26.0,_touch*.40),maxf(32.0,_touch*.56))
+	if _compact:
+		# A full graph viewport makes room for recognisable original art
+		# without shrinking the real touch target or clipping two name lines.
+		_node_size=Vector2(maxf(142.0,_touch*2.22),maxf(104.0,_touch*1.84))
+		_gap=Vector2(maxf(20.0,_touch*.30),maxf(26.0,_touch*.40))
 	_category_key=""
 	set_categories(_category_values,_selected_category)
 	_rebuild_graph()
@@ -212,7 +218,7 @@ func _node_card(id:String,row:Dictionary,index:int)->Button:
 	btn.add_child(group);group.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);group.offset_left=4;group.offset_right=-4;group.offset_top=3;group.offset_bottom=-3
 	var seal:=PanelContainer.new();seal.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	seal.size_flags_horizontal=Control.SIZE_SHRINK_CENTER;seal.size_flags_vertical=Control.SIZE_SHRINK_CENTER
-	var icon_size:=clampf(_touch*.54,30,46)
+	var icon_size:=clampf(_touch*.62,30,80) if _compact else clampf(_touch*.54,30,46)
 	seal.custom_minimum_size=Vector2(icon_size+8,icon_size+8)
 	seal.add_theme_stylebox_override("panel",ThemeFactory.box(Color("#f9f6e9"),_color(row),roundi((icon_size+8)*.5),4,4))
 	group.add_child(seal)

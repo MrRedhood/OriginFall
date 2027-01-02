@@ -82,8 +82,15 @@ func run()->void:
 	if not need(s.farms.active.has(ids[1]),"Actual farm UI dispatches authoritative order"):quit(1);return
 	var b_id:String=s.farms.active[ids[1]]
 	if not need(paid_seed(b_id,90) and s.production.available(CROP)==86 and s.farms.rows[b_id].seed_efficiency_pct==10 and s.farms.snapshot().schema==CropOwner.PRECISION_SCHEMA,"Exactly 90 seeds consumed, immutable 10% cycle under new schema"):quit(1);return
+	var protected_farmers:=0
 	for i in 75:
 		if not step_with_ecology(day+1):quit(1);return
+		if not s.farms.active.is_empty():
+			for person in s.careers.view().actual_shifts:
+				var shift:Dictionary=s.careers.view().actual_shifts[person]
+				if shift.role=="farmer":
+					protected_farmers+=1
+					check(not s.careers._automatic_idle_role(person,s.production,s.farms,false),"Real current seasonal work is protected from supplemental construction")
 		for id in [a.id,b_id]:
 			var row:Dictionary=s.farms.rows[id]
 			if row.mature_day>=0 and row.harvest_order_day<0:
@@ -92,6 +99,13 @@ func run()->void:
 		if s.farms.rows[a.id].harvest_day>=0 and s.farms.rows[b_id].harvest_day>=0:break
 	for id in [a.id,b_id]:
 		check(s.farms.rows[id].harvest_day>=0 and s.production.snapshot().external.get(s.farms._harvest_receipt(id),{}).get("quantity")==300,"Ordinary and 10% seed-saving crop retain exactly the same 300-unit harvest")
+	var returning_farmers:=0
+	for person in s.careers.view().actual_shifts:
+		var shift:Dictionary=s.careers.view().actual_shifts[person]
+		if shift.role=="farmer":
+			returning_farmers+=1
+			check(s.farms.active.is_empty() and s.careers._automatic_idle_role(person,s.production,s.farms,false),"Real completed seasonal farmer may return as idle construction labor")
+	check(protected_farmers>0 and returning_farmers>0,"Actual active and completed named crop duty transition witnessed")
 	if not need(step_with_ecology(140) and s.current_era()=="Industrial","Actual Industrial milestone from real finished sites"):quit(1);return
 	available=s.research.points()
 	if not need(buy(SeedPolicy.PRECISION) and available-s.research.points()==4 and not buy(SeedPolicy.PRECISION),"Actual four-point advanced method, sequential and nonrepeatable"):quit(1);return

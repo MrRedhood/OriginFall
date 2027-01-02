@@ -51,7 +51,7 @@ precision highp float;
 uniform sampler2D base_texture;
 uniform vec4 base_color;
 uniform float cutoff,roughness_value,metallic_value,canopy_fraction,autumn_amount;
-uniform bool cutout,vertex_color,seasonal_canopy;
+uniform bool cutout,vertex_color,seasonal_canopy,solid_canopy,has_base_texture;
 uniform vec3 autumn_pigment;
 in float instance_leaf_phase;
 in vec2 UV;
@@ -84,7 +84,7 @@ def matrix(name,m):
     g('glUniformMatrix4fv',None,I,I,U,P)(loc(pr,name.encode()),1,0,a.ctypes.data)
 matrix('MODEL_MATRIX',np.eye(4));ub('moving',False);u1('wind_m_s',0);u1('visual_seconds',0)
 u1('flex',.065);u1('response_exponent',2.8);u1('flutter',.014);u2('wind_direction',(1,0))
-u4('base_color',(1,1,1,1));ub('vertex_color',False);ub('base_texture',0)
+u4('base_color',(1,1,1,1));ub('vertex_color',False);ub('base_texture',0);ub('has_base_texture',True);ub('solid_canopy',False)
 g('glViewport',None,I,I,I,I)(0,0,W,H);g('glEnable',None,U)(0x0B71)
 buf=(U*4)();g('glGenBuffers',None,I,C.POINTER(U))(4,buf)
 tex=U();g('glGenTextures',None,I,C.POINTER(U))(1,C.byref(tex))

@@ -176,6 +176,8 @@ func natural_instances(chunk:Vector2i,day:int=0,only_floating:bool=false)->Array
 		if row.position.x>=0.0 and row.position.x<width and row.position.z>=0.0 and row.position.z<depth:result.append(row)
 	return result
 
+func shoreline_visual_enabled()->bool:return side_length_m==Coordinates.PLAY_SIDE_M
+
 func prepare_chunk_data(c:Vector2i,day:int=0,include_water:bool=true,include_natural:bool=true)->Dictionary:
 	# The side is not rounded to 128m. The final positive row/column
 	# are 32m in v3, 96m in v2 (64m in v1), clipped without degenerate
@@ -204,6 +206,7 @@ func prepare_chunk_data(c:Vector2i,day:int=0,include_water:bool=true,include_nat
 			indices.append_array(PackedInt32Array([a,b,d,b,d+1,d]))
 	var waters:=PackedVector3Array()
 	var water_colors:=PackedColorArray()
+	var water_conditions:=PackedVector2Array()
 	for i in range(0,data.water_vertices.size(),3):
 		var keep:=true
 		for j in range(3):
@@ -211,9 +214,12 @@ func prepare_chunk_data(c:Vector2i,day:int=0,include_water:bool=true,include_nat
 			if v.x>width or v.z>depth:keep=false
 		if keep:
 			for j in range(3):
-				waters.append(data.water_vertices[i+j]);water_colors.append(data.water_colors[i+j])
+				waters.append(data.water_vertices[i+j]);water_colors.append(data.water_colors[i+j]);water_conditions.append(data.water_conditions[i+j])
 	data.ground_vertices=vs;data.ground_colors=cs;data.ground_conditions=conditions;data.ground_indices=indices
-	data.water_vertices=waters;data.water_colors=water_colors
+	data.water_vertices=waters;data.water_colors=water_colors;data.water_conditions=water_conditions
+	# The exact playable positive edge is already clipped. Keep that mesh
+	# unchanged instead of remapping render-only fragments at that border.
+	data.erase("water_render_patches")
 	data["partial_edge"]=true;data["edge_cols"]=cols;data["edge_rows"]=rows
 	return data
 
