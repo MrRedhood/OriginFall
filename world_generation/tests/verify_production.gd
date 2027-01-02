@@ -16,7 +16,7 @@ func run()->void:
 	if not data.valid:quit(1);return
 	var prior952=Catalog.new("res://tests/fixtures/production_catalog_952.json")
 	check(prior952.valid and prior952.digest=="17513d27c4ba396ff8134fef4262f8b120b357ae5118d64db037bee487259496" and prior952.resource_ids().size()==2652 and prior952.list_recipes().size()==952 and data.accepts_save_digest(prior952.digest),"Exact 952 predecessor catalog and compatibility")
-	check(data.resource_ids().size()==2729 and data.list_recipes().size()==1072,"Exact latest 2729 canonical resource IDs and 1072 authored recipes")
+	check(data.resource_ids().size()==2729 and data.list_recipes().size()==1075,"Exact latest 2729 canonical resource IDs and 1075 authored recipes")
 	check(data.recipes_for_output("flatbread").size()==18,"Output query")
 	check(data.list_recipes("Stone Age","BLD-000133").size()==20,"Era/station query")
 	check(data.list_recipes("Industrial","PBL-000018").size()==11 and data.workstation("PBL-000157").name=="Electronic circuit board assembly factory","Checked priority industrial station query")

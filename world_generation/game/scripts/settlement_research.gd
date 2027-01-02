@@ -4,6 +4,7 @@ extends RefCounted
 ## remain in the workshop. No automatic technology grants from age alone.
 const EarlyCraft=preload("res://game/scripts/city_early_hide_food_workshops.gd")
 const Playability=preload("res://game/scripts/city_playability.gd")
+const InventoryReserves=preload("res://game/scripts/city_inventory_reserve_research.gd")
 const YoungHarvest=preload("res://game/scripts/city_young_crop_harvest.gd")
 const SeedEfficiency=preload("res://game/scripts/city_seed_efficiency.gd")
 const SolarLight=preload("res://game/scripts/city_solar_streetlight_catalog.gd")
@@ -46,6 +47,7 @@ const BRANCH_PURPOSE:={
 	"energy":"Fuel, heating and energy infrastructure.",
 	"civic":"Community services and institutions.",
 	"industry":"Craft, processing and manufacturing methods.",
+	"production":"Workshop scheduling and protected input reserves.",
 	"education":"Education institutions and research productivity.",
 	"agriculture":"Field, irrigation and specialized crop methods.",
 	"animal":"Animal-resource processing and recovery.",
@@ -311,6 +313,10 @@ func bind(owner,catalog,base:Array)->void:
 			var domain:=_branch(str(id))
 			nodes[id].prior=HISTORIC_GENERIC_PRIORS.get(id,preceding.get(domain,""))
 			preceding[domain]=id
+	if nodes.has(InventoryReserves.PRIOR) and InventoryReserves.supported(owner,catalog):
+		var reserves:=_node(InventoryReserves.GATE,"Inventory Reserve Planning",ages.find(InventoryReserves.ERA),0,InventoryReserves.PRIOR)
+		reserves.methods=["Protect two different recipe ingredients in each workshop repeat rule. Automated batches wait whenever either retained stock floor would be crossed. Manual crafting remains an explicit choice; no free goods or faster production."]
+		_tag(reserves,"Industry");_tag(reserves,"Goods");_tag(reserves,"Craft");_tag(reserves,"Storage");reserves.categories.sort()
 	var building_status:Dictionary={}
 	var supported_recipes:Dictionary={}
 	var required_techs:Dictionary={}

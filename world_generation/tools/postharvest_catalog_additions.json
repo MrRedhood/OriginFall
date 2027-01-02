@@ -1,0 +1,41 @@
+[
+  {
+    "id": "sort_owned_teff_grain",
+    "name": "Clean harvested teff grain",
+    "inputs": {"teff": 10},
+    "outputs": {"teff_grain": 8},
+    "loss_units": 2,
+    "era": "Neolithic",
+    "tech": "food.prepare",
+    "workstation": "BLD-000042",
+    "min_hours": 4,
+    "labor_hours": 6,
+    "max_workers": 2
+  },
+  {
+    "id": "sort_owned_amaranth_grain_seed",
+    "name": "Clean harvested amaranth grain seed",
+    "inputs": {"amaranth_grain": 10},
+    "outputs": {"amaranth_grain_seed": 8},
+    "loss_units": 2,
+    "era": "Neolithic",
+    "tech": "food.prepare",
+    "workstation": "BLD-000042",
+    "min_hours": 4,
+    "labor_hours": 6,
+    "max_workers": 2
+  },
+  {
+    "id": "recover_owned_coconut_husk",
+    "name": "Recover coconut husk for fibre (discard remaining fruit)",
+    "inputs": {"coconut": 10},
+    "outputs": {"coconut_husk": 4},
+    "loss_units": 6,
+    "era": "Neolithic",
+    "tech": "food.prepare",
+    "workstation": "BLD-000042",
+    "min_hours": 5,
+    "labor_hours": 8,
+    "max_workers": 2
+  }
+]

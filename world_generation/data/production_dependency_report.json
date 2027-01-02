@@ -1,6 +1,6 @@
 {
-  "recipe_count": 1072,
-  "unique_products": 741,
+  "recipe_count": 1075,
+  "unique_products": 744,
   "required_external_stock_ids": [
     "adzuki_bean_pod",
     "aetherstone",
@@ -9,7 +9,7 @@
     "alluvial_clay",
     "almond_nut",
     "aluminum_ingot",
-    "amaranth_grain_seed",
+    "amaranth_grain",
     "andesite",
     "angora_rabbit_hide",
     "anise_seed",
@@ -97,7 +97,6 @@
     "cobble",
     "cochineal_insect_dried_biomass",
     "coconut",
-    "coconut_husk",
     "coffee_cherry",
     "common_carp_meat",
     "common_reed",
@@ -376,7 +375,6 @@
     "tea_leaf",
     "teak_log",
     "teff",
-    "teff_grain",
     "thyme_leaf",
     "tomato",
     "trachyte_rough_block",
@@ -554,5 +552,5 @@
     }
   ],
   "cycles": [],
-  "uncovered_resource_count": 1988
+  "uncovered_resource_count": 1985
 }

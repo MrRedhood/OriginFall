@@ -8,6 +8,7 @@ const LiquidReservoir=preload("res://game/scripts/city_liquid_reservoir_catalog.
 const MineralHaul=preload("res://game/scripts/city_mineral_haul_catalog.gd")
 const MedicalSupply=preload("res://game/scripts/city_medical_supply_variants.gd")
 const CoastalDepot=preload("res://game/scripts/city_coastal_debris_depots.gd")
+const Sorting=preload("res://game/scripts/city_sorting_storage_aliases.gd")
 const ExpandedStores=preload("res://game/scripts/city_owned_storage_variants.gd")
 static var _warehouse_mesh:ArrayMesh=null
 const ID:="BLD-000030"
@@ -63,11 +64,11 @@ static func aux_authored(id:String)->bool:return AUX_AUTHORED_TRIANGLES.has(id)
 # The new compact timber yard records use the same original researched placement
 # entitlement as the authored supply shops. Old empty preview shells remain inert.
 const WOOD_SORTING_IDS:=["BLD-000131","BLD-000451","BLD-000452","BLD-000453","BLD-000454","BLD-000455","BLD-000456","BLD-000458"]
-static func aux_guarded(id:String)->bool:return aux_authored(id) or id in WOOD_SORTING_IDS or ExpandedStores.has(id) or MineralHaul.has(id) or LiquidReservoir.has(id) or MedicalSupply.has(id) or CoastalDepot.has(id)
-static func aux_gate(id:String)->String:return CoastalDepot.gate(id) if CoastalDepot.has(id) else MedicalSupply.GATE if MedicalSupply.has(id) else LiquidReservoir.GATE if LiquidReservoir.has(id) else MineralHaul.GATE if MineralHaul.has(id) else ExpandedStores.gate(id) if ExpandedStores.has(id) else AUX_AUTHORED_GATE
+static func aux_guarded(id:String)->bool:return aux_authored(id) or id in WOOD_SORTING_IDS or ExpandedStores.has(id) or MineralHaul.has(id) or LiquidReservoir.has(id) or MedicalSupply.has(id) or CoastalDepot.has(id) or Sorting.has(id)
+static func aux_gate(id:String)->String:return Sorting.gate(id) if Sorting.has(id) else CoastalDepot.gate(id) if CoastalDepot.has(id) else MedicalSupply.GATE if MedicalSupply.has(id) else LiquidReservoir.GATE if LiquidReservoir.has(id) else MineralHaul.GATE if MineralHaul.has(id) else ExpandedStores.gate(id) if ExpandedStores.has(id) else AUX_AUTHORED_GATE
 const AUX_HAUL:="BLD-000781"
-static func aux_has(id:String)->bool:return AUX_STORES.has(id) or ExpandedStores.has(id) or MineralHaul.has(id) or LiquidReservoir.has(id) or MedicalSupply.has(id) or CoastalDepot.has(id)
-static func _aux_row(id:String)->Array:return AUX_STORES[id] if AUX_STORES.has(id) else LiquidReservoir.storage_row(id) if LiquidReservoir.has(id) else MineralHaul.storage_row(id) if MineralHaul.has(id) else MedicalSupply.row(id) if MedicalSupply.has(id) else CoastalDepot.row(id) if CoastalDepot.has(id) else ExpandedStores.row(id)
+static func aux_has(id:String)->bool:return AUX_STORES.has(id) or ExpandedStores.has(id) or MineralHaul.has(id) or LiquidReservoir.has(id) or MedicalSupply.has(id) or CoastalDepot.has(id) or Sorting.has(id)
+static func _aux_row(id:String)->Array:return AUX_STORES[id] if AUX_STORES.has(id) else LiquidReservoir.storage_row(id) if LiquidReservoir.has(id) else MineralHaul.storage_row(id) if MineralHaul.has(id) else MedicalSupply.row(id) if MedicalSupply.has(id) else CoastalDepot.row(id) if CoastalDepot.has(id) else Sorting.row(id) if Sorting.has(id) else ExpandedStores.row(id)
 static func aux_matches(d:Dictionary)->bool:
 	var id:String=str(d.get("id",""))
 	if not aux_has(id):return false

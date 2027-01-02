@@ -47186,11 +47186,62 @@
       "min_hours": 24,
       "labor_hours": 8,
       "max_workers": 2
+    },
+    {
+      "id": "sort_owned_teff_grain",
+      "name": "Clean harvested teff grain",
+      "inputs": {
+        "teff": 10
+      },
+      "outputs": {
+        "teff_grain": 8
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "food.prepare",
+      "workstation": "BLD-000042",
+      "min_hours": 4,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "sort_owned_amaranth_grain_seed",
+      "name": "Clean harvested amaranth grain seed",
+      "inputs": {
+        "amaranth_grain": 10
+      },
+      "outputs": {
+        "amaranth_grain_seed": 8
+      },
+      "loss_units": 2,
+      "era": "Neolithic",
+      "tech": "food.prepare",
+      "workstation": "BLD-000042",
+      "min_hours": 4,
+      "labor_hours": 6,
+      "max_workers": 2
+    },
+    {
+      "id": "recover_owned_coconut_husk",
+      "name": "Recover coconut husk for fibre (discard remaining fruit)",
+      "inputs": {
+        "coconut": 10
+      },
+      "outputs": {
+        "coconut_husk": 4
+      },
+      "loss_units": 6,
+      "era": "Neolithic",
+      "tech": "food.prepare",
+      "workstation": "BLD-000042",
+      "min_hours": 5,
+      "labor_hours": 8,
+      "max_workers": 2
     }
   ],
   "dependency_report": {
-    "recipe_count": 1072,
-    "unique_products": 741,
+    "recipe_count": 1075,
+    "unique_products": 744,
     "required_external_stock_ids": [
       "adzuki_bean_pod",
       "aetherstone",
@@ -47199,7 +47250,7 @@
       "alluvial_clay",
       "almond_nut",
       "aluminum_ingot",
-      "amaranth_grain_seed",
+      "amaranth_grain",
       "andesite",
       "angora_rabbit_hide",
       "anise_seed",
@@ -47287,7 +47338,6 @@
       "cobble",
       "cochineal_insect_dried_biomass",
       "coconut",
-      "coconut_husk",
       "coffee_cherry",
       "common_carp_meat",
       "common_reed",
@@ -47566,7 +47616,6 @@
       "tea_leaf",
       "teak_log",
       "teff",
-      "teff_grain",
       "thyme_leaf",
       "tomato",
       "trachyte_rough_block",
@@ -47744,6 +47793,6 @@
       }
     ],
     "cycles": [],
-    "uncovered_resource_count": 1988
+    "uncovered_resource_count": 1985
   }
 }

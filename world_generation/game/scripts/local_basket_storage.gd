@@ -155,6 +155,7 @@ func _eligible(stock,id:String,definition_id:String=TYPE_ID)->bool:
 	# freight, a preservation claim, or any automatic stock source.
 	if definition_id==HaulAssets.LOADING and id in Stores.ExpandedStores.FOOD_LOADING_RESOURCES:return true
 	if definition_id==HaulAssets.LOADING and id in Stores.CoastalDepot.Coast.RESOURCES:return true
+	if definition_id==HaulAssets.LOADING and id in Stores.Sorting.LOADING_RESOURCES:return true
 	if Plots.is_storage_yard(definition_id):return id in OPEN_YARD_DURABLE or (resource.get("era")=="Stone Age" and id in ["oak_branch","oak_log","willow_branch","willow_twig","dry_firewood","common_reed_fiber","common_reed_culm","cobble","river_pebble","flint","river_flint_nodule","basalt","river_gravel","river_sand","obsidian"])
 	if SpecialStorage.has(definition_id):return SpecialStorage.storage_allows(definition_id,id)
 	if CivicVariants.is_storage(definition_id):
@@ -369,7 +370,7 @@ func haul_unlocked_units(site:String,resource:String)->int:
 
 ## Only these specific existing storage sites join local cargo. Depot
 ## assembly and interregional freight remain the original depot-only scope.
-const LOCAL_HAUL_ADDITIONS:=[Plots.STORAGE_YARD,StarterMarket.ID,Stores.ID,Stores.AUX_HAUL]+Stores.MineralHaul.IDS+Stores.ExpandedStores.IDS+Stores.MedicalSupply.IDS+Stores.CoastalDepot.IDS
+const LOCAL_HAUL_ADDITIONS:=[Plots.STORAGE_YARD,StarterMarket.ID,Stores.ID,Stores.AUX_HAUL]+Stores.MineralHaul.IDS+Stores.ExpandedStores.IDS+Stores.MedicalSupply.IDS+Stores.CoastalDepot.IDS+Stores.Sorting.IDS
 static func haul_endpoint_supported(definition_id:String)->bool:
 	return HaulAssets.has(definition_id) or definition_id in LOCAL_HAUL_ADDITIONS
 static func haul_source_resource_allowed(definition_id:String,resource:String)->bool:

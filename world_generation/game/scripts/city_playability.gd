@@ -14,6 +14,7 @@ const Ranger=preload("res://game/scripts/city_forest_ranger.gd")
 const PLAYABLE:="playable"
 const ResearchSupport=preload("res://game/scripts/city_research_support_catalog.gd")
 const PracticalSchool=preload("res://game/scripts/city_practical_school_catalog.gd")
+const InventoryReserves=preload("res://game/scripts/city_inventory_reserve_research.gd")
 const YoungHarvest=preload("res://game/scripts/city_young_crop_harvest.gd")
 const SeedEfficiency=preload("res://game/scripts/city_seed_efficiency.gd")
 const REFERENCE:="reference_only"
@@ -69,7 +70,7 @@ const DIRECT_METHODS:=[
 	"material_efficiency","material_efficiency_advanced","material_precision_prefab","material_modular_fabrication","demolition_salvage",
 	"demolition_recovery","demolition_recycling","animal_processing","safety_watch",
 	"safety_police","agriculture_basic","agriculture_irrigated","agriculture_specialized",
-	SeedEfficiency.SELECTION,SeedEfficiency.PRECISION,YoungHarvest.GATE,
+	SeedEfficiency.SELECTION,SeedEfficiency.PRECISION,YoungHarvest.GATE,InventoryReserves.GATE,
 	"education_school","education_advanced","education_university","outdoor_lighting",
 	"outdoor_oil_lighting","portable_shelters","surface_collection"
 ]
@@ -200,7 +201,7 @@ static func building(d:Dictionary,catalog,owner=null)->Dictionary:
 	if ExtraHousing.aux_matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("housing")
 	if Storage.aux_matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():
 		effects.append("owned_storage")
-		if id==Storage.AUX_HAUL or Storage.MineralHaul.has(id) or Storage.ExpandedStores.has(id) or Storage.MedicalSupply.has(id) or Storage.CoastalDepot.has(id):effects.append("local_cargo_transfer")
+		if id==Storage.AUX_HAUL or Storage.MineralHaul.has(id) or Storage.ExpandedStores.has(id) or Storage.MedicalSupply.has(id) or Storage.CoastalDepot.has(id) or Storage.Sorting.has(id):effects.append("local_cargo_transfer")
 	if Grain.matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("owned_storage")
 	if Reserve.matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("owned_storage")
 	if SeedBank.matches(d) and owner!=null and owner.has_method("tile_placement_enabled") and owner.tile_placement_enabled():effects.append("owned_storage")

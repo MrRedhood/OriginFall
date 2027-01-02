@@ -202,6 +202,20 @@ func _adapt_layout()->void:
 	for control in find_children("*","BaseButton",true,false):
 		if control is Button:
 			control.custom_minimum_size.y=maxf(control.custom_minimum_size.y,_touch_height())
+	# The cinematic home has just three actions and Exit. Its 48px hit
+	# floor and 12px label floor remain physical at the compact UI scale.
+	# Recompute on resize so wide screens do not inherit a larger compact
+	# logical minimum; the rest of the menu keeps its prior layout.
+	if page==Page.HOME:
+		var physical_scale:=maxf(.01,ScreenGeometry.screen_from_local(self).y.length())
+		var home_touch:=maxf(_touch_height(),48.0/physical_scale)
+		var home_font:=maxi(roundi(20.0*float(settings.menu_scale)),ceili(12.0/physical_scale))
+		for node_name in ["ContinueButton","SettingsButton","PlayButton","ExitButton"]:
+			var home_button:=find_child(node_name,true,false) as Button
+			if is_instance_valid(home_button):
+				home_button.custom_minimum_size.y=home_touch
+				home_button.add_theme_font_size_override("font_size",home_font)
+				if node_name=="ExitButton":home_button.custom_minimum_size.x=home_touch
 	for control in find_children("*","LineEdit",true,false):
 		control.custom_minimum_size.y=maxf(control.custom_minimum_size.y,_touch_height())
 	# Native dropdowns are shorter than the ordinary menu buttons unless the

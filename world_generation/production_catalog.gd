@@ -3,7 +3,7 @@ extends RefCounted
 ## Immutable view/index, independent of current stock authority.
 const PATH:="res://data/production_catalog.json"
 const COMPAT_PATH:="res://data/production_compatibility.json"
-const COMPAT_SHA256:="5689485b58f2f7bc3361bff3c0ae1092bd8e57894e1fad6a5069daf3b5e56ded"
+const COMPAT_SHA256:="f85e5a0f57c5127e1f7b03f27bcaa8597a6567281830d305d21635ec24a90f5a"
 const Compatibility=preload("res://production_compatibility.gd")
 var _compatible:Dictionary={}
 var _compatible_recipe_ranks:Dictionary={}
