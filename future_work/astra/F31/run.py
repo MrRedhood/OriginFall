@@ -25,18 +25,38 @@ def unwrap(line):
     return value
 
 
+def validate_balances(amounts):
+    if not isinstance(amounts, dict) or any(
+        not isinstance(k, str) or not k or type(v) is not int or v < 0
+        for k, v in amounts.items()
+    ):
+        raise ValueError("invalid owner or stock")
+
+
 def migrate(snapshot, version):
     """V1 stores amounts as ordered pairs. V2 stores a map and an explicit sequence."""
-    if snapshot['version'] not in (1, 2) or version not in (1, 2):
+    if (not isinstance(snapshot, dict) or type(snapshot.get("version")) is not int
+            or type(version) is not int or snapshot["version"] not in (1,2) or version not in (1,2)):
         raise ValueError("unknown version")
+    fields = {"version", "balances", "events"}
+    if snapshot["version"] == 2:
+        fields.add("sequence")
+    if set(snapshot) != fields or not isinstance(snapshot["events"], list):
+        raise ValueError("invalid checkpoint fields")
     events = snapshot['events']
     amounts = snapshot['balances']
     if snapshot['version'] == 1:
+        if not isinstance(amounts, list) or any(
+            not isinstance(pair, list) or len(pair) != 2 or not isinstance(pair[0], str)
+            for pair in amounts
+        ):
+            raise ValueError("invalid owner pairs")
         if len(dict(amounts)) != len(amounts):
             raise ValueError("duplicate owner")
         amounts = dict(amounts)
-    elif snapshot['sequence'] != len(events):
+    elif type(snapshot['sequence']) is not int or snapshot['sequence'] != len(events):
         raise ValueError("sequence")
+    validate_balances(amounts)
     if version == 1:
         return dict(version=1, balances=sorted([k, v] for k, v in amounts.items()), events=events)
     return dict(version=2, sequence=len(events), balances=amounts, events=events)
@@ -49,15 +69,25 @@ def atomic(path, data):
         f.flush()
         os.fsync(f.fileno())
     os.replace(temp, path)
-    fd = os.open(path.parent, os.O_RDONLY)
+    sync_directory(path.parent)
+
+
+def sync_directory(directory):
+    fd = os.open(directory, os.O_RDONLY)
     try:
         os.fsync(fd)
     finally:
         os.close(fd)
 
 
+class RecoveryRequired(RuntimeError):
+    """Preserve the journal until the correct opening state is available."""
+
+
 class Store:
     def __init__(self, root, initial):
+        validate_balances(initial)
+        self.needs_reopen = False
         self.root = Path(root)
         self.checkpoint = self.root / 'checkpoint.json'
         self.log = self.root / 'events.log'
@@ -79,24 +109,31 @@ class Store:
         # The last checkpoint may have landed before the old log was truncated.
         saved = len(self.events)
         raw = self.log.read_bytes() if self.log.exists() else b''
-        offset = previous = 0
+        offset = covered = 0
         for line in raw.splitlines(keepends=True):
             try:
                 event = unwrap(line)
                 n = event['n']
-                if type(n) is not int or (previous and n != previous + 1):
-                    raise ValueError("non-contiguous log")
+                if type(n) is not int:
+                    raise ValueError("invalid sequence")
+                if n > len(self.events) + 1 or (n == len(self.events) + 1 and event.get("prev") != self.head):
+                    # A missing checkpoint or mismatched opening inventory is not
+                    # evidence that a checksummed journal should be truncated.
+                    raise RecoveryRequired("restore the matching checkpoint or initial inventory")
                 if 1 <= n <= saved:
-                    if event != self.events[n-1]:
-                        raise ValueError("conflicting checkpoint")
+                    if len(self.events) != saved or encode(event) != encode(self.events[n-1]):
+                        raise RecoveryRequired("journal conflicts with saved history")
+                    covered = offset + len(line)
                 else:
                     self.apply(event)
-                previous = n
             except (ValueError, TypeError, KeyError, IndexError):
                 self.isolate(raw[offset:])
-                atomic(self.log, raw[:offset])
                 break
             offset += len(line)
+        # Only keep records newer than the checkpoint. A partial old prefix
+        # must never form a sequence gap with the next acknowledged append.
+        if covered or offset < len(raw):
+            atomic(self.log, raw[covered:offset])
 
     def isolate(self, data):
         path = self.root / ('quarantine-' + hashlib.sha256(data).hexdigest())
@@ -104,6 +141,8 @@ class Store:
         self.quarantine.append(path)
 
     def apply(self, e, persist=False):
+        if self.needs_reopen:
+            raise RecoveryRequired("reopen after an interrupted write")
         if not isinstance(e,dict) or set(e) != {"from","to","units","receipt","n","prev"}:
             raise ValueError("invalid event fields")
         e = e.copy()
@@ -114,15 +153,20 @@ class Store:
                 or b not in self.balances or q > self.balances[a]):
             raise ValueError("invalid transfer")
         if persist:
+            self.needs_reopen = True
+            created = not self.log.exists()
             with self.log.open('ab') as f:
                 f.write(wrap(e))
                 f.flush()
                 os.fsync(f.fileno())
+            if created:
+                sync_directory(self.root)
         self.balances[a] -= q
         self.balances[b] += q
         self.seen.add(key)
         self.events.append(e)
         self.head = digest(e)
+        self.needs_reopen = False
 
     def transfer(self, a, b, amount, receipt):
         self.apply({'from': a, 'to': b, 'units': amount, 'receipt': receipt,
@@ -132,8 +176,12 @@ class Store:
         return dict(version=2, sequence=len(self.events), events=[e.copy() for e in self.events], balances=self.balances.copy())
 
     def compact(self):
+        if self.needs_reopen:
+            raise RecoveryRequired("reopen after an interrupted write")
+        self.needs_reopen = True
         atomic(self.checkpoint, wrap(self.state()))
         atomic(self.log, b'')
+        self.needs_reopen = False
 
 
 def test():

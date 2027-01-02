@@ -685,3 +685,8 @@ Exact external commit `14b01713dcf94812b4db44fdcd329af1e91a5dd6`: **69 changed p
 
 ### Dot archive-preservation correction (2027-01-02)
 V1 CI run 53240450842 exposed the archived authoring source must keep its exact blob. All 7,605 indexed originals were compared, only the Echoowl source differed. Restored `refine_echoowl.py` exact archived blob fad9a85265efcda92e4ec5d69361bd39fac86c4c and retained compile-tested three-quote fix separately as `refine_echoowl_v2.py` (f5984893c263cf1c79fc2a73ddcbd64f8258d831). No source deleted, no guard weakened, no asset pack changed. Use v2 explicitly for future regeneration; actual Blender rebuild still pending.
+
+### 2027-01-02 08:51 IST — Astra cloud — AS-F31 interrupted save recovery
+- Base 9905b136c0c0286d7dda004ce272f9eaabab1471. Reproduced transfer loss on partial checkpoint overlap and wrong opening stock. Fixed journal normalization, recovery on missing history, first-create directory sync, failed-write handling and migration type checks. See AS-B15–18 in Bugs and issues.md.
+- python3 -B future_work/astra/verify.py --originai ../ai completed all 32 host harnesses with Harness failures []. Nine original and seven new regression tests passed in each of normal and optimized Python. Six forced process exits covered both checkpoint and log replacement. The 14 long replay cases still match their controls.
+- POSIX host tests only. Device power loss and entirely missing save detection remain unproven. AS-F30 still blocked by upstream Android i686 exclusion and missing NDK/device. No production writer or APK changes.

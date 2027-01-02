@@ -110,3 +110,18 @@ Targeted checks of the isolated prototypes at `ed3e69a38447ef0340ef1ed3f6628279f
 
 ### Dot archive-preservation correction (2027-01-02)
 V1 CI run 53240450842 exposed the archived authoring source must keep its exact blob. All 7,605 indexed originals were compared, only the Echoowl source differed. Restored `refine_echoowl.py` exact archived blob fad9a85265efcda92e4ec5d69361bd39fac86c4c and retained compile-tested three-quote fix separately as `refine_echoowl_v2.py` (f5984893c263cf1c79fc2a73ddcbd64f8258d831). No source deleted, no guard weakened, no asset pack changed. Use v2 explicitly for future regeneration; actual Blender rebuild still pending.
+
+## Astra 6.3 · F31 recovery follow-up · 2027-01-02
+
+> Owner instruction for Antigravity models only, covering this entire addition — "don't remove this owner said that for antigravity models only"
+
+Targeted tests against `9905b136c0c0286d7dda004ce272f9eaabab1471`. Corrections are confined to the isolated journal prototype.
+
+| ID | Evidence and risk | Fix and Dot review |
+| --- | --- | --- |
+| AS-B15 | Save three deliveries, checkpoint, retain only the first old record, then append a fourth. The next reopen dropped the fourth delivery because it expected record two. | Remove verified checkpoint overlap before appending. Test partial prefixes with a subsequent transfer and a torn tail. |
+| AS-B16 | Opening a journal with the wrong starting stock removed the valid first transfer from the active log. A missing or outdated checkpoint could also lead to trimming valid later records. | Preserve the log byte for byte on a history mismatch, require recovery and retry with the correct checkpoint or opening stock. An external save manifest is still needed to distinguish an entirely missing save from a fresh start. |
+| AS-B17 | An append could flush bytes but fail to sync. A second write could then reuse the same sequence. First creation also lacked a directory sync. | Sync the directory on creation. After a failed write, block writes and compaction until reopen. Reconcile by receipt before retry. Test file and directory failures separately. |
+| AS-B18 | Boolean or floating-point checkpoint fields could compare equal to integer stock or sequence values. Version conversion also silently discarded unknown fields. | Validate owner names, integer balances, versions, sequence and exact field sets before replay or migration. Check invalid inputs and the valid V2–V1–V2 round trip. |
+
+Run `python3 -B future_work/astra/F31/recovery.py` and repeat with `-OB`. The six forced exits exercise process interruption during checkpoint replacement. Actual Android power-loss behavior remains untested.

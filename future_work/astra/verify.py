@@ -23,6 +23,8 @@ for number in range(1,33):
 for flags in (["-B"], ["-O", "-B"]):
     if subprocess.run([sys.executable, *flags, str(base/"verify_fixes.py")], timeout=30).returncode:
         failures.append("regressions " + " ".join(flags))
+    if subprocess.run([sys.executable, *flags, str(base/"F31"/"recovery.py")], timeout=30).returncode:
+        failures.append("recovery " + " ".join(flags))
 print('Harness failures', failures)
 print('Android live sampling and exact Android x86 smoke require separate verification.')
 sys.exit(bool(failures))
