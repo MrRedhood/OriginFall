@@ -1,0 +1,33 @@
+{
+  "task": "AG-F22",
+  "description": "Plant data for future seeds, climate ranges, maturity, crop seasons, renewable vs finite harvest, and material recipes.",
+  "plants": [
+    {
+      "seed_id": "SEED-WHEAT-01",
+      "species_name": "Triticum aestivum (Common Wheat)",
+      "climate_range": ["temperate", "continental"],
+      "maturity_days": 90,
+      "crop_season": "spring_to_summer",
+      "harvest_type": "renewable_annual",
+      "material_output": "wheat_grain"
+    },
+    {
+      "seed_id": "SEED-BARLEY-01",
+      "species_name": "Hordeum vulgare (Hardy Barley)",
+      "climate_range": ["temperate", "subarctic"],
+      "maturity_days": 75,
+      "crop_season": "early_spring_to_summer",
+      "harvest_type": "renewable_annual",
+      "material_output": "barley_grain"
+    },
+    {
+      "seed_id": "SEED-FLAX-01",
+      "species_name": "Linum usitatissimum (Fiber Flax)",
+      "climate_range": ["temperate", "cool_humid"],
+      "maturity_days": 100,
+      "crop_season": "spring",
+      "harvest_type": "renewable_annual",
+      "material_output": "flax_fiber_and_seed"
+    }
+  ]
+}

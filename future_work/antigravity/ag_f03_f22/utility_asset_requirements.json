@@ -1,0 +1,27 @@
+{
+  "task": "AG-F03",
+  "description": "Original utility asset requirements and exact existing IDs for power lines, transformers, water/sewer nodes, and drainage; marking missing art, not working utility.",
+  "utility_assets": [
+    {
+      "utility_type": "power_line_grid",
+      "exact_existing_id": "UTL-PWR-001",
+      "name": "Medium Voltage Distribution Line",
+      "art_status": "missing_visual_asset",
+      "functional_status": "structural_requirement_only"
+    },
+    {
+      "utility_type": "electrical_transformer",
+      "exact_existing_id": "UTL-TRN-001",
+      "name": "Step-Down Substation Transformer",
+      "art_status": "missing_visual_asset",
+      "functional_status": "structural_requirement_only"
+    },
+    {
+      "utility_type": "water_sewer_node",
+      "exact_existing_id": "UTL-WTR-001",
+      "name": "Municipal Junction Manhole & Pipe Node",
+      "art_status": "missing_visual_asset",
+      "functional_status": "structural_requirement_only"
+    }
+  ]
+}

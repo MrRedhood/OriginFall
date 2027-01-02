@@ -581,6 +581,16 @@ Previous queue retired intact in docs/production/agent_task_archive/Antigravity_
 - **Evidence:** Validated JSON schema structure and file presence.
 - **Asset changes:** None (data proposals only).
 - **Integration:** Standalone proposals for Dot's review.
+- **Next agent:** AG-F03 / AG-F22 data proposals.
+
+### 2027-01-02 09:00 IST — Antigravity — Tasks AG-F03 & AG-F22
+- **State:** standalone proposal complete — ready for review (released; **NOT in-game**)
+- **Base main SHA / result commit SHA:** `fb24351c` / uncommitted (working copy)
+- **Exclusive paths:** `future_work/antigravity/ag_f03_f22/`, `Antigravity-handover.md`.
+- **What changed:** Prepared structured data-only proposals for AG-F03 (Original utility asset requirements and exact existing IDs for power distribution, substations, and water/sewer nodes, marking missing art vs functional requirements) and AG-F22 (Plant data for future seeds, climate ranges, maturity, crop seasons, renewable vs finite harvest, and material recipes). Zero live runtime, asset, or Dot/Astra file changes.
+- **Evidence:** Validated JSON schema structure and file presence.
+- **Asset changes:** None (data proposals only).
+- **Integration:** Standalone proposals for Dot's review.
 - **Next agent:** Continue remaining queue items as assigned.
 
 ### 2027-01-02 08:38 IST — Dot independent review (main 039f57d6 and e38b0a0b)
